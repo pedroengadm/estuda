@@ -1,0 +1,144 @@
+import type { ReactNode, SVGProps } from "react";
+
+type IconProps = SVGProps<SVGSVGElement>;
+
+function Icone({ children, className = "h-5 w-5", ...props }: IconProps & { children: ReactNode }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.8}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+      {...props}
+    >
+      {children}
+    </svg>
+  );
+}
+
+export function IconeSol(props: IconProps) {
+  return (
+    <Icone {...props}>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+    </Icone>
+  );
+}
+
+export function IconeGrafico(props: IconProps) {
+  return (
+    <Icone {...props}>
+      <path d="M3 3v18h18" />
+      <path d="M8 17v-5M13 17V8M18 17v-8" />
+    </Icone>
+  );
+}
+
+export function IconeUsuario(props: IconProps) {
+  return (
+    <Icone {...props}>
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5" />
+    </Icone>
+  );
+}
+
+export function IconeFogo(props: IconProps) {
+  return (
+    <Icone {...props}>
+      <path d="M12 22c4 0 7-2.7 7-6.6 0-2.9-1.7-5-3.4-6.7-.6 1.2-1.2 1.8-2 2.3.2-2.6-1-5.4-3.6-7.5.1 2.6-1.3 4.4-2.8 6.1C6 11 5 12.9 5 15.4 5 19.3 8 22 12 22Z" />
+      <path d="M12 22c1.8 0 3.2-1.3 3.2-3 0-1.5-1-2.6-2-3.6-.3.7-.9 1.2-1.5 1.5-.5-1-1.1-1.8-2-2.5.1 1.3-.6 2.3-1 3.2-.3.6-.5 1.1-.5 1.7 0 1.5 1.6 2.7 3.8 2.7Z" />
+    </Icone>
+  );
+}
+
+export function IconeEstrela(props: IconProps) {
+  return (
+    <Icone {...props}>
+      <path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z" />
+    </Icone>
+  );
+}
+
+export function IconeAlvo(props: IconProps) {
+  return (
+    <Icone {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="12" r="5" />
+      <circle cx="12" cy="12" r="1" />
+    </Icone>
+  );
+}
+
+export function IconeLivro(props: IconProps) {
+  return (
+    <Icone {...props}>
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+    </Icone>
+  );
+}
+
+export function IconeCheck(props: IconProps) {
+  return (
+    <Icone {...props}>
+      <path d="M20 6 9 17l-5-5" />
+    </Icone>
+  );
+}
+
+export function IconeX(props: IconProps) {
+  return (
+    <Icone {...props}>
+      <path d="M18 6 6 18M6 6l12 12" />
+    </Icone>
+  );
+}
+
+export function IconeSetaEsquerda(props: IconProps) {
+  return (
+    <Icone {...props}>
+      <path d="M19 12H5M12 19l-7-7 7-7" />
+    </Icone>
+  );
+}
+
+export function IconeSetaDireita(props: IconProps) {
+  return (
+    <Icone {...props}>
+      <path d="M5 12h14M12 5l7 7-7 7" />
+    </Icone>
+  );
+}
+
+export function IconeSair(props: IconProps) {
+  return (
+    <Icone {...props}>
+      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+      <path d="m16 17 5-5-5-5" />
+      <path d="M21 12H9" />
+    </Icone>
+  );
+}
+
+export function IconeRelogio(props: IconProps) {
+  return (
+    <Icone {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </Icone>
+  );
+}
+
+export function IconeSpinner({ className = "h-5 w-5", ...props }: IconProps) {
+  return (
+    <Icone className={`animate-spin ${className}`} {...props}>
+      <path d="M21 12a9 9 0 1 1-6.2-8.6" />
+    </Icone>
+  );
+}
