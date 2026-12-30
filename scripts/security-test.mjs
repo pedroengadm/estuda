@@ -23,6 +23,23 @@
 //     recuperação no Caderno sem duplicar meta, 6 pontos por acerto sem
 //     duplicação, uma tentativa por dia, isolamento entre A e B, funções
 //     internas/admin bloqueadas e anônimo sem acesso a tabelas/RPCs novas.
+//   * cobre a migração 006 (Planos e materiais): aluno não altera o próprio
+//     plano nem grava em planos/acessos_alunos/materiais/material_planos, não
+//     chama RPCs administrativas nem registrar_material_arquivo/
+//     material_obter_download, não lê nem assina objeto direto do bucket
+//     privado materiais, material bloqueado não expõe nome/tamanho/caminho e
+//     a rota /api/materiais/[id]/arquivo nega sem login, plano errado, plano
+//     vencido e material despublicado.
+//
+// Para a seção 006 são necessários:
+//   * SUPABASE_SERVICE_ROLE_KEY no .env.local (usada só para criar/limpar os
+//     fixtures desta seção; nunca vai para o navegador);
+//   * app Next rodando para testar a rota de download. Por padrão usa
+//     http://localhost:3000; para outro endereço defina SECURITY_TEST_APP_URL
+//     (ex.: SECURITY_TEST_APP_URL=http://localhost:3001 npm run test:seguranca).
+// Os fixtures da 006 são apagados no fim quando o teste chega até a limpeza.
+// Se o script for interrompido, veja o bloco "Limpeza dos fixtures da 006"
+// abaixo para remover materiais, vínculos, objeto do bucket e restaurar A.
 //
 // Observação: o script NÃO lê nem imprime segredos. O .env.local é carregado
 // silenciosamente por process.loadEnvFile. As duas contas de teste ficam no
@@ -33,6 +50,7 @@ import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { createClient } from "@supabase/supabase-js";
+import { createServerClient } from "@supabase/ssr";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const envPath = path.join(root, ".env.local");
@@ -140,7 +158,7 @@ async function cadastrar(email, nome) {
     access_token: data.session.access_token,
     refresh_token: data.session.refresh_token,
   });
-  return { cliente, user: data.user };
+  return { cliente, user: data.user, session: data.session };
 }
 
 console.log("Segurança — Estuda (Supabase real)");
@@ -1660,11 +1678,447 @@ await deveFalhar(
 );
 
 // ---------------------------------------------------------------------------
+// 9. Fase 3 (migração 006): planos, materiais e rota de download
+// ---------------------------------------------------------------------------
+const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+check(
+  "006: SUPABASE_SERVICE_ROLE_KEY disponível para criar/limpar fixtures",
+  Boolean(serviceRoleKey),
+  "defina SUPABASE_SERVICE_ROLE_KEY no .env.local (somente servidor)",
+);
+if (!serviceRoleKey) {
+  console.log("");
+  console.log("Não foi possível testar a 006 sem SUPABASE_SERVICE_ROLE_KEY.");
+  console.log(`RESULTADO: ${total - falhas}/${total} verificações passaram, ${falhas} falha(s).`);
+  process.exit(1);
+}
+const service = createClient(url, serviceRoleKey, {
+  auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+});
+
+const planos006Resp = await service.from("planos").select("id, codigo").order("ordem");
+const planos006 = Array.isArray(planos006Resp.data) ? planos006Resp.data : [];
+const planoRecruta = planos006.find((p) => p.codigo === "recruta");
+const planoSoldado = planos006.find((p) => p.codigo === "soldado");
+const planoComando = planos006.find((p) => p.codigo === "comando");
+check(
+  "006: service_role lê os planos Recruta/Soldado/Comando",
+  !planos006Resp.error && !!planoRecruta?.id && !!planoSoldado?.id && !!planoComando?.id,
+  planos006Resp.error?.message ?? resumir(planos006),
+);
+if (!planoRecruta?.id || !planoSoldado?.id || !planoComando?.id) {
+  console.log("");
+  console.log("Não foi possível testar a 006: a migração 006_planos_materiais.sql foi aplicada no Supabase?");
+  console.log(`RESULTADO: ${total - falhas}/${total} verificações passaram, ${falhas} falha(s).`);
+  process.exit(1);
+}
+
+const validadeHoje006 = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "America/Bahia",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+}).format(new Date());
+function somarDiasIso(dataIso, dias) {
+  const d = new Date(`${dataIso}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + dias);
+  return d.toISOString().slice(0, 10);
+}
+const validadeOntem006 = somarDiasIso(validadeHoje006, -1);
+
+async function definirAcessoA006(planoId, validoAte) {
+  return service.from("acessos_alunos").upsert(
+    {
+      user_id: idA,
+      plano_id: planoId,
+      valido_ate: validoAte,
+      origem: "manual",
+      referencia_externa: null,
+      atualizado_em: new Date().toISOString(),
+    },
+    { onConflict: "user_id" },
+  );
+}
+
+const storagePath006 = `teste-seguranca-${sufixo}.pdf`;
+const nomeBloqueado006 = `bloqueado-${sufixo}.pdf`;
+const nomeDespub006 = `despublicado-${sufixo}.pdf`;
+const materialIds006 = [];
+
+async function inserirMaterial006({ titulo, status, planoId, arquivoPath, arquivoNome, tamanho }) {
+  const agora = new Date().toISOString();
+  const payload = {
+    concurso_id: CONCURSO,
+    categoria: "provas",
+    modulo: null,
+    titulo,
+    descricao: "Fixture temporário do security-test 006",
+    ordem: 0,
+    status,
+    arquivo_path: arquivoPath,
+    arquivo_nome_original: arquivoNome,
+    arquivo_mime: "application/pdf",
+    arquivo_tamanho_bytes: tamanho,
+    arquivo_validado_em: agora,
+    publicado_em: status === "publicado" ? agora : null,
+  };
+  const { data, error } = await service.from("materiais").insert(payload).select("id").single();
+  if (error || !data?.id) return { id: null, error: error?.message ?? "sem id" };
+  const vinculo = await service
+    .from("material_planos")
+    .insert({ material_id: data.id, plano_id: planoId });
+  if (vinculo.error) {
+    await service.from("materiais").delete().eq("id", data.id);
+    return { id: null, error: vinculo.error.message };
+  }
+  materialIds006.push(data.id);
+  return { id: data.id, error: null };
+}
+
+// Fixtures: material publicado bloqueado para A (Recruta) e material despublicado.
+const matBloqueado006Resp = await inserirMaterial006({
+  titulo: `security-test-006-${sufixo}-bloqueado`,
+  status: "publicado",
+  planoId: planoSoldado.id,
+  arquivoPath: storagePath006,
+  arquivoNome: nomeBloqueado006,
+  tamanho: 123456,
+});
+const matDespublicado006Resp = await inserirMaterial006({
+  titulo: `security-test-006-${sufixo}-despublicado`,
+  status: "despublicado",
+  planoId: planoSoldado.id,
+  arquivoPath: `teste-seguranca-${sufixo}-despublicado.pdf`,
+  arquivoNome: nomeDespub006,
+  tamanho: 654321,
+});
+const matBloqueado006 = matBloqueado006Resp.id;
+const matDespublicado006 = matDespublicado006Resp.id;
+check(
+  "006: fixtures de material criados (publicado bloqueado + despublicado)",
+  !!matBloqueado006 && !!matDespublicado006,
+  resumir({ bloqueado: matBloqueado006Resp, despublicado: matDespublicado006Resp }),
+);
+if (!matBloqueado006 || !matDespublicado006) {
+  await service.from("materiais").delete().in("id", materialIds006);
+  console.log("");
+  console.log("Não foi possível criar os fixtures da 006; nada ficou pendente no banco.");
+  console.log(`RESULTADO: ${total - falhas}/${total} verificações passaram, ${falhas} falha(s).`);
+  process.exit(1);
+}
+
+// Objeto real no bucket privado para provar que o aluno não lê direto.
+const pdfFixture006 = new TextEncoder().encode("%PDF-1.4\n% security-test 006\n%%EOF\n");
+const upload006 = await service.storage
+  .from("materiais")
+  .upload(storagePath006, new Blob([pdfFixture006], { type: "application/pdf" }), {
+    contentType: "application/pdf",
+    upsert: false,
+  });
+check("006: service_role envia objeto de teste ao bucket materiais", !upload006.error, upload006.error?.message);
+
+// 9.1 Aluno não altera o próprio plano nem grava direto nas tabelas novas.
+const escritas006 = [
+  {
+    tabela: "planos",
+    inserir: { codigo: "soldado", nome: "Hack", ordem: 9, ativo: true },
+    alterar: { nome: "Hack" },
+    filtro: ["id", planoRecruta.id],
+  },
+  {
+    tabela: "acessos_alunos",
+    inserir: { user_id: idB, plano_id: planoComando.id, valido_ate: validadeHoje006, origem: "manual" },
+    alterar: { plano_id: planoComando.id, valido_ate: validadeHoje006 },
+    filtro: ["user_id", idA],
+  },
+  {
+    tabela: "materiais",
+    inserir: {
+      concurso_id: CONCURSO,
+      categoria: "provas",
+      titulo: "Hack",
+      arquivo_path: `hack-${sufixo}.pdf`,
+      arquivo_nome_original: "hack.pdf",
+      arquivo_tamanho_bytes: 10,
+    },
+    alterar: { titulo: "Hack" },
+    filtro: ["id", matBloqueado006],
+  },
+  {
+    tabela: "material_planos",
+    inserir: { material_id: matBloqueado006, plano_id: planoRecruta.id },
+    alterar: { plano_id: planoComando.id },
+    filtro: ["material_id", matBloqueado006],
+  },
+];
+for (const t of escritas006) {
+  await deveFalhar(
+    `006: aluno NÃO insere ${t.tabela} direto`,
+    () => a.from(t.tabela).insert(t.inserir),
+    PERM,
+  );
+  await deveFalhar(
+    `006: aluno NÃO altera ${t.tabela} direto`,
+    () => a.from(t.tabela).update(t.alterar).eq(t.filtro[0], t.filtro[1]).select(t.filtro[0]),
+    PERM,
+  );
+  await deveFalhar(
+    `006: aluno NÃO apaga ${t.tabela} direto`,
+    () => a.from(t.tabela).delete().eq(t.filtro[0], t.filtro[1]).select(t.filtro[0]),
+    PERM,
+  );
+}
+const acessoDepoisTentativasA = await a
+  .from("acessos_alunos")
+  .select("plano_id, valido_ate")
+  .eq("user_id", idA)
+  .maybeSingle();
+check(
+  "006: tentativa do aluno não alterou o próprio plano",
+  !acessoDepoisTentativasA.error &&
+    acessoDepoisTentativasA.data?.plano_id === planoRecruta.id &&
+    acessoDepoisTentativasA.data?.valido_ate === null,
+  acessoDepoisTentativasA.error?.message ?? resumir(acessoDepoisTentativasA.data),
+);
+
+// 9.2 Aluno não chama RPCs administrativas nem as funções service_role.
+const rpcsAdmin006 = [
+  ["admin_listar_planos", {}],
+  [
+    "admin_editar_plano",
+    { p_plano_id: planoRecruta.id, p_nome: "Hack", p_descricao: "x", p_ordem: 9, p_ativo: true },
+  ],
+  ["admin_listar_alunos", { p_busca: null }],
+  [
+    "admin_definir_plano_aluno",
+    { p_user_id: idA, p_plano_id: planoComando.id, p_valido_ate: validadeHoje006 },
+  ],
+  ["admin_listar_materiais", { p_status: null, p_concurso_id: null, p_categoria: null }],
+  [
+    "admin_editar_material",
+    {
+      p_material_id: matBloqueado006,
+      p_dados: {
+        concurso_id: CONCURSO,
+        categoria: "provas",
+        modulo: null,
+        titulo: "Hack",
+        descricao: null,
+        ordem: 0,
+        planos: [planoRecruta.id],
+      },
+    },
+  ],
+  ["admin_definir_status_material", { p_material_id: matBloqueado006, p_status: "publicado" }],
+  ["admin_excluir_material", { p_material_id: matBloqueado006 }],
+];
+for (const [nomeRpc, params] of rpcsAdmin006) {
+  await deveFalhar(
+    `006: aluno NÃO executa ${nomeRpc}`,
+    () => a.rpc(nomeRpc, params),
+    /acesso restrito/i,
+  );
+}
+await deveFalhar(
+  "006: aluno NÃO executa registrar_material_arquivo",
+  () =>
+    a.rpc("registrar_material_arquivo", {
+      p_admin_id: idA,
+      p_material_id: null,
+      p_dados: {},
+      p_arquivo_path: `hack-${sufixo}.pdf`,
+      p_arquivo_nome: "hack.pdf",
+      p_tamanho: 10,
+    }),
+  PERM_OU_NAO_EXPOSTA,
+);
+await deveFalhar(
+  "006: aluno NÃO executa material_obter_download",
+  () => a.rpc("material_obter_download", { p_user_id: idA, p_material_id: matBloqueado006 }),
+  PERM_OU_NAO_EXPOSTA,
+);
+
+// 9.3 Aluno não lê nem assina arquivos direto do bucket privado materiais.
+const downloadDiretoA = await a.storage.from("materiais").download(storagePath006);
+check(
+  "006: aluno NÃO baixa arquivo direto do bucket materiais",
+  Boolean(downloadDiretoA.error) && !downloadDiretoA.data,
+  downloadDiretoA.error?.message ?? "download direto foi permitido",
+);
+const assinaturaDiretaA = await a.storage.from("materiais").createSignedUrl(storagePath006, 60);
+check(
+  "006: aluno NÃO gera link assinado direto do bucket materiais",
+  Boolean(assinaturaDiretaA.error) && !assinaturaDiretaA.data?.signedUrl,
+  assinaturaDiretaA.error?.message ?? "createSignedUrl direto foi permitido",
+);
+const listaDiretaA = await a.storage.from("materiais").list("");
+const viuObjetoA =
+  Array.isArray(listaDiretaA.data) && listaDiretaA.data.some((obj) => obj.name === storagePath006);
+check(
+  "006: aluno NÃO lista objeto direto no bucket materiais",
+  Boolean(listaDiretaA.error) || !viuObjetoA,
+  listaDiretaA.error?.message ?? resumir(listaDiretaA.data),
+);
+const downloadDiretoAnon = await anon.storage.from("materiais").download(storagePath006);
+check(
+  "006: anônimo NÃO baixa arquivo direto do bucket materiais",
+  Boolean(downloadDiretoAnon.error) && !downloadDiretoAnon.data,
+  downloadDiretoAnon.error?.message ?? "download anônimo foi permitido",
+);
+
+// 9.4 Material bloqueado não expõe nome, tamanho nem caminho; despublicado não aparece.
+const listaAluno006Resp = await a.rpc("materiais_listar");
+const listaAluno006 = Array.isArray(listaAluno006Resp.data) ? listaAluno006Resp.data : [];
+const itemBloqueado006 = listaAluno006.find((m) => m.id === matBloqueado006);
+const itemDespublicado006 = listaAluno006.find((m) => m.id === matDespublicado006);
+const jsonBloqueado006 = JSON.stringify(itemBloqueado006 ?? {});
+check(
+  "006: material bloqueado não expõe nome, tamanho nem caminho do arquivo",
+  !listaAluno006Resp.error &&
+    itemBloqueado006?.liberado === false &&
+    itemBloqueado006?.arquivo_nome_original === null &&
+    itemBloqueado006?.arquivo_tamanho_bytes === null &&
+    !Object.prototype.hasOwnProperty.call(itemBloqueado006 ?? {}, "arquivo_path") &&
+    !jsonBloqueado006.includes(nomeBloqueado006) &&
+    !jsonBloqueado006.includes(storagePath006) &&
+    !jsonBloqueado006.includes("arquivo_path"),
+  listaAluno006Resp.error?.message ?? resumir(itemBloqueado006),
+);
+check(
+  "006: material despublicado não aparece na lista do aluno",
+  !listaAluno006Resp.error && itemDespublicado006 === undefined,
+  resumir({ presente: Boolean(itemDespublicado006) }),
+);
+
+// 9.5 Rota de download: sem login, plano errado, plano vencido, material despublicado.
+const appUrl006 = (process.env.SECURITY_TEST_APP_URL || "http://localhost:3000").replace(/\/+$/, "");
+async function cookieDaSessao006(session) {
+  const jar = new Map();
+  const cliente = createServerClient(url, anonKey, {
+    cookies: {
+      getAll() {
+        return [...jar.entries()].map(([name, value]) => ({ name, value }));
+      },
+      setAll(cookies) {
+        for (const c of cookies) {
+          if (c.value) jar.set(c.name, c.value);
+          else jar.delete(c.name);
+        }
+      },
+    },
+  });
+  const { error } = await cliente.auth.setSession({
+    access_token: session.access_token,
+    refresh_token: session.refresh_token,
+  });
+  if (error) throw new Error(`Não foi possível montar cookies de sessão: ${error.message}`);
+  return [...jar.entries()].map(([name, value]) => `${name}=${value}`).join("; ");
+}
+async function statusRotaDownload006(materialId, cookie) {
+  try {
+    const resposta = await fetch(`${appUrl006}/api/materiais/${materialId}/arquivo`, {
+      method: "GET",
+      redirect: "manual",
+      headers: cookie ? { Cookie: cookie } : undefined,
+    });
+    return { status: resposta.status, erro: null };
+  } catch (e) {
+    return { status: 0, erro: msgErro(e) };
+  }
+}
+
+let cookieA006 = "";
+try {
+  cookieA006 = await cookieDaSessao006(cadA.session);
+  check(
+    "006: cookies de sessão de A montados para chamar a rota de download",
+    cookieA006.length > 0 && cookieA006.includes("sb-"),
+    cookieA006 ? "" : "cookie vazio",
+  );
+} catch (e) {
+  check("006: cookies de sessão de A montados para chamar a rota de download", false, msgErro(e));
+}
+
+const rotaSemLogin006 = await statusRotaDownload006(matBloqueado006, null);
+check(
+  "006: rota de download nega sem login (401)",
+  rotaSemLogin006.status === 401,
+  rotaSemLogin006.erro ?? `status=${rotaSemLogin006.status} em ${appUrl006}`,
+);
+
+// A continua no Recruta; material é do plano Soldado -> plano errado.
+const rotaPlanoErrado006 = await statusRotaDownload006(matBloqueado006, cookieA006);
+check(
+  "006: rota de download nega com plano errado (403)",
+  rotaPlanoErrado006.status === 403,
+  rotaPlanoErrado006.erro ?? `status=${rotaPlanoErrado006.status} em ${appUrl006}`,
+);
+
+const acessoVencido006 = await definirAcessoA006(planoSoldado.id, validadeOntem006);
+check(
+  "006: fixture de plano Soldado vencido aplicado em A",
+  !acessoVencido006.error,
+  acessoVencido006.error?.message,
+);
+const rotaPlanoVencido006 = await statusRotaDownload006(matBloqueado006, cookieA006);
+check(
+  "006: rota de download nega com plano vencido (403)",
+  rotaPlanoVencido006.status === 403,
+  rotaPlanoVencido006.erro ?? `status=${rotaPlanoVencido006.status} em ${appUrl006}`,
+);
+
+const acessoAtivo006 = await definirAcessoA006(planoSoldado.id, validadeHoje006);
+const planoAtivo006 = await a.rpc("meu_plano");
+check(
+  "006: fixture de plano Soldado ativo (vence no fim do dia) aplicado em A",
+  !acessoAtivo006.error && planoAtivo006.data?.codigo === "soldado" && planoAtivo006.data?.expirado === false,
+  acessoAtivo006.error?.message ?? resumir(planoAtivo006.data),
+);
+const rotaDespublicado006 = await statusRotaDownload006(matDespublicado006, cookieA006);
+check(
+  "006: rota de download nega material despublicado mesmo com plano certo (403)",
+  rotaDespublicado006.status === 403,
+  rotaDespublicado006.erro ?? `status=${rotaDespublicado006.status} em ${appUrl006}`,
+);
+
+// Limpeza dos fixtures da 006 (se o teste for interrompido antes, apague manualmente):
+//   delete from public.materiais
+//    where titulo like 'security-test-006-%';
+//   delete from storage.objects
+//    where bucket_id = 'materiais' and name like 'teste-seguranca-%';
+//   -- e restaure o acesso do usuário A criado pelo teste para o plano Recruta.
+const limpezaMateriais006 = await service.from("materiais").delete().in("id", materialIds006);
+const limpezaObjeto006 = upload006.error
+  ? { error: null }
+  : await service.storage.from("materiais").remove([storagePath006]);
+const limpezaAcesso006 = await service.from("acessos_alunos").upsert(
+  {
+    user_id: idA,
+    plano_id: planoRecruta.id,
+    valido_ate: null,
+    origem: "padrao",
+    referencia_externa: null,
+    atualizado_em: new Date().toISOString(),
+  },
+  { onConflict: "user_id" },
+);
+check(
+  "006: fixtures removidos do banco/bucket e acesso de A restaurado ao Recruta",
+  !limpezaMateriais006.error && !limpezaObjeto006.error && !limpezaAcesso006.error,
+  resumir({
+    materiais: limpezaMateriais006.error?.message ?? "ok",
+    objeto: limpezaObjeto006.error?.message ?? "ok",
+    acesso: limpezaAcesso006.error?.message ?? "ok",
+  }),
+);
+
+// ---------------------------------------------------------------------------
 // Resumo
 // ---------------------------------------------------------------------------
 console.log("");
 console.log(`Contas de teste criadas: ${emailA} e ${emailB}`);
 console.log("(opcional: remova-as em Supabase → Authentication → Users)");
+console.log("Fixtures da 006 (materiais, vínculos, objeto no bucket) tentam ser removidos no fim; se o teste parar antes, use o SQL comentado na seção 9.");
 console.log("");
 console.log(`RESULTADO: ${total - falhas}/${total} verificações passaram, ${falhas} falha(s).`);
 process.exit(falhas === 0 ? 0 : 1);
