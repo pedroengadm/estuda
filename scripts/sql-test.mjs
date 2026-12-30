@@ -89,7 +89,7 @@ const db = new PGlite();
 await db.exec(`
   create role anon nologin;
   create role authenticated nologin;
-  create role service_role nologin;
+  create role service_role nologin bypassrls;
   create schema auth;
   create table auth.users (
     id uuid primary key,
@@ -112,6 +112,10 @@ await db.exec(`
     allowed_mime_types text[]
   );
   grant usage on schema storage to anon, authenticated, service_role;
+  -- Reproduz a Supabase pós-30/10/2026: tabelas novas em public NÃO recebem
+  -- grants automáticos para anon, authenticated nem service_role.
+  alter default privileges in schema public
+    revoke all on tables from public, anon, authenticated, service_role;
 `);
 
 // ---------------------------------------------------------------------------
@@ -2809,6 +2813,141 @@ await como(X, async () => {
 await como(null, async () => {
   await esperaErro('anônimo NÃO executa registrar_material_arquivo', () => db.query("select public.registrar_material_arquivo($1,null,'{}'::jsonb,'x.pdf','x.pdf',10)", [L]), 'permission denied');
   await esperaErro('anônimo NÃO executa material_obter_download', () => db.query('select public.material_obter_download($1,$2)', [X, M1]), 'permission denied');
+});
+
+// ---------------------------------------------------------------------------
+// 14. Migração 007: grants de tabela para service_role nas tabelas da 006
+// ---------------------------------------------------------------------------
+const tabelas006 = ['planos', 'acessos_alunos', 'materiais', 'material_planos'];
+
+// Sem 007 o service_role não tem grant automático em tabela nova (Supabase
+// pós-30/10/2026). Esta verificação prova que o ambiente reproduz isso e que
+// os testes seguintes falhariam se a 007 não fosse aplicada.
+for (const tabela of tabelas006) {
+  await esperaErro(
+    `sem 007: service_role NÃO lê ${tabela} direto (sem grant automático)`,
+    () => comoService(async () => db.query(`select * from public.${tabela} limit 1`)),
+    'permission denied',
+  );
+}
+
+const migracao007Sql = await fs.readFile(
+  path.join(root, 'supabase/migrations/007_grants_service_role_materiais.sql'),
+  'utf8',
+);
+try {
+  await db.exec(migracao007Sql);
+  check('007 aplica depois de 001–006 sem erros', true);
+} catch (e) {
+  check('007 aplica depois de 001–006 sem erros', false, msgErro(e));
+  process.exit(1);
+}
+
+const privilegiosDml = ['SELECT', 'INSERT', 'UPDATE', 'DELETE'];
+for (const tabela of tabelas006) {
+  const doService = (
+    await db.query(
+      `select bool_and(has_table_privilege('service_role', 'public.${tabela}', p)) as ok
+         from unnest($1::text[]) as p`,
+      [privilegiosDml],
+    )
+  ).rows[0].ok;
+  const semService = (
+    await db.query(
+      `select count(*)::int as n
+         from unnest($1::text[]) as p
+        where has_table_privilege('service_role', 'public.${tabela}', p) = false`,
+      [privilegiosDml],
+    )
+  ).rows[0].n;
+  check(
+    `007: service_role tem SELECT/INSERT/UPDATE/DELETE em ${tabela}`,
+    doService === true && semService === 0,
+    JSON.stringify({ ok: doService, faltando: semService }),
+  );
+
+  for (const papel of ['anon', 'authenticated']) {
+    const privilegiosEscrita = (
+      await db.query(
+        `select count(*) filter (where has_table_privilege($1, 'public.${tabela}', p))::int as com_escrita
+           from unnest($2::text[]) as p`,
+        [papel, ['INSERT', 'UPDATE', 'DELETE']],
+      )
+    ).rows[0].com_escrita;
+    check(
+      `007: ${papel} continua SEM escrita em ${tabela}`,
+      privilegiosEscrita === 0,
+      `privilégios de escrita=${privilegiosEscrita}`,
+    );
+  }
+}
+
+// Confirma que o service_role exerce os grants recém-concedidos (não só o catálogo).
+const serviceLePlanos006 = await comoService(async () => {
+  const r = await db.query('select codigo from public.planos order by ordem');
+  return r.rows.map((x) => x.codigo);
+});
+check(
+  '007: service_role lê planos direto após o grant',
+  JSON.stringify(serviceLePlanos006) === JSON.stringify(['recruta', 'soldado', 'comando']),
+  JSON.stringify(serviceLePlanos006),
+);
+
+// authenticated mantém as leituras que a 006 concedeu explicitamente; anon não.
+const leituras006 = (
+  await db.query(`
+    select
+      has_table_privilege('authenticated', 'public.planos', 'SELECT') as auth_planos,
+      has_table_privilege('authenticated', 'public.acessos_alunos', 'SELECT') as auth_acessos,
+      has_table_privilege('authenticated', 'public.materiais', 'SELECT') as auth_materiais,
+      has_table_privilege('authenticated', 'public.material_planos', 'SELECT') as auth_mat_planos,
+      has_table_privilege('anon', 'public.planos', 'SELECT') as anon_planos,
+      has_table_privilege('anon', 'public.acessos_alunos', 'SELECT') as anon_acessos,
+      has_table_privilege('anon', 'public.materiais', 'SELECT') as anon_materiais,
+      has_table_privilege('anon', 'public.material_planos', 'SELECT') as anon_mat_planos
+  `)
+).rows[0];
+check(
+  '007: authenticated mantém SELECT só em planos/acessos_alunos e anon não ganha leitura',
+  leituras006.auth_planos === true &&
+    leituras006.auth_acessos === true &&
+    leituras006.auth_materiais === false &&
+    leituras006.auth_mat_planos === false &&
+    leituras006.anon_planos === false &&
+    leituras006.anon_acessos === false &&
+    leituras006.anon_materiais === false &&
+    leituras006.anon_mat_planos === false,
+  JSON.stringify(leituras006),
+);
+
+// Escrita real continua negada para authenticated e anon após a 007.
+await como(X, async () => {
+  await esperaErro('007: authenticated NÃO insere em planos', () =>
+    db.query("insert into public.planos (codigo, nome, ordem) values ('recruta', 'Hack', 9)"), 'permission denied');
+  await esperaErro('007: authenticated NÃO altera planos', () =>
+    db.query("update public.planos set nome = 'Hack' where codigo = 'recruta'"), 'permission denied');
+  await esperaErro('007: authenticated NÃO apaga planos', () =>
+    db.query('delete from public.planos where codigo = $1', ['recruta']), 'permission denied');
+  await esperaErro('007: authenticated NÃO insere em acessos_alunos', () =>
+    db.query("insert into public.acessos_alunos (user_id, plano_id) values ($1,$2)", [B, PLANO_RECRUTA]), 'permission denied');
+  await esperaErro('007: authenticated NÃO altera acessos_alunos', () =>
+    db.query('update public.acessos_alunos set plano_id = $1 where user_id = $2', [PLANO_COMANDO, X]), 'permission denied');
+  await esperaErro('007: authenticated NÃO insere em materiais', () =>
+    db.query("insert into public.materiais (concurso_id, categoria, titulo, arquivo_path, arquivo_nome_original, arquivo_tamanho_bytes) values ($1,'provas','Hack','hack.pdf','hack.pdf',10)", [CONCURSO]), 'permission denied');
+  await esperaErro('007: authenticated NÃO altera materiais', () =>
+    db.query("update public.materiais set titulo = 'Hack' where id = $1", [M1]), 'permission denied');
+  await esperaErro('007: authenticated NÃO insere em material_planos', () =>
+    db.query('insert into public.material_planos (material_id, plano_id) values ($1,$2)', [M2, PLANO_RECRUTA]), 'permission denied');
+});
+await como(null, async () => {
+  await esperaErro('007: anon NÃO insere em planos', () =>
+    db.query("insert into public.planos (codigo, nome, ordem) values ('recruta', 'Hack', 9)"), 'permission denied');
+  await esperaErro('007: anon NÃO insere em acessos_alunos', () =>
+    db.query("insert into public.acessos_alunos (user_id, plano_id) values ($1,$2)", [B, PLANO_RECRUTA]), 'permission denied');
+  await esperaErro('007: anon NÃO insere em materiais', () =>
+    db.query("insert into public.materiais (concurso_id, categoria, titulo, arquivo_path, arquivo_nome_original, arquivo_tamanho_bytes) values ($1,'provas','Hack','hack.pdf','hack.pdf',10)", [CONCURSO]), 'permission denied');
+  await esperaErro('007: anon NÃO insere em material_planos', () =>
+    db.query('insert into public.material_planos (material_id, plano_id) values ($1,$2)', [M2, PLANO_RECRUTA]), 'permission denied');
 });
 
 // ---------------------------------------------------------------------------
