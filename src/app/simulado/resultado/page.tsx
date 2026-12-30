@@ -123,6 +123,9 @@ export default async function ResultadoPage({
   const acertos = pontuacao?.acertos ?? 0;
   const total = pontuacao?.total ?? simulado.total;
   const percentual = total > 0 ? Math.round((100 * acertos) / total) : 0;
+  const erradas = questoes.filter((q) => q.correta === false).length;
+  const resumo = await getResumo();
+  const meta = resumo.meta_hoje;
 
   return (
     <Moldura>
@@ -149,6 +152,38 @@ export default async function ResultadoPage({
             </div>
           </div>
           <p className="mt-3 text-xs text-blue-100">10 pontos por acerto · total de {total} questões</p>
+        </section>
+
+        <section
+          aria-labelledby="titulo-meta-resultado"
+          className="rounded-2xl border border-slate-200 bg-white p-4"
+        >
+          <div className="flex items-baseline justify-between gap-3">
+            <h2 id="titulo-meta-resultado" className="text-sm font-bold text-slate-900">
+              Meta de hoje
+            </h2>
+            <p className="text-xs font-semibold tabular-nums text-slate-600">
+              {meta.respondidas}/{meta.meta} questões distintas
+            </p>
+          </div>
+          <div
+            className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-slate-100"
+            role="progressbar"
+            aria-label="Progresso da meta de hoje"
+            aria-valuemin={0}
+            aria-valuemax={meta.meta}
+            aria-valuenow={Math.min(meta.respondidas, meta.meta)}
+          >
+            <div
+              className={`h-full rounded-full ${meta.batida ? "bg-emerald-500" : "bg-blue-600"}`}
+              style={{ width: `${meta.percentual}%` }}
+            />
+          </div>
+          <p className={`mt-2 text-xs ${meta.batida ? "font-semibold text-emerald-700" : "text-slate-600"}`}>
+            {meta.batida
+              ? `Meta batida! +${meta.pontos_bonus} pontos creditados hoje.`
+              : `Faltam ${Math.max(0, meta.meta - meta.respondidas)} questões para bater a meta e ganhar +${meta.pontos_bonus} pontos. Sprint e caderno também contam.`}
+          </p>
         </section>
 
         <section aria-labelledby="titulo-materias">
@@ -204,6 +239,11 @@ export default async function ResultadoPage({
                     <p className="text-sm font-semibold text-slate-900">
                       {q.ordem}. {q.materia}
                     </p>
+                    {q.correta === false && (
+                      <span className="rounded-full border border-rose-200 bg-rose-50 px-2 py-0.5 text-[10px] font-semibold text-rose-700">
+                        No caderno
+                      </span>
+                    )}
                     {q.is_teste && (
                       <span className="rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-700">
                         Teste
@@ -234,6 +274,11 @@ export default async function ResultadoPage({
           <Link href="/hoje" className={BOTAO_PRIMARIO}>
             Voltar para Hoje
           </Link>
+          {erradas > 0 && (
+            <Link href="/caderno" className={BOTAO_CONTORNO}>
+              Ver {erradas === 1 ? "a questão errada no caderno" : `as ${erradas} questões erradas no caderno`}
+            </Link>
+          )}
           <Link href="/desempenho" className={BOTAO_CONTORNO}>
             Ver desempenho
           </Link>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { IconeAlvo, IconeEstrela, IconeFogo, IconeLivro } from "@/components/icons";
+import { IconeAlvo, IconeCheck, IconeEstrela, IconeFogo, IconeLivro, IconeRelogio } from "@/components/icons";
 import { corDaBarra } from "@/lib/format";
 import { getDesempenho, getResumo } from "@/lib/queries";
 
@@ -30,7 +30,7 @@ export default async function DesempenhoPage() {
           <p className="mt-2 text-3xl font-extrabold tabular-nums leading-none text-slate-900">
             {resumo.pontos_totais}
           </p>
-          <p className="mt-1.5 text-xs text-slate-500">10 pontos por acerto</p>
+          <p className="mt-1.5 text-xs text-slate-500">Simulados, sprint e bônus de meta</p>
         </div>
 
         <div className="rounded-2xl border border-slate-200 bg-white p-4">
@@ -48,7 +48,7 @@ export default async function DesempenhoPage() {
 
         <div className="rounded-2xl border border-slate-200 bg-white p-4">
           <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
-            <IconeLivro className="h-4 w-4 text-emerald-600" />
+            <IconeRelogio className="h-4 w-4 text-sky-600" />
             Simulados
           </div>
           <p className="mt-2 text-3xl font-extrabold tabular-nums leading-none text-slate-900">
@@ -62,13 +62,45 @@ export default async function DesempenhoPage() {
         <div className="rounded-2xl border border-slate-200 bg-white p-4">
           <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
             <IconeFogo className="h-4 w-4 text-orange-500" />
-            Sequência
+            Ofensiva
           </div>
           <p className="mt-2 text-3xl font-extrabold tabular-nums leading-none text-slate-900">
-            {resumo.sequencia}
+            {resumo.ofensiva.atual}
           </p>
           <p className="mt-1.5 text-xs text-slate-500">
-            {resumo.sequencia === 1 ? "dia seguido" : "dias seguidos"}
+            {resumo.ofensiva.atual === 1 ? "dia seguido" : "dias seguidos"} · recorde {resumo.ofensiva.recorde} ·{" "}
+            {resumo.ofensiva.congelamentos}{" "}
+            {resumo.ofensiva.congelamentos === 1 ? "congelamento" : "congelamentos"}
+          </p>
+        </div>
+
+        <Link
+          href="/caderno"
+          className="rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-emerald-200 hover:bg-emerald-50/30"
+        >
+          <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
+            <IconeLivro className="h-4 w-4 text-emerald-600" />
+            Caderno de erros
+          </div>
+          <p className="mt-2 text-3xl font-extrabold tabular-nums leading-none text-slate-900">
+            {resumo.caderno.total}
+          </p>
+          <p className="mt-1.5 text-xs text-slate-500">
+            {resumo.caderno.refeitas_hoje === 1 ? "1 refeita hoje" : `${resumo.caderno.refeitas_hoje} refeitas hoje`}
+          </p>
+        </Link>
+
+        <div className="rounded-2xl border border-slate-200 bg-white p-4">
+          <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
+            <IconeCheck className="h-4 w-4 text-blue-600" />
+            Meta de hoje
+          </div>
+          <p className="mt-2 text-3xl font-extrabold tabular-nums leading-none text-slate-900">
+            {resumo.meta_hoje.respondidas}
+            <span className="text-lg font-semibold text-slate-400">/{resumo.meta_hoje.meta}</span>
+          </p>
+          <p className="mt-1.5 text-xs text-slate-500">
+            {resumo.meta_hoje.batida ? "Meta batida hoje" : "Ainda não batida"}
           </p>
         </div>
       </section>

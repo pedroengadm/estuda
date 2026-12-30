@@ -2,15 +2,17 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { IconeAdmin, IconeGrafico, IconeSol, IconeUsuario } from "./icons";
+import { IconeAdmin, IconeAlvo, IconeGrafico, IconeLivro, IconeSol, IconeUsuario } from "./icons";
 
 const ITENS = [
   { href: "/hoje", rotulo: "Hoje", Icone: IconeSol },
+  { href: "/caderno", rotulo: "Caderno", Icone: IconeLivro },
+  { href: "/sprint", rotulo: "Sprint", Icone: IconeAlvo },
   { href: "/desempenho", rotulo: "Desempenho", Icone: IconeGrafico },
   { href: "/perfil", rotulo: "Perfil", Icone: IconeUsuario },
 ] as const;
 
-/** Navegação inferior fixa: Hoje · Desempenho · Perfil (+ Administração para admin). */
+/** Navegação inferior fixa: Hoje · Caderno · Sprint · Desempenho · Perfil (+ Admin). */
 export function NavInferior({ isAdmin = false }: { isAdmin?: boolean }) {
   const pathname = usePathname();
   const itens = isAdmin
@@ -26,16 +28,16 @@ export function NavInferior({ isAdmin = false }: { isAdmin?: boolean }) {
         {itens.map(({ href, rotulo, Icone }) => {
           const ativo = pathname === href || pathname.startsWith(`${href}/`);
           return (
-            <li key={href} className="flex-1">
+            <li key={href} className="min-w-0 flex-1">
               <Link
                 href={href}
                 aria-current={ativo ? "page" : undefined}
-                className={`flex flex-col items-center gap-0.5 py-2 text-[11px] font-semibold transition-colors ${
+                className={`flex flex-col items-center gap-0.5 py-2 text-[10px] font-semibold transition-colors ${
                   ativo ? "text-blue-700" : "text-slate-500 hover:text-slate-700"
                 }`}
               >
                 <span
-                  className={`grid h-8 w-14 place-items-center rounded-full transition-colors ${
+                  className={`grid h-8 w-12 place-items-center rounded-full transition-colors ${
                     ativo ? "bg-blue-50" : ""
                   }`}
                 >

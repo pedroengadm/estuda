@@ -10,11 +10,22 @@ export function mensagemDeErro(
   const mapa: [RegExp, string][] = [
     [/não autenticado/i, "Sua sessão expirou. Entre novamente."],
     [/perfil não encontrado/i, "Perfil não encontrado. Saia e entre novamente."],
+    [/sprint já foi finalizado/i, "Este sprint já foi finalizado."],
     [/já foi finalizado/i, "Este simulado já foi finalizado."],
+    [/sprint não está mais disponível/i, "Este sprint não está mais disponível."],
+    [/questão não está mais disponível/i, "Esta questão não está mais disponível."],
     [/já foi respondida/i, "Esta questão já foi respondida."],
+    [/já foi refeita hoje/i, "Esta questão do caderno já foi refeita hoje. Volte amanhã."],
+    [/não encontrada no seu caderno/i, "Questão não encontrada no seu caderno."],
     [/sem resposta/i, "Ainda há questões sem resposta."],
     [/alternativa inválida/i, "Alternativa inválida."],
+    [
+      /não há questões publicadas suficientes/i,
+      "Ainda não há questões publicadas suficientes para montar o sprint de hoje.",
+    ],
     [/questões ativas suficientes/i, "Ainda não há questões suficientes cadastradas para montar o simulado."],
+    [/entre 5 e 100/i, "A meta diária deve estar entre 5 e 100 questões."],
+    [/sprint não encontrado/i, "Sprint não encontrado."],
     [/não encontrad[oa]/i, "Registro não encontrado."],
   ];
   for (const [regex, traducao] of mapa) {

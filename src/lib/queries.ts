@@ -3,9 +3,15 @@ import "server-only";
 import { cache } from "react";
 import { createClient } from "./supabase/server";
 import { mensagemDeErro } from "./errors";
-import type { DesempenhoMateria, ResultadoSimulado, ResumoUsuario } from "./types";
+import type {
+  CadernoItem,
+  DesempenhoMateria,
+  ResultadoSimulado,
+  ResultadoSprint,
+  ResumoUsuario,
+} from "./types";
 
-// Leituras das telas autenticadas. Tudo passa pelas RPCs do banco (001_schema.sql);
+// Leituras das telas autenticadas. Tudo passa pelas RPCs do banco (001_schema.sql + 004);
 // `cache` evita repetir a mesma chamada quando layout e página precisam do mesmo dado.
 
 export const getUsuario = cache(async () => {
@@ -50,4 +56,23 @@ export async function finalizarEObterResultado(simuladoId: string): Promise<Resu
   const { data, error } = await supabase.rpc("finalizar_simulado", { p_simulado_id: simuladoId });
   if (error) throw new Error(mensagemDeErro(error));
   return data as unknown as ResultadoSimulado;
+}
+
+/** Lista os erros do próprio usuário (sem gabarito antes da tentativa do dia). */
+export const getCaderno = cache(async (): Promise<CadernoItem[]> => {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("caderno_listar");
+  if (error) throw new Error(mensagemDeErro(error));
+  return (data ?? []) as unknown as CadernoItem[];
+});
+
+/**
+ * Finaliza (se necessário) e devolve o resultado de um sprint do próprio usuário.
+ * Lança Error com a mensagem já traduzida quando ainda há questões sem resposta.
+ */
+export async function finalizarEObterResultadoSprint(sprintId: string): Promise<ResultadoSprint> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("finalizar_sprint", { p_sprint_id: sprintId });
+  if (error) throw new Error(mensagemDeErro(error));
+  return data as unknown as ResultadoSprint;
 }

@@ -88,6 +88,56 @@ export type ResumoHoje = {
   pontos: number | null;
 };
 
+export type MetaHoje = {
+  respondidas: number;
+  meta: number;
+  percentual: number;
+  batida: boolean;
+  pontos_bonus: number;
+  mudou_para_amanha: boolean;
+};
+
+export type OfensivaResumo = {
+  atual: number;
+  recorde: number;
+  congelamentos: number;
+  congelou_ultimo_dia: boolean;
+};
+
+export type StatusSprint = "em_andamento" | "finalizado";
+export type ModoSprint = "materia_fraca" | "variado";
+
+export type SprintResumo = {
+  id: string;
+  dia: string;
+  status: StatusSprint;
+  modo: ModoSprint;
+  materia_id: string | null;
+  materia: string | null;
+  total: number;
+  iniciado_em: string;
+  finalizado_em: string | null;
+};
+
+export type SprintHoje = {
+  id: string;
+  status: StatusSprint;
+  modo: ModoSprint;
+  materia_id: string | null;
+  materia: string | null;
+  total: number;
+  respondidas: number;
+  acertos: number;
+  pontos: number | null;
+  iniciado_em: string;
+  finalizado_em: string | null;
+};
+
+export type CadernoResumo = {
+  total: number;
+  refeitas_hoje: number;
+};
+
 export type ResumoUsuario = {
   nome: string;
   concurso: { id: string; nome: string; uf: string | null };
@@ -98,6 +148,77 @@ export type ResumoUsuario = {
   acertos: number;
   sequencia: number;
   hoje: ResumoHoje | null;
+  meta_diaria: number;
+  meta_hoje: MetaHoje;
+  ofensiva: OfensivaResumo;
+  sprint_hoje: SprintHoje | null;
+  caderno: CadernoResumo;
+};
+
+// Sprint: mesma questão do simulado (inclui `ordem`), com o mesmo contrato de gabarito.
+export type QuestaoSprint = QuestaoSimulado;
+
+export type SprintPayload = {
+  sprint: SprintResumo;
+  questoes: QuestaoSprint[];
+};
+
+export type ResultadoSprint = {
+  sprint: SprintResumo;
+  pontuacao: {
+    pontos: number;
+    acertos: number;
+    total: number;
+    criado_em: string | null;
+  };
+  questoes: {
+    ordem: number;
+    materia: string;
+    assunto: string;
+    banca: string;
+    ano: number;
+    is_teste: boolean;
+    gabarito_tipo: "preliminar" | "definitivo";
+    resposta: string | null;
+    gabarito: string | null;
+    correta: boolean | null;
+  }[];
+};
+
+export type TentativaCaderno = {
+  resposta: string;
+  correta: boolean;
+  gabarito: string;
+};
+
+export type CadernoItem = {
+  questao_id: string;
+  materia_id: string;
+  materia: string;
+  assunto: string;
+  banca: string;
+  ano: number;
+  numero: number | null;
+  enunciado: string;
+  texto_apoio: string | null;
+  imagem_url: string | null;
+  is_teste: boolean;
+  alternativas: Alternativa[];
+  total_erros: number;
+  adicionada_em: string;
+  ultimo_erro_em: string;
+  refeita_hoje: boolean;
+  tentativa_hoje: TentativaCaderno | null;
+};
+
+export type RespostaCaderno = CorrecaoResposta & {
+  pontos: number;
+};
+
+export type RespostaMeta = {
+  meta_diaria: number;
+  meta_hoje: number;
+  aplica_em: string;
 };
 
 export type AuthState = {

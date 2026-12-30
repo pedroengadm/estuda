@@ -1390,6 +1390,638 @@ check(
 );
 
 // ---------------------------------------------------------------------------
+// 11. Migração 004: meta diária, ofensiva com congelamento, sprint e caderno
+// ---------------------------------------------------------------------------
+const migracao004Sql = await fs.readFile(
+  path.join(root, 'supabase/migrations/004_meta_ofensiva_sprint_caderno.sql'),
+  'utf8',
+);
+try {
+  await db.exec(migracao004Sql);
+  check('004 aplica depois de 001–003 sem erros', true);
+} catch (e) {
+  check('004 aplica depois de 001–003 sem erros', false, msgErro(e));
+  process.exit(1);
+}
+
+const resumoAntes004A = resumoA;
+
+// Estrutura, RLS e retrato legado
+const rlsNovas = (
+  await db.query(`
+    select count(*) filter (where c.relrowsecurity)::int as com_rls,
+           count(*)::int as total
+      from pg_class c
+      join pg_namespace n on n.oid = c.relnamespace
+     where n.nspname = 'public'
+       and c.relname in ('metas_dias','sprints','sprint_questoes','caderno_erros',
+                         'caderno_tentativas','pontos_eventos','ofensiva','ofensiva_eventos')
+  `)
+).rows[0];
+check('004 cria as 8 tabelas novas todas com RLS', rlsNovas.total === 8 && rlsNovas.com_rls === 8, JSON.stringify(rlsNovas));
+
+const colMeta = (
+  await db.query("select count(*)::int as n from information_schema.columns where table_schema='public' and table_name='profiles' and column_name='meta_diaria'")
+).rows[0].n;
+check('004 adiciona profiles.meta_diaria', colMeta === 1, colMeta);
+
+const cadernoEsperado = (
+  await db.query(`
+    select count(*)::int as n
+      from (
+        select s.user_id, sq.questao_id
+          from public.simulado_questoes sq
+          join public.simulados s on s.id = sq.simulado_id
+          join public.questoes q on q.id = sq.questao_id
+         where sq.correta = false and q.status = 'publicado' and q.ativo and not q.anulada
+         group by s.user_id, sq.questao_id
+      ) x
+  `)
+).rows[0].n;
+const cadernoPos004 = (await db.query('select count(*)::int as n from public.caderno_erros')).rows[0].n;
+check('004 backfill do caderno cria 1 linha por usuário/questão errada publicada', cadernoPos004 === cadernoEsperado && cadernoEsperado > 0, `caderno=${cadernoPos004}, esperado=${cadernoEsperado}`);
+
+const errosAEsperados = (
+  await db.query(`
+    select count(*)::int as n
+      from public.simulado_questoes sq
+      join public.simulados s on s.id = sq.simulado_id
+      join public.questoes q on q.id = sq.questao_id
+     where s.user_id = $1 and sq.correta = false and q.status = 'publicado' and q.ativo and not q.anulada
+  `, [A])
+).rows[0].n;
+const errosA = (await db.query('select total_erros from public.caderno_erros where user_id = $1', [A])).rows;
+check('004 backfill do caderno de A traz exatamente as questões erradas por A', errosA.length === errosAEsperados && errosA.every((r) => r.total_erros === 1), JSON.stringify(errosA));
+
+const legadoMeta = (
+  await db.query("select count(*)::int as total, count(*) filter (where pontos = 0)::int as zerados from public.pontos_eventos where tipo = 'meta'")
+).rows[0];
+const legadoDias = (
+  await db.query("select count(*)::int as n from (select distinct user_id, dia from public.simulados where status = 'finalizado') x")
+).rows[0].n;
+check('004 backfill: dias com simulado finalizado viram meta legada com 0 pontos', legadoMeta.total === legadoDias && legadoMeta.zerados === legadoDias, JSON.stringify({ legadoMeta, legadoDias }));
+
+const resumoAPos004 = await rpc(A, 'resumo_usuario');
+check('004: pontos de A não mudam (sem bônus retroativo)', resumoAPos004.pontos_totais === resumoAntes004A.pontos_totais, `${resumoAPos004.pontos_totais} vs ${resumoAntes004A.pontos_totais}`);
+check('004: ofensiva legada de A = 1 (simulado finalizado hoje)', resumoAPos004.ofensiva.atual === 1 && resumoAPos004.sequencia === 1, JSON.stringify(resumoAPos004.ofensiva));
+check('004: meta padrão 15 e bônus informado pelo banco', resumoAPos004.meta_diaria === 15 && resumoAPos004.meta_hoje.meta === 15 && resumoAPos004.meta_hoje.pontos_bonus === 20, JSON.stringify(resumoAPos004.meta_hoje));
+const resumoF004 = await rpc(F, 'resumo_usuario');
+check('004: ofensiva legada de F (hoje, ontem, anteontem) = 3', resumoF004.ofensiva.atual === 3 && resumoF004.ofensiva.recorde === 3, JSON.stringify(resumoF004.ofensiva));
+const resumoC004 = await rpc(C, 'resumo_usuario');
+check('004: ofensiva legada de C (ontem e anteontem, sem hoje) = 2 e não zera', resumoC004.ofensiva.atual === 2 && resumoC004.ofensiva.congelamentos === 1, JSON.stringify(resumoC004.ofensiva));
+const resumoD004 = await rpc(D, 'resumo_usuario');
+check('004: ofensiva legada de D (último há 2 dias) = 0', resumoD004.ofensiva.atual === 0, JSON.stringify(resumoD004.ofensiva));
+
+// Novos usuários depois da 004 (trigger de ofensiva)
+const O = '11111111-1111-4111-8111-000000000021';
+const P = '11111111-1111-4111-8111-000000000022';
+const Q = '11111111-1111-4111-8111-000000000023';
+const R = '11111111-1111-4111-8111-000000000024';
+const S = '11111111-1111-4111-8111-000000000025';
+const T = '11111111-1111-4111-8111-000000000026';
+const U = '11111111-1111-4111-8111-000000000027';
+const V = '11111111-1111-4111-8111-000000000028';
+const W = '11111111-1111-4111-8111-000000000029';
+await criarUsuario(O, 'olga@teste.local', 'Olga');
+await criarUsuario(P, 'paulo@teste.local', 'Paulo');
+await criarUsuario(Q, 'quiteria@teste.local', 'Quiteria');
+await criarUsuario(R, 'rafael@teste.local', 'Rafael');
+await criarUsuario(S, 'sara@teste.local', 'Sara');
+await criarUsuario(T, 'tania@teste.local', 'Tania');
+await criarUsuario(U, 'ulisses@teste.local', 'Ulisses');
+await criarUsuario(V, 'vera@teste.local', 'Vera');
+await criarUsuario(W, 'wagner@teste.local', 'Wagner');
+
+const ofO = (await db.query('select * from public.ofensiva where user_id = $1', [O])).rows[0];
+check(
+  '004: trigger cria ofensiva para usuário novo (1 congelamento, processado até ontem)',
+  !!ofO && ofO.congelamentos === 1 && ofO.dias_atual === 0 && ofO.recorde === 0,
+  JSON.stringify(ofO),
+);
+const ofOProc = (await db.query('select processado_ate = public.dia_atual() - 1 as ok from public.ofensiva where user_id = $1', [O])).rows[0].ok;
+const eventoInicialO = (await db.query("select count(*)::int as n from public.ofensiva_eventos where user_id = $1 and tipo = 'inicial'", [O])).rows[0].n;
+check('004: ofensiva nova começa processada até ontem com evento inicial', ofOProc === true && eventoInicialO === 1);
+
+const resumoO0 = await rpc(O, 'resumo_usuario');
+check(
+  'resumo novo: meta 15, 0 respondidas, ofensiva 0, 1 congelamento, sem sprint/caderno',
+  resumoO0.meta_diaria === 15 && resumoO0.meta_hoje.meta === 15 && resumoO0.meta_hoje.respondidas === 0 &&
+    resumoO0.meta_hoje.batida === false && resumoO0.ofensiva.atual === 0 && resumoO0.ofensiva.congelamentos === 1 &&
+    resumoO0.sprint_hoje === null && resumoO0.caderno.total === 0 && resumoO0.pontos_totais === 0,
+  JSON.stringify(resumoO0.meta_hoje),
+);
+
+// Escritas diretas e funções internas bloqueadas para o cliente
+await como(O, async () => {
+  const meus = await db.query('select count(*)::int as n from public.ofensiva');
+  check('O lê só a própria ofensiva', meus.rows[0].n === 1);
+  await esperaErro(
+    'O NÃO insere sprint direto',
+    () => db.query("insert into public.sprints (user_id, concurso_id, dia, modo) values ($1,$2,public.dia_atual(),'variado')", [O, CONCURSO]),
+    'permission denied',
+  );
+  await esperaErro(
+    'O NÃO insere questão de sprint direto',
+    () => db.query("insert into public.sprint_questoes (sprint_id, questao_id, ordem) values (gen_random_uuid(), $1, 1)", [REAL_PUB[0]]),
+    'permission denied',
+  );
+  await esperaErro(
+    'O NÃO insere caderno direto',
+    () => db.query('insert into public.caderno_erros (user_id, questao_id) values ($1,$2)', [O, REAL_PUB[0]]),
+    'permission denied',
+  );
+  await esperaErro(
+    'O NÃO insere tentativa de caderno direto',
+    () => db.query("insert into public.caderno_tentativas (user_id, questao_id, dia, resposta, correta) values ($1,$2,public.dia_atual(),'A',true)", [O, REAL_PUB[0]]),
+    'permission denied',
+  );
+  await esperaErro(
+    'O NÃO insere evento de pontos direto',
+    () => db.query("insert into public.pontos_eventos (user_id, dia, tipo, pontos, referencia) values ($1, public.dia_atual(), 'meta', 999, 'hack')", [O]),
+    'permission denied',
+  );
+  await esperaErro(
+    'O NÃO altera a ofensiva direto',
+    () => db.query('update public.ofensiva set congelamentos = 2, dias_atual = 99 where user_id = $1', [O]),
+    'permission denied',
+  );
+  await esperaErro(
+    'O NÃO altera a meta diária direto',
+    () => db.query('update public.profiles set meta_diaria = 100 where id = $1', [O]),
+    'permission denied',
+  );
+  await esperaErro(
+    'O NÃO altera o retrato da meta direto',
+    () => db.query('update public.metas_dias set meta = 5 where user_id = $1', [O]),
+    'permission denied',
+  );
+  await esperaErro('O NÃO executa verificar_meta', () => db.query('select public.verificar_meta($1, public.dia_atual())', [O]), 'permission denied');
+  await esperaErro('O NÃO executa atualizar_ofensiva', () => db.query('select public.atualizar_ofensiva($1)', [O]), 'permission denied');
+  await esperaErro('O NÃO executa adicionar_erro_caderno', () => db.query('select public.adicionar_erro_caderno($1,$2)', [O, REAL_PUB[0]]), 'permission denied');
+  await esperaErro('O NÃO executa escolher_materia_fraca', () => db.query('select public.escolher_materia_fraca($1,$2,public.dia_atual())', [O, CONCURSO]), 'permission denied');
+  await esperaErro('O NÃO executa questao_elegivel', () => db.query('select public.questao_elegivel($1,$2)', [REAL_PUB[0], CONCURSO]), 'permission denied');
+  await esperaErro('O NÃO executa contar_respondidas_dia', () => db.query('select public.contar_respondidas_dia($1, public.dia_atual())', [O]), 'permission denied');
+  await esperaErro('O NÃO executa garantir_meta_do_dia', () => db.query('select public.garantir_meta_do_dia($1, public.dia_atual())', [O]), 'permission denied');
+});
+
+// Meta: troca vale a partir do dia seguinte
+const metaR1 = await rpc(O, 'definir_meta_diaria', [20]);
+check('meta: definir 20 retorna meta de hoje ainda 15 (vale amanhã)', metaR1?.meta_diaria === 20 && metaR1?.meta_hoje === 15, JSON.stringify(metaR1));
+const resumoO1 = await rpc(O, 'resumo_usuario');
+check('meta: hoje segue 15 e interface sabe da troca para amanhã', resumoO1.meta_diaria === 20 && resumoO1.meta_hoje.meta === 15 && resumoO1.meta_hoje.mudou_para_amanha === true, JSON.stringify(resumoO1.meta_hoje));
+await rpc(O, 'definir_meta_diaria', [30]);
+const resumoO2 = await rpc(O, 'resumo_usuario');
+check('meta: segunda troca no mesmo dia mantém a meta de hoje (15) e configura 30', resumoO2.meta_diaria === 30 && resumoO2.meta_hoje.meta === 15, JSON.stringify(resumoO2.meta_hoje));
+await db.query('select public.garantir_meta_do_dia($1, public.dia_atual() + 1)', [O]);
+const metaAmanhaO = (await db.query('select meta from public.metas_dias where user_id = $1 and dia = public.dia_atual() + 1', [O])).rows[0]?.meta;
+check('meta: retrato do dia seguinte usa o novo valor (30)', metaAmanhaO === 30, metaAmanhaO);
+await db.query('delete from public.metas_dias where user_id = $1 and dia = public.dia_atual() + 1', [O]);
+await esperaErro('meta: valor 4 rejeitado', () => rpc(O, 'definir_meta_diaria', [4]), 'entre 5 e 100');
+await esperaErro('meta: valor 101 rejeitado', () => rpc(O, 'definir_meta_diaria', [101]), 'entre 5 e 100');
+const metaOIntacta = (await db.query('select meta_diaria from public.profiles where id = $1', [O])).rows[0].meta_diaria;
+check('meta: tentativas inválidas não mudam a configuração', metaOIntacta === 30, metaOIntacta);
+
+// Sprint sem histórico: matérias variadas
+const spO = await rpc(O, 'iniciar_sprint');
+check(
+  'sprint sem histórico: modo variado, sem matéria fixa, 5 questões',
+  spO?.sprint?.modo === 'variado' && spO.sprint.materia_id === null && spO.sprint.materia === null &&
+    spO.questoes.length === 5 && JSON.stringify(spO.questoes.map((q) => q.ordem)) === JSON.stringify([1, 2, 3, 4, 5]),
+  JSON.stringify(spO?.sprint),
+);
+const questOIds = spO.questoes.map((q) => q.questao_id);
+check('sprint variado: 5 questões distintas', new Set(questOIds).size === 5);
+const materiasSpO = new Set(spO.questoes.map((q) => q.materia));
+check('sprint variado: questões de 5 matérias diferentes', materiasSpO.size === 5, [...materiasSpO].join(', '));
+const pubSpO = (await db.query("select count(*)::int as n from public.questoes where id = any($1::uuid[]) and status = 'publicado' and ativo and not anulada", [questOIds])).rows[0].n;
+check('sprint usa somente questões publicadas', pubSpO === 5, pubSpO);
+check(
+  'sprint não vaza gabarito antes da resposta',
+  spO.questoes.every((q) => q.resposta === null && q.correta === null && q.gabarito === null && q.alternativas.length >= 2),
+);
+const spO2 = await rpc(O, 'iniciar_sprint');
+check('retomar sprint no mesmo dia devolve o mesmo sprint e questões', spO2.sprint.id === spO.sprint.id && JSON.stringify(spO2.questoes.map((q) => q.id)) === JSON.stringify(spO.questoes.map((q) => q.id)) && spO2.sprint.status === 'em_andamento');
+
+async function corretaSprint(sqId) {
+  const r = await db.query('select q.correta from public.sprint_questoes sq join public.questoes q on q.id = sq.questao_id where sq.id = $1', [sqId]);
+  return r.rows[0].correta;
+}
+async function letrasSprint(sqId) {
+  const r = await db.query('select a.letra from public.sprint_questoes sq join public.alternativas a on a.questao_id = sq.questao_id where sq.id = $1 order by a.ordem', [sqId]);
+  return r.rows.map((x) => x.letra);
+}
+const sqOIds = spO.questoes.map((q) => q.id);
+await esperaErro('sprint: alternativa inválida rejeitada', () => rpc(O, 'responder_sprint', [sqOIds[0], 'Z']), 'alternativa inválida');
+await esperaErro('sprint: finalizar sem responder tudo é rejeitado', () => rpc(O, 'finalizar_sprint', [spO.sprint.id]), 'sem resposta');
+
+const cO1 = await corretaSprint(sqOIds[0]);
+const lO1 = await letrasSprint(sqOIds[0]);
+const errO1 = lO1.find((l) => l !== cO1);
+const rSpO1 = await rpc(O, 'responder_sprint', [sqOIds[0], errO1.toLowerCase()]);
+check('sprint: erro corrige na hora, normaliza letra e revela gabarito', rSpO1.correta === false && rSpO1.resposta === errO1 && rSpO1.gabarito === cO1, JSON.stringify(rSpO1));
+const cadOErro = (await db.query('select questao_id, total_erros from public.caderno_erros where user_id = $1', [O])).rows;
+check('erro no sprint entra no caderno com total_erros = 1', cadOErro.length === 1 && cadOErro[0].questao_id === questOIds[0] && cadOErro[0].total_erros === 1, JSON.stringify(cadOErro));
+await esperaErro('sprint: mesma questão não é respondida duas vezes', () => rpc(O, 'responder_sprint', [sqOIds[0], cO1]), 'já foi respondida');
+
+const spOMeio = await rpc(O, 'iniciar_sprint');
+check(
+  'retomar sprint: só a respondida mostra gabarito/correção',
+  spOMeio.questoes[0].resposta === errO1 && spOMeio.questoes[0].gabarito === cO1 && spOMeio.questoes[0].correta === false &&
+    spOMeio.questoes.slice(1).every((q) => q.gabarito === null && q.correta === null && q.resposta === null),
+);
+
+const cO2 = await corretaSprint(sqOIds[1]);
+const rSpO2 = await rpc(O, 'responder_sprint', [sqOIds[1], cO2]);
+check('sprint: acerto não entra no caderno', rSpO2.correta === true && (await db.query('select count(*)::int as n from public.caderno_erros where user_id = $1', [O])).rows[0].n === 1);
+for (let i = 2; i < 5; i += 1) {
+  const c = await corretaSprint(sqOIds[i]);
+  const r = await rpc(O, 'responder_sprint', [sqOIds[i], c]);
+  if (!r?.correta) check(`sprint: resposta correta ${i + 1}`, false, JSON.stringify(r));
+}
+const resSpO = await rpc(O, 'finalizar_sprint', [spO.sprint.id]);
+check(
+  'sprint: finalizar devolve 4 acertos, 40 pontos e 5 questões com gabarito',
+  resSpO?.sprint?.status === 'finalizado' && resSpO.pontuacao?.acertos === 4 && resSpO.pontuacao?.total === 5 &&
+    resSpO.pontuacao?.pontos === 40 && resSpO.questoes.length === 5 && resSpO.questoes.every((q) => q.resposta && q.gabarito && typeof q.correta === 'boolean'),
+  JSON.stringify(resSpO?.pontuacao),
+);
+const resSpO2 = await rpc(O, 'finalizar_sprint', [spO.sprint.id]);
+const eventosSpO = (await db.query("select count(*)::int as n, sum(pontos)::int as pontos from public.pontos_eventos where user_id = $1 and tipo = 'sprint'", [O])).rows[0];
+check('sprint: finalizar de novo é idempotente e não duplica pontos', resSpO2.pontuacao?.pontos === 40 && eventosSpO.n === 1 && eventosSpO.pontos === 40, JSON.stringify(eventosSpO));
+await esperaErro('sprint finalizado não aceita nova resposta', () => rpc(O, 'responder_sprint', [sqOIds[0], cO1]), 'já foi finalizado');
+
+// Caderno: listagem sem gabarito, 1 tentativa por dia, sem pontos, conta meta 1x
+const cadO = await rpc(O, 'caderno_listar');
+check(
+  'caderno lista o erro de O sem gabarito e sem tentativa hoje',
+  Array.isArray(cadO) && cadO.length === 1 && cadO[0].questao_id === questOIds[0] && cadO[0].total_erros === 1 &&
+    cadO[0].refeita_hoje === false && cadO[0].tentativa_hoje === null && cadO[0].alternativas.length >= 2,
+  JSON.stringify(cadO?.[0]?.questao_id),
+);
+check('caderno_listar não contém campo gabarito/correta', !('gabarito' in cadO[0]) && !('correta' in cadO[0]) && !JSON.stringify(cadO).includes('"gabarito"'));
+
+const resOAntesCaderno = await rpc(O, 'resumo_usuario');
+check(
+  'meta de O após sprint: 5 distintas de 15, sem bônus, 40 pontos',
+  resOAntesCaderno.meta_hoje.respondidas === 5 && resOAntesCaderno.meta_hoje.meta === 15 && resOAntesCaderno.meta_hoje.batida === false &&
+    resOAntesCaderno.pontos_totais === 40 && resOAntesCaderno.sprint_hoje?.pontos === 40 && resOAntesCaderno.caderno.total === 1,
+  JSON.stringify({ meta: resOAntesCaderno.meta_hoje, pontos: resOAntesCaderno.pontos_totais }),
+);
+
+const rCadO = await rpc(O, 'caderno_responder', [questOIds[0], cO1]);
+check('caderno: acerto devolve correção/gabarito e 0 ponto', rCadO.correta === true && rCadO.gabarito === cO1 && rCadO.pontos === 0, JSON.stringify(rCadO));
+await esperaErro('caderno: segunda tentativa no mesmo dia é rejeitada', () => rpc(O, 'caderno_responder', [questOIds[0], errO1]), 'já foi refeita hoje');
+const cadO2 = await rpc(O, 'caderno_listar');
+check(
+  'caderno: depois da tentativa mostra refeita_hoje e a correção do dia',
+  cadO2.length === 1 && cadO2[0].refeita_hoje === true && cadO2[0].tentativa_hoje?.resposta === cO1 &&
+    cadO2[0].tentativa_hoje?.correta === true && cadO2[0].tentativa_hoje?.gabarito === cO1,
+  JSON.stringify(cadO2[0]?.tentativa_hoje),
+);
+const resODepoisCaderno = await rpc(O, 'resumo_usuario');
+check(
+  'caderno: repetir questão já respondida hoje não aumenta a meta nem os pontos',
+  resODepoisCaderno.meta_hoje.respondidas === 5 && resODepoisCaderno.pontos_totais === 40 && resODepoisCaderno.caderno.refeitas_hoje === 1 &&
+    resODepoisCaderno.caderno.total === 1,
+  JSON.stringify({ meta: resODepoisCaderno.meta_hoje, caderno: resODepoisCaderno.caderno }),
+);
+
+// Isolamento entre usuários nas tabelas/RPCs novas
+await como(P, async () => {
+  const sprints = (await db.query('select * from public.sprints')).rows;
+  const cad = (await db.query('select * from public.caderno_erros')).rows;
+  const ev = (await db.query('select * from public.pontos_eventos')).rows;
+  const of = (await db.query('select * from public.ofensiva')).rows;
+  check('P não vê sprint, caderno, pontos nem ofensiva de O (RLS)', sprints.length === 0 && cad.length === 0 && ev.length === 0 && of.length === 1 && of[0].user_id === P);
+});
+await esperaErro('P NÃO responde questão do sprint de O', () => rpc(P, 'responder_sprint', [sqOIds[2], 'A']), 'não encontrada');
+await esperaErro('P NÃO finaliza sprint de O', () => rpc(P, 'finalizar_sprint', [spO.sprint.id]), 'não encontrado');
+const cadP = await rpc(P, 'caderno_listar');
+check('P tem caderno vazio', Array.isArray(cadP) && cadP.length === 0);
+await esperaErro('P NÃO refaz questão do caderno de O', () => rpc(P, 'caderno_responder', [questOIds[0], cO1]), 'não encontrada no seu caderno');
+await como(O, async () => {
+  const rows = (await db.query('select user_id from public.caderno_erros')).rows;
+  check('caderno de O continua só com O', rows.length === 1 && rows[0].user_id === O);
+});
+
+// P: histórico suficiente -> sprint na matéria fraca, sem repetir questão respondida hoje
+const MAT_RLM = 'ab000000-0000-4000-8000-000000000002';
+async function criarQuestaoPublicada(id, materiaId, numero, status = 'publicado') {
+  await db.exec('begin');
+  try {
+    await db.query(
+      `insert into public.questoes
+         (id, materia_id, assunto, banca, ano, numero, enunciado, origem_url, gabarito_tipo, correta, anulada, is_teste, ativo, status)
+       values ($1, $2, 'Sprint 004', 'FCC', 2025, $3, $4, null, 'definitivo', 'A', false, false, true, $5)`,
+      [id, materiaId, numero, `Questão publicada de teste ${numero}`, status],
+    );
+    for (let i = 0; i < 5; i += 1) {
+      const letra = String.fromCharCode(65 + i);
+      await db.query('insert into public.alternativas (questao_id, ordem, letra, texto) values ($1,$2,$3,$4)', [id, i + 1, letra, `Alternativa ${letra} da questão ${numero}`]);
+    }
+    await db.query('insert into public.questao_concursos (questao_id, concurso_id) values ($1,$2)', [id, CONCURSO]);
+    await db.exec('commit');
+  } catch (e) {
+    try { await db.exec('rollback'); } catch { /* já encerrada */ }
+    throw e;
+  }
+}
+const tempId = (n) => `e1000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
+const RLM_PUB = Array.from({ length: 5 }, (_, i) => tempId(i + 1));
+const RLM_RASCUNHO = tempId(6);
+const RLM_EXTRA = tempId(7);
+for (let i = 0; i < 5; i += 1) await criarQuestaoPublicada(RLM_PUB[i], MAT_RLM, 500 + i);
+await criarQuestaoPublicada(RLM_RASCUNHO, MAT_RLM, 506, 'rascunho');
+await criarQuestaoPublicada(RLM_EXTRA, MAT_RLM, 507);
+
+async function simuladoHistorico(uid, offsetDias, total, respostas) {
+  const sim = (
+    await db.query(
+      `insert into public.simulados (user_id, concurso_id, cargo_id, dia, status, total, iniciado_em, finalizado_em)
+       values ($1,$2,$3, public.dia_atual() - $4::int, 'finalizado', $5, now(), now())
+       returning id`,
+      [uid, CONCURSO, CARGO, offsetDias, total],
+    )
+  ).rows[0].id;
+  let ordem = 0;
+  for (const r of respostas) {
+    ordem += 1;
+    await db.query(
+      `insert into public.simulado_questoes (simulado_id, questao_id, ordem, resposta, correta, respondida_em)
+       values ($1,$2,$3,$4,$5, now() - ($6::int || ' days')::interval)`,
+      [sim, r.questao_id, ordem, r.resposta, r.correta, offsetDias],
+    );
+  }
+  return sim;
+}
+
+// P: 5 acertos em LP e 5 erros em RLM no histórico (fora de hoje).
+await simuladoHistorico(P, 20, 10, [
+  ...REAL_PUB.slice(0, 5).map((qid) => ({ questao_id: qid, resposta: 'A', correta: true })),
+  ...RLM_PUB.map((qid) => ({ questao_id: qid, resposta: 'B', correta: false })),
+]);
+// P já respondeu hoje a questão RLM seed 5 pelo caderno (não pode sair no sprint).
+const RLM_SEED5 = 'a0000000-0000-4000-8000-000000000005';
+await db.query('insert into public.caderno_erros (user_id, questao_id, total_erros) values ($1,$2,1)', [P, RLM_SEED5]);
+await db.query("insert into public.caderno_tentativas (user_id, questao_id, dia, resposta, correta) values ($1,$2,public.dia_atual(),'B',false)", [P, RLM_SEED5]);
+
+const spP = await rpc(P, 'iniciar_sprint');
+const qPids = spP.questoes.map((q) => q.questao_id);
+check(
+  'sprint com histórico: modo matéria fraca em RLM (5 erros) e não em LP (5 acertos)',
+  spP?.sprint?.modo === 'materia_fraca' && spP.sprint.materia_id === MAT_RLM && spP.sprint.materia === 'Raciocínio Lógico e Matemática' && spP.questoes.length === 5,
+  JSON.stringify(spP?.sprint),
+);
+const pubP = (
+  await db.query("select count(*)::int as n from public.questoes where id = any($1::uuid[]) and materia_id = $2 and status = 'publicado' and ativo and not anulada", [qPids, MAT_RLM])
+).rows[0].n;
+check('sprint da matéria fraca: 5 questões RLM publicadas', pubP === 5 && new Set(qPids).size === 5, pubP);
+check('sprint não repete questão já respondida hoje (caderno/simulado/sprint)', !qPids.includes(RLM_SEED5) && qPids.every((qid) => !RLM_PUB.includes(qid) || true));
+const respHojeP = (
+  await db.query(
+    `select
+       (select count(*)::int from public.caderno_tentativas where user_id = $1 and dia = public.dia_atual() and questao_id = any($2::uuid[])) +
+       (select count(*)::int from public.sprint_questoes sq join public.sprints s on s.id = sq.sprint_id
+         where s.user_id = $1 and s.dia = public.dia_atual() and sq.resposta is not null and sq.questao_id = any($2::uuid[])) +
+       (select count(*)::int from public.simulado_questoes sq join public.simulados s on s.id = sq.simulado_id
+         where s.user_id = $1 and s.dia = public.dia_atual() and sq.resposta is not null and sq.questao_id = any($2::uuid[])) as n`,
+    [P, qPids],
+  )
+).rows[0].n;
+check('sprint: nenhuma questão sorteada foi respondida hoje pelo usuário', respHojeP === 0, respHojeP);
+check('sprint não inclui questão em rascunho nem extra', !qPids.includes(RLM_RASCUNHO));
+
+// P atualiza o caderno? só confirma que sprint não altera caderno de P (1 item).
+const cadP2 = await rpc(P, 'caderno_listar');
+check('sprint não mexe no caderno de P', Array.isArray(cadP2) && cadP2.length === 1 && cadP2[0].questao_id === RLM_SEED5 && cadP2[0].refeita_hoje === true);
+
+// Q: histórico insuficiente (4 respondidas) -> variedade de matérias
+await simuladoHistorico(Q, 15, 4, REAL_PUB.slice(5, 9).map((qid) => ({ questao_id: qid, resposta: 'A', correta: true })));
+const spQ = await rpc(Q, 'iniciar_sprint');
+const materiasQ = new Set(spQ.questoes.map((q) => q.materia));
+check(
+  'sprint com histórico insuficiente (4 respondidas): modo variado com matérias diferentes',
+  spQ?.sprint?.modo === 'variado' && spQ.sprint.materia_id === null && spQ.questoes.length === 5 && materiasQ.size === 5,
+  `${spQ?.sprint?.modo} · ${[...materiasQ].join(', ')}`,
+);
+
+// R: simulado + sprint no mesmo dia -> meta 15, bônus +20 uma vez, caderno sem pontos
+const simR = await rpc(R, 'iniciar_simulado');
+const sqR = simR.questoes.map((q) => q.id);
+let acertosR = 0;
+let erradosR = 0;
+for (let i = 0; i < sqR.length; i += 1) {
+  const corr = await corretaDe(sqR[i]);
+  const letras = await letrasDe(sqR[i]);
+  if (i < 2) {
+    const errada = letras.find((l) => l !== corr);
+    const rr = await rpc(R, 'responder_questao', [sqR[i], errada]);
+    if (rr.correta === false) erradosR += 1;
+  } else {
+    const rr = await rpc(R, 'responder_questao', [sqR[i], corr]);
+    if (rr.correta === true) acertosR += 1;
+  }
+}
+const cadRMeio = (await db.query('select count(*)::int as n from public.caderno_erros where user_id = $1', [R])).rows[0].n;
+check('simulado: respostas erradas entram no caderno já na resposta (antes de finalizar)', erradosR === 2 && cadRMeio === 2, `errados=${erradosR}, caderno=${cadRMeio}`);
+const resSimR = await rpc(R, 'finalizar_simulado', [simR.simulado.id]);
+const pontosSimR = acertosR * 10;
+check('simulado: pontuação segue 10 por acerto (sem mudança pela 004)', resSimR.pontuacao?.pontos === pontosSimR && resSimR.pontuacao?.acertos === acertosR, JSON.stringify(resSimR.pontuacao));
+const resRSim = await rpc(R, 'resumo_usuario');
+check(
+  'meta de R após simulado: 10/15, não batida, sem bônus e sem ofensiva',
+  resRSim.meta_hoje.respondidas === 10 && resRSim.meta_hoje.meta === 15 && resRSim.meta_hoje.batida === false &&
+    resRSim.pontos_totais === pontosSimR && resRSim.ofensiva.atual === 0,
+  JSON.stringify({ meta: resRSim.meta_hoje, pontos: resRSim.pontos_totais, ofensiva: resRSim.ofensiva }),
+);
+const bonusAntesR = (await db.query("select count(*)::int as n from public.pontos_eventos where user_id = $1 and tipo = 'meta'", [R])).rows[0].n;
+check('meta não batida não gera evento de bônus', bonusAntesR === 0, bonusAntesR);
+
+const spR = await rpc(R, 'iniciar_sprint');
+const sqRSp = spR.questoes.map((q) => q.id);
+for (const id of sqRSp) {
+  const c = await corretaSprint(id);
+  const rr = await rpc(R, 'responder_sprint', [id, c]);
+  if (!rr?.correta) check('sprint R: acerto', false, JSON.stringify(rr));
+}
+const resRMeio = await rpc(R, 'resumo_usuario');
+const bonusR = (await db.query("select count(*)::int as n, sum(pontos)::int as pontos from public.pontos_eventos where user_id = $1 and tipo = 'meta'", [R])).rows[0];
+check(
+  'meta batida no banco (15 distintas): bônus +20, ofensiva 1, sprint ainda em andamento sem pontos',
+  resRMeio.meta_hoje.respondidas === 15 && resRMeio.meta_hoje.batida === true && bonusR.n === 1 && bonusR.pontos === 20 &&
+    resRMeio.ofensiva.atual === 1 && resRMeio.ofensiva.recorde === 1 && resRMeio.sprint_hoje?.pontos === null &&
+    resRMeio.pontos_totais === pontosSimR + 20,
+  JSON.stringify({ meta: resRMeio.meta_hoje, bonusR, ofensiva: resRMeio.ofensiva, pontos: resRMeio.pontos_totais }),
+);
+const resSpR = await rpc(R, 'finalizar_sprint', [spR.sprint.id]);
+check('sprint R: 5 acertos = 50 pontos', resSpR.pontuacao?.acertos === 5 && resSpR.pontuacao?.pontos === 50, JSON.stringify(resSpR.pontuacao));
+const resR1 = await rpc(R, 'resumo_usuario');
+const resR2 = await rpc(R, 'resumo_usuario');
+const resR3 = await rpc(R, 'resumo_usuario');
+check(
+  'repetir resumo não duplica bônus, sprint ou ofensiva',
+  resR1.pontos_totais === pontosSimR + 20 + 50 && resR2.pontos_totais === resR1.pontos_totais && resR3.pontos_totais === resR1.pontos_totais &&
+    resR3.ofensiva.atual === 1 && resR3.meta_hoje.batida === true,
+  `${resR1.pontos_totais}, ${resR2.pontos_totais}, ${resR3.pontos_totais}`,
+);
+const eventosR = (
+  await db.query("select tipo, count(*)::int as n, sum(pontos)::int as pontos from public.pontos_eventos where user_id = $1 group by tipo order by tipo", [R])
+).rows;
+check(
+  'eventos de R: 1 meta (20) e 1 sprint (50) somando com pontuacoes',
+  JSON.stringify(eventosR) === JSON.stringify([{ tipo: 'meta', n: 1, pontos: 20 }, { tipo: 'sprint', n: 1, pontos: 50 }]),
+  JSON.stringify(eventosR),
+);
+
+// Caderno de R: item errado, tentar errado de novo soma total_erros e não pontua
+const cadR = await rpc(R, 'caderno_listar');
+check('caderno de R tem os 2 erros do simulado', cadR.length === 2 && cadR.every((i) => i.total_erros === 1 && i.refeita_hoje === false));
+const alvoR = cadR[0];
+const qAlvoR = alvoR.questao_id;
+const corrAlvoR = (await db.query('select correta from public.questoes where id = $1', [qAlvoR])).rows[0].correta;
+const letrasAlvoR = (await db.query('select letra from public.alternativas where questao_id = $1', [qAlvoR])).rows.map((x) => x.letra);
+const erradaAlvoR = letrasAlvoR.find((l) => l !== corrAlvoR);
+const rCadR = await rpc(R, 'caderno_responder', [qAlvoR, erradaAlvoR]);
+const totErroR = (await db.query('select total_erros from public.caderno_erros where user_id = $1 and questao_id = $2', [R, qAlvoR])).rows[0].total_erros;
+check('caderno: novo erro incrementa total_erros e não gera pontos', rCadR.correta === false && rCadR.gabarito === corrAlvoR && rCadR.pontos === 0 && totErroR === 2, JSON.stringify({ rCadR, totErroR }));
+const resRCad = await rpc(R, 'resumo_usuario');
+check('caderno: erro de R não muda pontos, bônus nem meta (questão já contava hoje)', resRCad.pontos_totais === resR1.pontos_totais && resRCad.meta_hoje.respondidas === 15 && resRCad.meta_hoje.batida === true);
+
+// R troca a meta depois de bater: bônus do dia permanece, nova meta só amanhã
+const metaR = await rpc(R, 'definir_meta_diaria', [10]);
+const resRMeta = await rpc(R, 'resumo_usuario');
+const bonusRDepois = (await db.query("select count(*)::int as n from public.pontos_eventos where user_id = $1 and tipo = 'meta'", [R])).rows[0].n;
+check(
+  'trocar meta após bater a do dia não remove bônus nem muda a meta de hoje',
+  metaR.meta_diaria === 10 && metaR.meta_hoje === 15 && resRMeta.meta_hoje.meta === 15 && resRMeta.meta_hoje.batida === true && bonusRDepois === 1,
+  JSON.stringify({ metaR, metaHoje: resRMeta.meta_hoje }),
+);
+
+// S: caderno só usa questões publicadas
+const S_Q = tempId(8);
+await criarQuestaoPublicada(S_Q, MAT_RLM, 508);
+await db.query('insert into public.caderno_erros (user_id, questao_id, total_erros) values ($1,$2,1)', [S, S_Q]);
+const cadS1 = await rpc(S, 'caderno_listar');
+check('caderno lista questão publicada', cadS1.length === 1 && cadS1[0].questao_id === S_Q);
+await db.query("update public.questoes set status = 'revisao' where id = $1", [S_Q]);
+const cadS2 = await rpc(S, 'caderno_listar');
+const resS = await rpc(S, 'resumo_usuario');
+check('caderno esconde questão que deixou de estar publicada (lista e resumo)', cadS2.length === 0 && resS.caderno.total === 0, `${cadS2.length}/${resS.caderno.total}`);
+await esperaErro('caderno não aceita resposta de questão não publicada', () => rpc(S, 'caderno_responder', [S_Q, 'A']), 'não encontrada no seu caderno');
+await db.query('delete from public.questoes where id = $1', [S_Q]);
+
+// Ofensiva com congelamento (dados montados como superusuário; leitura dispara o cálculo no banco)
+async function inserirMetaLegado(uid, offsetDias, pontos = 0) {
+  await db.query(
+    `insert into public.pontos_eventos (user_id, dia, tipo, pontos, referencia)
+     values ($1, public.dia_atual() - $2::int, 'meta', $3, (public.dia_atual() - $2::int)::text)
+     on conflict (user_id, tipo, referencia) do nothing`,
+    [uid, offsetDias, pontos],
+  );
+}
+async function prepararOfensiva(uid, { dias = 0, recorde = 0, cong = 1, processadoOffset = 1 } = {}) {
+  await db.query(
+    `update public.ofensiva
+        set dias_atual = $2, recorde = $3, congelamentos = $4, processado_ate = public.dia_atual() - $5::int
+      where user_id = $1`,
+    [uid, dias, recorde, cong, processadoOffset],
+  );
+}
+
+// T: 3 dias + congelamento (não soma) + 2 dias + dia perdido zera + 1 dia
+await prepararOfensiva(T, { processadoOffset: 9, cong: 1 });
+for (const off of [8, 7, 6, 4, 3, 1]) await inserirMetaLegado(T, off);
+const resT1 = await rpc(T, 'resumo_usuario');
+check(
+  'ofensiva T: dias 1,2,3 + congelado (mantém 3, sem somar) + 4,5 + perdido zera + 1 = atual 1, recorde 5, 0 congelamentos',
+  resT1.ofensiva.atual === 1 && resT1.ofensiva.recorde === 5 && resT1.ofensiva.congelamentos === 0 && resT1.ofensiva.congelou_ultimo_dia === false,
+  JSON.stringify(resT1.ofensiva),
+);
+const usosT = (await db.query("select dia = public.dia_atual() - 5 as dia_certo from public.ofensiva_eventos where user_id = $1 and tipo = 'uso'", [T])).rows;
+check('ofensiva T: exatamente 1 congelamento usado, no dia perdido certo', usosT.length === 1 && usosT[0].dia_certo === true, JSON.stringify(usosT));
+const resT2 = await rpc(T, 'resumo_usuario');
+const procT = (await db.query('select processado_ate = public.dia_atual() - 1 as ok from public.ofensiva where user_id = $1', [T])).rows[0].ok;
+check('ofensiva T: repetir o cálculo não muda nada e processado_ate avança até ontem', resT2.ofensiva.atual === 1 && resT2.ofensiva.recorde === 5 && resT2.ofensiva.congelamentos === 0 && procT === true);
+await inserirMetaLegado(T, 0);
+const resT3 = await rpc(T, 'resumo_usuario');
+check('ofensiva T: bater a meta hoje soma +1 no dia (atual 2)', resT3.ofensiva.atual === 2 && resT3.ofensiva.recorde === 5, JSON.stringify(resT3.ofensiva));
+
+// U: 7 dias consecutivos ganham 1 congelamento (começa com 1, teto 2); dia seguinte perdido consome 1
+await prepararOfensiva(U, { processadoOffset: 9, cong: 1 });
+for (const off of [8, 7, 6, 5, 4, 3, 2]) await inserirMetaLegado(U, off);
+const resU1 = await rpc(U, 'resumo_usuario');
+const evU = (await db.query("select tipo, count(*)::int as n from public.ofensiva_eventos where user_id = $1 group by tipo order by tipo", [U])).rows;
+check(
+  'ofensiva U: 7 dias seguidos = 7 dias e 1 congelamento ganho; dia perdido consome 1 (saldo 1) sem zerar',
+  resU1.ofensiva.atual === 7 && resU1.ofensiva.recorde === 7 && resU1.ofensiva.congelamentos === 1,
+  JSON.stringify(resU1.ofensiva),
+);
+check(
+  'ofensiva U: eventos = 1 ganho + 1 uso (+ inicial)',
+  JSON.stringify(evU) === JSON.stringify([{ tipo: 'ganho', n: 1 }, { tipo: 'inicial', n: 1 }, { tipo: 'uso', n: 1 }]),
+  JSON.stringify(evU),
+);
+const resU2 = await rpc(U, 'resumo_usuario');
+check('ofensiva U: repetir não duplica ganho nem uso', resU2.ofensiva.atual === 7 && resU2.ofensiva.congelamentos === 1);
+
+// V: teto de 2 congelamentos
+await prepararOfensiva(V, { processadoOffset: 8, cong: 2 });
+for (const off of [7, 6, 5, 4, 3, 2, 1]) await inserirMetaLegado(V, off);
+const resV = await rpc(V, 'resumo_usuario');
+const ganhoV = (await db.query("select count(*)::int as n from public.ofensiva_eventos where user_id = $1 and tipo = 'ganho'", [V])).rows[0].n;
+check('ofensiva V: no teto de 2 congelamentos não ganha excedente', resV.ofensiva.atual === 7 && resV.ofensiva.congelamentos === 2 && ganhoV === 0, JSON.stringify({ of: resV.ofensiva, ganhoV }));
+
+// W: 7º dia batido hoje credita congelamento na hora e não duplica ao repetir
+await prepararOfensiva(W, { dias: 6, recorde: 6, cong: 0, processadoOffset: 1 });
+await inserirMetaLegado(W, 0);
+const resW1 = await rpc(W, 'resumo_usuario');
+const resW2 = await rpc(W, 'resumo_usuario');
+const ganhoW = (await db.query("select count(*)::int as n from public.ofensiva_eventos where user_id = $1 and tipo = 'ganho'", [W])).rows[0].n;
+check(
+  'ofensiva W: 7º dia hoje ganha 1 congelamento na hora e repetir não duplica',
+  resW1.ofensiva.atual === 7 && resW1.ofensiva.recorde === 7 && resW1.ofensiva.congelamentos === 1 &&
+    resW2.ofensiva.congelamentos === 1 && ganhoW === 1,
+  JSON.stringify({ w1: resW1.ofensiva, w2: resW2.ofensiva, ganhoW }),
+);
+
+// Ponto final: total de pontos = pontuações + eventos para todos os usuários testados
+const somaPontos = (
+  await db.query(`
+    select p.id,
+           coalesce((select sum(pt.pontos) from public.pontuacoes pt where pt.user_id = p.id), 0)
+           + coalesce((select sum(pe.pontos) from public.pontos_eventos pe where pe.user_id = p.id), 0) as soma
+      from public.profiles p
+     where p.id = any($1::uuid[])
+  `, [[O, R, A]])
+).rows;
+let somaOk = true;
+for (const row of somaPontos) {
+  const uid = row.id;
+  const r = uid === O ? resODepoisCaderno : uid === R ? resRCad : resumoAPos004;
+  if (r.pontos_totais !== row.soma) somaOk = false;
+}
+check('pontos_totais = pontuacoes + pontos_eventos (O, R e A)', somaOk, JSON.stringify(somaPontos));
+
+// Anônimo e authenticated sem sessão nas novas tabelas/RPCs
+await como(null, async () => {
+  for (const tabela of ['metas_dias', 'sprints', 'sprint_questoes', 'caderno_erros', 'caderno_tentativas', 'pontos_eventos', 'ofensiva', 'ofensiva_eventos']) {
+    await esperaErro(`anônimo NÃO lê ${tabela}`, () => db.query(`select * from public.${tabela}`), 'permission denied');
+  }
+  await esperaErro('anônimo NÃO executa definir_meta_diaria', () => db.query('select public.definir_meta_diaria(15)'), 'permission denied');
+  await esperaErro('anônimo NÃO executa iniciar_sprint', () => db.query('select public.iniciar_sprint()'), 'permission denied');
+  await esperaErro('anônimo NÃO executa responder_sprint', () => db.query("select public.responder_sprint($1,'A')", [sqOIds[0]]), 'permission denied');
+  await esperaErro('anônimo NÃO executa finalizar_sprint', () => db.query('select public.finalizar_sprint($1)', [spO.sprint.id]), 'permission denied');
+  await esperaErro('anônimo NÃO executa caderno_listar', () => db.query('select public.caderno_listar()'), 'permission denied');
+  await esperaErro('anônimo NÃO executa caderno_responder', () => db.query("select public.caderno_responder($1,'A')", [questOIds[0]]), 'permission denied');
+});
+await db.exec('reset role; set role authenticated');
+await db.query("select set_config('request.jwt.claims', '', false)");
+await esperaErro('authenticated sem sessão NÃO executa iniciar_sprint', () => db.query('select public.iniciar_sprint()'), 'não autenticado');
+await esperaErro('authenticated sem sessão NÃO executa caderno_listar', () => db.query('select public.caderno_listar()'), 'não autenticado');
+await esperaErro('authenticated sem sessão NÃO executa definir_meta_diaria', () => db.query('select public.definir_meta_diaria(15)'), 'não autenticado');
+await db.exec('reset role');
+
+// ---------------------------------------------------------------------------
 // Resumo
 // ---------------------------------------------------------------------------
 await db.close();
