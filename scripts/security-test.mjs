@@ -231,7 +231,23 @@ check("simulado tem 10 questões", simA.questoes.length === 10, simA.questoes.le
 check("questões não repetem", new Set(simA.questoes.map((q) => q.questao_id)).size === 10);
 check("payload inicial não vaza gabarito", simA.questoes.every((q) => q.gabarito === null && q.correta === null && q.resposta === null));
 check("alternativas vêm completas", simA.questoes.every((q) => Array.isArray(q.alternativas) && q.alternativas.length >= 2 && q.alternativas.length <= 26));
-check("questões de teste marcadas com is_teste e banca Teste", simA.questoes.every((q) => q.is_teste === true && q.banca === "Teste"));
+// O simulado sorteia primeiro as questões reais publicadas e só completa as
+// vagas restantes com questões de teste (is_teste = true, banca "Teste").
+// Com 10 ou mais reais elegíveis o simulado fica 100% real, sem questão de teste.
+const reaisSimA = simA.questoes.filter((q) => q.is_teste === false);
+const testesSimA = simA.questoes.filter((q) => q.is_teste === true);
+check(
+  "questões de teste (quando usadas) têm is_teste e banca Teste; reais não têm banca Teste",
+  reaisSimA.length + testesSimA.length === simA.questoes.length &&
+    testesSimA.every((q) => q.is_teste === true && q.banca === "Teste") &&
+    reaisSimA.every((q) => q.is_teste === false && q.banca !== "Teste"),
+  `reais=${reaisSimA.length}, teste=${testesSimA.length}`,
+);
+check(
+  "reais vêm antes das questões de teste (teste só completa as vagas que faltam)",
+  simA.questoes.every((q, i, arr) => i === 0 || !arr[i - 1].is_teste || q.is_teste),
+  simA.questoes.map((q) => (q.is_teste ? "T" : "R")).join(""),
+);
 check("nenhuma questão anulada entra no simulado", simA.questoes.every((q) => !q.questao_id.endsWith("000000000020")));
 
 const sqIds = simA.questoes.map((q) => q.id);
@@ -277,6 +293,33 @@ await deveFalhar("A NÃO executa validar_questao direto", () => a.rpc("validar_q
 const rpcB1 = await b.rpc("iniciar_simulado");
 const simB = rpcB1.data;
 check("B inicia o próprio simulado (id diferente)", !rpcB1.error && !!simB?.simulado?.id && simB.simulado.id !== simA.simulado.id && simB.questoes.length === 10, rpcB1.error?.message);
+
+// O sorteio é o mesmo para A e B (mesmo concurso e mesmas questões publicadas):
+// se A trouxe 10 reais, há 10+ reais elegíveis e B também não pode ter questão
+// de teste; se A trouxe menos de 10 reais, todas as reais elegíveis foram
+// sorteadas, então B precisa trazer exatamente o mesmo conjunto de reais.
+const reaisSimB = Array.isArray(simB?.questoes) ? simB.questoes.filter((q) => q.is_teste === false) : [];
+const testesSimB = Array.isArray(simB?.questoes) ? simB.questoes.filter((q) => q.is_teste === true) : [];
+const idsReaisA = new Set(reaisSimA.map((q) => q.questao_id));
+const idsReaisB = new Set(reaisSimB.map((q) => q.questao_id));
+check(
+  "questões do simulado de B também têm is_teste e banca coerentes (reais antes das de teste)",
+  Array.isArray(simB?.questoes) &&
+    reaisSimB.length + testesSimB.length === simB.questoes.length &&
+    testesSimB.every((q) => q.is_teste === true && q.banca === "Teste") &&
+    reaisSimB.every((q) => q.is_teste === false && q.banca !== "Teste") &&
+    simB.questoes.every((q, i, arr) => i === 0 || !arr[i - 1].is_teste || q.is_teste),
+  `reais=${reaisSimB.length}, teste=${testesSimB.length}`,
+);
+check(
+  "reais primeiro: com 10+ reais elegíveis o simulado não tem questão de teste (A 100% real implica B 100% real); com menos de 10, A e B trazem todas as reais elegíveis",
+  reaisSimA.length === 10
+    ? reaisSimB.length === 10 && testesSimB.length === 0
+    : reaisSimB.length === reaisSimA.length &&
+        idsReaisB.size === idsReaisA.size &&
+        [...idsReaisA].every((id) => idsReaisB.has(id)),
+  `A: reais=${reaisSimA.length} teste=${testesSimA.length}; B: reais=${reaisSimB.length} teste=${testesSimB.length}`,
+);
 
 await deveFalhar("B NÃO responde questão do simulado de A", () => b.rpc("responder_questao", { p_simulado_questao_id: sqIds[0], p_resposta: "A" }), NAO_ENCONTRADO);
 await deveFalhar("B NÃO finaliza o simulado de A", () => b.rpc("finalizar_simulado", { p_simulado_id: simA.simulado.id }), NAO_ENCONTRADO);
@@ -560,21 +603,31 @@ check(
   `${metaA15.error?.message ?? resumir(metaA15.data)} | ${metaB15.error?.message ?? resumir(metaB15.data)}`,
 );
 
-// 6.5 Sprint de A: 10 questões do simulado já respondidas hoje -> modo variado e sem repetir questão do dia
+// 6.5 Sprint de A: 5 questões de hoje, sem repetir questão já respondida no dia.
+// Com questões reais publicadas, pode haver matéria com 5+ respostas no simulado
+// (modo matéria fraca); sem esse histórico, o modo tem de ser variado.
+const maiorMateriaSimulado = Math.max(0, ...(resA?.por_materia ?? []).map((m) => m.total));
 const spA = await a.rpc("iniciar_sprint");
 const sp = spA.data;
+const modoSprintValido =
+  (sp?.sprint?.modo === "variado" && sp.sprint.materia_id === null && sp.sprint.materia === null) ||
+  (sp?.sprint?.modo === "materia_fraca" &&
+    typeof sp.sprint.materia_id === "string" &&
+    typeof sp.sprint.materia === "string" &&
+    sp.sprint.materia.length > 0);
+const modoSprintEsperado =
+  maiorMateriaSimulado < 5 ? sp?.sprint?.modo === "variado" && sp?.sprint?.materia_id === null : modoSprintValido;
 check(
-  "A inicia o sprint de hoje via RPC (5 questões, modo variado sem histórico de matéria fraca)",
+  "A inicia o sprint de hoje via RPC (5 questões; modo e matéria coerentes com o histórico do dia)",
   !spA.error &&
     !!sp?.sprint?.id &&
     sp.sprint.status === "em_andamento" &&
-    sp.sprint.modo === "variado" &&
-    sp.sprint.materia_id === null &&
+    modoSprintEsperado &&
     sp.sprint.total === 5 &&
     sp.sprint.dia === diaHoje &&
     Array.isArray(sp.questoes) &&
     sp.questoes.length === 5,
-  spA.error?.message ?? resumir(sp?.sprint),
+  spA.error?.message ?? resumir({ sprint: sp?.sprint, maiorMateriaSimulado }),
 );
 if (spA.error || !sp?.sprint?.id || !Array.isArray(sp.questoes) || sp.questoes.length === 0) {
   console.log("");
@@ -587,6 +640,11 @@ check(
   "sprint de hoje tem 5 questões distintas, em ordem",
   new Set(sqSprint.map((q) => q.questao_id)).size === 5 && sqSprint.every((q, i) => q.ordem === i + 1),
   resumir(sqSprint.map((q) => q.ordem)),
+);
+check(
+  "sprint de matéria fraca traz só questões da matéria escolhida",
+  sp.sprint.modo !== "materia_fraca" || sqSprint.every((q) => q.materia === sp.sprint.materia),
+  resumir({ materia: sp.sprint.materia, materias: [...new Set(sqSprint.map((q) => q.materia))] }),
 );
 check(
   "sprint não repete questão já respondida hoje no simulado",
