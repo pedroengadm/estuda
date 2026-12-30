@@ -39,8 +39,9 @@ Pré-requisito: Node.js 20+ e um projeto no [Supabase](https://supabase.com).
    ```env
    NEXT_PUBLIC_SUPABASE_URL=https://SEU-PROJETO.supabase.co
    NEXT_PUBLIC_SUPABASE_ANON_KEY=SUA_CHAVE_ANON
+   SUPABASE_SERVICE_ROLE_KEY=SUA_CHAVE_SERVICE_ROLE
    ```
-   O `.env.local` é ignorado pelo git (nunca o versione). Só a chave **anon** é usada; nenhuma `service_role` é necessária.
+   O `.env.local` é ignorado pelo git (nunca o versione). A chave **service_role** é usada somente no servidor para o Storage privado de materiais e nunca deve ir para o navegador (`NEXT_PUBLIC_`).
 5. **Instale e rode**:
    ```powershell
    npm install
