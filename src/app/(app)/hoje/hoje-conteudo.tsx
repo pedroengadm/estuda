@@ -39,7 +39,7 @@ function textoCongelamentos(n: number): string {
 }
 
 function mensagemOfensiva(metaBatida: boolean, dias: number): string {
-  if (metaBatida) return "Meta batida! Chama garantida por hoje.";
+  if (metaBatida) return "Chama garantida por hoje.";
   if (dias === 0) return "Bata a meta de hoje para acender a chama.";
   return "Bata a meta de hoje para manter a chama acesa.";
 }

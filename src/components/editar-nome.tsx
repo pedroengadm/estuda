@@ -9,11 +9,11 @@ export function EditarNome({ nomeAtual }: { nomeAtual: string }) {
   const [estado, formAction, pendente] = useActionState(atualizarNome, null);
 
   return (
-    <form action={formAction} className="rounded-2xl border border-slate-200 bg-white p-4">
+    <form action={formAction} className="rounded-3xl bg-white p-5 shadow-sm shadow-slate-200/70">
       <label htmlFor="nome" className="block text-sm font-semibold text-slate-900">
         Nome de exibição
       </label>
-      <div className="mt-2 flex gap-2">
+      <div className="mt-3 flex gap-2">
         <input
           id="nome"
           name="nome"
@@ -24,12 +24,12 @@ export function EditarNome({ nomeAtual }: { nomeAtual: string }) {
           maxLength={80}
           autoComplete="name"
           disabled={pendente}
-          className="min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base text-slate-900 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 disabled:bg-slate-50"
+          className="min-w-0 flex-1 rounded-xl border border-transparent bg-slate-50 px-3.5 py-3 text-base text-slate-900 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 disabled:opacity-70"
         />
         <button
           type="submit"
           disabled={pendente}
-          className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-blue-700 px-4 text-sm font-semibold text-white transition hover:bg-blue-800 disabled:opacity-70"
+          className="inline-flex h-12 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-blue-700 px-4 text-sm font-bold text-white transition hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:opacity-70"
         >
           {pendente ? <IconeSpinner className="h-4 w-4" /> : "Salvar"}
         </button>

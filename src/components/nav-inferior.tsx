@@ -13,8 +13,16 @@ const ITENS = [
 ] as const;
 
 /** Navegação inferior fixa: Hoje · Caderno · Sprint · Desempenho · Perfil (+ Admin). */
-export function NavInferior({ isAdmin = false }: { isAdmin?: boolean }) {
+export function NavInferior({
+  isAdmin = false,
+  caminhoAtual,
+}: {
+  isAdmin?: boolean;
+  /** Permite destacar outra rota em testes visuais; em produção usa a rota atual. */
+  caminhoAtual?: string;
+}) {
   const pathname = usePathname();
+  const rotaAtual = caminhoAtual ?? pathname;
   const itens = isAdmin
     ? [...ITENS, { href: "/admin", rotulo: "Admin", Icone: IconeAdmin } as const]
     : ITENS;
@@ -22,27 +30,25 @@ export function NavInferior({ isAdmin = false }: { isAdmin?: boolean }) {
   return (
     <nav
       aria-label="Navegação principal"
-      className="pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 backdrop-blur"
+      className="pb-safe fixed inset-x-0 bottom-0 z-30 bg-blue-800 shadow-[0_-8px_24px_rgba(15,23,42,0.18)]"
     >
-      <ul className="mx-auto flex w-full max-w-[480px] items-stretch justify-around px-2">
+      <ul className="mx-auto flex w-full max-w-[480px] items-stretch gap-0.5 px-2 py-2">
         {itens.map(({ href, rotulo, Icone }) => {
-          const ativo = pathname === href || pathname.startsWith(`${href}/`);
+          const ativo = rotaAtual === href || rotaAtual.startsWith(`${href}/`);
           return (
             <li key={href} className="min-w-0 flex-1">
               <Link
                 href={href}
                 aria-current={ativo ? "page" : undefined}
-                className={`flex flex-col items-center gap-0.5 py-2 text-[10px] font-semibold transition-colors ${
-                  ativo ? "text-blue-700" : "text-slate-500 hover:text-slate-700"
+                className={`flex h-full flex-col items-center justify-center gap-1 rounded-2xl py-2 font-semibold leading-none tracking-tight transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+                  itens.length > 5 ? "text-[9.5px]" : "text-[10px]"
+                } ${
+                  ativo
+                    ? "bg-blue-50 text-blue-700 shadow-sm shadow-blue-950/20"
+                    : "text-blue-100 hover:bg-white/10 hover:text-white"
                 }`}
               >
-                <span
-                  className={`grid h-8 w-12 place-items-center rounded-full transition-colors ${
-                    ativo ? "bg-blue-50" : ""
-                  }`}
-                >
-                  <Icone className="h-[22px] w-[22px]" />
-                </span>
+                <Icone className="h-5 w-5" />
                 {rotulo}
               </Link>
             </li>

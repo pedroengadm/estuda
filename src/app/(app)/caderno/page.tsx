@@ -9,12 +9,11 @@ export default async function CadernoPage() {
   const [itens, resumo] = await Promise.all([getCaderno(), getResumo()]);
 
   return (
-    <div className="animate-fade-up space-y-5">
+    <div className="animate-fade-up space-y-6">
       <section>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">Caderno de erros</h1>
+        <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">Caderno de erros</h1>
         <p className="mt-1 text-sm text-slate-600">
-          Questões erradas em simulados e sprints para refazer no seu ritmo. Cada questão pode ser refeita 1 vez
-          por dia e conta para a meta do dia; nesta fase o caderno não dá pontos.
+          Revise o que errou. Cada questão conta uma vez por dia.
         </p>
       </section>
 

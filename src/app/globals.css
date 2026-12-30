@@ -36,6 +36,15 @@ input {
   padding-top: max(1.5rem, env(safe-area-inset-top));
 }
 
+.pt-bar {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Reserva o espaço da barra inferior fixa (altura + área segura) para ela nunca cobrir o conteúdo. */
+.pb-main {
+  padding-bottom: calc(7rem + env(safe-area-inset-bottom, 0px));
+}
+
 @keyframes estuda-fade-up {
   from {
     opacity: 0;
