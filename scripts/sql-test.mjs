@@ -4522,6 +4522,52 @@ check(
 );
 
 // ---------------------------------------------------------------------------
+// 20. Importações extras de provas de Soldado PM-BA (2007, 2017, 2020)
+// ---------------------------------------------------------------------------
+const importacoesExtras = [
+  ['importar_soldado_2007_fcc.sql', 2007, 'FCC', 48],
+  ['importar_soldado_2017_ibfc.sql', 2017, 'IBFC', 74],
+  ['importar_soldado_2020_ibfc.sql', 2020, 'IBFC', 68],
+];
+for (const [arquivo, ano, banca, esperado] of importacoesExtras) {
+  const sql = await fs.readFile(path.join(root, 'supabase/importacoes', arquivo), 'utf8');
+  try {
+    await db.exec(sql);
+    await db.exec(sql);
+    const r = (
+      await db.query(`
+        select count(*)::int as total,
+               count(*) filter (where status = 'rascunho' and ativo and not is_teste and not anulada)::int as rascunho,
+               (select count(*)::int from (
+                  select a.questao_id
+                    from public.alternativas a
+                    join public.questoes q on q.id = a.questao_id
+                   where q.banca = $1 and q.ano = $2 and q.is_teste = false
+                   group by a.questao_id
+                  having count(*) = 5
+                ) cinco) as com_cinco_alt,
+               (select count(*)::int from public.questao_concursos qc
+                  join public.questoes q on q.id = qc.questao_id
+                  join public.concursos c on c.id = qc.concurso_id
+                 where q.banca = $1 and q.ano = $2 and q.is_teste = false and c.slug = 'pm-ba') as vinculadas
+          from public.questoes
+         where banca = $1 and ano = $2 and is_teste = false
+      `, [banca, ano])
+    ).rows[0];
+    check(
+      `importação ${ano} (${banca}) aplica 2x sem duplicar e mantém ${esperado} questões como rascunho vinculadas`,
+      r.total === esperado &&
+        r.rascunho === esperado &&
+        r.com_cinco_alt === esperado &&
+        r.vinculadas === esperado,
+      JSON.stringify(r),
+    );
+  } catch (e) {
+    check(`importação ${ano} (${banca}) aplica sem erros`, false, msgErro(e));
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Resumo
 // ---------------------------------------------------------------------------
 await db.close();

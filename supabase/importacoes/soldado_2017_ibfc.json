@@ -1,0 +1,2913 @@
+{
+  "prova": {
+    "slug": "soldado-pm-ba-2017-ibfc",
+    "titulo": "Soldado PM-BA — IBFC 2017",
+    "concurso_slug": "pm-ba",
+    "cargo_slug": "soldado",
+    "banca": "IBFC",
+    "ano": 2017,
+    "data_prova": "2017-08-06",
+    "edital": "Edital SAEB/01/2017",
+    "arquivo_prova": "provas-pm-ba/soldado/2017_ibfc/prova.pdf",
+    "arquivo_gabarito": "provas-pm-ba/soldado/2017_ibfc/gabarito.pdf",
+    "gabarito_tipo": "definitivo",
+    "fonte_url": null,
+    "observacoes": "Caderno IBFC_01 — Aluno Soldado PMBA; gabarito oficial após recurso (IBFC_01 PM). Anuladas na PM: 10, 18 e 65. Prova discursiva não faz parte do simulado."
+  },
+  "materias": [
+    {
+      "id": "ac000000-0000-4000-8000-000000000001",
+      "slug": "igualdade-racial-e-de-genero",
+      "nome": "Igualdade Racial e de Gênero",
+      "ordem": 11
+    },
+    {
+      "id": "ac000000-0000-4000-8000-000000000002",
+      "slug": "direito-penal-militar",
+      "nome": "Direito Penal Militar",
+      "ordem": 13
+    }
+  ],
+  "questoes": [
+    {
+      "numero": 1,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Língua Portuguesa",
+      "enunciado": "Assinale a alternativa correta. É possível perceber uma relação entre a estrutura e o tema do texto acima, sobretudo porque o texto é organizado por falas, o que:",
+      "texto_apoio": "Texto I Diálogos\n\nEle telefonou aflitíssimo.\n\n- Preciso marcar um horário, não é para mim, é para minha filha.\n\n- Que idade tem sua filha?\n\n- Quinze anos.\n\n- Ela quer vir?\n\n- Quer, quer...\n\nChegam na consulta antes da hora. Agitado, ele fala muito, essa é minha filha, desejo que fale com ela, que a convença a não viajar. A garota, adolescente, mal-humorada, queixo projetado pra cima, boca cerrada com determinação.\n\n- Vamos entrar? Ana convida os dois.\n\n- Não, não, ela entra sozinha.\n\nA menina levanta-se e dirige-se para a sala de consulta.\n\n- O que trouxe vocês aqui?\n\n- Nada, não tenho o que falar, não tenho o que discutir, não queria vir, não preciso vir aqui. Já falei para o meu pai.\n\n- Mas já que veio, não poderia contar do que se trata?\n\n- Quero viajar, encontrar minha mãe que mora fora, quero ir morar com ela. Meus pais são separados, ele não quer me deixar, mas vou assim mesmo.\n\n- Você tentou falar com ele?\n\n- Não adianta, ele não quer ouvir, e por isso que minha mãe foi embora e eu não quero mais falar disso.\n\n(Estaria repetindo o gesto da mãe, indo embora sem conversa, sem explicação?)\n\n- Parece que o diálogo não é bem-vindo em sua casa.\n\n- Não, levanta-se para sair, não é isso.\n\n- Talvez quisesse que seu pai conversasse com você, em vez de lhe trazer para falar com uma psicóloga que não conhece nem pediu pra conhecer.\n\nEsse é o único momento em que Maria olha de fato para Ana.- É isso mesmo, diz e dirige-se à porta. Na sala de espera, Ana diz ao pai:\n\n- Sua filha quer que você fale com ela, quer ser ouvida por você, não por mim. Ela não tem o que falar para mim, mas tem muito a dizer a você.\n\n- Não, não, não sei falar com ela, não entendo o que ela diz, é igual à mãe, por isso a trouxe aqui, para que você fale com ela.\n\n- Vamos então falar juntos?\n\n- Não, não posso.\n\nLevantam-se e saem para nunca mais voltar.\n\n(LOEB, Sylvia. Diálogos. In: ____. Contos do divã. Cotia: Ateliê Editorial, 2007. P. 73)",
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "combina com uma prática comum na casa da menina Maia."
+        },
+        {
+          "letra": "B",
+          "texto": "indica a vontade de Maria de conversar com a psicóloga."
+        },
+        {
+          "letra": "C",
+          "texto": "mostra o hábito de conversar, típico das famílias."
+        },
+        {
+          "letra": "D",
+          "texto": "contrasta-se com a incapacidade dialógica do pai."
+        },
+        {
+          "letra": "E",
+          "texto": "revela os diálogos realizados entre o marido e a ex-mulher."
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Língua Portuguesa",
+      "enunciado": "Assinale a alternativa correta. Em “Chegam na consulta antes da hora.” (7º§), de acordo com a norma padrão, percebe-se um desvio de:",
+      "texto_apoio": "Texto I Diálogos\n\nEle telefonou aflitíssimo.\n\n- Preciso marcar um horário, não é para mim, é para minha filha.\n\n- Que idade tem sua filha?\n\n- Quinze anos.\n\n- Ela quer vir?\n\n- Quer, quer...\n\nChegam na consulta antes da hora. Agitado, ele fala muito, essa é minha filha, desejo que fale com ela, que a convença a não viajar. A garota, adolescente, mal-humorada, queixo projetado pra cima, boca cerrada com determinação.\n\n- Vamos entrar? Ana convida os dois.\n\n- Não, não, ela entra sozinha.\n\nA menina levanta-se e dirige-se para a sala de consulta.\n\n- O que trouxe vocês aqui?\n\n- Nada, não tenho o que falar, não tenho o que discutir, não queria vir, não preciso vir aqui. Já falei para o meu pai.\n\n- Mas já que veio, não poderia contar do que se trata?\n\n- Quero viajar, encontrar minha mãe que mora fora, quero ir morar com ela. Meus pais são separados, ele não quer me deixar, mas vou assim mesmo.\n\n- Você tentou falar com ele?\n\n- Não adianta, ele não quer ouvir, e por isso que minha mãe foi embora e eu não quero mais falar disso.\n\n(Estaria repetindo o gesto da mãe, indo embora sem conversa, sem explicação?)\n\n- Parece que o diálogo não é bem-vindo em sua casa.\n\n- Não, levanta-se para sair, não é isso.\n\n- Talvez quisesse que seu pai conversasse com você, em vez de lhe trazer para falar com uma psicóloga que não conhece nem pediu pra conhecer.\n\nEsse é o único momento em que Maria olha de fato para Ana.- É isso mesmo, diz e dirige-se à porta. Na sala de espera, Ana diz ao pai:\n\n- Sua filha quer que você fale com ela, quer ser ouvida por você, não por mim. Ela não tem o que falar para mim, mas tem muito a dizer a você.\n\n- Não, não, não sei falar com ela, não entendo o que ela diz, é igual à mãe, por isso a trouxe aqui, para que você fale com ela.\n\n- Vamos então falar juntos?\n\n- Não, não posso.\n\nLevantam-se e saem para nunca mais voltar.\n\n(LOEB, Sylvia. Diálogos. In: ____. Contos do divã. Cotia: Ateliê Editorial, 2007. P. 73)",
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "concordância nominal."
+        },
+        {
+          "letra": "B",
+          "texto": "regência."
+        },
+        {
+          "letra": "C",
+          "texto": "acentuação."
+        },
+        {
+          "letra": "D",
+          "texto": "concordância verbal."
+        },
+        {
+          "letra": "E",
+          "texto": "ortografia."
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Língua Portuguesa",
+      "enunciado": "Assinale a alternativa correta. Em relação ao texto, pode-se perceber que:",
+      "texto_apoio": "Texto I Diálogos\n\nEle telefonou aflitíssimo.\n\n- Preciso marcar um horário, não é para mim, é para minha filha.\n\n- Que idade tem sua filha?\n\n- Quinze anos.\n\n- Ela quer vir?\n\n- Quer, quer...\n\nChegam na consulta antes da hora. Agitado, ele fala muito, essa é minha filha, desejo que fale com ela, que a convença a não viajar. A garota, adolescente, mal-humorada, queixo projetado pra cima, boca cerrada com determinação.\n\n- Vamos entrar? Ana convida os dois.\n\n- Não, não, ela entra sozinha.\n\nA menina levanta-se e dirige-se para a sala de consulta.\n\n- O que trouxe vocês aqui?\n\n- Nada, não tenho o que falar, não tenho o que discutir, não queria vir, não preciso vir aqui. Já falei para o meu pai.\n\n- Mas já que veio, não poderia contar do que se trata?\n\n- Quero viajar, encontrar minha mãe que mora fora, quero ir morar com ela. Meus pais são separados, ele não quer me deixar, mas vou assim mesmo.\n\n- Você tentou falar com ele?\n\n- Não adianta, ele não quer ouvir, e por isso que minha mãe foi embora e eu não quero mais falar disso.\n\n(Estaria repetindo o gesto da mãe, indo embora sem conversa, sem explicação?)\n\n- Parece que o diálogo não é bem-vindo em sua casa.\n\n- Não, levanta-se para sair, não é isso.\n\n- Talvez quisesse que seu pai conversasse com você, em vez de lhe trazer para falar com uma psicóloga que não conhece nem pediu pra conhecer.\n\nEsse é o único momento em que Maria olha de fato para Ana.- É isso mesmo, diz e dirige-se à porta. Na sala de espera, Ana diz ao pai:\n\n- Sua filha quer que você fale com ela, quer ser ouvida por você, não por mim. Ela não tem o que falar para mim, mas tem muito a dizer a você.\n\n- Não, não, não sei falar com ela, não entendo o que ela diz, é igual à mãe, por isso a trouxe aqui, para que você fale com ela.\n\n- Vamos então falar juntos?\n\n- Não, não posso.\n\nLevantam-se e saem para nunca mais voltar.\n\n(LOEB, Sylvia. Diálogos. In: ____. Contos do divã. Cotia: Ateliê Editorial, 2007. P. 73)",
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "após inúmeras tentativas, o pai não conseguiu conversar com a filha."
+        },
+        {
+          "letra": "B",
+          "texto": "o pai procurou uma psicóloga para reforçar o desejo da filha."
+        },
+        {
+          "letra": "C",
+          "texto": "a psicóloga já conhecia a ex-mulher do homem que foi à consulta."
+        },
+        {
+          "letra": "D",
+          "texto": "a filha procurou uma psicóloga, pois precisava muito conversar com alguém."
+        },
+        {
+          "letra": "E",
+          "texto": "o pai não dialogava com a filha, semelhantemente, ao que fazia com sua ex."
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Língua Portuguesa",
+      "enunciado": "Assinale a alternativa correta. Observe a ocorrência de crase em “é igual à mãe” (26º§) e assinale a opção em que a substituição do substantivo “mãe” provocaria a impossibilidade da ocorrência desse fenômeno linguístico.",
+      "texto_apoio": "Texto I Diálogos\n\nEle telefonou aflitíssimo.\n\n- Preciso marcar um horário, não é para mim, é para minha filha.\n\n- Que idade tem sua filha?\n\n- Quinze anos.\n\n- Ela quer vir?\n\n- Quer, quer...\n\nChegam na consulta antes da hora. Agitado, ele fala muito, essa é minha filha, desejo que fale com ela, que a convença a não viajar. A garota, adolescente, mal-humorada, queixo projetado pra cima, boca cerrada com determinação.\n\n- Vamos entrar? Ana convida os dois.\n\n- Não, não, ela entra sozinha.\n\nA menina levanta-se e dirige-se para a sala de consulta.\n\n- O que trouxe vocês aqui?\n\n- Nada, não tenho o que falar, não tenho o que discutir, não queria vir, não preciso vir aqui. Já falei para o meu pai.\n\n- Mas já que veio, não poderia contar do que se trata?\n\n- Quero viajar, encontrar minha mãe que mora fora, quero ir morar com ela. Meus pais são separados, ele não quer me deixar, mas vou assim mesmo.\n\n- Você tentou falar com ele?\n\n- Não adianta, ele não quer ouvir, e por isso que minha mãe foi embora e eu não quero mais falar disso.\n\n(Estaria repetindo o gesto da mãe, indo embora sem conversa, sem explicação?)\n\n- Parece que o diálogo não é bem-vindo em sua casa.\n\n- Não, levanta-se para sair, não é isso.\n\n- Talvez quisesse que seu pai conversasse com você, em vez de lhe trazer para falar com uma psicóloga que não conhece nem pediu pra conhecer.\n\nEsse é o único momento em que Maria olha de fato para Ana.- É isso mesmo, diz e dirige-se à porta. Na sala de espera, Ana diz ao pai:\n\n- Sua filha quer que você fale com ela, quer ser ouvida por você, não por mim. Ela não tem o que falar para mim, mas tem muito a dizer a você.\n\n- Não, não, não sei falar com ela, não entendo o que ela diz, é igual à mãe, por isso a trouxe aqui, para que você fale com ela.\n\n- Vamos então falar juntos?\n\n- Não, não posso.\n\nLevantam-se e saem para nunca mais voltar.\n\n(LOEB, Sylvia. Diálogos. In: ____. Contos do divã. Cotia: Ateliê Editorial, 2007. P. 73)",
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "é igual à Ana."
+        },
+        {
+          "letra": "B",
+          "texto": "é igual à sua mãe."
+        },
+        {
+          "letra": "C",
+          "texto": "é igual à todas."
+        },
+        {
+          "letra": "D",
+          "texto": "é igual à tia."
+        },
+        {
+          "letra": "E",
+          "texto": "é igual à minha família."
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Língua Portuguesa",
+      "enunciado": "Assinale a alternativa correta. A informação entre parênteses, presente no décimo oitavo parágrafo, revela:",
+      "texto_apoio": "Texto I Diálogos\n\nEle telefonou aflitíssimo.\n\n- Preciso marcar um horário, não é para mim, é para minha filha.\n\n- Que idade tem sua filha?\n\n- Quinze anos.\n\n- Ela quer vir?\n\n- Quer, quer...\n\nChegam na consulta antes da hora. Agitado, ele fala muito, essa é minha filha, desejo que fale com ela, que a convença a não viajar. A garota, adolescente, mal-humorada, queixo projetado pra cima, boca cerrada com determinação.\n\n- Vamos entrar? Ana convida os dois.\n\n- Não, não, ela entra sozinha.\n\nA menina levanta-se e dirige-se para a sala de consulta.\n\n- O que trouxe vocês aqui?\n\n- Nada, não tenho o que falar, não tenho o que discutir, não queria vir, não preciso vir aqui. Já falei para o meu pai.\n\n- Mas já que veio, não poderia contar do que se trata?\n\n- Quero viajar, encontrar minha mãe que mora fora, quero ir morar com ela. Meus pais são separados, ele não quer me deixar, mas vou assim mesmo.\n\n- Você tentou falar com ele?\n\n- Não adianta, ele não quer ouvir, e por isso que minha mãe foi embora e eu não quero mais falar disso.\n\n(Estaria repetindo o gesto da mãe, indo embora sem conversa, sem explicação?)\n\n- Parece que o diálogo não é bem-vindo em sua casa.\n\n- Não, levanta-se para sair, não é isso.\n\n- Talvez quisesse que seu pai conversasse com você, em vez de lhe trazer para falar com uma psicóloga que não conhece nem pediu pra conhecer.\n\nEsse é o único momento em que Maria olha de fato para Ana.- É isso mesmo, diz e dirige-se à porta. Na sala de espera, Ana diz ao pai:\n\n- Sua filha quer que você fale com ela, quer ser ouvida por você, não por mim. Ela não tem o que falar para mim, mas tem muito a dizer a você.\n\n- Não, não, não sei falar com ela, não entendo o que ela diz, é igual à mãe, por isso a trouxe aqui, para que você fale com ela.\n\n- Vamos então falar juntos?\n\n- Não, não posso.\n\nLevantam-se e saem para nunca mais voltar.\n\n(LOEB, Sylvia. Diálogos. In: ____. Contos do divã. Cotia: Ateliê Editorial, 2007. P. 73)",
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "a fala de revolta do pai."
+        },
+        {
+          "letra": "B",
+          "texto": "o diagnóstico verbalizado pela psicóloga à menina."
+        },
+        {
+          "letra": "C",
+          "texto": "uma confissão da menina à psicóloga."
+        },
+        {
+          "letra": "D",
+          "texto": "uma intervenção equivocada do narrador."
+        },
+        {
+          "letra": "E",
+          "texto": "um comentário acessório sugerindo a reflexão do leitor."
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Língua Portuguesa",
+      "enunciado": "Assinale a alternativa correta. No fragmento “Talvez quisesse que seu pai conversasse com você” (21ª§), os verbos estão flexionados no mesmo tempo e modo indicando:",
+      "texto_apoio": "Texto I Diálogos\n\nEle telefonou aflitíssimo.\n\n- Preciso marcar um horário, não é para mim, é para minha filha.\n\n- Que idade tem sua filha?\n\n- Quinze anos.\n\n- Ela quer vir?\n\n- Quer, quer...\n\nChegam na consulta antes da hora. Agitado, ele fala muito, essa é minha filha, desejo que fale com ela, que a convença a não viajar. A garota, adolescente, mal-humorada, queixo projetado pra cima, boca cerrada com determinação.\n\n- Vamos entrar? Ana convida os dois.\n\n- Não, não, ela entra sozinha.\n\nA menina levanta-se e dirige-se para a sala de consulta.\n\n- O que trouxe vocês aqui?\n\n- Nada, não tenho o que falar, não tenho o que discutir, não queria vir, não preciso vir aqui. Já falei para o meu pai.\n\n- Mas já que veio, não poderia contar do que se trata?\n\n- Quero viajar, encontrar minha mãe que mora fora, quero ir morar com ela. Meus pais são separados, ele não quer me deixar, mas vou assim mesmo.\n\n- Você tentou falar com ele?\n\n- Não adianta, ele não quer ouvir, e por isso que minha mãe foi embora e eu não quero mais falar disso.\n\n(Estaria repetindo o gesto da mãe, indo embora sem conversa, sem explicação?)\n\n- Parece que o diálogo não é bem-vindo em sua casa.\n\n- Não, levanta-se para sair, não é isso.\n\n- Talvez quisesse que seu pai conversasse com você, em vez de lhe trazer para falar com uma psicóloga que não conhece nem pediu pra conhecer.\n\nEsse é o único momento em que Maria olha de fato para Ana.- É isso mesmo, diz e dirige-se à porta. Na sala de espera, Ana diz ao pai:\n\n- Sua filha quer que você fale com ela, quer ser ouvida por você, não por mim. Ela não tem o que falar para mim, mas tem muito a dizer a você.\n\n- Não, não, não sei falar com ela, não entendo o que ela diz, é igual à mãe, por isso a trouxe aqui, para que você fale com ela.\n\n- Vamos então falar juntos?\n\n- Não, não posso.\n\nLevantam-se e saem para nunca mais voltar.\n\n(LOEB, Sylvia. Diálogos. In: ____. Contos do divã. Cotia: Ateliê Editorial, 2007. P. 73)",
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "uma possibilidade em relação ao passado."
+        },
+        {
+          "letra": "B",
+          "texto": "uma incerteza em relação a um futuro próximo."
+        },
+        {
+          "letra": "C",
+          "texto": "uma sugestão para um interlocutor específico."
+        },
+        {
+          "letra": "D",
+          "texto": "um hábito do passado que foi interrompido."
+        },
+        {
+          "letra": "E",
+          "texto": "uma ação presente que se estende até o futuro. Texto II"
+        }
+      ]
+    },
+    {
+      "numero": 7,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Língua Portuguesa",
+      "enunciado": "Assinale a alternativa correta. A segunda oração do primeiro quadrinho encontra-se na voz passiva. Ao passá-la para a voz ativa tem-se:",
+      "texto_apoio": null,
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": false,
+      "motivo_exclusao": "depende de imagem/figura/tabela não preservada (quadrinho)",
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Controlam-se nossos destinos por estrelas."
+        },
+        {
+          "letra": "B",
+          "texto": "As estrelas controlam nossos destinos."
+        },
+        {
+          "letra": "C",
+          "texto": "As estrelas podem controlar nossos destinos."
+        },
+        {
+          "letra": "D",
+          "texto": "Nossos destinos serão controlados pelas estrelas."
+        },
+        {
+          "letra": "E",
+          "texto": "As estrelas controlarão nossos destinos."
+        }
+      ]
+    },
+    {
+      "numero": 8,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Língua Portuguesa",
+      "enunciado": "Assinale a alternativa em que se faz uma classificação incorreta do pronome destacado da tirinha acima.",
+      "texto_apoio": null,
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": false,
+      "motivo_exclusao": "depende de imagem/figura/tabela não preservada (tirinha); depende de formatação não preservada (destacado)",
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "“Você acredita que” – pronome de tratamento."
+        },
+        {
+          "letra": "B",
+          "texto": "“nossos destinos são controlados” – pronome possessivo."
+        },
+        {
+          "letra": "C",
+          "texto": "“podemos fazer o que bem entendermos” – pronome pessoal do caso oblíquo."
+        },
+        {
+          "letra": "D",
+          "texto": "“podemos fazer o que bem entendermos” – pronome relativo."
+        },
+        {
+          "letra": "E",
+          "texto": "“e a mamãe me dizem” – pronome pessoal do caso oblíquo."
+        }
+      ]
+    },
+    {
+      "numero": 9,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Língua Portuguesa",
+      "enunciado": "Assinale a alternativa correta. O humor da tirinha é provocado sobretudo:",
+      "texto_apoio": null,
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": false,
+      "motivo_exclusao": "depende de imagem/figura/tabela não preservada (tirinha)",
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "pela ausência de expressão escrita no terceiro quadrinho."
+        },
+        {
+          "letra": "B",
+          "texto": "pela representação facial do espanto do menino no quadrinho inicial."
+        },
+        {
+          "letra": "C",
+          "texto": "pela conclusão inesperada do tigre no segundo quadrinho."
+        },
+        {
+          "letra": "D",
+          "texto": "pelo confronto entre a conclusão do menino e a fala do tigre."
+        },
+        {
+          "letra": "E",
+          "texto": "pela pergunta metafísica do menino no primeiro quadrinho."
+        }
+      ]
+    },
+    {
+      "numero": 10,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Língua Portuguesa",
+      "enunciado": "As expressões de tratamento são elementos importantes na redação de correspondências oficiais. Nesse sentido, assinale a opção em que se registra um uso incorreto no emprego dessas construções.",
+      "texto_apoio": null,
+      "gabarito_original": "*",
+      "anulada_original": true,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": false,
+      "motivo_exclusao": "questão anulada no gabarito oficial",
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Vossa Senhoria estudastes em uma notória instituição."
+        },
+        {
+          "letra": "B",
+          "texto": "Vossa Santidade é bem-vinda ao Brasil."
+        },
+        {
+          "letra": "C",
+          "texto": "Vossa Excelência redigiu o processo."
+        },
+        {
+          "letra": "D",
+          "texto": "Sua Excelência pretende arquivar o caso."
+        },
+        {
+          "letra": "E",
+          "texto": "Sua Senhoria deveria acreditar nos funcionários, afirmou o operário ao gerente."
+        }
+      ]
+    },
+    {
+      "numero": 11,
+      "materia_slug": "raciocinio-logico-matematica",
+      "assunto": "Matemática / Raciocínio Lógico",
+      "enunciado": "Assinale a alternativa correta. Numa tropa com 80 soldados, sabe-se que 37 deles gostam de natação, 25 gostam de futebol. Sendo que, nesses dois grupos, 8 gostam de ambas as modalidades. Nessas condições, o total de soldados que não gostam de nenhuma dessas modalidades é:",
+      "texto_apoio": null,
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "54"
+        },
+        {
+          "letra": "B",
+          "texto": "26"
+        },
+        {
+          "letra": "C",
+          "texto": "36"
+        },
+        {
+          "letra": "D",
+          "texto": "20"
+        },
+        {
+          "letra": "E",
+          "texto": "10"
+        }
+      ]
+    },
+    {
+      "numero": 12,
+      "materia_slug": "raciocinio-logico-matematica",
+      "assunto": "Matemática / Raciocínio Lógico",
+      "enunciado": "Assinale a alternativa correta. Antônio gastou 50% de dois quintos do valor que possuía e ainda sobraram R$ 160,00 a ele. Nessas circunstâncias o valor gasto por Antônio foi:",
+      "texto_apoio": null,
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "R$ 200,00"
+        },
+        {
+          "letra": "B",
+          "texto": "R$ 160,00"
+        },
+        {
+          "letra": "C",
+          "texto": "R$ 60,00"
+        },
+        {
+          "letra": "D",
+          "texto": "R$ 80,00"
+        },
+        {
+          "letra": "E",
+          "texto": "R$ 40,00"
+        }
+      ]
+    },
+    {
+      "numero": 13,
+      "materia_slug": "raciocinio-logico-matematica",
+      "assunto": "Matemática / Raciocínio Lógico",
+      "enunciado": "Assinale a alternativa correta. O nono termo da sequencia lógica 3, - 6, 12, -24,..., representa o total de candidatos presentes num concurso público. Se 210 desses candidatos foram aprovados, então o total de candidatos reprovados foi de:",
+      "texto_apoio": null,
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "1426"
+        },
+        {
+          "letra": "B",
+          "texto": "878"
+        },
+        {
+          "letra": "C",
+          "texto": "558"
+        },
+        {
+          "letra": "D",
+          "texto": "768"
+        },
+        {
+          "letra": "E",
+          "texto": "174"
+        }
+      ]
+    },
+    {
+      "numero": 14,
+      "materia_slug": "raciocinio-logico-matematica",
+      "assunto": "Matemática / Raciocínio Lógico",
+      "enunciado": "Se o valor lógico de uma proposição p é verdade e o valor lógico de uma proposição q é falso, então é correto afirmar que o valor lógico:",
+      "texto_apoio": null,
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "da conjunção entre p e q é falso"
+        },
+        {
+          "letra": "B",
+          "texto": "da disjunção entre p e q é falso"
+        },
+        {
+          "letra": "C",
+          "texto": "do bicondicional entre p e q é verdade"
+        },
+        {
+          "letra": "D",
+          "texto": "do condicional entre p e q, nessa ordem, é verdade"
+        },
+        {
+          "letra": "E",
+          "texto": "da negação entre a disjunção entre p e q é verdade"
+        }
+      ]
+    },
+    {
+      "numero": 15,
+      "materia_slug": "raciocinio-logico-matematica",
+      "assunto": "Matemática / Raciocínio Lógico",
+      "enunciado": "A frase: “Se o soldado chegou atrasado, então não fez atividade física” é equivalente à frase:",
+      "texto_apoio": null,
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "O soldado chegou atrasado e não fez atividade física"
+        },
+        {
+          "letra": "B",
+          "texto": "O soldado chegou atrasado e fez atividade física"
+        },
+        {
+          "letra": "C",
+          "texto": "O soldado chegou atrasado ou fez atividade física"
+        },
+        {
+          "letra": "D",
+          "texto": "O soldado não chegou atrasado ou não fez atividade física"
+        },
+        {
+          "letra": "E",
+          "texto": "O soldado chegou atrasado se, e somente se, não fez atividade física"
+        }
+      ]
+    },
+    {
+      "numero": 16,
+      "materia_slug": "historia",
+      "assunto": "História do Brasil",
+      "enunciado": "Analise as sentenças abaixo e a seguir e assinale a alternativa correta. I. Em linhas gerais, a economia colonial na América portuguesa caracterizou-se pela mão de obra escrava, pelo latifúndio, pela cultura de produtos tropicais e pela exploração de metais e pedras preciosas. II. Outras atividades também desempenharam importante papel, coexistindo com aquelas que interessavam mais diretamente à política mercantilista metropolitana. III. Embora a agroindústria do açúcar tenha sido uma atividade estratégica importante para a economia colonial, ela foi colocada em segundo plano já que a cultura cafeeira foi priorizada por conta da farta mão de obra escrava existente à época. IV. A implantação da agroindústria cafeeira articulou a exploração da América e África - esta fornecedora de mão de obra - e ajudou a contornar a crise do comércio oriental, num período em que o monopólio português das especiarias orientais era posto em xeque pelos holandeses e ingleses. Estão corretas as sentenças:",
+      "texto_apoio": null,
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "I e II, apenas"
+        },
+        {
+          "letra": "B",
+          "texto": "I e III, apenas"
+        },
+        {
+          "letra": "C",
+          "texto": "III e IV, apenas"
+        },
+        {
+          "letra": "D",
+          "texto": "I, III e IV, apenas"
+        },
+        {
+          "letra": "E",
+          "texto": "I, II, III e IV"
+        }
+      ]
+    },
+    {
+      "numero": 17,
+      "materia_slug": "historia",
+      "assunto": "História do Brasil",
+      "enunciado": "Assinale a alternativa que completa corretamente a lacuna. Dentro do universo colonial, é importante destacar o cotidiano das relações escravistas. Embora muitos proprietários vissem os cativos como simples “coisas” e usassem a força e outros recursos para conservá-los nessa categoria, _____________________________.",
+      "texto_apoio": null,
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "os escravos, os libertos e seus descendentes foram agentes passivos mesmo diante das imposições feitas pelos proprietários"
+        },
+        {
+          "letra": "B",
+          "texto": "os escravos, os libertos e seus descendentes foram grandes parceiros dos indígenas no início da colonização portuguesa"
+        },
+        {
+          "letra": "C",
+          "texto": "os escravos, os libertos e seus descendentes também foram agentes transformadores de seu tempo"
+        },
+        {
+          "letra": "D",
+          "texto": "os escravos aceitavam as imposições culturais e religiosas da cultura portuguesa e, em razão disso, não podem ser considerados agentes transformadores de seu tempo"
+        },
+        {
+          "letra": "E",
+          "texto": "os escravos, os libertos e seus descendentes também foram agentes conservadores de seu tempo"
+        }
+      ]
+    },
+    {
+      "numero": 18,
+      "materia_slug": "historia",
+      "assunto": "História do Brasil",
+      "enunciado": "Assinale a alternativa correta. A História do Brasil mostra que a ascensão do Presidente Getúlio Vargas ao poder rompeu com quatro décadas de revezamento entre paulistas e mineiros na presidência, conhecida como política do “café-com-leite”. Para impedir que os paulistas continuassem como mandatários do país foi criada a Aliança Libertadora que articulou um golpe que impediu a candidatura de Júlio Prestes.",
+      "texto_apoio": null,
+      "gabarito_original": "*",
+      "anulada_original": true,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": false,
+      "motivo_exclusao": "questão anulada no gabarito oficial",
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Essa articulação política colocou Getúlio Vargas no poder (1930 – 1945 – “Estado Novo”) e ficou conhecida como Revolução de 1930"
+        },
+        {
+          "letra": "B",
+          "texto": "Essa articulação política colocou Getúlio Vargas no poder (1934 – 1937 – “Governo Provisório“) e ficou conhecida como Revolução de 1934"
+        },
+        {
+          "letra": "C",
+          "texto": "Essa articulação política colocou Getúlio Vargas no poder (1929 – 1934 – “Governo Provisório“) ficando conhecida como Revolução de 1929"
+        },
+        {
+          "letra": "D",
+          "texto": "Essa articulação política colocou Getúlio Vargas no poder (1930 – 1934 – “Governo Constituinte“)e ficou conhecida como Revolução de 1930"
+        },
+        {
+          "letra": "E",
+          "texto": "Essa articulação política colocou Getúlio Vargas no poder (1930 – 1934 – “Governo Provisório“) e, historicamente, é conhecida como Revolução de 1930"
+        }
+      ]
+    },
+    {
+      "numero": 19,
+      "materia_slug": "historia",
+      "assunto": "História do Brasil",
+      "enunciado": "Um dos mais graves problemas sociais e ao mesmo tempo econômico que o Brasil enfrenta é a pobreza de sua população. Sabe-se que, comumente, governos brasileiros têm utilizado políticas indutivas de crescimento econômico como medida redutora da pobreza, sem no entanto, obter resultados satisfatórios ou permanentes. Sabe-se também que, dentre as regiões que mais sofrem com a pobreza, no país, estão a Norte e Nordeste. Estudos históricos mostram que, em razão disso, houve um conflito, no Nordeste Brasileiro, liderado por Antônio Conselheiro que ficou conhecido como Guerra de Canudos. Sobre esse assunto, analise as afirmativas abaixo, dê valores Verdadeiro (V) ou Falso (F). ( ) A situação do Nordeste brasileiro, no final do século XIX, era muito precária. Fome, seca, miséria, violência e abandono político afetavam os nordestinos, principalmente a população mais carente. Toda essa situação, em conjunto com o fanatismo religioso, desencadeou um grave problema social. ( ) Em novembro de 1896, no sertão da Bahia, foi iniciado um conflito civil que ficou conhecido como Guerra de Canudos. Esta guerra durou quase um ano, até 05 de outubro de 1897, e, devido à força adquirida, o governo da Bahia pediu o apoio da República para conter este movimento formado por fanáticos, jagunços e sertanejos sem emprego. ( ) O beato Conselheiro, homem que passou a ser conhecido logo depois da Proclamação da República, era quem liderava este movimento. Ele acreditava que havia sido enviado por Deus para acabar com as diferenças sociais e também com os pecados republicanos, entre estes, estavam o casamento civil e a cobrança de impostos. ( ) Antônio Conselheiro por acreditar que era um enviado de Deus conseguiu reunir um grande número de adeptos que acreditavam em sua liderança e, em razão disso, ele, realmente poderia, libertá-los da situação de extrema pobreza na qual se encontravam. ( ) Devido à enorme proporção que este movimento adquiriu, o governo da Bahia não conseguiu por si só segurar a grande revolta que acontecia em seu Estado; por esta razão, pediu a interferência da República. Assinale a alternativa que apresenta a sequência correta de cima para baixo.",
+      "texto_apoio": null,
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "V, F, V, V, V"
+        },
+        {
+          "letra": "B",
+          "texto": "V, F, V, F, V"
+        },
+        {
+          "letra": "C",
+          "texto": "F, F, V, V, F"
+        },
+        {
+          "letra": "D",
+          "texto": "V, V, V, V, V"
+        },
+        {
+          "letra": "E",
+          "texto": "V, F, F, F, V"
+        }
+      ]
+    },
+    {
+      "numero": 20,
+      "materia_slug": "historia",
+      "assunto": "História do Brasil",
+      "enunciado": "Considere o trecho: A beleza, o mistério e a pompa dos terreiros de umbanda e candomblé pelo Brasil afora, em particular na Bahia, vêm de longe, no tempo e no espaço. Nasceram da cultura e da religiosidade dos negros que deixaram tantas outras marcas profundas em nossa sociedade, desde que foram retirados à força de suas comunidades e aqui desembarcaram em finais do século XVI, trazendo crenças e ritos cuja prática muitas vezes lhes custou caro. CALAINHO, Daniela Bueno. Nossa história. São Paulo/Rio de Janeiro: Vera Cruz; Biblioteca Nacional. Ano 2, n. 18, abr. 2005, p.67. Com base no exposto, assinale a alternativa INCORRETA.",
+      "texto_apoio": null,
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "A tradicional lavagem das escadarias da igreja do Senhor do Bonfim teria surgido de um culto em homenagem a Oxalá, orixá ioruba responsável pela criação do céu e da terra e de todos os seres"
+        },
+        {
+          "letra": "B",
+          "texto": "À mistura de tradições diferentes, por vezes até opostas, dá-se o nome de fanatismo religioso, presente nas procissões, nas festas populares, no pagamento de promessas e no culto aos santos"
+        },
+        {
+          "letra": "C",
+          "texto": "A convergência de interesses entre a Igreja Católica e a Coroa portuguesa levou à cristianização forçada dos africanos civilizados"
+        },
+        {
+          "letra": "D",
+          "texto": "Como forma de resistência à opressão e para preservarem vivas suas tradições, os escravos incorporaram e adaptaram elementos do catolicismo à tradicional religiosidade africana"
+        },
+        {
+          "letra": "E",
+          "texto": "Os escravos de origem ioruba que vieram para o Brasil trouxeram consigo, seus costumes e a fé em Oxalá"
+        }
+      ]
+    },
+    {
+      "numero": 21,
+      "materia_slug": "geografia",
+      "assunto": "Geografia do Brasil",
+      "enunciado": "Assinale a alternativa correta. “que preto, que branco, que índio o quê? que branco, que índio, que preto o quê? que índio, que preto, que branco o quê? (...) aqui somos mulatos cafuzos pardos mamelucos sararás crilouros guaranisseis e judárabes orientupis orientupis (…) somos o que somos inclassificáveis” (adaptado) Inclassificáveis – Arnaldo Antunes A ciência considera que a espécie humana é una e que não existem raças. O fragmento da canção, que expressa a base cultural da população brasileira, indica um processo. Assinale a alternativa que corretamente corresponde a esse processo:",
+      "texto_apoio": null,
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "genocídio indígena"
+        },
+        {
+          "letra": "B",
+          "texto": "hegemonia branca"
+        },
+        {
+          "letra": "C",
+          "texto": "permanência de população quilombola"
+        },
+        {
+          "letra": "D",
+          "texto": "miscigenação"
+        },
+        {
+          "letra": "E",
+          "texto": "europerização"
+        }
+      ]
+    },
+    {
+      "numero": 22,
+      "materia_slug": "geografia",
+      "assunto": "Geografia do Brasil",
+      "enunciado": "A classificação do relevo brasileiro elaborada por Jurandir Ross em 1989 se realizou compondo os estudos de Azis Ab’Saber e a análise das imagens de radar do projeto Radambrasil. Ela considera a existência de três grandes unidades de relevo, a saber: planícies, planaltos e depressões. Analise as afirmativas a seguir e assinale a alternativa que relaciona corretamente as unidades de relevo: I. formações marcadas por processos erosivos com grande atuação nas bordas das bacias sedimentares. II. formações geradas por deposição de sedimentos recentes de origem marinha, lacustre ou fluvial. III. formações circundadas por extensas áreas de depressões e que colocam em evidência os relevos mais altos que ofereceram maior dificuldade ao desgaste erosivo. Assinale a alternativa correta.",
+      "texto_apoio": null,
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "I-Planícies; II-Planaltos; III-Depressões"
+        },
+        {
+          "letra": "B",
+          "texto": "I-Planaltos; II-Planícies; III-Depressões"
+        },
+        {
+          "letra": "C",
+          "texto": "I-Planícies; II-Depressões; III-Planaltos"
+        },
+        {
+          "letra": "D",
+          "texto": "I-Depressões; II-Planícies; III-Planaltos"
+        },
+        {
+          "letra": "E",
+          "texto": "I-Depressões; II-Planaltos; III-Planícies"
+        }
+      ]
+    },
+    {
+      "numero": 23,
+      "materia_slug": "geografia",
+      "assunto": "Geografia do Brasil",
+      "enunciado": "Assinale a alternativa correta. A chamada Revolução Verde teve início na segunda metade do século XX. Compreende a implantação de mudanças nas técnicas agrícolas e na estrutura fundiária, com vistas a aumentar a produção. Vários países do mundo implementaram suas medidas, incluindo o Brasil. Sobre a Revolução Verde e o seu contexto, assinale a alternativa correta:",
+      "texto_apoio": null,
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Compreende o cultivo familiar de sementes nãotransgênicas, mediante uso de adubação orgânica e emprego de força animal no preparo do solo"
+        },
+        {
+          "letra": "B",
+          "texto": "Objetiva a diversificação das espécies cultivadas, com uso intenso de adubação orgânica e emprego de força humana no preparo do solo"
+        },
+        {
+          "letra": "C",
+          "texto": "Consiste na política de retorno da população ao campo e preconiza o cultivo de culturas tradicionais"
+        },
+        {
+          "letra": "D",
+          "texto": "Tem início com a introdução de sementes transgênicas resistentes a herbicidas, combinação que facilita o manejo do campo"
+        },
+        {
+          "letra": "E",
+          "texto": "Enfatiza o uso de adubos químicos, fertilizantes e agrotóxicos, e considera a mecanização do preparo do solo"
+        }
+      ]
+    },
+    {
+      "numero": 24,
+      "materia_slug": "geografia",
+      "assunto": "Geografia do Brasil",
+      "enunciado": "O estudo da evolução histórica da indústria no Brasil permite compreender o desenvolvimento do setor, seus agentes e os interesses em disputa. Analise as afirmativas a seguir e assinale a alternativa correta: I. O período de 1930 a 1956 é caracterizado pela estratégia governamental de implantação de indústrias estatais nos setores de bens de produção e infraestrutura. II. O Plano de Metas, promovido por Juscelino Kubitschek, privilegiou o transporte rodoviário e acentuou a concentração do parque industrial na região Sudeste, agravando os contrastes regionais. III. A Superintendência do Desenvolvimento do Nordeste (SUDENE) foi criada durante o regime militar em 1970, período conhecido por “milagre econômico”. Estão corretas as afirmativas:",
+      "texto_apoio": null,
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "I, apenas"
+        },
+        {
+          "letra": "B",
+          "texto": "I e II, apenas"
+        },
+        {
+          "letra": "C",
+          "texto": "I e III, apenas"
+        },
+        {
+          "letra": "D",
+          "texto": "II e III, apenas"
+        },
+        {
+          "letra": "E",
+          "texto": "I, II e III"
+        }
+      ]
+    },
+    {
+      "numero": 25,
+      "materia_slug": "geografia",
+      "assunto": "Geografia do Brasil",
+      "enunciado": "O Brasil adota o horário de verão em diversas regiões do país com o objetivo de economizar energia. Assinale a alternativa na qual está contida a principal razão para que não haja abrangência nacional desse instituto:",
+      "texto_apoio": null,
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "A maior duração da luminosidade natural durante o verão nos estados brasileiros mais distantes da linha do equador"
+        },
+        {
+          "letra": "B",
+          "texto": "A concentração de pólos consumidores de energia nas regiões Sudeste e Sul"
+        },
+        {
+          "letra": "C",
+          "texto": "O pleno atendimento da rede de energia elétrica nas regiões Norte e Nordeste"
+        },
+        {
+          "letra": "D",
+          "texto": "A vocação regional para o turismo, que não se beneficia do instituto"
+        },
+        {
+          "letra": "E",
+          "texto": "A existência de quatro fusos horários distintos no país, e a complexidade em coordená-los"
+        }
+      ]
+    },
+    {
+      "numero": 26,
+      "materia_slug": "atualidades",
+      "assunto": "Atualidades",
+      "enunciado": "Assinale a alternativa correta. Em Abril de 2017, os Estados Unidos lançaram pela primeira vez a MOAB GBU-43, considerada a mais potente bomba não nuclear. A bomba foi utilizada em uma operação de combate ao grupo terrorista Estado Islâmico (EI) e ocorreu:",
+      "texto_apoio": null,
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "No Afeganistão"
+        },
+        {
+          "letra": "B",
+          "texto": "Na Síria"
+        },
+        {
+          "letra": "C",
+          "texto": "No Iraque"
+        },
+        {
+          "letra": "D",
+          "texto": "Na Turquia"
+        },
+        {
+          "letra": "E",
+          "texto": "No Irã"
+        }
+      ]
+    },
+    {
+      "numero": 27,
+      "materia_slug": "atualidades",
+      "assunto": "Atualidades",
+      "enunciado": "Assinale a alternativa correta. Devido à crise política e econômica que vem ocorrendo na Venezuela, a escassez de alimentos, produtos básicos, medicamentos e empregos, milhares de venezuelanos estão imigrando para o Brasil em busca de melhor qualidade de vida. O estado brasileiro que serve como principal porta de entrada para a maioria desses imigrantes venezuelanos é:",
+      "texto_apoio": null,
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Amazonas"
+        },
+        {
+          "letra": "B",
+          "texto": "Acre"
+        },
+        {
+          "letra": "C",
+          "texto": "Roraima"
+        },
+        {
+          "letra": "D",
+          "texto": "Amapá"
+        },
+        {
+          "letra": "E",
+          "texto": "Rondônia"
+        }
+      ]
+    },
+    {
+      "numero": 28,
+      "materia_slug": "atualidades",
+      "assunto": "Atualidades",
+      "enunciado": "Assinale a alternativa correta. Em maio de 2017 em um boletim do Ministério da Saúde foram confirmados 756 casos e 259 mortes devido à febre amarela silvestre no Brasil. Esse é o maior surto de febre amarela das últimas décadas. As infecções ocorrem em regiões de mata e/ou rurais, a doença é transmitida pelos mosquitos dos gêneros Sabethes e Haemagogus. A febre amarela silvestre que vem ocorrendo em vários estados brasileiros é uma infecção que ocorre devido a: (Texto adaptado de G1- 15/05/2017)",
+      "texto_apoio": null,
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Fungo"
+        },
+        {
+          "letra": "B",
+          "texto": "Bactéria"
+        },
+        {
+          "letra": "C",
+          "texto": "Protozoário"
+        },
+        {
+          "letra": "D",
+          "texto": "Vírus"
+        },
+        {
+          "letra": "E",
+          "texto": "Nematelmintos"
+        }
+      ]
+    },
+    {
+      "numero": 29,
+      "materia_slug": "atualidades",
+      "assunto": "Atualidades",
+      "enunciado": "Assinale a alternativa correta. Em maio de 2017, Emmanuel Macron, de 39 anos, tornou-se o político mais jovem a assumir a Presidência da França. O candidato venceu a disputa após derrotar a líder de extrema direita Marine Le Pen. A candidatura de Marine Le Pen repercutiu internacionalmente principalmente em razão de suas propostas controversas. Dentre as principais promessas de campanha de Marine Le Pen estava:",
+      "texto_apoio": null,
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Cortar relações diplomáticas com os Estados Unidos, devido à política anti-imigração proposta por Donald Trump"
+        },
+        {
+          "letra": "B",
+          "texto": "A saída da França da União Europeia e combate à imigração ilegal no país"
+        },
+        {
+          "letra": "C",
+          "texto": "Projeto para reformar a União Europeia e fortalecer as relações políticas e comerciais entre os países que fazem parte desse bloco econômico"
+        },
+        {
+          "letra": "D",
+          "texto": "Formar uma aliança com a Alemanha e outros países que sofreram atentados terroristas para enviar tropas armadas à Síria, para combater o grupo extremista Estado Islâmico"
+        },
+        {
+          "letra": "E",
+          "texto": "Encabeçar juntamente com a União Europeia novas sansões econômicas à Rússia devido à anexação da Criméia"
+        }
+      ]
+    },
+    {
+      "numero": 30,
+      "materia_slug": "atualidades",
+      "assunto": "Atualidades",
+      "enunciado": "Assinale a alternativa correta. “R$ 500 milhões. Esse é o valor estimado pelo empresário, proprietário do grupo JBS, em repasses feitos a políticos nos últimos anos. A afirmação foi feita durante depoimento à Procuradoria-Geral da República gravado em 7 de abril de 2017”. (Uol Notícias - 19/05/2017) O empresário mencionado na notícia acima, investigado na Operação Lava Jato e que também é o autor da gravação do áudio em conversa polêmica com o presidente Michel Temer, no Palácio do Jaburu, em março de 2017 é:",
+      "texto_apoio": null,
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Geddel Vieira"
+        },
+        {
+          "letra": "B",
+          "texto": "Jorge Rachid"
+        },
+        {
+          "letra": "C",
+          "texto": "Francisco de Assis"
+        },
+        {
+          "letra": "D",
+          "texto": "Osmar Serraglio"
+        },
+        {
+          "letra": "E",
+          "texto": "Joesley Batista"
+        }
+      ]
+    },
+    {
+      "numero": 31,
+      "materia_slug": "direito-constitucional",
+      "assunto": "Direito Constitucional",
+      "enunciado": "Assinale a alternativa que completa corretamente a lacuna. O poder capaz de criar uma nova realidade a partir da elaboração de uma Constituição Federal é chamado___________________________.",
+      "texto_apoio": null,
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Poder Constituinte Originário"
+        },
+        {
+          "letra": "B",
+          "texto": "Poder Constituinte Derivado"
+        },
+        {
+          "letra": "C",
+          "texto": "Poder Constituinte de Grau Inicial"
+        },
+        {
+          "letra": "D",
+          "texto": "Poder Constituinte Contextual"
+        },
+        {
+          "letra": "E",
+          "texto": "Poder Constituinte Estruturativo"
+        }
+      ]
+    },
+    {
+      "numero": 32,
+      "materia_slug": "direito-constitucional",
+      "assunto": "Direito Constitucional",
+      "enunciado": "Assinale a alternativa correta sobre os remédios constitucionais nos termos da Constituição da República Federativa do Brasil.",
+      "texto_apoio": null,
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Conceder-se-á Habeas Corpus para proteger direito líquido e certo, não amparado por habeas data, quando o responsável pela ilegalidade ou abuso de poder for autoridade pública ou agente de pessoa jurídica no exercício de atribuições do Poder Público"
+        },
+        {
+          "letra": "B",
+          "texto": "Conceder-se-á mandado de segurança para proteger direito líquido e certo, não amparado por habeas corpus ou habeas data, quando o responsável pela ilegalidade ou abuso de poder for autoridade pública, não se aplicando essa regra ao agente de pessoa jurídica no exercício de atribuições do Poder Público"
+        },
+        {
+          "letra": "C",
+          "texto": "Conceder-se-á habeas data para proteger direito líquido e certo, não amparado por habeas corpus, quando o responsável pela ilegalidade ou abuso de poder for autoridade pública, não se aplicando essa regra ao agente de pessoa jurídica no exercício de atribuições do Poder Público"
+        },
+        {
+          "letra": "D",
+          "texto": "Conceder-se-á mandado de segurança para proteger direito líquido e certo, não amparado por habeas corpus ou habeas data, quando o responsável pela ilegalidade ou abuso de poder for autoridade pública ou agente de pessoa jurídica no exercício de atribuições do Poder Público"
+        },
+        {
+          "letra": "E",
+          "texto": "Conceder-se-á mandado de segurança para proteger direito líquido e certo, não amparado por habeas corpus ou habeas data, quando o responsável pela ilegalidade ou abuso de poder for autoridade pública ou agente de pessoa jurídica no exercício de atribuições da iniciativa privada"
+        }
+      ]
+    },
+    {
+      "numero": 33,
+      "materia_slug": "direito-constitucional",
+      "assunto": "Direito Constitucional",
+      "enunciado": "Assinale a alternativa correta sobre a condição de uma criança nascida no Brasil, enquanto seus pais estejam visitando o país como turistas, nos termos da Constituição da República Federativa do Brasil.",
+      "texto_apoio": null,
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Brasileira naturalizada"
+        },
+        {
+          "letra": "B",
+          "texto": "Estrangeira"
+        },
+        {
+          "letra": "C",
+          "texto": "Estrangeira residente"
+        },
+        {
+          "letra": "D",
+          "texto": "Brasileira desde que seja sua opção voluntária, assim declarada por pelo menos um dos genitores"
+        },
+        {
+          "letra": "E",
+          "texto": "Brasileira nata"
+        }
+      ]
+    },
+    {
+      "numero": 34,
+      "materia_slug": "direito-constitucional",
+      "assunto": "Direito Constitucional",
+      "enunciado": "Assinale a alternativa correta sobre a idade mínima para candidatura nos termos da Constituição da República Federativa do Brasil.",
+      "texto_apoio": null,
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Vinte e um anos para o cargo de Presidente da República e dezoito anos para o cargo de Vereador"
+        },
+        {
+          "letra": "B",
+          "texto": "Trinta e cinco anos para o cargo de Senador e dezoito anos para o cargo de Vereador"
+        },
+        {
+          "letra": "C",
+          "texto": "Trinta e cinco anos para o cargo de Presidente da República e dezoito anos para o cargo de Deputado Estadual"
+        },
+        {
+          "letra": "D",
+          "texto": "Trinta anos para o cargo de Deputado Federal e Vinte e cinco anos para o cargo de Vereador"
+        },
+        {
+          "letra": "E",
+          "texto": "Trinta e cinco anos para o cargo de Presidente da República e dezoito anos para o cargo de Deputado Federal"
+        }
+      ]
+    },
+    {
+      "numero": 35,
+      "materia_slug": "direito-constitucional",
+      "assunto": "Direito Constitucional",
+      "enunciado": "Assinale a alternativa correta sobre a Administração Pública, nos termos da Constituição da República Federativa do Brasil.",
+      "texto_apoio": null,
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Os atos de improbidade administrativa importarão a suspensão dos direitos políticos, a perda da função pública, a indisponibilidade dos bens e o ressarcimento ao erário, na forma e gradação previstas em lei, ficando excluída a possibilidade da ação penal cabível"
+        },
+        {
+          "letra": "B",
+          "texto": "Não haverá prescrição para ilícitos praticados por qualquer agente, servidor ou não, que causem prejuízos ao erário"
+        },
+        {
+          "letra": "C",
+          "texto": "A lei estabelecerá os prazos de prescrição para ilícitos praticados por qualquer agente, servidor ou não, que causem prejuízos ao erário, afastadas quaisquer ações de ressarcimento"
+        },
+        {
+          "letra": "D",
+          "texto": "Os atos de improbidade administrativa importarão a suspensão dos direitos políticos, a perda da função pública, a indisponibilidade dos bens e o ressarcimento ao erário, na forma e gradação previstas em lei, sem prejuízo da ação penal cabível"
+        },
+        {
+          "letra": "E",
+          "texto": "As pessoas jurídicas de direito público e as de direito privado prestadoras de serviços públicos responderão pelos danos que seus agentes, nessa qualidade, causarem a terceiros, ficando afastado o direito de regresso contra o responsável nos casos de dolo ou culpa"
+        }
+      ]
+    },
+    {
+      "numero": 36,
+      "materia_slug": "direito-constitucional",
+      "assunto": "Direito Constitucional",
+      "enunciado": "Assinale a alternativa correta sobre o Servidor Público, nos termos da Constituição da República Federativa do Brasil.",
+      "texto_apoio": null,
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "São estáveis após três anos de efetivo exercício, os servidores nomeados para cargo de provimento efetivo em virtude de concurso público e o servidor público estável só perderá o cargo em virtude de sentença judicial transitada em julgado"
+        },
+        {
+          "letra": "B",
+          "texto": "São estáveis após cinco anos de efetivo exercício os servidores nomeados para cargo de provimento efetivo em virtude de concurso público e o servidor público estável só perderá o cargo em virtude de sentença judicial transitada em julgado"
+        },
+        {
+          "letra": "C",
+          "texto": "São estáveis após três anos de efetivo exercício os servidores nomeados para cargo de provimento efetivo em virtude de concurso público e o servidor público estável perderá o cargo, entre outras hipóteses, em virtude de sentença judicial transitada em julgado"
+        },
+        {
+          "letra": "D",
+          "texto": "São estáveis após cinco anos de efetivo exercício os servidores nomeados para cargo de provimento efetivo em virtude de concurso público e o servidor público estável só perderá o cargo mediante processo administrativo em que lhe seja assegurada ampla defesa"
+        },
+        {
+          "letra": "E",
+          "texto": "São estáveis após três anos de efetivo exercício os servidores nomeados para cargo de provimento efetivo em virtude de concurso público e o servidor público estável só perderá o cargo mediante processo administrativo em que lhe seja assegurada ampla defesa"
+        }
+      ]
+    },
+    {
+      "numero": 37,
+      "materia_slug": "direito-constitucional",
+      "assunto": "Direito Constitucional",
+      "enunciado": "Assinale a alternativa correta sobre a segurança pública nos termos da Constituição da República Federativa do Brasil.",
+      "texto_apoio": null,
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "A polícia federal, instituída por lei como órgão provisório, organizado e mantido pela União e estruturado em carreira"
+        },
+        {
+          "letra": "B",
+          "texto": "A polícia federal, instituída por lei como órgão permanente, organizado e mantido pela União e pelos Estados e estruturado em carreira"
+        },
+        {
+          "letra": "C",
+          "texto": "A polícia federal, instituída por lei como órgão provisório, organizado e mantido pela União e pelos Estados e estruturado em carreira"
+        },
+        {
+          "letra": "D",
+          "texto": "A polícia federal, instituída por lei como órgão permanente, organizado e mantido pela União e pelos Estados e não estruturado em carreira"
+        },
+        {
+          "letra": "E",
+          "texto": "A polícia federal, instituída por lei como órgão permanente, organizado e mantido pela União e estruturado em carreira"
+        }
+      ]
+    },
+    {
+      "numero": 38,
+      "materia_slug": "direito-constitucional",
+      "assunto": "Direito Constitucional",
+      "enunciado": "Assinale a alternativa correta sobre a Defensoria Pública nos termos da Constituição do Estado da Bahia.",
+      "texto_apoio": null,
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "O Defensor Público-Geral será nomeado pelo Governador e escolhido, dentre os integrantes da carreira com mais de 35 anos de idade, de lista tríplice composta pelos candidatos mais votados pelos Defensores Públicos, no efetivo exercício de suas funções"
+        },
+        {
+          "letra": "B",
+          "texto": "O Defensor Público-Geral será nomeado pelo Governador e escolhido, dentre os integrantes da carreira com mais de 30 anos de idade, de lista tríplice composta pelos candidatos melhor classificados no Concurso Público específico para a função de Defensor Público-Geral"
+        },
+        {
+          "letra": "C",
+          "texto": "O Defensor Público-Geral será nomeado pelo Presidente da Ordem dos Advogados do Brasil e escolhido, dentre os integrantes da carreira com mais de 35 anos de idade, de lista tríplice composta pelos candidatos mais votados pelos Advogados, no efetivo exercício de suas funções"
+        },
+        {
+          "letra": "D",
+          "texto": "O Defensor Público-Geral será nomeado pelo Presidente do Tribunal de Justiça e escolhido, dentre os integrantes da carreira com mais de 25 anos de idade, de lista tríplice composta pelos candidatos melhor classificados no Concurso Público específico para a função de Defensor Público-Geral"
+        },
+        {
+          "letra": "E",
+          "texto": "O Defensor Público-Geral será nomeado pelo Presidente da Ordem dos Advogados do Brasil e escolhido, dentre os integrantes da carreira com mais de 30 anos de idade, de lista tríplice composta pelos candidatos mais votados pelos Defensores Públicos e Promotores de Justiça, no efetivo exercício de suas funções ou em afastamento"
+        }
+      ]
+    },
+    {
+      "numero": 39,
+      "materia_slug": "direitos-humanos",
+      "assunto": "Direitos Humanos",
+      "enunciado": "Considere as disposições da Declaração Universal dos Direitos Humanos/1948 sobre o respeito aos direitos humanos e assinale a alternativa correta.",
+      "texto_apoio": null,
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Deve-se considerar que o desprezo e o desrespeito pelos direitos humanos resultaram em atos compreensíveis que ultrajaram a consciência da Humanidade e que o advento de um mundo em que todos gozem de liberdade de palavra, de crença e da liberdade de viverem a salvo do temor e da necessidade foi proclamado como a mais alta aspiração do ser humano comum"
+        },
+        {
+          "letra": "B",
+          "texto": "Deve-se considerar que o desprezo e o desrespeito pelos direitos humanos resultaram em atos compreensíveis que ultrajaram a consciência da Humanidade e que a crença em um mundo em que todos gozem de liberdade de palavra, de crença e da liberdade de viverem a salvo do temor e da necessidade é de impossível aplicação prática"
+        },
+        {
+          "letra": "C",
+          "texto": "Deve-se considerar que o desprezo e o desrespeito pelos direitos humanos resultaram em atos políticos justificáveis que ultrajaram a consciência da Humanidade e que a crença em um mundo em que todos gozem de liberdade de palavra, de crença e da liberdade de viverem a salvo do temor e da necessidade é de impossível aplicação técnica"
+        },
+        {
+          "letra": "D",
+          "texto": "Deve-se considerar que o desprezo e o desrespeito pelos direitos humanos resultaram em atos politicamente aceitáveis que resultam da natureza da Humanidade e que o advento de um mundo em que todos gozem de liberdade de palavra, de crença e da liberdade de viverem a salvo do temor e da necessidade foi proclamado como a mais alta aspiração do ser humano mais evoluído culturalmente"
+        },
+        {
+          "letra": "E",
+          "texto": "Deve-se considerar que o desprezo e o desrespeito pelos direitos humanos resultaram em atos bárbaros que ultrajaram a consciência da Humanidade e que o advento de um mundo em que todos gozem de liberdade de palavra, de crença e da liberdade de viverem a salvo do temor e da necessidade foi proclamado como a mais alta aspiração do ser humano comum"
+        }
+      ]
+    },
+    {
+      "numero": 40,
+      "materia_slug": "direitos-humanos",
+      "assunto": "Direitos Humanos",
+      "enunciado": "Assinale a alternativa correta. Considere as disposições da Declaração Universal dos Direitos Humanos/1948 sobre distinção e assinale a alternativa correta.",
+      "texto_apoio": null,
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Poderá ser feita qualquer distinção fundada na condição política, jurídica ou internacional do país ou território a que pertença uma pessoa, quer se trate de um território independente, sob tutela, sem governo próprio, quer sujeito a qualquer outra limitação de soberania"
+        },
+        {
+          "letra": "B",
+          "texto": "Poderá ser feita distinção fundada na condição política, vedada qualquer distinção fundada na condição jurídica ou internacional do país ou território a que pertença uma pessoa, quer se trate de um território independente, sob tutela, sem governo próprio, quer sujeito a qualquer outra limitação de soberania"
+        },
+        {
+          "letra": "C",
+          "texto": "Poderá ser feita distinção fundada na condição jurídica, vedada qualquer distinção fundada na condição política ou internacional do país ou território a que pertença uma pessoa, quer se trate de um território independente, sob tutela, sem governo próprio, quer sujeito a qualquer outra limitação de soberania"
+        },
+        {
+          "letra": "D",
+          "texto": "Não será feita nenhuma distinção fundada na condição política, jurídica ou internacional do país ou território a que pertença uma pessoa, quer se trate de um território independente, sob tutela, sem governo próprio, quer sujeito a qualquer outra limitação de soberania"
+        },
+        {
+          "letra": "E",
+          "texto": "Poderá ser feita distinção fundada na condição internacional, vedada qualquer distinção fundada na condição jurídica ou política do país ou território a que pertença uma pessoa, quer se trate de um território independente, sob tutela, sem governo próprio, quer sujeito a qualquer outra limitação de soberania"
+        }
+      ]
+    },
+    {
+      "numero": 41,
+      "materia_slug": "direitos-humanos",
+      "assunto": "Direitos Humanos",
+      "enunciado": "Considere as disposições da Declaração Universal dos Direitos Humanos/1948 sobre a presunção de inocência e assinale a alternativa correta.",
+      "texto_apoio": null,
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Todo ser humano acusado de um ato delituoso tem o direito de ser presumido inocente até que a sua culpabilidade tenha sido provada de acordo com a lei, em julgamento público no qual lhe tenham sido asseguradas todas as garantias necessárias à sua defesa"
+        },
+        {
+          "letra": "B",
+          "texto": "Todo ser humano com nacionalidade reconhecida em âmbito interno, acusado de um ato delituoso tem o direito de ser presumido inocente até que a sua culpabilidade tenha sido provada de acordo com a lei, em julgamento público no qual lhe tenham sido asseguradas todas as garantias necessárias à sua defesa"
+        },
+        {
+          "letra": "C",
+          "texto": "Todo ser humano com permanência no território interno reconhecida em âmbito judicial, acusado de um ato delituoso tem o direito de ser presumido inocente até que a sua culpabilidade tenha sido questionada de acordo com a lei, em julgamento público no qual lhe tenham sido asseguradas todas as garantias necessárias à sua defesa"
+        },
+        {
+          "letra": "D",
+          "texto": "Todo ser humano, acusado de um ato delituoso tem o direito de ser presumido inocente até que a sua culpabilidade tenha sido provada de acordo com a lei, em julgamento público ou secreto no qual lhe tenham sido asseguradas todas as garantias necessárias à sua defesa"
+        },
+        {
+          "letra": "E",
+          "texto": "Todo ser humano com permanência no território interno reconhecida em âmbito judicial, acusado de um ato delituoso tem o direito de ser presumido inocente até que a sua culpabilidade tenha sido questionada de acordo com a lei, em julgamento público ou secreto no qual lhe tenham sido asseguradas todas as garantias necessárias à sua defesa"
+        }
+      ]
+    },
+    {
+      "numero": 42,
+      "materia_slug": "direitos-humanos",
+      "assunto": "Direitos Humanos",
+      "enunciado": "Considere as disposições da Declaração Universal dos Direitos Humanos/1948 sobre liberdade de locomoção e assinale a alternativa correta.",
+      "texto_apoio": null,
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Todo ser humano tem direito à liberdade de locomoção, mas não de residência dentro das fronteiras de cada Estado"
+        },
+        {
+          "letra": "B",
+          "texto": "Todo ser humano tem direito à liberdade de residência, mas não de locomoção dentro das fronteiras de cada Estado"
+        },
+        {
+          "letra": "C",
+          "texto": "Todo ser humano tem direito à liberdade de locomoção e residência dentro das fronteiras de cada Estado"
+        },
+        {
+          "letra": "D",
+          "texto": "Todo ser humano tem direito à liberdade de locomoção e residência dentro das fronteiras de cada Estado, apenas se for nacional"
+        },
+        {
+          "letra": "E",
+          "texto": "Todo ser humano tem direito à liberdade de locomoção e residência dentro das fronteiras de cada Estado, apenas se não for nacional"
+        }
+      ]
+    },
+    {
+      "numero": 43,
+      "materia_slug": "direitos-humanos",
+      "assunto": "Direitos Humanos",
+      "enunciado": "Considere as disposições da Declaração Universal dos Direitos Humanos/1948 sobre matrimônio e assinale a alternativa correta.",
+      "texto_apoio": null,
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Os homens e mulheres de maior idade, sem qualquer restrição de raça, nacionalidade ou religião, têm o direito de contrair matrimônio e fundar uma família"
+        },
+        {
+          "letra": "B",
+          "texto": "Os homens e mulheres com mais de vinte anos de idade, sem qualquer restrição de raça, nacionalidade ou religião, têm o direito de contrair matrimônio e fundar uma família"
+        },
+        {
+          "letra": "C",
+          "texto": "Os homens e mulheres com mais de dezesseis anos de idade, sem qualquer restrição de raça, nacionalidade ou religião, têm o direito de contrair matrimônio e fundar uma família"
+        },
+        {
+          "letra": "D",
+          "texto": "Os homens e mulheres com mais de vinte e um anos de idade, sem qualquer restrição de raça, nacionalidade ou religião, têm o direito de contrair matrimônio e fundar uma família"
+        },
+        {
+          "letra": "E",
+          "texto": "Os homens e mulheres com mais de quinze anos de idade, sem qualquer restrição de raça, nacionalidade ou religião, têm o direito de contrair matrimônio e fundar uma família"
+        }
+      ]
+    },
+    {
+      "numero": 44,
+      "materia_slug": "direitos-humanos",
+      "assunto": "Direitos Humanos",
+      "enunciado": "Considere as disposições do Pacto Internacional dos Direitos Econômicos, Sociais e Culturais sobre o trabalho e assinale a alternativa correta.",
+      "texto_apoio": null,
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Os Estados Partes do referido Pacto reconhecem o direito de toda pessoa de gozar de condições de trabalho justas e favoráveis, que assegurem especialmente, uma remuneração que proporcione, no mínimo, a todos os trabalhadores registrados um salário equitativo e uma remuneração igual por um trabalho de igual valor, sem qualquer distinção"
+        },
+        {
+          "letra": "B",
+          "texto": "Os Estados Partes do referido Pacto reconhecem o direito de toda pessoa de gozar de condições de trabalho justas e favoráveis, que assegurem especialmente, uma remuneração que proporcione, no mínimo, a todos os trabalhadores um salário equitativo e uma remuneração igual por um trabalho de igual valor, sem qualquer distinção"
+        },
+        {
+          "letra": "C",
+          "texto": "Os Estados Partes do referido Pacto reconhecem o direito de toda pessoa de gozar de condições de trabalho justas e favoráveis, que assegurem especialmente, uma remuneração que proporcione, no mínimo, a todos os trabalhadores registrados um salário equitativo e uma remuneração igual por um trabalho de igual valor, sem qualquer distinção, exceto a de gênero"
+        },
+        {
+          "letra": "D",
+          "texto": "Os Estados Partes do referido Pacto reconhecem o direito de toda pessoa de gozar de condições de trabalho justas e favoráveis, que assegurem especialmente, uma remuneração que proporcione, no mínimo, a todos os trabalhadores registrados um salário equitativo e uma remuneração igual por um trabalho de igual valor, sem qualquer distinção, exceto a cultural"
+        },
+        {
+          "letra": "E",
+          "texto": "Os Estados Partes do referido Pacto reconhecem o direito de toda pessoa de gozar de condições de trabalho justas e favoráveis, que assegurem especialmente, uma remuneração que proporcione, no mínimo, a todos os trabalhadores registrados um salário equitativo e uma remuneração semelhante por um trabalho de igual valor, sem qualquer distinção"
+        }
+      ]
+    },
+    {
+      "numero": 45,
+      "materia_slug": "direitos-humanos",
+      "assunto": "Direitos Humanos",
+      "enunciado": "Considere as disposições do Pacto Internacional dos Direitos Econômicos, Sociais e Culturais sobre participação social e assinale a alternativa correta.",
+      "texto_apoio": null,
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Os Estados Partes do referido Pacto reconhecem a cada indivíduo, desde que maior de idade, o direito de participar da vida cultural, mas não o de desfrutar o processo cientifico e suas aplicações"
+        },
+        {
+          "letra": "B",
+          "texto": "Os Estados Partes do referido Pacto reconhecem a cada indivíduo o direito de participar da vida cultural e desfrutar o processo cientifico e suas aplicações"
+        },
+        {
+          "letra": "C",
+          "texto": "Os Estados Partes do referido Pacto reconhecem a cada indivíduo, desde que maior de 20 anos de idade, o direito de participar da vida cultural, mas não o de desfrutar o processo cientifico e suas aplicações"
+        },
+        {
+          "letra": "D",
+          "texto": "Os Estados Partes do referido Pacto reconhecem a cada indivíduo, desde que maior de 21 anos de idade, o direito de participar da vida cultural, mas não o de desfrutar o processo cientifico e suas aplicações"
+        },
+        {
+          "letra": "E",
+          "texto": "Os Estados Partes do referido Pacto reconhecem a cada indivíduo, desde que maior de 25 anos de idade, o direito de participar da vida cultural, mas não o de desfrutar o processo cientifico e suas aplicações"
+        }
+      ]
+    },
+    {
+      "numero": 46,
+      "materia_slug": "direitos-humanos",
+      "assunto": "Direitos Humanos",
+      "enunciado": "Considerando que um determinado Estado tome Parte no Pacto Internacional dos Direitos Econômicos, Sociais e Culturais não tenha e que, até tal momento, ainda não tenha garantido em seu próprio território ou territórios sob sua jurisdição a obrigatoriedade e a gratuidade da educação primária, assinale a alternativa correta sobre o prazo em que tal Estado, segundo previsão expressa do mesmo Pacto, terá para elaborar e adotar um plano de ação detalhado destinado à implementação progressiva, dentro de um número razoável de anos estabelecidos no próprio plano, do princípio da educação primária obrigatória e gratuita para todos.",
+      "texto_apoio": null,
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Qualquer prazo razoável"
+        },
+        {
+          "letra": "B",
+          "texto": "Um ano"
+        },
+        {
+          "letra": "C",
+          "texto": "Dois anos"
+        },
+        {
+          "letra": "D",
+          "texto": "Seis meses"
+        },
+        {
+          "letra": "E",
+          "texto": "Quinze anos"
+        }
+      ]
+    },
+    {
+      "numero": 47,
+      "materia_slug": "direito-administrativo",
+      "assunto": "Direito Administrativo",
+      "enunciado": "Considere a expressão “Administração Pública” e assinale a alternativa correta sobre como se denomina a atividade que a Administração Pública executa, direta ou indiretamente, para satisfazer a necessidade coletiva, sob regime jurídico predominantemente público.",
+      "texto_apoio": null,
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Intervenção"
+        },
+        {
+          "letra": "B",
+          "texto": "Serviço público"
+        },
+        {
+          "letra": "C",
+          "texto": "Polícia judiciária"
+        },
+        {
+          "letra": "D",
+          "texto": "Polícia administrativa"
+        },
+        {
+          "letra": "E",
+          "texto": "Intervenção judicial"
+        }
+      ]
+    },
+    {
+      "numero": 48,
+      "materia_slug": "direito-administrativo",
+      "assunto": "Direito Administrativo",
+      "enunciado": "Assinale a alternativa que corresponde ao atributo do ato administrativo, segundo o qual, presumem-se verdadeiros os fatos alegados pela Administração. Assim ocorre com relação às certidões, atestados, declarações, informações por ela fornecidos, todos dotados de fé pública.",
+      "texto_apoio": null,
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Presunção de legalidade"
+        },
+        {
+          "letra": "B",
+          "texto": "Presunção de dualidade"
+        },
+        {
+          "letra": "C",
+          "texto": "Presunção de veracidade"
+        },
+        {
+          "letra": "D",
+          "texto": "Presunção de economicidade"
+        },
+        {
+          "letra": "E",
+          "texto": "Presunção de gratuidade"
+        }
+      ]
+    },
+    {
+      "numero": 49,
+      "materia_slug": "direito-administrativo",
+      "assunto": "Direito Administrativo",
+      "enunciado": "Analise os itens a seguir e considere a classificação dos atos administrativos para assinalar a alternativa correta.",
+      "texto_apoio": null,
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Quanto às prerrogativas com que atua a Administração, os atos podem ser simples ou compostos, sendo estes últimos os praticados pela Administração em situação de igualdade com os particulares, para a conservação e desenvolvimento do patrimônio público e para a gestão de seus serviços"
+        },
+        {
+          "letra": "B",
+          "texto": "Quanto à formação da vontade, os atos administrativos podem ser simples, complexos e compostos, sendo estes últimos os que decorrem da declaração de vontade de um único órgão, seja ele singular ou colegiado"
+        },
+        {
+          "letra": "C",
+          "texto": "Quanto à formação da vontade, os atos administrativos podem ser unitários, ditados e componentes, sendo estes últimos os que decorrem da declaração de vontade de um único órgão, seja ele singular ou colegiado"
+        },
+        {
+          "letra": "D",
+          "texto": "Quanto às prerrogativas com que atua a Administração, os atos podem ser de império e de gestão, sendo estes últimos os praticados pela Administração em situação de igualdade com os particulares, para a conservação e desenvolvimento do patrimônio público e para a gestão de seus serviços"
+        },
+        {
+          "letra": "E",
+          "texto": "Quanto aos destinatários, os atos administrativos podem ser gerais e individuais, sendo que ambos os casos atingem todas as pessoas que se encontram na mesma situação"
+        }
+      ]
+    },
+    {
+      "numero": 50,
+      "materia_slug": "direito-administrativo",
+      "assunto": "Direito Administrativo",
+      "enunciado": "Considerando as normas da Lei Estadual da Bahia nº 7.990, de 27 de dezembro de 2001 (Estatuto dos Policiais Militares do Estado da Bahia), assinale a alternativa correta.",
+      "texto_apoio": null,
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Os integrantes da Polícia Militar do Estado da Bahia constituem a categoria especial de servidores públicos militares estaduais denominados policiais militares, cuja carreira é integrada por cargos técnicos estruturados hierarquicamente, sendo que a hierarquia e a disciplina são a base institucional da Polícia Militar"
+        },
+        {
+          "letra": "B",
+          "texto": "Os integrantes da Polícia Militar do Estado da Bahia constituem a categoria geral de servidores públicos civis estaduais denominados policiais militares, cuja carreira é integrada por cargos técnicos estruturados hierarquicamente, sendo que a hierarquia e a disciplina são a base institucional da Polícia Militar"
+        },
+        {
+          "letra": "C",
+          "texto": "Os integrantes da Polícia Militar do Estado da Bahia constituem a categoria geral de servidores públicos civis estaduais denominados policiais civis militarizados, cuja carreira é integrada por cargos técnicos estruturados hierarquicamente, sendo que a hierarquia e a disciplina são a base institucional da Polícia Militar"
+        },
+        {
+          "letra": "D",
+          "texto": "Os integrantes da Polícia Militar do Estado da Bahia constituem a categoria especial de servidores públicos civis estaduais denominados policiais militares, cuja carreira é integrada por cargos políticos estruturados hierarquicamente, sendo que a hierarquia e a disciplina são a base operacional da Polícia Militar"
+        },
+        {
+          "letra": "E",
+          "texto": "Os integrantes da Polícia Militar do Estado da Bahia constituem a categoria geral de servidores públicos militares estaduais denominados policiais militares, cuja carreira é integrada por cargos políticos estruturados de forma não hierárquica, sendo que a ausência de hierarquia e a disciplina são a base operacional da Polícia Militar"
+        }
+      ]
+    },
+    {
+      "numero": 51,
+      "materia_slug": "direito-administrativo",
+      "assunto": "Direito Administrativo",
+      "enunciado": "Assinale a alternativa correta sobre os requisitos e condições para o ingresso na Polícia Militar com referência à Lei Estadual da Bahia nº 7.990, de 27 de dezembro de 2001 (Estatuto dos Policiais Militares do Estado da Bahia).",
+      "texto_apoio": null,
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Ser brasileiro nato ou estrangeiro residente e ter o mínimo de dezoito e o máximo de trinta anos de idade"
+        },
+        {
+          "letra": "B",
+          "texto": "Ser brasileiro nato ou naturalizado e ter o mínimo de vinte e um e o máximo de trinta anos de idade"
+        },
+        {
+          "letra": "C",
+          "texto": "Ser brasileiro nato ou estrangeiro residente e ter o mínimo de vinte e o máximo de quarenta e cinco anos de idade"
+        },
+        {
+          "letra": "D",
+          "texto": "Ser brasileiro nato ou naturalizado e ter o mínimo de dezoito e o máximo de trinta e cinco anos de idade"
+        },
+        {
+          "letra": "E",
+          "texto": "Ser brasileiro nato ou naturalizado e ter o mínimo de dezoito e o máximo de trinta anos de idade"
+        }
+      ]
+    },
+    {
+      "numero": 52,
+      "materia_slug": "direito-administrativo",
+      "assunto": "Direito Administrativo",
+      "enunciado": "Assinale a alternativa correta sobre escala hierárquica com referência à Lei Estadual da Bahia nº 7.990, de 27 de dezembro de 2001 (Estatuto dos Policiais Militares do Estado da Bahia).",
+      "texto_apoio": null,
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Posto é o grau hierárquico do Oficial, conferido por ato do Governador do Estado e registrado em Carta Patente; Graduação é o grau hierárquico do Praça conferido pelo Comandante Geral da Polícia Militar"
+        },
+        {
+          "letra": "B",
+          "texto": "Posto e Carta Patente constituem espécies de grau hierárquico do Oficial, conferidos por ato do Governador do Estado"
+        },
+        {
+          "letra": "C",
+          "texto": "Posto e Graduação constituem espécies de grau hierárquico do Oficial, conferidos por ato do Governador do Estado"
+        },
+        {
+          "letra": "D",
+          "texto": "Graduação é o grau hierárquico do Oficial, conferido por ato do Governador do Estado e registrado em Carta Patente; Posto é o grau hierárquico do Praça conferido pelo Comandante Geral da Polícia Militar"
+        },
+        {
+          "letra": "E",
+          "texto": "Posto e Graduação constituem espécies de grau hierárquico do Oficial, conferidos por ato do Comandante Geral da Polícia Militar"
+        }
+      ]
+    },
+    {
+      "numero": 53,
+      "materia_slug": "direito-administrativo",
+      "assunto": "Direito Administrativo",
+      "enunciado": "Assinale a alternativa correta sobre a estrutura básica da polícia militar com referência à Lei estadual nº 13.201, de 09 de dezembro de 2014 (Reorganização a Polícia Militar da Bahia).",
+      "texto_apoio": null,
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "O único órgão colegiado é o Colégio de Coronéis"
+        },
+        {
+          "letra": "B",
+          "texto": "São órgãos de direção tática, o Comando de Operações Policiais Militares e o Comando de Operações de Inteligência"
+        },
+        {
+          "letra": "C",
+          "texto": "São órgãos colegiados, o Alto Comando e Colégio de Coronéis"
+        },
+        {
+          "letra": "D",
+          "texto": "São órgãos de direção estratégica, Comandos de Policiamento Regionais e Comando de Policiamento Especializado"
+        },
+        {
+          "letra": "E",
+          "texto": "São órgãos de direção tática, o Comando de Operações Policiais Militares e o Comando de Policiamento Especializado"
+        }
+      ]
+    },
+    {
+      "numero": 54,
+      "materia_slug": "direito-administrativo",
+      "assunto": "Direito Administrativo",
+      "enunciado": "Assinale a alternativa correta sobre qual é o órgão diretivo superior e estratégico, que tem por finalidade planejar, dirigir, executar, avaliar, deliberar e controlar as atividades da Polícia Militar da Bahia nos termos da Lei estadual nº 13.201, de 09 de dezembro de 2014 (Reorganização a Polícia Militar da Bahia).",
+      "texto_apoio": null,
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Colégio de Coronéis"
+        },
+        {
+          "letra": "B",
+          "texto": "Colégio de Vogais"
+        },
+        {
+          "letra": "C",
+          "texto": "Conselho de Oficiais"
+        },
+        {
+          "letra": "D",
+          "texto": "O Comando-Geral"
+        },
+        {
+          "letra": "E",
+          "texto": "Comando de Oficiais"
+        }
+      ]
+    },
+    {
+      "numero": 55,
+      "materia_slug": "direito-penal",
+      "assunto": "Direito Penal",
+      "enunciado": "Assinale a alternativa correta considerando os preceitos normativos e doutrinários básicos sobre a aplicação da lei penal no tempo.",
+      "texto_apoio": null,
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Uma conduta só pode ser considerada crime se houver preceito legal anterior que assim a defina"
+        },
+        {
+          "letra": "B",
+          "texto": "Uma conduta é considerada crime se for criada norma nesse sentido antes do julgamento ainda que ao tempo da prática não existisse a citada lei"
+        },
+        {
+          "letra": "C",
+          "texto": "Uma conduta é considerada crime se for criada norma nesse sentido antes da prisão ainda que ao tempo da prática não existisse a citada lei"
+        },
+        {
+          "letra": "D",
+          "texto": "Uma conduta é considerada crime se for criada norma nesse sentido a qualquer tempo"
+        },
+        {
+          "letra": "E",
+          "texto": "Uma conduta é considerada crime se for criada norma nesse sentido mesmo após a declaração judicial de inexistência do tipo penal"
+        }
+      ]
+    },
+    {
+      "numero": 56,
+      "materia_slug": "direito-penal",
+      "assunto": "Direito Penal",
+      "enunciado": "Assinale a alternativa INCORRETA considerando os preceitos normativos e doutrinários básicos sobre o crime de homicídio.",
+      "texto_apoio": null,
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Aplica-se a lei brasileira, sem prejuízo de convenções, ao crime cometido no território nacional"
+        },
+        {
+          "letra": "B",
+          "texto": "Considera-se praticado o crime no lugar em que ocorreu a ação ou omissão, no todo ou em parte, bem como onde se produziu ou deveria produzir-se o resultado"
+        },
+        {
+          "letra": "C",
+          "texto": "Aplica-se a lei brasileira, sem prejuízo de tratados, ao crime cometido no território nacional"
+        },
+        {
+          "letra": "D",
+          "texto": "Aplica-se a lei brasileira, sem prejuízo de regras de direito internacional, ao crime cometido no território nacional"
+        },
+        {
+          "letra": "E",
+          "texto": "Aplica-se a lei brasileira, afastando-se convenções, tratados e regras de direito internacional, ao crime cometido no território nacional"
+        }
+      ]
+    },
+    {
+      "numero": 57,
+      "materia_slug": "direito-penal",
+      "assunto": "Direito Penal",
+      "enunciado": "Assinale a alternativa correta considerando os preceitos normativos e doutrinários básicos sobre consumação e tentativa do crime.",
+      "texto_apoio": null,
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "O crime é consumado quando lhe faltar apenas um dos elementos de sua definição legal"
+        },
+        {
+          "letra": "B",
+          "texto": "O crime é tentado, quando, iniciada a execução, não se consuma por circunstâncias alheias à vontade do agente"
+        },
+        {
+          "letra": "C",
+          "texto": "O crime é consumado quando lhe faltar menos da metade dos elementos de sua definição legal"
+        },
+        {
+          "letra": "D",
+          "texto": "O crime é tentado, quando, antes de iniciada a execução, não há prosseguimento por circunstâncias alheias à vontade do agente"
+        },
+        {
+          "letra": "E",
+          "texto": "O crime é consumado, quando, iniciada ou não a execução, não se consuma por circunstâncias alheias à vontade do agente"
+        }
+      ]
+    },
+    {
+      "numero": 58,
+      "materia_slug": "direito-penal",
+      "assunto": "Direito Penal",
+      "enunciado": "Analise a alternativa correta considerando os preceitos normativos e doutrinários básicos sobre Desistência voluntária e arrependimento eficaz.",
+      "texto_apoio": null,
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "O agente que, voluntariamente, desiste de prosseguir na execução responde pelo crime consumado"
+        },
+        {
+          "letra": "B",
+          "texto": "O agente que, voluntariamente, impede que o resultado se produza, responde pelo crime consumado"
+        },
+        {
+          "letra": "C",
+          "texto": "O agente que, voluntariamente, desiste de prosseguir na execução ou impede que o resultado se produza, só responde pelos atos já praticados"
+        },
+        {
+          "letra": "D",
+          "texto": "Nos crimes cometidos com violência, reparado o dano ou restituída a coisa, até o recebimento da denúncia ou da queixa, por ato voluntário do agente, a pena será reduzida à metade"
+        },
+        {
+          "letra": "E",
+          "texto": "Nos crimes cometidos com grave ameaça à pessoa, reparado o dano ou restituída a coisa, até o recebimento da denúncia ou da queixa, por ato voluntário do agente, a pena será reduzida de dois terços a três quartos"
+        }
+      ]
+    },
+    {
+      "numero": 59,
+      "materia_slug": "direito-penal",
+      "assunto": "Direito Penal",
+      "enunciado": "Assinale a alternativa correta considerando os preceitos normativos e doutrinários básicos sobre imputabilidade penal, quanto ao agente que, por doença mental ou desenvolvimento mental incompleto ou retardado, era, ao tempo da ação ou da omissão, inteiramente incapaz de entender o caráter ilícito do fato ou de determinar-se de acordo com esse entendimento.",
+      "texto_apoio": null,
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "O agente é isento da pena"
+        },
+        {
+          "letra": "B",
+          "texto": "O agente terá a pena reduzida de um a dois terços"
+        },
+        {
+          "letra": "C",
+          "texto": "O agente terá a pena reduzida à metade"
+        },
+        {
+          "letra": "D",
+          "texto": "O agente terá a pena reduzida em um sexto"
+        },
+        {
+          "letra": "E",
+          "texto": "O agente terá a pena aumentada de um a dois terços"
+        }
+      ]
+    },
+    {
+      "numero": 60,
+      "materia_slug": "direito-penal",
+      "assunto": "Direito Penal",
+      "enunciado": "Assinale a alternativa correta considerando os preceitos normativos e doutrinários básicos sobre a figura jurídica específica que denomina a situação em que não se pune a tentativa quando, por ineficácia absoluta do meio ou por absoluta impropriedade do objeto, é impossível consumar-se o crime.",
+      "texto_apoio": null,
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Crime irreal"
+        },
+        {
+          "letra": "B",
+          "texto": "Crime consumado"
+        },
+        {
+          "letra": "C",
+          "texto": "Crime hediondo"
+        },
+        {
+          "letra": "D",
+          "texto": "Crime impossível"
+        },
+        {
+          "letra": "E",
+          "texto": "Crime famélico"
+        }
+      ]
+    },
+    {
+      "numero": 61,
+      "materia_slug": "direito-penal",
+      "assunto": "Direito Penal",
+      "enunciado": "Assinale a alternativa correta considerando as previsões da Lei federal n° 9.455, de 07 de abril de 1997 (Crimes de tortura) sobre a pena aplicável no caso da conduta de constranger alguém com emprego de violência ou grave ameaça, causando-lhe sofrimento físico ou mental com o fim de obter informação, declaração ou confissão da vítima ou de terceira pessoa.",
+      "texto_apoio": null,
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Detenção, de quatro a oito anos"
+        },
+        {
+          "letra": "B",
+          "texto": "Reclusão, de três a oito anos"
+        },
+        {
+          "letra": "C",
+          "texto": "Detenção, de dois a dez anos"
+        },
+        {
+          "letra": "D",
+          "texto": "Reclusão, de dois a oito anos"
+        },
+        {
+          "letra": "E",
+          "texto": "Reclusão, de cinco a dez anos"
+        }
+      ]
+    },
+    {
+      "numero": 62,
+      "materia_slug": "direito-penal",
+      "assunto": "Direito Penal",
+      "enunciado": "Assinale a alternativa INCORRETA considerando as previsões da Lei federal n° 9.455, de 07 de abril de 1997 (Crimes de tortura).",
+      "texto_apoio": null,
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "A condenação com base na referida lei acarretará a perda do cargo, função ou emprego público e a interdição para seu exercício pelo dobro do prazo da pena aplicada"
+        },
+        {
+          "letra": "B",
+          "texto": "O crime de tortura é inafiançável"
+        },
+        {
+          "letra": "C",
+          "texto": "O crime de tortura é insuscetível de graça"
+        },
+        {
+          "letra": "D",
+          "texto": "O crime de tortura é insuscetível de anistia"
+        },
+        {
+          "letra": "E",
+          "texto": "O condenado por crime previsto na referida lei, em qualquer caso, iniciará o cumprimento da pena em regime fechado"
+        }
+      ]
+    },
+    {
+      "numero": 63,
+      "materia_slug": "igualdade-racial-e-de-genero",
+      "assunto": "Igualdade Racial e de Gênero",
+      "enunciado": "Considere as disposições da lei federal nº 7.437, de 20 de dezembro de 1985 (Lei Caó) e assinale a alternativa correta.",
+      "texto_apoio": null,
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Nos casos de reincidência havidos em estabelecimentos públicos ou particulares, poderá o juiz determinar a pena adicional de suspensão do funcionamento, por prazo não superior a 4 (quatro) meses"
+        },
+        {
+          "letra": "B",
+          "texto": "Nos casos de reincidência havidos em estabelecimentos públicos, poderá o juiz determinar a pena adicional de suspensão do funcionamento, por prazo não superior a 6 (seis) meses"
+        },
+        {
+          "letra": "C",
+          "texto": "Nos casos de reincidência havidos em estabelecimentos particulares, poderá o juiz determinar a pena adicional de suspensão do funcionamento, por prazo não superior a 3 (três) meses"
+        },
+        {
+          "letra": "D",
+          "texto": "Nos casos de reincidência havidos em estabelecimentos públicos ou particulares, deverá o juiz determinar a pena adicional de suspensão do funcionamento, por prazo não superior a 9 (nove) meses"
+        },
+        {
+          "letra": "E",
+          "texto": "Nos casos de reincidência havidos em estabelecimentos particulares, deverá o juiz determinar a pena adicional de suspensão do funcionamento, por prazo não superior a 6 (seis) meses"
+        }
+      ]
+    },
+    {
+      "numero": 64,
+      "materia_slug": "igualdade-racial-e-de-genero",
+      "assunto": "Igualdade Racial e de Gênero",
+      "enunciado": "Assinale a alternativa correta considerando as normas previstas no texto da Constituição do Estado da Bahia sobre veiculação de publicidade estadual.",
+      "texto_apoio": null,
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Deve haver ao menos uma pessoa da raça negra quando a referida publicidade tiver mais de duas pessoas"
+        },
+        {
+          "letra": "B",
+          "texto": "Sempre deverá haver uma pessoa da raça negra na referida publicidade, independentemente do número de pessoas nela incluídas"
+        },
+        {
+          "letra": "C",
+          "texto": "Só poderá haver pessoas da raça negra na referida publicidade que tiver até cinco pessoas"
+        },
+        {
+          "letra": "D",
+          "texto": "Sempre deverá haver duas pessoas da raça negra na referida publicidade, independentemente do número de pessoas nela incluídas"
+        },
+        {
+          "letra": "E",
+          "texto": "Só poderá haver pessoas da raça negra na referida publicidade que tiver até três pessoas"
+        }
+      ]
+    },
+    {
+      "numero": 65,
+      "materia_slug": "igualdade-racial-e-de-genero",
+      "assunto": "Igualdade Racial e de Gênero",
+      "enunciado": "Assinale a alternativa correta sobre o órgão que foi criado pela Lei Federal n° 12.888, de 20 de julho de 2010 (Estatuto da Igualdade Racial).",
+      "texto_apoio": null,
+      "gabarito_original": "*",
+      "anulada_original": true,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": false,
+      "motivo_exclusao": "questão anulada no gabarito oficial",
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Senaprer - Serviço Nacional de Prevenção Racial, criado como forma de organização e de articulação voltadas à implementação do conjunto de políticas e serviços destinados a superar as desigualdades étnicas existentes no País"
+        },
+        {
+          "letra": "B",
+          "texto": "Sinapir - Sistema Nacional de Promoção da Igualdade Racial, criado como forma de organização e de articulação voltadas à implementação do conjunto de políticas e serviços destinados a superar as desigualdades étnicas existentes no País"
+        },
+        {
+          "letra": "C",
+          "texto": "Sinagir - Sistema Nacional de Garantia da Inclusão Racial, criado como forma de organização e de articulação voltadas à eliminação de políticas e serviços destinados a superar as desigualdades étnicas existentes no País"
+        },
+        {
+          "letra": "D",
+          "texto": "Sinatir – Serviço Integrado de Atenção e Igualdade Racial, criado como forma de organização e de articulação voltadas à implementação do conjunto de políticas e serviços destinados a superar as desigualdades étnicas existentes no País"
+        },
+        {
+          "letra": "E",
+          "texto": "Sincodir – Serviço integrado de Combate à Discriminação Racial, criado como forma de desarticulação voltadas à eliminação do conjunto de políticas e serviços destinados a superar as desigualdades étnicas existentes no País"
+        }
+      ]
+    },
+    {
+      "numero": 66,
+      "materia_slug": "igualdade-racial-e-de-genero",
+      "assunto": "Igualdade Racial e de Gênero",
+      "enunciado": "Assinale a alternativa correta quanto às previsões da Lei Federal n° 7.716, de 05/01/1989 no tocante aos resultantes de preconceito de raça ou de cor.",
+      "texto_apoio": null,
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Recusar ou impedir acesso a estabelecimento comercial, negando-se a servir, atender ou receber cliente ou comprador é crime punível com pena de reclusão"
+        },
+        {
+          "letra": "B",
+          "texto": "Recusar acesso a estabelecimento comercial, negandose a servir cliente ou comprador é crime punível com pena de detenção"
+        },
+        {
+          "letra": "C",
+          "texto": "Impedir acesso a estabelecimento comercial, negandose a atender comprador é crime punível com pena de indenização por dano material"
+        },
+        {
+          "letra": "D",
+          "texto": "Recusar acesso a estabelecimento comercial, negandose a servir cliente ou comprador é crime punível com pena de suspensão do funcionamento do estabelecimento particular por quatro anos"
+        },
+        {
+          "letra": "E",
+          "texto": "Impedir acesso a estabelecimento comercial, negandose a atender comprador é crime punível com pena de serviços comunitários"
+        }
+      ]
+    },
+    {
+      "numero": 67,
+      "materia_slug": "igualdade-racial-e-de-genero",
+      "assunto": "Igualdade Racial e de Gênero",
+      "enunciado": "Assinale a alternativa correta sobre o que a Lei Federal nº 11.340, de 07/08/2006, conhecida como “Lei Maria da Penha” prevê, respectivamente, como qualquer conduta que configure destruição parcial ou total de objetos da mulher pelo seu agressor e como qualquer conduta que configure calúnia, difamação ou injúria.",
+      "texto_apoio": null,
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Violência física e Violência psicológica"
+        },
+        {
+          "letra": "B",
+          "texto": "Violência moral e Violência psicológica"
+        },
+        {
+          "letra": "C",
+          "texto": "Violência psicológica e Violência moral"
+        },
+        {
+          "letra": "D",
+          "texto": "Violência moral e Violência física"
+        },
+        {
+          "letra": "E",
+          "texto": "Violência patrimonial e Violência moral"
+        }
+      ]
+    },
+    {
+      "numero": 68,
+      "materia_slug": "igualdade-racial-e-de-genero",
+      "assunto": "Igualdade Racial e de Gênero",
+      "enunciado": "Considere as disposições do Código Penal Brasileiro e assinale a alternativa correta sobre a pena aplicável pela prática do crime de injúria.",
+      "texto_apoio": null,
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Detenção, de um a seis anos, ou multa, devendo o juiz aplicar a pena mesmo quando o ofendido, de forma reprovável, provocou diretamente a injúria"
+        },
+        {
+          "letra": "B",
+          "texto": "Reclusão, de um a seis anos, ou multa, podendo o juiz deixar de aplicar a pena quando o ofendido, de forma reprovável, provocou diretamente a injúria"
+        },
+        {
+          "letra": "C",
+          "texto": "Reclusão, de dois a oito anos, ou multa, devendo o juiz aplicar a pena mesmo quando o ofendido, de forma reprovável, provocou diretamente a injúria"
+        },
+        {
+          "letra": "D",
+          "texto": "Detenção, de um a seis meses, ou multa, podendo o juiz deixar de aplicar a pena quando o ofendido, de forma reprovável, provocou diretamente a injúria"
+        },
+        {
+          "letra": "E",
+          "texto": "Reclusão, de um a seis anos, ou multa, e Detenção de seis meses a um ano se o ofendido, de forma reprovável, provocou diretamente a injúria"
+        }
+      ]
+    },
+    {
+      "numero": 69,
+      "materia_slug": "igualdade-racial-e-de-genero",
+      "assunto": "Igualdade Racial e de Gênero",
+      "enunciado": "Considere as disposições da lei federal n° 2.889, de 1º de outubro de 1956 e assinale a alternativa INCORRETA.",
+      "texto_apoio": null,
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Comete o crime de genocídio quem, com a intenção de destruir, no todo ou em parte, grupo racial, matar membros do grupo"
+        },
+        {
+          "letra": "B",
+          "texto": "Comete o crime de genocídio quem, com a intenção de destruir, no todo ou em parte, grupo nacional, causar lesão grave à integridade física ou mental de membros do grupo"
+        },
+        {
+          "letra": "C",
+          "texto": "Comete o crime de genocídio quem, com a intenção de destruir, no todo ou em parte, grupo étnico, ofender membro do grupo"
+        },
+        {
+          "letra": "D",
+          "texto": "Comete o crime de genocídio quem, com a intenção de destruir, no todo ou em parte, grupo religioso, submeter intencionalmente o grupo a condições de existência capazes de ocasionar-lhe a destruição física total ou parcial"
+        },
+        {
+          "letra": "E",
+          "texto": "Comete o crime de genocídio quem, com a intenção de destruir, no todo ou em parte, grupo étnico ou religioso, adotar medidas destinadas a impedir os nascimentos no seio do grupo"
+        }
+      ]
+    },
+    {
+      "numero": 70,
+      "materia_slug": "igualdade-racial-e-de-genero",
+      "assunto": "Igualdade Racial e de Gênero",
+      "enunciado": "Considere as disposições da lei federal n° 2.889, de 1º de outubro de 1956 e assinale a alternativa correta.",
+      "texto_apoio": null,
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "A pena prevista para o crime de incitação ao genocídio é aumentada de dois terços, quando a esta for cometida pela imprensa"
+        },
+        {
+          "letra": "B",
+          "texto": "A pena prevista para o crime de incitação ao genocídio é aumentada de um terço, quando a esta for cometida pela imprensa"
+        },
+        {
+          "letra": "C",
+          "texto": "A pena prevista para o crime de incitação ao genocídio é aumentada da metade, quando a esta for cometida pela imprensa"
+        },
+        {
+          "letra": "D",
+          "texto": "A pena prevista para o crime de incitação ao genocídio é diminuída de um terço, quando a esta for cometida pela imprensa"
+        },
+        {
+          "letra": "E",
+          "texto": "A pena prevista para o crime de incitação ao genocídio é diminuída à metade, quando a esta for cometida pela imprensa"
+        }
+      ]
+    },
+    {
+      "numero": 71,
+      "materia_slug": "direito-penal-militar",
+      "assunto": "Direito Penal Militar",
+      "enunciado": "Assinale a alternativa correta após analisar os itens I a IV. I. Reunirem-se militares agindo contra a ordem recebida de superior; II. Reunirem-se militares recusando obediência a superior, quando estejam agindo sem ordem ou praticando violência; III. Reunirem-se militares assentindo em recusa conjunta de obediência, ou em resistência ou violência, em comum, contra superior; IV. Reunirem-se militares ocupando quartel.",
+      "texto_apoio": null,
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Os itens I e II constituem Motim enquanto que os itens III e IV constituem Revolta"
+        },
+        {
+          "letra": "B",
+          "texto": "Os itens I e III constituem Revolta enquanto que os itens II e IV constituem Motim se os agentes estiverem armados"
+        },
+        {
+          "letra": "C",
+          "texto": "Todos os itens constituem Motim exceto no caso dos agentes estarem armados, caso em que se configura a Revolta"
+        },
+        {
+          "letra": "D",
+          "texto": "Apenas o item III constitui Motim e os demais itens constituem Revolta independentemente dos agentes estarem armados"
+        },
+        {
+          "letra": "E",
+          "texto": "Apenas o item II constitui Revolta e os demais itens constituem Motim independentemente dos agentes estarem armados"
+        }
+      ]
+    },
+    {
+      "numero": 72,
+      "materia_slug": "direito-penal-militar",
+      "assunto": "Direito Penal Militar",
+      "enunciado": "Considerando a prática de conspiração, assinale a alternativa correta.",
+      "texto_apoio": null,
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Tal conduta existe no ato de concertarem-se militares ou assemelhados para a prática do crime de Motim"
+        },
+        {
+          "letra": "B",
+          "texto": "Tal conduta não é prevista na legislação penal militar"
+        },
+        {
+          "letra": "C",
+          "texto": "Tal conduta existe no ato de concertarem-se militares e não os assemelhados para a prática do crime de Motim"
+        },
+        {
+          "letra": "D",
+          "texto": "Tal conduta existe no ato de concertarem-se os assemelhados e não os militares para a prática do crime de Motim"
+        },
+        {
+          "letra": "E",
+          "texto": "Tal conduta existe no ato de concertarem-se aqueles que não forem militares ou assemelhados para a prática do crime de Motim"
+        }
+      ]
+    },
+    {
+      "numero": 73,
+      "materia_slug": "direito-penal-militar",
+      "assunto": "Direito Penal Militar",
+      "enunciado": "Assinale a alternativa correta sobre a pena aplicável no caso da conduta de aliciar militar para a prática de Motim ou Revolta.",
+      "texto_apoio": null,
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Reclusão, de dois a quatro anos"
+        },
+        {
+          "letra": "B",
+          "texto": "Detenção, de três a cinco anos"
+        },
+        {
+          "letra": "C",
+          "texto": "Reclusão, de três a quatro anos"
+        },
+        {
+          "letra": "D",
+          "texto": "Detenção, de dois a quatro anos"
+        },
+        {
+          "letra": "E",
+          "texto": "Reclusão, de três a cinco anos"
+        }
+      ]
+    },
+    {
+      "numero": 74,
+      "materia_slug": "direito-penal-militar",
+      "assunto": "Direito Penal Militar",
+      "enunciado": "Assinale a alternativa correta sobre qual conduta consiste no crime de Violência contra militar de serviço.",
+      "texto_apoio": null,
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Praticar violência contra superior"
+        },
+        {
+          "letra": "B",
+          "texto": "Praticar violência contra superior comandante da unidade a que pertence o agente"
+        },
+        {
+          "letra": "C",
+          "texto": "Praticar violência contra superior oficial general"
+        },
+        {
+          "letra": "D",
+          "texto": "Praticar violência contra oficial de dia, de serviço, ou de quarto, ou contra sentinela, vigia ou plantão"
+        },
+        {
+          "letra": "E",
+          "texto": "Praticar violência contra superior comandante da unidade a que pertence o agente ou oficial general"
+        }
+      ]
+    },
+    {
+      "numero": 75,
+      "materia_slug": "direito-penal-militar",
+      "assunto": "Direito Penal Militar",
+      "enunciado": "Assinale a alternativa correta sobre qual conduta consiste no crime de recusa de obediência.",
+      "texto_apoio": null,
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Opor-se às ordens da sentinela"
+        },
+        {
+          "letra": "B",
+          "texto": "Recusar obedecer a ordem do superior sobre assunto ou matéria de serviço, ou relativamente a dever imposto em lei, regulamento ou instrução"
+        },
+        {
+          "letra": "C",
+          "texto": "Promover a reunião de militares para discussão de ato de superior"
+        },
+        {
+          "letra": "D",
+          "texto": "Tomar parte em reunião de militares para discussão de ato de superior"
+        },
+        {
+          "letra": "E",
+          "texto": "Promover a reunião de militares, ou nela tomar parte, para discussão de assunto atinente à disciplina militar"
+        }
+      ]
+    },
+    {
+      "numero": 76,
+      "materia_slug": "direito-penal-militar",
+      "assunto": "Direito Penal Militar",
+      "enunciado": "Assinale a alternativa correta sobre a conduta que consiste no crime de resistência mediante ameaça ou violência.",
+      "texto_apoio": null,
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Opor-se à execução de ato legal, mediante ameaça ou violência ao executor, não havendo crime se a conduta se volta contra quem esteja prestando auxílio"
+        },
+        {
+          "letra": "B",
+          "texto": "Opor-se à execução de ato legal, mediante ameaça ou violência a quem esteja prestando auxílio ao executor, não havendo crime se a conduta se volta contra o executor diretamente"
+        },
+        {
+          "letra": "C",
+          "texto": "Opor-se à execução de ato legal, apenas mediante violência ao executor, não havendo crime se a conduta se volta contra quem esteja prestando auxílio ou mediante grave ameaça"
+        },
+        {
+          "letra": "D",
+          "texto": "Opor-se à execução de ato legal, apenas mediante ameaça a quem esteja prestando auxílio ao executor, não havendo crime se a conduta se volta contra o executor diretamente ou mediante violência"
+        },
+        {
+          "letra": "E",
+          "texto": "Opor-se à execução de ato legal, mediante ameaça ou violência ao executor, ou a quem esteja prestando auxílio"
+        }
+      ]
+    },
+    {
+      "numero": 77,
+      "materia_slug": "direito-penal-militar",
+      "assunto": "Direito Penal Militar",
+      "enunciado": "Assinale a alternativa correta sobre a conduta que consiste no crime de deserção após analisar os itens a seguir.",
+      "texto_apoio": null,
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Ausentar-se o militar, sem licença, da unidade em que serve, ou do lugar em que deve permanecer, por mais de dez dias"
+        },
+        {
+          "letra": "B",
+          "texto": "Ausentar-se o militar, sem licença, da unidade em que serve, ou do lugar em que deve permanecer, por mais de cinco dias"
+        },
+        {
+          "letra": "C",
+          "texto": "Ausentar-se o militar, sem licença, da unidade em que serve, ou do lugar em que deve permanecer, por mais de dois dias"
+        },
+        {
+          "letra": "D",
+          "texto": "Ausentar-se o militar, sem licença, da unidade em que serve, ou do lugar em que deve permanecer, por mais de oito dias"
+        },
+        {
+          "letra": "E",
+          "texto": "Ausentar-se o militar, sem licença, da unidade em que serve, ou do lugar em que deve permanecer, por mais de quatro dias"
+        }
+      ]
+    },
+    {
+      "numero": 78,
+      "materia_slug": "direito-penal-militar",
+      "assunto": "Direito Penal Militar",
+      "enunciado": "Assinale a alternativa correta sobre a pena prevista para o crime de abandono de posto.",
+      "texto_apoio": null,
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Detenção, de seis meses a um ano diminuindo-se a pena se o agente é oficial"
+        },
+        {
+          "letra": "B",
+          "texto": "Reclusão, de um a dois anos diminuindo-se a pena se o agente exercia função de comando"
+        },
+        {
+          "letra": "C",
+          "texto": "Reclusão, de seis meses a um ano diminuindo-se a pena se o agente é oficial"
+        },
+        {
+          "letra": "D",
+          "texto": "Reclusão, de um a dois anos diminuindo-se a pena se o agente é oficial"
+        },
+        {
+          "letra": "E",
+          "texto": "Detenção, de três meses a um ano"
+        }
+      ]
+    },
+    {
+      "numero": 79,
+      "materia_slug": "direito-penal-militar",
+      "assunto": "Direito Penal Militar",
+      "enunciado": "Assinale a alternativa correta sobre a conduta prevista para o crime de desacato a superior de posto.",
+      "texto_apoio": null,
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Comete tal crime o agente que desacatar superior, lhe ofendendo a dignidade, diminuindo-se a pena se o superior é oficial comandante da unidade a que pertence o agente"
+        },
+        {
+          "letra": "B",
+          "texto": "Comete tal crime o agente que desacatar superior, lhe ofendendo a dignidade, agravando-se a pena se o superior é oficial comandante da unidade a que pertence o agente"
+        },
+        {
+          "letra": "C",
+          "texto": "Comete tal crime o agente que desacatar superior, lhe ofendendo a dignidade, não havendo previsão de agravamento da pena"
+        },
+        {
+          "letra": "D",
+          "texto": "Comete tal crime o agente que desacatar superior, lhe ofendendo o decoro, diminuindo-se a pena se o superior é oficial comandante da unidade a que pertence o agente"
+        },
+        {
+          "letra": "E",
+          "texto": "Comete tal crime o agente que desacatar superior, lhe ofendendo o decoro, não importando se o superior é oficial comandante"
+        }
+      ]
+    },
+    {
+      "numero": 80,
+      "materia_slug": "direito-penal-militar",
+      "assunto": "Direito Penal Militar",
+      "enunciado": "Assinale a alternativa correta sobre a conduta prevista para o crime de peculato.",
+      "texto_apoio": null,
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Apropriar-se de dinheiro, valor ou qualquer outro bem móvel, desde que público, de que tem a posse ou detenção, em razão do cargo ou comissão, ou desviá-lo em proveito próprio ou alheio"
+        },
+        {
+          "letra": "B",
+          "texto": "Apropriar-se de dinheiro, valor ou qualquer outro bem móvel, desde que particular, de que tem a posse ou detenção, em razão do cargo ou comissão, ou desviá-lo em proveito próprio ou alheio"
+        },
+        {
+          "letra": "C",
+          "texto": "Apropriar-se de dinheiro, valor ou qualquer outro bem móvel, público ou particular, de que tem a posse ou detenção, em razão do cargo ou comissão, ou desviá-lo em proveito próprio ou alheio"
+        },
+        {
+          "letra": "D",
+          "texto": "Apropriar-se de dinheiro, valor ou qualquer outro bem móvel, desde que público, de que tem a posse e não a detenção, em razão do cargo ou comissão, ou desviá-lo em proveito próprio ou alheio"
+        },
+        {
+          "letra": "E",
+          "texto": "Apropriar-se de dinheiro, valor ou qualquer outro bem móvel, desde que particular, de que tem a detenção e não a posse, em razão do cargo ou comissão, ou desviá-lo em proveito próprio ou alheio"
+        }
+      ]
+    }
+  ]
+}

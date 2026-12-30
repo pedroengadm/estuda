@@ -1,0 +1,2180 @@
+{
+  "prova": {
+    "slug": "soldado-pm-ba-2007-fcc",
+    "titulo": "Soldado PM-BA — FCC 2007",
+    "concurso_slug": "pm-ba",
+    "cargo_slug": "soldado",
+    "banca": "FCC",
+    "ano": 2007,
+    "data_prova": "2007-02-04",
+    "edital": "Edital SAEB/01/2006 (Curso de Formação de Soldado PM/2006)",
+    "arquivo_prova": "provas-pm-ba/soldado/2007_fcc/prova_tipo-001.pdf",
+    "arquivo_gabarito": "provas-pm-ba/soldado/2007_fcc/gabarito_tipo-1.pdf",
+    "gabarito_tipo": "definitivo",
+    "fonte_url": null,
+    "observacoes": "Caderno tipo 001 (equivalente ao tipo 1) e gabarito oficial FCC tipo 1. A questão 44 é atribuída a todos (T), sem letra A-E, e fica fora. Prova discursiva não faz parte do simulado."
+  },
+  "materias": [],
+  "questoes": [
+    {
+      "numero": 1,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Língua Portuguesa",
+      "enunciado": "Atente para as seguintes afirmações: I. As experiências adquiridas no passado permitem ao homem remediar as situações mais problemáticas, uma vez que a solução depende sempre de uma ação futura. II. O fenômeno da violência, reconhecido como inerente às ações humanas, tem causas tão profundas que tornam inócuas quaisquer providências tomadas na área da segurança pública. III. Se, por um lado, as ações repressivas são necessárias, as de prevenção são indispensáveis, por outro, para o planejamento e a execução de medidas na área da segurança. Em relação ao texto, está correto o que se afirma APENAS em",
+      "texto_apoio": "Melhor prevenir que remediar\n\nUma das capacidades do homem é a de prever o rumo de sua própria história, já que é ele quem a constrói. O acúmulo de conhecimentos adquiridos e de experiências vividas ao longo do tempo desenvolve a aptidão para se antecipar aos problemas e solucioná-los, ou ao menos impedir que se agigantem e escapem ao controle. Esse passo da previsão para a prevenção é decisivo para o planejamento das ações em áreas essenciais como a saúde e a educação. Mas sempre é preciso lembrar que, no que tange à área da segurança pública, as ações preventivas devem representar a prioridade máxima. É verdade que o combate à violência, sobretudo àquela que resulta das desigualdades sociais, depende muito de iniciativas de ordem econômica, que visem, por exemplo, a uma melhor distribuição de renda e à criação de novos empregos; mas nem por isso os responsáveis pela área de segurança, sejam os estrategistas, sejam os agentes diretamente envolvidos na execução das tarefas, podem se eximir do cumprimento de seu compromisso básico, que são as ações preventivas. A condição primeira para que estas tenham sucesso é o estabelecimento de laços de confiança entre os policiais e a população. Deve-se reconhecer que esses laços ainda precisam ser bastante fortalecidos, de modo que ambas as partes venham a se sentir integradas num mesmo processo de garantia dos direitos básicos. Quem vê o outro não como um adversário, mas como um aliado, já está aberto para uma parceria preciosa, própria das democracias bem sucedidas, por meio da qual o poder do estado e o do povo integram-se no mesmo objetivo da segurança do indivíduo e da sociedade. É quando as ações repressivas, infelizmente também necessárias, longe de se tornarem casos de violência indiscriminada, de vingança ou de ressentimento, passam a ser legitimadas pelo referendo da população que não deseja render-se ao poder dos contraventores e dos criminosos, e de forma alguma pretende ver neles seus eventuais aliados. A prevenção é sempre inteligente: além de obter resultados mais eficazes, ela afirma a racionalidade do homem, sua atitude positiva diante do futuro, sua confiança na própria ação. A inteligência é sempre prevenida: é por confiar nisso que uma geração toma para si a responsabilidade não apenas de garantir o exercício de seus direitos, mas também os das gerações futuras. A segurança é um direito tão inalienável de todos que, nessa área, a prevenção, além de constituir uma ação de profissionais, deve ter a força de um sentimento coletivo.\n\n(Dário de Almeida Paranhos)",
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "I."
+        },
+        {
+          "letra": "B",
+          "texto": "II."
+        },
+        {
+          "letra": "C",
+          "texto": "III."
+        },
+        {
+          "letra": "D",
+          "texto": "I e II."
+        },
+        {
+          "letra": "E",
+          "texto": "II e III."
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Língua Portuguesa",
+      "enunciado": "Deve-se entender da leitura do primeiro parágrafo que",
+      "texto_apoio": "Melhor prevenir que remediar\n\nUma das capacidades do homem é a de prever o rumo de sua própria história, já que é ele quem a constrói. O acúmulo de conhecimentos adquiridos e de experiências vividas ao longo do tempo desenvolve a aptidão para se antecipar aos problemas e solucioná-los, ou ao menos impedir que se agigantem e escapem ao controle. Esse passo da previsão para a prevenção é decisivo para o planejamento das ações em áreas essenciais como a saúde e a educação. Mas sempre é preciso lembrar que, no que tange à área da segurança pública, as ações preventivas devem representar a prioridade máxima. É verdade que o combate à violência, sobretudo àquela que resulta das desigualdades sociais, depende muito de iniciativas de ordem econômica, que visem, por exemplo, a uma melhor distribuição de renda e à criação de novos empregos; mas nem por isso os responsáveis pela área de segurança, sejam os estrategistas, sejam os agentes diretamente envolvidos na execução das tarefas, podem se eximir do cumprimento de seu compromisso básico, que são as ações preventivas. A condição primeira para que estas tenham sucesso é o estabelecimento de laços de confiança entre os policiais e a população. Deve-se reconhecer que esses laços ainda precisam ser bastante fortalecidos, de modo que ambas as partes venham a se sentir integradas num mesmo processo de garantia dos direitos básicos. Quem vê o outro não como um adversário, mas como um aliado, já está aberto para uma parceria preciosa, própria das democracias bem sucedidas, por meio da qual o poder do estado e o do povo integram-se no mesmo objetivo da segurança do indivíduo e da sociedade. É quando as ações repressivas, infelizmente também necessárias, longe de se tornarem casos de violência indiscriminada, de vingança ou de ressentimento, passam a ser legitimadas pelo referendo da população que não deseja render-se ao poder dos contraventores e dos criminosos, e de forma alguma pretende ver neles seus eventuais aliados. A prevenção é sempre inteligente: além de obter resultados mais eficazes, ela afirma a racionalidade do homem, sua atitude positiva diante do futuro, sua confiança na própria ação. A inteligência é sempre prevenida: é por confiar nisso que uma geração toma para si a responsabilidade não apenas de garantir o exercício de seus direitos, mas também os das gerações futuras. A segurança é um direito tão inalienável de todos que, nessa área, a prevenção, além de constituir uma ação de profissionais, deve ter a força de um sentimento coletivo.\n\n(Dário de Almeida Paranhos)",
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "antecipar-se aos problemas é garantir que eles jamais venham, de fato, a ocorrer."
+        },
+        {
+          "letra": "B",
+          "texto": "precaver-se diante de determinadas situações é o mesmo que prever sua ocorrência."
+        },
+        {
+          "letra": "C",
+          "texto": "precaver-se, na área da segurança pública, é menos importante que a prevenção na área da saúde."
+        },
+        {
+          "letra": "D",
+          "texto": "antecipar-se aos problemas tem como conseqüência uma melhor compreensão das experiências vividas."
+        },
+        {
+          "letra": "E",
+          "texto": "precaver-se, na área da segurança pública, deve representar um empenho de importância absoluta."
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Língua Portuguesa",
+      "enunciado": "No segundo parágrafo, estabelece-se uma relação direta e necessária entre",
+      "texto_apoio": "Melhor prevenir que remediar\n\nUma das capacidades do homem é a de prever o rumo de sua própria história, já que é ele quem a constrói. O acúmulo de conhecimentos adquiridos e de experiências vividas ao longo do tempo desenvolve a aptidão para se antecipar aos problemas e solucioná-los, ou ao menos impedir que se agigantem e escapem ao controle. Esse passo da previsão para a prevenção é decisivo para o planejamento das ações em áreas essenciais como a saúde e a educação. Mas sempre é preciso lembrar que, no que tange à área da segurança pública, as ações preventivas devem representar a prioridade máxima. É verdade que o combate à violência, sobretudo àquela que resulta das desigualdades sociais, depende muito de iniciativas de ordem econômica, que visem, por exemplo, a uma melhor distribuição de renda e à criação de novos empregos; mas nem por isso os responsáveis pela área de segurança, sejam os estrategistas, sejam os agentes diretamente envolvidos na execução das tarefas, podem se eximir do cumprimento de seu compromisso básico, que são as ações preventivas. A condição primeira para que estas tenham sucesso é o estabelecimento de laços de confiança entre os policiais e a população. Deve-se reconhecer que esses laços ainda precisam ser bastante fortalecidos, de modo que ambas as partes venham a se sentir integradas num mesmo processo de garantia dos direitos básicos. Quem vê o outro não como um adversário, mas como um aliado, já está aberto para uma parceria preciosa, própria das democracias bem sucedidas, por meio da qual o poder do estado e o do povo integram-se no mesmo objetivo da segurança do indivíduo e da sociedade. É quando as ações repressivas, infelizmente também necessárias, longe de se tornarem casos de violência indiscriminada, de vingança ou de ressentimento, passam a ser legitimadas pelo referendo da população que não deseja render-se ao poder dos contraventores e dos criminosos, e de forma alguma pretende ver neles seus eventuais aliados. A prevenção é sempre inteligente: além de obter resultados mais eficazes, ela afirma a racionalidade do homem, sua atitude positiva diante do futuro, sua confiança na própria ação. A inteligência é sempre prevenida: é por confiar nisso que uma geração toma para si a responsabilidade não apenas de garantir o exercício de seus direitos, mas também os das gerações futuras. A segurança é um direito tão inalienável de todos que, nessa área, a prevenção, além de constituir uma ação de profissionais, deve ter a força de um sentimento coletivo.\n\n(Dário de Almeida Paranhos)",
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "o combate à violência / medidas repressivas."
+        },
+        {
+          "letra": "B",
+          "texto": "medidas repressivas / desigualdades sociais."
+        },
+        {
+          "letra": "C",
+          "texto": "iniciativas econômicas / estrategistas da segurança."
+        },
+        {
+          "letra": "D",
+          "texto": "ações preventivas / laços de confiança."
+        },
+        {
+          "letra": "E",
+          "texto": "laços de confiança / medidas repressivas."
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Língua Portuguesa",
+      "enunciado": "Quem vê o outro não como um adversário, mas como um aliado, já está aberto para uma parceria preciosa (...) Considerando-se o contexto do terceiro parágrafo, devese entender que, na frase acima, a expressão",
+      "texto_apoio": "Melhor prevenir que remediar\n\nUma das capacidades do homem é a de prever o rumo de sua própria história, já que é ele quem a constrói. O acúmulo de conhecimentos adquiridos e de experiências vividas ao longo do tempo desenvolve a aptidão para se antecipar aos problemas e solucioná-los, ou ao menos impedir que se agigantem e escapem ao controle. Esse passo da previsão para a prevenção é decisivo para o planejamento das ações em áreas essenciais como a saúde e a educação. Mas sempre é preciso lembrar que, no que tange à área da segurança pública, as ações preventivas devem representar a prioridade máxima. É verdade que o combate à violência, sobretudo àquela que resulta das desigualdades sociais, depende muito de iniciativas de ordem econômica, que visem, por exemplo, a uma melhor distribuição de renda e à criação de novos empregos; mas nem por isso os responsáveis pela área de segurança, sejam os estrategistas, sejam os agentes diretamente envolvidos na execução das tarefas, podem se eximir do cumprimento de seu compromisso básico, que são as ações preventivas. A condição primeira para que estas tenham sucesso é o estabelecimento de laços de confiança entre os policiais e a população. Deve-se reconhecer que esses laços ainda precisam ser bastante fortalecidos, de modo que ambas as partes venham a se sentir integradas num mesmo processo de garantia dos direitos básicos. Quem vê o outro não como um adversário, mas como um aliado, já está aberto para uma parceria preciosa, própria das democracias bem sucedidas, por meio da qual o poder do estado e o do povo integram-se no mesmo objetivo da segurança do indivíduo e da sociedade. É quando as ações repressivas, infelizmente também necessárias, longe de se tornarem casos de violência indiscriminada, de vingança ou de ressentimento, passam a ser legitimadas pelo referendo da população que não deseja render-se ao poder dos contraventores e dos criminosos, e de forma alguma pretende ver neles seus eventuais aliados. A prevenção é sempre inteligente: além de obter resultados mais eficazes, ela afirma a racionalidade do homem, sua atitude positiva diante do futuro, sua confiança na própria ação. A inteligência é sempre prevenida: é por confiar nisso que uma geração toma para si a responsabilidade não apenas de garantir o exercício de seus direitos, mas também os das gerações futuras. A segurança é um direito tão inalienável de todos que, nessa área, a prevenção, além de constituir uma ação de profissionais, deve ter a força de um sentimento coletivo.\n\n(Dário de Almeida Paranhos)",
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "o outro indica um distanciamento, que pode e deve ser vencido."
+        },
+        {
+          "letra": "B",
+          "texto": "o outro designa tão-somente a pessoa do policial."
+        },
+        {
+          "letra": "C",
+          "texto": "um aliado designa tão somente a pessoa do cidadão civil."
+        },
+        {
+          "letra": "D",
+          "texto": "parceria preciosa designa a interação entre os policiais."
+        },
+        {
+          "letra": "E",
+          "texto": "parceria preciosa indica uma interação entre todos os civis."
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Língua Portuguesa",
+      "enunciado": "Considerando-se o contexto, traduz-se corretamente o sentido de uma frase ou expressão do texto em:",
+      "texto_apoio": "Melhor prevenir que remediar\n\nUma das capacidades do homem é a de prever o rumo de sua própria história, já que é ele quem a constrói. O acúmulo de conhecimentos adquiridos e de experiências vividas ao longo do tempo desenvolve a aptidão para se antecipar aos problemas e solucioná-los, ou ao menos impedir que se agigantem e escapem ao controle. Esse passo da previsão para a prevenção é decisivo para o planejamento das ações em áreas essenciais como a saúde e a educação. Mas sempre é preciso lembrar que, no que tange à área da segurança pública, as ações preventivas devem representar a prioridade máxima. É verdade que o combate à violência, sobretudo àquela que resulta das desigualdades sociais, depende muito de iniciativas de ordem econômica, que visem, por exemplo, a uma melhor distribuição de renda e à criação de novos empregos; mas nem por isso os responsáveis pela área de segurança, sejam os estrategistas, sejam os agentes diretamente envolvidos na execução das tarefas, podem se eximir do cumprimento de seu compromisso básico, que são as ações preventivas. A condição primeira para que estas tenham sucesso é o estabelecimento de laços de confiança entre os policiais e a população. Deve-se reconhecer que esses laços ainda precisam ser bastante fortalecidos, de modo que ambas as partes venham a se sentir integradas num mesmo processo de garantia dos direitos básicos. Quem vê o outro não como um adversário, mas como um aliado, já está aberto para uma parceria preciosa, própria das democracias bem sucedidas, por meio da qual o poder do estado e o do povo integram-se no mesmo objetivo da segurança do indivíduo e da sociedade. É quando as ações repressivas, infelizmente também necessárias, longe de se tornarem casos de violência indiscriminada, de vingança ou de ressentimento, passam a ser legitimadas pelo referendo da população que não deseja render-se ao poder dos contraventores e dos criminosos, e de forma alguma pretende ver neles seus eventuais aliados. A prevenção é sempre inteligente: além de obter resultados mais eficazes, ela afirma a racionalidade do homem, sua atitude positiva diante do futuro, sua confiança na própria ação. A inteligência é sempre prevenida: é por confiar nisso que uma geração toma para si a responsabilidade não apenas de garantir o exercício de seus direitos, mas também os das gerações futuras. A segurança é um direito tão inalienável de todos que, nessa área, a prevenção, além de constituir uma ação de profissionais, deve ter a força de um sentimento coletivo.\n\n(Dário de Almeida Paranhos)",
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "desenvolve a aptidão (1o parágrafo) = toma a iniciativa."
+        },
+        {
+          "letra": "B",
+          "texto": "no que tange à área (1o parágrafo) = no que diz respeito ao campo."
+        },
+        {
+          "letra": "C",
+          "texto": "violência indiscriminada (3o parágrafo) = autoridade incontestável."
+        },
+        {
+          "letra": "D",
+          "texto": "legitimadas pelo referendo (3o parágrafo) = atribuídas aos especialistas."
+        },
+        {
+          "letra": "E",
+          "texto": "um direito tão inalienável (4o parágrafo) = uma prerrogativa tão impensável."
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Língua Portuguesa",
+      "enunciado": "As normas de concordância verbal estão plenamente respeitadas na frase:",
+      "texto_apoio": "Melhor prevenir que remediar\n\nUma das capacidades do homem é a de prever o rumo de sua própria história, já que é ele quem a constrói. O acúmulo de conhecimentos adquiridos e de experiências vividas ao longo do tempo desenvolve a aptidão para se antecipar aos problemas e solucioná-los, ou ao menos impedir que se agigantem e escapem ao controle. Esse passo da previsão para a prevenção é decisivo para o planejamento das ações em áreas essenciais como a saúde e a educação. Mas sempre é preciso lembrar que, no que tange à área da segurança pública, as ações preventivas devem representar a prioridade máxima. É verdade que o combate à violência, sobretudo àquela que resulta das desigualdades sociais, depende muito de iniciativas de ordem econômica, que visem, por exemplo, a uma melhor distribuição de renda e à criação de novos empregos; mas nem por isso os responsáveis pela área de segurança, sejam os estrategistas, sejam os agentes diretamente envolvidos na execução das tarefas, podem se eximir do cumprimento de seu compromisso básico, que são as ações preventivas. A condição primeira para que estas tenham sucesso é o estabelecimento de laços de confiança entre os policiais e a população. Deve-se reconhecer que esses laços ainda precisam ser bastante fortalecidos, de modo que ambas as partes venham a se sentir integradas num mesmo processo de garantia dos direitos básicos. Quem vê o outro não como um adversário, mas como um aliado, já está aberto para uma parceria preciosa, própria das democracias bem sucedidas, por meio da qual o poder do estado e o do povo integram-se no mesmo objetivo da segurança do indivíduo e da sociedade. É quando as ações repressivas, infelizmente também necessárias, longe de se tornarem casos de violência indiscriminada, de vingança ou de ressentimento, passam a ser legitimadas pelo referendo da população que não deseja render-se ao poder dos contraventores e dos criminosos, e de forma alguma pretende ver neles seus eventuais aliados. A prevenção é sempre inteligente: além de obter resultados mais eficazes, ela afirma a racionalidade do homem, sua atitude positiva diante do futuro, sua confiança na própria ação. A inteligência é sempre prevenida: é por confiar nisso que uma geração toma para si a responsabilidade não apenas de garantir o exercício de seus direitos, mas também os das gerações futuras. A segurança é um direito tão inalienável de todos que, nessa área, a prevenção, além de constituir uma ação de profissionais, deve ter a força de um sentimento coletivo.\n\n(Dário de Almeida Paranhos)",
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Todo aquele que se previne, quaisquer que sejam os problemas a enfrentar, têm mais aptidão para solucioná-los."
+        },
+        {
+          "letra": "B",
+          "texto": "A reação a manifestações localizadas de extrema violência não implicam o emprego de uma violência proporcional e indiscriminada."
+        },
+        {
+          "letra": "C",
+          "texto": "É preciso que se valorize na justa medida os laços de confiança que devem haver entre os policiais e a população."
+        },
+        {
+          "letra": "D",
+          "texto": "Que aos nossos olhos não represente o outro uma permanente ameaça, mas um desejável aliado."
+        },
+        {
+          "letra": "E",
+          "texto": "Os resultados que se obtém com a prevenção são, comprovadamente, os mais eficazes."
+        }
+      ]
+    },
+    {
+      "numero": 7,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Língua Portuguesa",
+      "enunciado": "Transpondo-se para a voz ativa a frase As ações repressivas passam a ser legitimadas pelo referendo da população, a forma verbal resultante será",
+      "texto_apoio": "Melhor prevenir que remediar\n\nUma das capacidades do homem é a de prever o rumo de sua própria história, já que é ele quem a constrói. O acúmulo de conhecimentos adquiridos e de experiências vividas ao longo do tempo desenvolve a aptidão para se antecipar aos problemas e solucioná-los, ou ao menos impedir que se agigantem e escapem ao controle. Esse passo da previsão para a prevenção é decisivo para o planejamento das ações em áreas essenciais como a saúde e a educação. Mas sempre é preciso lembrar que, no que tange à área da segurança pública, as ações preventivas devem representar a prioridade máxima. É verdade que o combate à violência, sobretudo àquela que resulta das desigualdades sociais, depende muito de iniciativas de ordem econômica, que visem, por exemplo, a uma melhor distribuição de renda e à criação de novos empregos; mas nem por isso os responsáveis pela área de segurança, sejam os estrategistas, sejam os agentes diretamente envolvidos na execução das tarefas, podem se eximir do cumprimento de seu compromisso básico, que são as ações preventivas. A condição primeira para que estas tenham sucesso é o estabelecimento de laços de confiança entre os policiais e a população. Deve-se reconhecer que esses laços ainda precisam ser bastante fortalecidos, de modo que ambas as partes venham a se sentir integradas num mesmo processo de garantia dos direitos básicos. Quem vê o outro não como um adversário, mas como um aliado, já está aberto para uma parceria preciosa, própria das democracias bem sucedidas, por meio da qual o poder do estado e o do povo integram-se no mesmo objetivo da segurança do indivíduo e da sociedade. É quando as ações repressivas, infelizmente também necessárias, longe de se tornarem casos de violência indiscriminada, de vingança ou de ressentimento, passam a ser legitimadas pelo referendo da população que não deseja render-se ao poder dos contraventores e dos criminosos, e de forma alguma pretende ver neles seus eventuais aliados. A prevenção é sempre inteligente: além de obter resultados mais eficazes, ela afirma a racionalidade do homem, sua atitude positiva diante do futuro, sua confiança na própria ação. A inteligência é sempre prevenida: é por confiar nisso que uma geração toma para si a responsabilidade não apenas de garantir o exercício de seus direitos, mas também os das gerações futuras. A segurança é um direito tão inalienável de todos que, nessa área, a prevenção, além de constituir uma ação de profissionais, deve ter a força de um sentimento coletivo.\n\n(Dário de Almeida Paranhos)",
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "passa a legitimar."
+        },
+        {
+          "letra": "B",
+          "texto": "passam a legitimar."
+        },
+        {
+          "letra": "C",
+          "texto": "legitimam-se."
+        },
+        {
+          "letra": "D",
+          "texto": "têm passado a se legitimar."
+        },
+        {
+          "letra": "E",
+          "texto": "passam a legitimar-se."
+        }
+      ]
+    },
+    {
+      "numero": 8,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Língua Portuguesa",
+      "enunciado": "Está correta a flexão do verbo sublinhado na frase:",
+      "texto_apoio": "Melhor prevenir que remediar\n\nUma das capacidades do homem é a de prever o rumo de sua própria história, já que é ele quem a constrói. O acúmulo de conhecimentos adquiridos e de experiências vividas ao longo do tempo desenvolve a aptidão para se antecipar aos problemas e solucioná-los, ou ao menos impedir que se agigantem e escapem ao controle. Esse passo da previsão para a prevenção é decisivo para o planejamento das ações em áreas essenciais como a saúde e a educação. Mas sempre é preciso lembrar que, no que tange à área da segurança pública, as ações preventivas devem representar a prioridade máxima. É verdade que o combate à violência, sobretudo àquela que resulta das desigualdades sociais, depende muito de iniciativas de ordem econômica, que visem, por exemplo, a uma melhor distribuição de renda e à criação de novos empregos; mas nem por isso os responsáveis pela área de segurança, sejam os estrategistas, sejam os agentes diretamente envolvidos na execução das tarefas, podem se eximir do cumprimento de seu compromisso básico, que são as ações preventivas. A condição primeira para que estas tenham sucesso é o estabelecimento de laços de confiança entre os policiais e a população. Deve-se reconhecer que esses laços ainda precisam ser bastante fortalecidos, de modo que ambas as partes venham a se sentir integradas num mesmo processo de garantia dos direitos básicos. Quem vê o outro não como um adversário, mas como um aliado, já está aberto para uma parceria preciosa, própria das democracias bem sucedidas, por meio da qual o poder do estado e o do povo integram-se no mesmo objetivo da segurança do indivíduo e da sociedade. É quando as ações repressivas, infelizmente também necessárias, longe de se tornarem casos de violência indiscriminada, de vingança ou de ressentimento, passam a ser legitimadas pelo referendo da população que não deseja render-se ao poder dos contraventores e dos criminosos, e de forma alguma pretende ver neles seus eventuais aliados. A prevenção é sempre inteligente: além de obter resultados mais eficazes, ela afirma a racionalidade do homem, sua atitude positiva diante do futuro, sua confiança na própria ação. A inteligência é sempre prevenida: é por confiar nisso que uma geração toma para si a responsabilidade não apenas de garantir o exercício de seus direitos, mas também os das gerações futuras. A segurança é um direito tão inalienável de todos que, nessa área, a prevenção, além de constituir uma ação de profissionais, deve ter a força de um sentimento coletivo.\n\n(Dário de Almeida Paranhos)",
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": false,
+      "motivo_exclusao": "depende de formatação não preservada (sublinhado)",
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Se alguém ver o outro como um aliado, só terá a ganhar."
+        },
+        {
+          "letra": "B",
+          "texto": "Quando convir, adotar-se-ão medidas repressivas."
+        },
+        {
+          "letra": "C",
+          "texto": "Quando o caso requiser, adotam-se medidas mais duras."
+        },
+        {
+          "letra": "D",
+          "texto": "O tolo acha melhor que se remedeie uma situação, em vez de a prever."
+        },
+        {
+          "letra": "E",
+          "texto": "Aquelas ações repressivas não proviram da vontade da população."
+        }
+      ]
+    },
+    {
+      "numero": 9,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Língua Portuguesa",
+      "enunciado": "Está correto o emprego de ambos os pronomes sublinhados na frase:",
+      "texto_apoio": "Melhor prevenir que remediar\n\nUma das capacidades do homem é a de prever o rumo de sua própria história, já que é ele quem a constrói. O acúmulo de conhecimentos adquiridos e de experiências vividas ao longo do tempo desenvolve a aptidão para se antecipar aos problemas e solucioná-los, ou ao menos impedir que se agigantem e escapem ao controle. Esse passo da previsão para a prevenção é decisivo para o planejamento das ações em áreas essenciais como a saúde e a educação. Mas sempre é preciso lembrar que, no que tange à área da segurança pública, as ações preventivas devem representar a prioridade máxima. É verdade que o combate à violência, sobretudo àquela que resulta das desigualdades sociais, depende muito de iniciativas de ordem econômica, que visem, por exemplo, a uma melhor distribuição de renda e à criação de novos empregos; mas nem por isso os responsáveis pela área de segurança, sejam os estrategistas, sejam os agentes diretamente envolvidos na execução das tarefas, podem se eximir do cumprimento de seu compromisso básico, que são as ações preventivas. A condição primeira para que estas tenham sucesso é o estabelecimento de laços de confiança entre os policiais e a população. Deve-se reconhecer que esses laços ainda precisam ser bastante fortalecidos, de modo que ambas as partes venham a se sentir integradas num mesmo processo de garantia dos direitos básicos. Quem vê o outro não como um adversário, mas como um aliado, já está aberto para uma parceria preciosa, própria das democracias bem sucedidas, por meio da qual o poder do estado e o do povo integram-se no mesmo objetivo da segurança do indivíduo e da sociedade. É quando as ações repressivas, infelizmente também necessárias, longe de se tornarem casos de violência indiscriminada, de vingança ou de ressentimento, passam a ser legitimadas pelo referendo da população que não deseja render-se ao poder dos contraventores e dos criminosos, e de forma alguma pretende ver neles seus eventuais aliados. A prevenção é sempre inteligente: além de obter resultados mais eficazes, ela afirma a racionalidade do homem, sua atitude positiva diante do futuro, sua confiança na própria ação. A inteligência é sempre prevenida: é por confiar nisso que uma geração toma para si a responsabilidade não apenas de garantir o exercício de seus direitos, mas também os das gerações futuras. A segurança é um direito tão inalienável de todos que, nessa área, a prevenção, além de constituir uma ação de profissionais, deve ter a força de um sentimento coletivo.\n\n(Dário de Almeida Paranhos)",
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": false,
+      "motivo_exclusao": "depende de formatação não preservada (sublinhados)",
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Não basta pensar na prevenção; exercer-lhe é o dever que nos compete."
+        },
+        {
+          "letra": "B",
+          "texto": "Se a violência é indiscriminada, devemos repudiá-la, submetendo-a à execração pública."
+        },
+        {
+          "letra": "C",
+          "texto": "Quem aceita a barbárie, legitima-lhe; quem lhe rejeita, pede a punição do responsável."
+        },
+        {
+          "letra": "D",
+          "texto": "Diante das autoridades, devemos cobrá-las as providências para, nos casos de iminente violência, prevenir-lhes."
+        },
+        {
+          "letra": "E",
+          "texto": "Se te prevines, não precisarás preocupar-se com as situações sem remédio."
+        }
+      ]
+    },
+    {
+      "numero": 10,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Língua Portuguesa",
+      "enunciado": "Está clara, coerente e correta a redação da seguinte frase:",
+      "texto_apoio": "Melhor prevenir que remediar\n\nUma das capacidades do homem é a de prever o rumo de sua própria história, já que é ele quem a constrói. O acúmulo de conhecimentos adquiridos e de experiências vividas ao longo do tempo desenvolve a aptidão para se antecipar aos problemas e solucioná-los, ou ao menos impedir que se agigantem e escapem ao controle. Esse passo da previsão para a prevenção é decisivo para o planejamento das ações em áreas essenciais como a saúde e a educação. Mas sempre é preciso lembrar que, no que tange à área da segurança pública, as ações preventivas devem representar a prioridade máxima. É verdade que o combate à violência, sobretudo àquela que resulta das desigualdades sociais, depende muito de iniciativas de ordem econômica, que visem, por exemplo, a uma melhor distribuição de renda e à criação de novos empregos; mas nem por isso os responsáveis pela área de segurança, sejam os estrategistas, sejam os agentes diretamente envolvidos na execução das tarefas, podem se eximir do cumprimento de seu compromisso básico, que são as ações preventivas. A condição primeira para que estas tenham sucesso é o estabelecimento de laços de confiança entre os policiais e a população. Deve-se reconhecer que esses laços ainda precisam ser bastante fortalecidos, de modo que ambas as partes venham a se sentir integradas num mesmo processo de garantia dos direitos básicos. Quem vê o outro não como um adversário, mas como um aliado, já está aberto para uma parceria preciosa, própria das democracias bem sucedidas, por meio da qual o poder do estado e o do povo integram-se no mesmo objetivo da segurança do indivíduo e da sociedade. É quando as ações repressivas, infelizmente também necessárias, longe de se tornarem casos de violência indiscriminada, de vingança ou de ressentimento, passam a ser legitimadas pelo referendo da população que não deseja render-se ao poder dos contraventores e dos criminosos, e de forma alguma pretende ver neles seus eventuais aliados. A prevenção é sempre inteligente: além de obter resultados mais eficazes, ela afirma a racionalidade do homem, sua atitude positiva diante do futuro, sua confiança na própria ação. A inteligência é sempre prevenida: é por confiar nisso que uma geração toma para si a responsabilidade não apenas de garantir o exercício de seus direitos, mas também os das gerações futuras. A segurança é um direito tão inalienável de todos que, nessa área, a prevenção, além de constituir uma ação de profissionais, deve ter a força de um sentimento coletivo.\n\n(Dário de Almeida Paranhos)",
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Se não se previne, nós estamos sujeitos à errar quando tentarmos remediar uma situação de violência cuja prevenção não fosse de fato necessária."
+        },
+        {
+          "letra": "B",
+          "texto": "Prevenir é mais preferível do que remediar, além de ser mais eficaz do que se procurar precaver contra determinadas situações."
+        },
+        {
+          "letra": "C",
+          "texto": "Tomar medidas preventivas é mais inteligente e eficaz do que buscar paliativos para os efeitos da violência."
+        },
+        {
+          "letra": "D",
+          "texto": "A inteligência da prevenção não se deve antepor-se à violência da repressão cujos os efeitos possam ser igualmente violentos."
+        },
+        {
+          "letra": "E",
+          "texto": "Quem obstrue a ação dos policiais passa a ser conveniente com a ação daqueles que tem por norma a prática delitosa."
+        }
+      ]
+    },
+    {
+      "numero": 11,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Língua Portuguesa",
+      "enunciado": "As ações repressivas passam a ser legitimadas pelo referendo da população que não deseja render-se ao poder dos contraventores e criminosos. A frase acima permanecerá formalmente correta se substituirmos o segmento sublinhado por",
+      "texto_apoio": "Melhor prevenir que remediar\n\nUma das capacidades do homem é a de prever o rumo de sua própria história, já que é ele quem a constrói. O acúmulo de conhecimentos adquiridos e de experiências vividas ao longo do tempo desenvolve a aptidão para se antecipar aos problemas e solucioná-los, ou ao menos impedir que se agigantem e escapem ao controle. Esse passo da previsão para a prevenção é decisivo para o planejamento das ações em áreas essenciais como a saúde e a educação. Mas sempre é preciso lembrar que, no que tange à área da segurança pública, as ações preventivas devem representar a prioridade máxima. É verdade que o combate à violência, sobretudo àquela que resulta das desigualdades sociais, depende muito de iniciativas de ordem econômica, que visem, por exemplo, a uma melhor distribuição de renda e à criação de novos empregos; mas nem por isso os responsáveis pela área de segurança, sejam os estrategistas, sejam os agentes diretamente envolvidos na execução das tarefas, podem se eximir do cumprimento de seu compromisso básico, que são as ações preventivas. A condição primeira para que estas tenham sucesso é o estabelecimento de laços de confiança entre os policiais e a população. Deve-se reconhecer que esses laços ainda precisam ser bastante fortalecidos, de modo que ambas as partes venham a se sentir integradas num mesmo processo de garantia dos direitos básicos. Quem vê o outro não como um adversário, mas como um aliado, já está aberto para uma parceria preciosa, própria das democracias bem sucedidas, por meio da qual o poder do estado e o do povo integram-se no mesmo objetivo da segurança do indivíduo e da sociedade. É quando as ações repressivas, infelizmente também necessárias, longe de se tornarem casos de violência indiscriminada, de vingança ou de ressentimento, passam a ser legitimadas pelo referendo da população que não deseja render-se ao poder dos contraventores e dos criminosos, e de forma alguma pretende ver neles seus eventuais aliados. A prevenção é sempre inteligente: além de obter resultados mais eficazes, ela afirma a racionalidade do homem, sua atitude positiva diante do futuro, sua confiança na própria ação. A inteligência é sempre prevenida: é por confiar nisso que uma geração toma para si a responsabilidade não apenas de garantir o exercício de seus direitos, mas também os das gerações futuras. A segurança é um direito tão inalienável de todos que, nessa área, a prevenção, além de constituir uma ação de profissionais, deve ter a força de um sentimento coletivo.\n\n(Dário de Almeida Paranhos)",
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": false,
+      "motivo_exclusao": "depende de formatação não preservada (sublinhado)",
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "aspira se curvar no poder."
+        },
+        {
+          "letra": "B",
+          "texto": "concorda em submeter ao poder."
+        },
+        {
+          "letra": "C",
+          "texto": "concorda de ser submissa pelo poder."
+        },
+        {
+          "letra": "D",
+          "texto": "concede a se curvar através do poder."
+        },
+        {
+          "letra": "E",
+          "texto": "admite deixar-se dominar pelo poder."
+        }
+      ]
+    },
+    {
+      "numero": 12,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Língua Portuguesa",
+      "enunciado": "Está inteiramente correta a pontuação da seguinte frase:",
+      "texto_apoio": "Melhor prevenir que remediar\n\nUma das capacidades do homem é a de prever o rumo de sua própria história, já que é ele quem a constrói. O acúmulo de conhecimentos adquiridos e de experiências vividas ao longo do tempo desenvolve a aptidão para se antecipar aos problemas e solucioná-los, ou ao menos impedir que se agigantem e escapem ao controle. Esse passo da previsão para a prevenção é decisivo para o planejamento das ações em áreas essenciais como a saúde e a educação. Mas sempre é preciso lembrar que, no que tange à área da segurança pública, as ações preventivas devem representar a prioridade máxima. É verdade que o combate à violência, sobretudo àquela que resulta das desigualdades sociais, depende muito de iniciativas de ordem econômica, que visem, por exemplo, a uma melhor distribuição de renda e à criação de novos empregos; mas nem por isso os responsáveis pela área de segurança, sejam os estrategistas, sejam os agentes diretamente envolvidos na execução das tarefas, podem se eximir do cumprimento de seu compromisso básico, que são as ações preventivas. A condição primeira para que estas tenham sucesso é o estabelecimento de laços de confiança entre os policiais e a população. Deve-se reconhecer que esses laços ainda precisam ser bastante fortalecidos, de modo que ambas as partes venham a se sentir integradas num mesmo processo de garantia dos direitos básicos. Quem vê o outro não como um adversário, mas como um aliado, já está aberto para uma parceria preciosa, própria das democracias bem sucedidas, por meio da qual o poder do estado e o do povo integram-se no mesmo objetivo da segurança do indivíduo e da sociedade. É quando as ações repressivas, infelizmente também necessárias, longe de se tornarem casos de violência indiscriminada, de vingança ou de ressentimento, passam a ser legitimadas pelo referendo da população que não deseja render-se ao poder dos contraventores e dos criminosos, e de forma alguma pretende ver neles seus eventuais aliados. A prevenção é sempre inteligente: além de obter resultados mais eficazes, ela afirma a racionalidade do homem, sua atitude positiva diante do futuro, sua confiança na própria ação. A inteligência é sempre prevenida: é por confiar nisso que uma geração toma para si a responsabilidade não apenas de garantir o exercício de seus direitos, mas também os das gerações futuras. A segurança é um direito tão inalienável de todos que, nessa área, a prevenção, além de constituir uma ação de profissionais, deve ter a força de um sentimento coletivo.\n\n(Dário de Almeida Paranhos)",
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Ao longo do tempo, verificou-se que o homem é capaz de se valer de suas experiências, sobretudo as mais marcantes, para se prevenir contra tudo o que possa vir a representar uma ameaça para ele."
+        },
+        {
+          "letra": "B",
+          "texto": "Ao longo do tempo verificou-se, que o homem, é capaz de se valer de suas experiências, sobretudo as mais marcantes para se prevenir contra tudo, o que possa vir a representar uma ameaça para ele."
+        },
+        {
+          "letra": "C",
+          "texto": "Ao longo do tempo, verificou-se que o homem é capaz, de se valer de suas experiências, sobretudo, as mais marcantes, para se prevenir, contra tudo o que possa vir a representar, uma ameaça para ele."
+        },
+        {
+          "letra": "D",
+          "texto": "Ao longo do tempo verificou-se que, o homem, é capaz de se valer, de suas experiências, sobretudo as mais marcantes para se prevenir contra tudo o que o que possa vir a representar: uma ameaça para ele."
+        },
+        {
+          "letra": "E",
+          "texto": "Ao longo do tempo, verificou-se, que o homem é capaz de se valer de suas experiências, sobretudo as mais marcantes para se prevenir contra tudo o que possa vir a representar: uma ameaça para ele."
+        }
+      ]
+    },
+    {
+      "numero": 13,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Língua Portuguesa",
+      "enunciado": "Está adequada a articulação entre os tempos e os modos verbais na frase:",
+      "texto_apoio": "Melhor prevenir que remediar\n\nUma das capacidades do homem é a de prever o rumo de sua própria história, já que é ele quem a constrói. O acúmulo de conhecimentos adquiridos e de experiências vividas ao longo do tempo desenvolve a aptidão para se antecipar aos problemas e solucioná-los, ou ao menos impedir que se agigantem e escapem ao controle. Esse passo da previsão para a prevenção é decisivo para o planejamento das ações em áreas essenciais como a saúde e a educação. Mas sempre é preciso lembrar que, no que tange à área da segurança pública, as ações preventivas devem representar a prioridade máxima. É verdade que o combate à violência, sobretudo àquela que resulta das desigualdades sociais, depende muito de iniciativas de ordem econômica, que visem, por exemplo, a uma melhor distribuição de renda e à criação de novos empregos; mas nem por isso os responsáveis pela área de segurança, sejam os estrategistas, sejam os agentes diretamente envolvidos na execução das tarefas, podem se eximir do cumprimento de seu compromisso básico, que são as ações preventivas. A condição primeira para que estas tenham sucesso é o estabelecimento de laços de confiança entre os policiais e a população. Deve-se reconhecer que esses laços ainda precisam ser bastante fortalecidos, de modo que ambas as partes venham a se sentir integradas num mesmo processo de garantia dos direitos básicos. Quem vê o outro não como um adversário, mas como um aliado, já está aberto para uma parceria preciosa, própria das democracias bem sucedidas, por meio da qual o poder do estado e o do povo integram-se no mesmo objetivo da segurança do indivíduo e da sociedade. É quando as ações repressivas, infelizmente também necessárias, longe de se tornarem casos de violência indiscriminada, de vingança ou de ressentimento, passam a ser legitimadas pelo referendo da população que não deseja render-se ao poder dos contraventores e dos criminosos, e de forma alguma pretende ver neles seus eventuais aliados. A prevenção é sempre inteligente: além de obter resultados mais eficazes, ela afirma a racionalidade do homem, sua atitude positiva diante do futuro, sua confiança na própria ação. A inteligência é sempre prevenida: é por confiar nisso que uma geração toma para si a responsabilidade não apenas de garantir o exercício de seus direitos, mas também os das gerações futuras. A segurança é um direito tão inalienável de todos que, nessa área, a prevenção, além de constituir uma ação de profissionais, deve ter a força de um sentimento coletivo.\n\n(Dário de Almeida Paranhos)",
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Sempre haverá quem prefere ter-se omitido diante da violência de que venha a ser vítima."
+        },
+        {
+          "letra": "B",
+          "texto": "Houve sempre quem preferisse omitir-se diante da violência de que tivesse sido vítima."
+        },
+        {
+          "letra": "C",
+          "texto": "Há sempre quem preferia se omitir diante da violência de que tenha sido vítima."
+        },
+        {
+          "letra": "D",
+          "texto": "Havia sempre quem prefere se omitir diante da violência de que é vítima."
+        },
+        {
+          "letra": "E",
+          "texto": "Sempre há quem prefere se omitir diante da violência de que viesse a ser vítima."
+        }
+      ]
+    },
+    {
+      "numero": 14,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Língua Portuguesa",
+      "enunciado": "O verbo indicado entre parênteses deverá flexionar-se numa forma do singular para preencher corretamente a lacuna da frase:",
+      "texto_apoio": "Melhor prevenir que remediar\n\nUma das capacidades do homem é a de prever o rumo de sua própria história, já que é ele quem a constrói. O acúmulo de conhecimentos adquiridos e de experiências vividas ao longo do tempo desenvolve a aptidão para se antecipar aos problemas e solucioná-los, ou ao menos impedir que se agigantem e escapem ao controle. Esse passo da previsão para a prevenção é decisivo para o planejamento das ações em áreas essenciais como a saúde e a educação. Mas sempre é preciso lembrar que, no que tange à área da segurança pública, as ações preventivas devem representar a prioridade máxima. É verdade que o combate à violência, sobretudo àquela que resulta das desigualdades sociais, depende muito de iniciativas de ordem econômica, que visem, por exemplo, a uma melhor distribuição de renda e à criação de novos empregos; mas nem por isso os responsáveis pela área de segurança, sejam os estrategistas, sejam os agentes diretamente envolvidos na execução das tarefas, podem se eximir do cumprimento de seu compromisso básico, que são as ações preventivas. A condição primeira para que estas tenham sucesso é o estabelecimento de laços de confiança entre os policiais e a população. Deve-se reconhecer que esses laços ainda precisam ser bastante fortalecidos, de modo que ambas as partes venham a se sentir integradas num mesmo processo de garantia dos direitos básicos. Quem vê o outro não como um adversário, mas como um aliado, já está aberto para uma parceria preciosa, própria das democracias bem sucedidas, por meio da qual o poder do estado e o do povo integram-se no mesmo objetivo da segurança do indivíduo e da sociedade. É quando as ações repressivas, infelizmente também necessárias, longe de se tornarem casos de violência indiscriminada, de vingança ou de ressentimento, passam a ser legitimadas pelo referendo da população que não deseja render-se ao poder dos contraventores e dos criminosos, e de forma alguma pretende ver neles seus eventuais aliados. A prevenção é sempre inteligente: além de obter resultados mais eficazes, ela afirma a racionalidade do homem, sua atitude positiva diante do futuro, sua confiança na própria ação. A inteligência é sempre prevenida: é por confiar nisso que uma geração toma para si a responsabilidade não apenas de garantir o exercício de seus direitos, mas também os das gerações futuras. A segurança é um direito tão inalienável de todos que, nessa área, a prevenção, além de constituir uma ação de profissionais, deve ter a força de um sentimento coletivo.\n\n(Dário de Almeida Paranhos)",
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "É preciso que se...... (reconhecer) as vantagens de se ter o outro como nosso aliado."
+        },
+        {
+          "letra": "B",
+          "texto": "O resultado mais eficaz é aquele que...... (costumar) obter as medidas preventivas."
+        },
+        {
+          "letra": "C",
+          "texto": "O que a todos nós...... (competir) são os esforços para prevenir os problemas."
+        },
+        {
+          "letra": "D",
+          "texto": "Os direitos humanos sempre...... (haver) de constituir uma prioridade nos regimes democráticos."
+        },
+        {
+          "letra": "E",
+          "texto": "(Caber)...... a cada um de nós as iniciativas para que se alcance eficácia no combate à criminalidade."
+        }
+      ]
+    },
+    {
+      "numero": 15,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Língua Portuguesa",
+      "enunciado": "A prevenção é sempre inteligente. / A inteligência é sempre prevenida. Analisando-se a relação que há entre as formas das duas frases acima, é correto afirmar que idêntica relação ocorrerá entre a frase A responsabilidade é sempre eficaz e a frase",
+      "texto_apoio": "Melhor prevenir que remediar\n\nUma das capacidades do homem é a de prever o rumo de sua própria história, já que é ele quem a constrói. O acúmulo de conhecimentos adquiridos e de experiências vividas ao longo do tempo desenvolve a aptidão para se antecipar aos problemas e solucioná-los, ou ao menos impedir que se agigantem e escapem ao controle. Esse passo da previsão para a prevenção é decisivo para o planejamento das ações em áreas essenciais como a saúde e a educação. Mas sempre é preciso lembrar que, no que tange à área da segurança pública, as ações preventivas devem representar a prioridade máxima. É verdade que o combate à violência, sobretudo àquela que resulta das desigualdades sociais, depende muito de iniciativas de ordem econômica, que visem, por exemplo, a uma melhor distribuição de renda e à criação de novos empregos; mas nem por isso os responsáveis pela área de segurança, sejam os estrategistas, sejam os agentes diretamente envolvidos na execução das tarefas, podem se eximir do cumprimento de seu compromisso básico, que são as ações preventivas. A condição primeira para que estas tenham sucesso é o estabelecimento de laços de confiança entre os policiais e a população. Deve-se reconhecer que esses laços ainda precisam ser bastante fortalecidos, de modo que ambas as partes venham a se sentir integradas num mesmo processo de garantia dos direitos básicos. Quem vê o outro não como um adversário, mas como um aliado, já está aberto para uma parceria preciosa, própria das democracias bem sucedidas, por meio da qual o poder do estado e o do povo integram-se no mesmo objetivo da segurança do indivíduo e da sociedade. É quando as ações repressivas, infelizmente também necessárias, longe de se tornarem casos de violência indiscriminada, de vingança ou de ressentimento, passam a ser legitimadas pelo referendo da população que não deseja render-se ao poder dos contraventores e dos criminosos, e de forma alguma pretende ver neles seus eventuais aliados. A prevenção é sempre inteligente: além de obter resultados mais eficazes, ela afirma a racionalidade do homem, sua atitude positiva diante do futuro, sua confiança na própria ação. A inteligência é sempre prevenida: é por confiar nisso que uma geração toma para si a responsabilidade não apenas de garantir o exercício de seus direitos, mas também os das gerações futuras. A segurança é um direito tão inalienável de todos que, nessa área, a prevenção, além de constituir uma ação de profissionais, deve ter a força de um sentimento coletivo.\n\n(Dário de Almeida Paranhos)",
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "os responsáveis são sempre eficazes."
+        },
+        {
+          "letra": "B",
+          "texto": "a responsabilização tem sempre eficácia."
+        },
+        {
+          "letra": "C",
+          "texto": "o responsável tem muita eficácia."
+        },
+        {
+          "letra": "D",
+          "texto": "a eficácia é sempre responsável."
+        },
+        {
+          "letra": "E",
+          "texto": "os eficazes têm sempre responsabilidade."
+        }
+      ]
+    },
+    {
+      "numero": 16,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Língua Portuguesa",
+      "enunciado": "Todas as palavras estão corretamente grafadas na frase:",
+      "texto_apoio": "Melhor prevenir que remediar\n\nUma das capacidades do homem é a de prever o rumo de sua própria história, já que é ele quem a constrói. O acúmulo de conhecimentos adquiridos e de experiências vividas ao longo do tempo desenvolve a aptidão para se antecipar aos problemas e solucioná-los, ou ao menos impedir que se agigantem e escapem ao controle. Esse passo da previsão para a prevenção é decisivo para o planejamento das ações em áreas essenciais como a saúde e a educação. Mas sempre é preciso lembrar que, no que tange à área da segurança pública, as ações preventivas devem representar a prioridade máxima. É verdade que o combate à violência, sobretudo àquela que resulta das desigualdades sociais, depende muito de iniciativas de ordem econômica, que visem, por exemplo, a uma melhor distribuição de renda e à criação de novos empregos; mas nem por isso os responsáveis pela área de segurança, sejam os estrategistas, sejam os agentes diretamente envolvidos na execução das tarefas, podem se eximir do cumprimento de seu compromisso básico, que são as ações preventivas. A condição primeira para que estas tenham sucesso é o estabelecimento de laços de confiança entre os policiais e a população. Deve-se reconhecer que esses laços ainda precisam ser bastante fortalecidos, de modo que ambas as partes venham a se sentir integradas num mesmo processo de garantia dos direitos básicos. Quem vê o outro não como um adversário, mas como um aliado, já está aberto para uma parceria preciosa, própria das democracias bem sucedidas, por meio da qual o poder do estado e o do povo integram-se no mesmo objetivo da segurança do indivíduo e da sociedade. É quando as ações repressivas, infelizmente também necessárias, longe de se tornarem casos de violência indiscriminada, de vingança ou de ressentimento, passam a ser legitimadas pelo referendo da população que não deseja render-se ao poder dos contraventores e dos criminosos, e de forma alguma pretende ver neles seus eventuais aliados. A prevenção é sempre inteligente: além de obter resultados mais eficazes, ela afirma a racionalidade do homem, sua atitude positiva diante do futuro, sua confiança na própria ação. A inteligência é sempre prevenida: é por confiar nisso que uma geração toma para si a responsabilidade não apenas de garantir o exercício de seus direitos, mas também os das gerações futuras. A segurança é um direito tão inalienável de todos que, nessa área, a prevenção, além de constituir uma ação de profissionais, deve ter a força de um sentimento coletivo.\n\n(Dário de Almeida Paranhos)",
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Não se pode ter a pretenção de eliminar o problema da violência, mas tudo há de ser feito para que ele seja minimisado."
+        },
+        {
+          "letra": "B",
+          "texto": "É penoso imaginar que, nos obtuários dos jornais, sempre há nomes de pessoas cuja vida foi seifada pela violência."
+        },
+        {
+          "letra": "C",
+          "texto": "Há grave prejuízo para a sociabilização, quando vivemos apreensivos diante da falta de garantia dos direitos a que fazemos jus."
+        },
+        {
+          "letra": "D",
+          "texto": "A inobservânsia dos direitos básicos do homem produz medo e insegurança, constitue um onus para as relações sociais."
+        },
+        {
+          "letra": "E",
+          "texto": "A segurança não deve ser vista como primasia para alguns ou previlégio de poucos, mas como um dos direitos universais do homem."
+        }
+      ]
+    },
+    {
+      "numero": 17,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Língua Portuguesa",
+      "enunciado": "Está correto o emprego da expressão sublinhada na frase:",
+      "texto_apoio": "Melhor prevenir que remediar\n\nUma das capacidades do homem é a de prever o rumo de sua própria história, já que é ele quem a constrói. O acúmulo de conhecimentos adquiridos e de experiências vividas ao longo do tempo desenvolve a aptidão para se antecipar aos problemas e solucioná-los, ou ao menos impedir que se agigantem e escapem ao controle. Esse passo da previsão para a prevenção é decisivo para o planejamento das ações em áreas essenciais como a saúde e a educação. Mas sempre é preciso lembrar que, no que tange à área da segurança pública, as ações preventivas devem representar a prioridade máxima. É verdade que o combate à violência, sobretudo àquela que resulta das desigualdades sociais, depende muito de iniciativas de ordem econômica, que visem, por exemplo, a uma melhor distribuição de renda e à criação de novos empregos; mas nem por isso os responsáveis pela área de segurança, sejam os estrategistas, sejam os agentes diretamente envolvidos na execução das tarefas, podem se eximir do cumprimento de seu compromisso básico, que são as ações preventivas. A condição primeira para que estas tenham sucesso é o estabelecimento de laços de confiança entre os policiais e a população. Deve-se reconhecer que esses laços ainda precisam ser bastante fortalecidos, de modo que ambas as partes venham a se sentir integradas num mesmo processo de garantia dos direitos básicos. Quem vê o outro não como um adversário, mas como um aliado, já está aberto para uma parceria preciosa, própria das democracias bem sucedidas, por meio da qual o poder do estado e o do povo integram-se no mesmo objetivo da segurança do indivíduo e da sociedade. É quando as ações repressivas, infelizmente também necessárias, longe de se tornarem casos de violência indiscriminada, de vingança ou de ressentimento, passam a ser legitimadas pelo referendo da população que não deseja render-se ao poder dos contraventores e dos criminosos, e de forma alguma pretende ver neles seus eventuais aliados. A prevenção é sempre inteligente: além de obter resultados mais eficazes, ela afirma a racionalidade do homem, sua atitude positiva diante do futuro, sua confiança na própria ação. A inteligência é sempre prevenida: é por confiar nisso que uma geração toma para si a responsabilidade não apenas de garantir o exercício de seus direitos, mas também os das gerações futuras. A segurança é um direito tão inalienável de todos que, nessa área, a prevenção, além de constituir uma ação de profissionais, deve ter a força de um sentimento coletivo.\n\n(Dário de Almeida Paranhos)",
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": false,
+      "motivo_exclusao": "depende de formatação não preservada (sublinhada)",
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "A aversão com que alguns demonstram pela prevenção é incompreensível."
+        },
+        {
+          "letra": "B",
+          "texto": "A prevenção é uma medida de cujos bons efeitos todos devem apoiar."
+        },
+        {
+          "letra": "C",
+          "texto": "É injustificável a má vontade de que muitos manifestam diante da prevenção."
+        },
+        {
+          "letra": "D",
+          "texto": "A prevenção, em que muitos fazem questão de ignorar, é imprescindível."
+        },
+        {
+          "letra": "E",
+          "texto": "Medidas preventivas provocam efeitos de cuja eficácia ninguém duvide."
+        }
+      ]
+    },
+    {
+      "numero": 18,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Língua Portuguesa",
+      "enunciado": "O uso do sinal da crase é injustificável em:",
+      "texto_apoio": "Melhor prevenir que remediar\n\nUma das capacidades do homem é a de prever o rumo de sua própria história, já que é ele quem a constrói. O acúmulo de conhecimentos adquiridos e de experiências vividas ao longo do tempo desenvolve a aptidão para se antecipar aos problemas e solucioná-los, ou ao menos impedir que se agigantem e escapem ao controle. Esse passo da previsão para a prevenção é decisivo para o planejamento das ações em áreas essenciais como a saúde e a educação. Mas sempre é preciso lembrar que, no que tange à área da segurança pública, as ações preventivas devem representar a prioridade máxima. É verdade que o combate à violência, sobretudo àquela que resulta das desigualdades sociais, depende muito de iniciativas de ordem econômica, que visem, por exemplo, a uma melhor distribuição de renda e à criação de novos empregos; mas nem por isso os responsáveis pela área de segurança, sejam os estrategistas, sejam os agentes diretamente envolvidos na execução das tarefas, podem se eximir do cumprimento de seu compromisso básico, que são as ações preventivas. A condição primeira para que estas tenham sucesso é o estabelecimento de laços de confiança entre os policiais e a população. Deve-se reconhecer que esses laços ainda precisam ser bastante fortalecidos, de modo que ambas as partes venham a se sentir integradas num mesmo processo de garantia dos direitos básicos. Quem vê o outro não como um adversário, mas como um aliado, já está aberto para uma parceria preciosa, própria das democracias bem sucedidas, por meio da qual o poder do estado e o do povo integram-se no mesmo objetivo da segurança do indivíduo e da sociedade. É quando as ações repressivas, infelizmente também necessárias, longe de se tornarem casos de violência indiscriminada, de vingança ou de ressentimento, passam a ser legitimadas pelo referendo da população que não deseja render-se ao poder dos contraventores e dos criminosos, e de forma alguma pretende ver neles seus eventuais aliados. A prevenção é sempre inteligente: além de obter resultados mais eficazes, ela afirma a racionalidade do homem, sua atitude positiva diante do futuro, sua confiança na própria ação. A inteligência é sempre prevenida: é por confiar nisso que uma geração toma para si a responsabilidade não apenas de garantir o exercício de seus direitos, mas também os das gerações futuras. A segurança é um direito tão inalienável de todos que, nessa área, a prevenção, além de constituir uma ação de profissionais, deve ter a força de um sentimento coletivo.\n\n(Dário de Almeida Paranhos)",
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Lembrem-se às autoridades de terem sempre em mente o valor da prevenção."
+        },
+        {
+          "letra": "B",
+          "texto": "Não cabe às pessoas de boa fé repudiar medidas de prevenção ao crime."
+        },
+        {
+          "letra": "C",
+          "texto": "É penoso assistir às cenas de violência que se multiplicam nas metrópoles."
+        },
+        {
+          "letra": "D",
+          "texto": "Atribui-se às medidas preventivas uma eficácia maior que a da repressão."
+        },
+        {
+          "letra": "E",
+          "texto": "À inteligência da prevenção opõem-se aqueles que preferem a força da repressão."
+        }
+      ]
+    },
+    {
+      "numero": 19,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Língua Portuguesa",
+      "enunciado": "Na frase além de obter resultados mais eficazes, ela afirma a racionalidade do homem, o segmento sublinhado tem o sentido de",
+      "texto_apoio": "Melhor prevenir que remediar\n\nUma das capacidades do homem é a de prever o rumo de sua própria história, já que é ele quem a constrói. O acúmulo de conhecimentos adquiridos e de experiências vividas ao longo do tempo desenvolve a aptidão para se antecipar aos problemas e solucioná-los, ou ao menos impedir que se agigantem e escapem ao controle. Esse passo da previsão para a prevenção é decisivo para o planejamento das ações em áreas essenciais como a saúde e a educação. Mas sempre é preciso lembrar que, no que tange à área da segurança pública, as ações preventivas devem representar a prioridade máxima. É verdade que o combate à violência, sobretudo àquela que resulta das desigualdades sociais, depende muito de iniciativas de ordem econômica, que visem, por exemplo, a uma melhor distribuição de renda e à criação de novos empregos; mas nem por isso os responsáveis pela área de segurança, sejam os estrategistas, sejam os agentes diretamente envolvidos na execução das tarefas, podem se eximir do cumprimento de seu compromisso básico, que são as ações preventivas. A condição primeira para que estas tenham sucesso é o estabelecimento de laços de confiança entre os policiais e a população. Deve-se reconhecer que esses laços ainda precisam ser bastante fortalecidos, de modo que ambas as partes venham a se sentir integradas num mesmo processo de garantia dos direitos básicos. Quem vê o outro não como um adversário, mas como um aliado, já está aberto para uma parceria preciosa, própria das democracias bem sucedidas, por meio da qual o poder do estado e o do povo integram-se no mesmo objetivo da segurança do indivíduo e da sociedade. É quando as ações repressivas, infelizmente também necessárias, longe de se tornarem casos de violência indiscriminada, de vingança ou de ressentimento, passam a ser legitimadas pelo referendo da população que não deseja render-se ao poder dos contraventores e dos criminosos, e de forma alguma pretende ver neles seus eventuais aliados. A prevenção é sempre inteligente: além de obter resultados mais eficazes, ela afirma a racionalidade do homem, sua atitude positiva diante do futuro, sua confiança na própria ação. A inteligência é sempre prevenida: é por confiar nisso que uma geração toma para si a responsabilidade não apenas de garantir o exercício de seus direitos, mas também os das gerações futuras. A segurança é um direito tão inalienável de todos que, nessa área, a prevenção, além de constituir uma ação de profissionais, deve ter a força de um sentimento coletivo.\n\n(Dário de Almeida Paranhos)",
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": false,
+      "motivo_exclusao": "depende de formatação não preservada (sublinhado)",
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "muito embora obtenha."
+        },
+        {
+          "letra": "B",
+          "texto": "ainda que obtenha."
+        },
+        {
+          "letra": "C",
+          "texto": "a fim de obter."
+        },
+        {
+          "letra": "D",
+          "texto": "à medida que obtém."
+        },
+        {
+          "letra": "E",
+          "texto": "afora obter."
+        }
+      ]
+    },
+    {
+      "numero": 20,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Língua Portuguesa",
+      "enunciado": "É preciso corrigir a redação da frase:",
+      "texto_apoio": "Melhor prevenir que remediar\n\nUma das capacidades do homem é a de prever o rumo de sua própria história, já que é ele quem a constrói. O acúmulo de conhecimentos adquiridos e de experiências vividas ao longo do tempo desenvolve a aptidão para se antecipar aos problemas e solucioná-los, ou ao menos impedir que se agigantem e escapem ao controle. Esse passo da previsão para a prevenção é decisivo para o planejamento das ações em áreas essenciais como a saúde e a educação. Mas sempre é preciso lembrar que, no que tange à área da segurança pública, as ações preventivas devem representar a prioridade máxima. É verdade que o combate à violência, sobretudo àquela que resulta das desigualdades sociais, depende muito de iniciativas de ordem econômica, que visem, por exemplo, a uma melhor distribuição de renda e à criação de novos empregos; mas nem por isso os responsáveis pela área de segurança, sejam os estrategistas, sejam os agentes diretamente envolvidos na execução das tarefas, podem se eximir do cumprimento de seu compromisso básico, que são as ações preventivas. A condição primeira para que estas tenham sucesso é o estabelecimento de laços de confiança entre os policiais e a população. Deve-se reconhecer que esses laços ainda precisam ser bastante fortalecidos, de modo que ambas as partes venham a se sentir integradas num mesmo processo de garantia dos direitos básicos. Quem vê o outro não como um adversário, mas como um aliado, já está aberto para uma parceria preciosa, própria das democracias bem sucedidas, por meio da qual o poder do estado e o do povo integram-se no mesmo objetivo da segurança do indivíduo e da sociedade. É quando as ações repressivas, infelizmente também necessárias, longe de se tornarem casos de violência indiscriminada, de vingança ou de ressentimento, passam a ser legitimadas pelo referendo da população que não deseja render-se ao poder dos contraventores e dos criminosos, e de forma alguma pretende ver neles seus eventuais aliados. A prevenção é sempre inteligente: além de obter resultados mais eficazes, ela afirma a racionalidade do homem, sua atitude positiva diante do futuro, sua confiança na própria ação. A inteligência é sempre prevenida: é por confiar nisso que uma geração toma para si a responsabilidade não apenas de garantir o exercício de seus direitos, mas também os das gerações futuras. A segurança é um direito tão inalienável de todos que, nessa área, a prevenção, além de constituir uma ação de profissionais, deve ter a força de um sentimento coletivo.\n\n(Dário de Almeida Paranhos)",
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Não se desculpem medidas repressivas que venham a atingir pessoas inocentes."
+        },
+        {
+          "letra": "B",
+          "texto": "Ainda precisa de se fortalecer bastante os laços de confiança entre os policiais e a população."
+        },
+        {
+          "letra": "C",
+          "texto": "Aonde irão os pessimistas, quando as medidas preventivas passarem a dar bons resultados?"
+        },
+        {
+          "letra": "D",
+          "texto": "Esperemos que, em nossas grandes cidades, os índices de violência atinjam níveis mais aceitáveis."
+        },
+        {
+          "letra": "E",
+          "texto": "Não se pode abdicar da segurança individual, já que é a partir dela que se edifica a segurança coletiva."
+        }
+      ]
+    },
+    {
+      "numero": 21,
+      "materia_slug": "raciocinio-logico-matematica",
+      "assunto": "Raciocínio Lógico-Quantitativo",
+      "enunciado": "Considere que a seguinte seqüência de figuras foi construída segundo um certo critério.... fig ura 1 fig ura 2 fig ura 3 fig ura 4 Se tal critério for mantido para obter as figuras subseqüentes, o total de pontos da figura de número 15 deverá ser",
+      "texto_apoio": null,
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": false,
+      "motivo_exclusao": "depende de imagem/figura/tabela não preservada (figuras)",
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "69"
+        },
+        {
+          "letra": "B",
+          "texto": "67"
+        },
+        {
+          "letra": "C",
+          "texto": "65"
+        },
+        {
+          "letra": "D",
+          "texto": "63"
+        },
+        {
+          "letra": "E",
+          "texto": "61"
+        }
+      ]
+    },
+    {
+      "numero": 22,
+      "materia_slug": "raciocinio-logico-matematica",
+      "assunto": "Raciocínio Lógico-Quantitativo",
+      "enunciado": "Uma pessoa tem R$ 14,00 em sua carteira apenas em cédulas de 1, 2 e 5 reais, sendo pelo menos uma de cada valor. Se X é o total de cédulas que ela possui, quantos são os possíveis valores de X?",
+      "texto_apoio": null,
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "4"
+        },
+        {
+          "letra": "B",
+          "texto": "5"
+        },
+        {
+          "letra": "C",
+          "texto": "6"
+        },
+        {
+          "letra": "D",
+          "texto": "7"
+        },
+        {
+          "letra": "E",
+          "texto": "8"
+        }
+      ]
+    },
+    {
+      "numero": 23,
+      "materia_slug": "raciocinio-logico-matematica",
+      "assunto": "Raciocínio Lógico-Quantitativo",
+      "enunciado": "A sentença seguinte é seguida de um número entre parênteses, o qual corresponde ao número de letras de uma palavra que se aplica à definição dada. “Entrada ilegal de mercadorias no país.” (11) A letra inicial de tal palavra é",
+      "texto_apoio": null,
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "T"
+        },
+        {
+          "letra": "B",
+          "texto": "S"
+        },
+        {
+          "letra": "C",
+          "texto": "E"
+        },
+        {
+          "letra": "D",
+          "texto": "B"
+        },
+        {
+          "letra": "E",
+          "texto": "C"
+        }
+      ]
+    },
+    {
+      "numero": 24,
+      "materia_slug": "raciocinio-logico-matematica",
+      "assunto": "Raciocínio Lógico-Quantitativo",
+      "enunciado": "A figura abaixo apresenta algumas letras dispostas em forma de um triângulo, segundo determinado critério. J N L H G F E D C B A? I Considerando que na ordem alfabética usada são excluídas as letras K, W e Y, a letra que substitui corretamente o ponto de interrogação é",
+      "texto_apoio": null,
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": false,
+      "motivo_exclusao": "depende de imagem/figura/tabela não preservada (figura)",
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "P"
+        },
+        {
+          "letra": "B",
+          "texto": "O"
+        },
+        {
+          "letra": "C",
+          "texto": "N"
+        },
+        {
+          "letra": "D",
+          "texto": "M"
+        },
+        {
+          "letra": "E",
+          "texto": "L"
+        }
+      ]
+    },
+    {
+      "numero": 25,
+      "materia_slug": "raciocinio-logico-matematica",
+      "assunto": "Raciocínio Lógico-Quantitativo",
+      "enunciado": "Uma lesma encontra-se no fundo de um poço de 15 metros de profundidade. Suponha que durante o dia, ela suba exatamente 3 metros e à noite, quando está dormindo, ela escorrega exatamente 1 metro pela parede do poço. Nessas condições, quantos dias essa lesma levaria para ir do fundo ao topo desse poço?",
+      "texto_apoio": null,
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "10"
+        },
+        {
+          "letra": "B",
+          "texto": "9"
+        },
+        {
+          "letra": "C",
+          "texto": "8"
+        },
+        {
+          "letra": "D",
+          "texto": "7"
+        },
+        {
+          "letra": "E",
+          "texto": "6"
+        }
+      ]
+    },
+    {
+      "numero": 26,
+      "materia_slug": "raciocinio-logico-matematica",
+      "assunto": "Raciocínio Lógico-Quantitativo",
+      "enunciado": "Observe que as figuras abaixo foram dispostas, linha a linha, segundo determinado padrão.? Segundo o padrão estabelecido, a figura que substitui corretamente o ponto de interrogação é",
+      "texto_apoio": null,
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": false,
+      "motivo_exclusao": "alternativas não extraídas com segurança; depende de imagem/figura/tabela não preservada (figuras)",
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": ""
+        },
+        {
+          "letra": "B",
+          "texto": ""
+        },
+        {
+          "letra": "C",
+          "texto": ""
+        },
+        {
+          "letra": "D",
+          "texto": ""
+        },
+        {
+          "letra": "E",
+          "texto": ""
+        }
+      ]
+    },
+    {
+      "numero": 27,
+      "materia_slug": "raciocinio-logico-matematica",
+      "assunto": "Raciocínio Lógico-Quantitativo",
+      "enunciado": "Observe que na sucessão seguinte os números foram colocados obedecendo a uma lei de formação. 4 4 8 1 2 5 1 0 X Y 7 2 8 1 4 8 4 11 8 2 Os números X e Y, obtidos segundo essa lei, são tais que X + Y é igual a",
+      "texto_apoio": null,
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "40"
+        },
+        {
+          "letra": "B",
+          "texto": "42"
+        },
+        {
+          "letra": "C",
+          "texto": "44"
+        },
+        {
+          "letra": "D",
+          "texto": "46"
+        },
+        {
+          "letra": "E",
+          "texto": "48"
+        }
+      ]
+    },
+    {
+      "numero": 28,
+      "materia_slug": "raciocinio-logico-matematica",
+      "assunto": "Raciocínio Lógico-Quantitativo",
+      "enunciado": "Os dois pares de palavras abaixo foram formados segundo determinado critério. lacração − cal amostra − soma lavrar −? Segundo o mesmo critério, a palavra que deverá ocupar o lugar do ponto de interrogação é",
+      "texto_apoio": null,
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "alar."
+        },
+        {
+          "letra": "B",
+          "texto": "rala."
+        },
+        {
+          "letra": "C",
+          "texto": "ralar."
+        },
+        {
+          "letra": "D",
+          "texto": "larva."
+        },
+        {
+          "letra": "E",
+          "texto": "arval."
+        }
+      ]
+    },
+    {
+      "numero": 29,
+      "materia_slug": "raciocinio-logico-matematica",
+      "assunto": "Raciocínio Lógico-Quantitativo",
+      "enunciado": "Caetano, Gilberto e Eudes, soldados da Polícia Militar do Estado da Bahia, foram designados certo dia para o patrulhamento de trânsito em três bairros − A, B e C − de uma cidade. Indagados sobre seus locais de patrulhamento, forneceram as seguintes informações: − o soldado que vai patrulhar o bairro A disse que Caetano vai patrulhar B; − o soldado que vai patrulhar B disse chamar-se Gilberto; − o soldado que vai patrulhar C afirmou que Eudes vai patrulhar B. Como era sabido que apenas Caetano não mentiu, então os bairros que Caetano, Gilberto e Eudes fizeram patrulhamento em tal dia foram, respectivamente,",
+      "texto_apoio": null,
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "A, B e C."
+        },
+        {
+          "letra": "B",
+          "texto": "A, C e B."
+        },
+        {
+          "letra": "C",
+          "texto": "B, C e A."
+        },
+        {
+          "letra": "D",
+          "texto": "C, A e B."
+        },
+        {
+          "letra": "E",
+          "texto": "C, B e A."
+        }
+      ]
+    },
+    {
+      "numero": 30,
+      "materia_slug": "raciocinio-logico-matematica",
+      "assunto": "Raciocínio Lógico-Quantitativo",
+      "enunciado": "Durante a perícia feita em uma residência assaltada, foram encontrados os seguintes vestígios que, com certeza, haviam sido deixados pelos assaltantes: • uma lata vazia de refrigerante; • uma lata vazia de cerveja; • um fio de cabelo loiro; • um toco de cigarro. Após a realização da perícia, a Polícia concluiu que os assaltantes eram apenas dois e que eles se encontravam entre cinco suspeitos − Alceste, Boni, Calunga, Dorival e Eufrásio − cujas características são as seguintes: − Alceste: só bebe refrigerante, tem cabelos loiros e não fuma; − Boni: bebe cerveja e refrigerante, tem cabelos pretos e não fuma; − Calunga: não bebe refrigerante e nem cerveja, é ruivo e fuma cigarros; − Dorival: só bebe cerveja, tem cabelos loiros e não fuma; − Eufrásio: só bebe refrigerante, é totalmente careca e fuma cigarros. Com base nas informações dadas, é correto afirmar que os assaltantes eram",
+      "texto_apoio": null,
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Alceste e Boni."
+        },
+        {
+          "letra": "B",
+          "texto": "Dorival e Eufrásio."
+        },
+        {
+          "letra": "C",
+          "texto": "Boni e Calunga."
+        },
+        {
+          "letra": "D",
+          "texto": "Calunga e Dorival."
+        },
+        {
+          "letra": "E",
+          "texto": "Alceste e Eufrásio."
+        }
+      ]
+    },
+    {
+      "numero": 31,
+      "materia_slug": "historia",
+      "assunto": "História do Brasil",
+      "enunciado": "As Constituições estabelecem princípios fundamentais para a organização política de um país. Algumas características das Constituições do Império e da Primeira República no Brasil estão identificadas, no quadro abaixo, em Constituição de 1824 Constituição de 1891",
+      "texto_apoio": null,
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Voto indireto e censitário Separação entre Estado e Igreja"
+        },
+        {
+          "letra": "B",
+          "texto": "Estado Liberal e Laico Estado Unitário e Republicano"
+        },
+        {
+          "letra": "C",
+          "texto": "Religião católica oficial Voto indireto e censitário"
+        },
+        {
+          "letra": "D",
+          "texto": "Harmonia e independência dos três poderes Estado Brasileiro dividido em Províncias"
+        },
+        {
+          "letra": "E",
+          "texto": "Preponderância do Poder Legislativo Mandato vitalício para os senadores"
+        }
+      ]
+    },
+    {
+      "numero": 32,
+      "materia_slug": "historia",
+      "assunto": "História do Brasil",
+      "enunciado": "No Brasil, na década de 1890, eclodiu um movimento social no campo que se tornou conhecido por Revolta de Canudos. Considere as afirmações associadas a essa Revolta. I. Os latifundiários apoiaram a destruição de Canudos porque não se conformavam em perder a mão-deobra que poderia estar sendo explorada em suas propriedades. II. Os chefes políticos, denominados coronéis, atuaram na defesa de Antônio Conselheiro e de seus seguidores, pois estavam interessados na manutenção de seus fiéis eleitores. III. A Igreja era contrária à organização do povo de Canudos, uma vez que muitos fiéis abandonavam a instituição oficial religiosa para seguir o líder messiânico. IV. Os fazendeiros forneciam abrigo aos habitantes de Canudos durante a guerra, já que estavam interessados em proteger seus trabalhadores da ira das tropas militares. Está correto o que se afirma APENAS em",
+      "texto_apoio": null,
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "I e II."
+        },
+        {
+          "letra": "B",
+          "texto": "I e III."
+        },
+        {
+          "letra": "C",
+          "texto": "II e III."
+        },
+        {
+          "letra": "D",
+          "texto": "II e IV."
+        },
+        {
+          "letra": "E",
+          "texto": "III e IV."
+        }
+      ]
+    },
+    {
+      "numero": 33,
+      "materia_slug": "historia",
+      "assunto": "História do Brasil",
+      "enunciado": "Um tipo de Estado nasceu após 1930, distinguindo-se do Estado oligárquico. (Boris Fausto. História do Brasil) Esse novo Estado surgiu a partir da Revolução de 1930 com o objetivo, dentre outros, de",
+      "texto_apoio": null,
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "estabelecer prioritariamente uma política de valorização, pelo Estado, da economia cafeeira."
+        },
+        {
+          "letra": "B",
+          "texto": "garantir aos grandes fazendeiros de café do Estado de São Paulo o controle político do país."
+        },
+        {
+          "letra": "C",
+          "texto": "ampliar e consolidar o modelo de desenvolvimento baseado no setor agro-exportador."
+        },
+        {
+          "letra": "D",
+          "texto": "promover leis concedendo alguns direitos trabalhistas sobretudo aos trabalhadores urbanos."
+        },
+        {
+          "letra": "E",
+          "texto": "implantar o modelo econômico baseado nos princípios da planificação econômica e da coletivização."
+        }
+      ]
+    },
+    {
+      "numero": 34,
+      "materia_slug": "historia",
+      "assunto": "História do Brasil",
+      "enunciado": "A situação era contraditória: enquanto tropas brasileiras lutavam contra o totalitarismo na Europa, aqui o regime era ditatorial. O texto faz referência, respectivamente, ao regime",
+      "texto_apoio": null,
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "liberal e à Ditadura Militar."
+        },
+        {
+          "letra": "B",
+          "texto": "fascista e à Nova República."
+        },
+        {
+          "letra": "C",
+          "texto": "nazi-fascista e ao Estado Novo."
+        },
+        {
+          "letra": "D",
+          "texto": "socialista e ao Período Populista."
+        },
+        {
+          "letra": "E",
+          "texto": "comunista e à República cafeeira."
+        }
+      ]
+    },
+    {
+      "numero": 35,
+      "materia_slug": "historia",
+      "assunto": "História do Brasil",
+      "enunciado": "Um dos muitos aspectos trágicos do Ato Institucional n o 5 consistiu no fato de que reforça a tese de grupos de luta armada. O regime parecia incapaz de ceder a pressões sociais e de se reformar. (Boris Fausto. História do Brasil) O Ato Institucional a que o texto se refere concedia ao Presidente da República o poder de I. decretar estado de sítio, desde que fosse aprovado pelo Congresso Nacional. II. suspender o habeas corpus apenas contra crimes comprovados de corrupção. III. fechar o Congresso Nacional, Assembléias Estaduais e Câmaras Municipais. IV. suspender por dez anos os direitos políticos de qualquer cidadão brasileiro. Está correto o que se afirma APENAS em",
+      "texto_apoio": null,
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "I e II."
+        },
+        {
+          "letra": "B",
+          "texto": "I e III."
+        },
+        {
+          "letra": "C",
+          "texto": "II e III."
+        },
+        {
+          "letra": "D",
+          "texto": "II e IV."
+        },
+        {
+          "letra": "E",
+          "texto": "III e IV."
+        }
+      ]
+    },
+    {
+      "numero": 36,
+      "materia_slug": "geografia",
+      "assunto": "Geografia do Brasil",
+      "enunciado": "Considere o mapa abaixo. 0 1 50 K m (Graça M.L.Ferreira. Atlas geográfico: espaço mundial. São Paulo: Moderna, 2005. p.10, adaptado) Assinale a alternativa que apresenta as condições naturais predominantes na área destacada do mapa. Relevo predominante Aspectos climatobotânicos",
+      "texto_apoio": null,
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": false,
+      "motivo_exclusao": "depende de imagem/figura/tabela não preservada (mapa); depende de formatação não preservada (destacada)",
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Planícies e terras baixas Clima semi-árido"
+        },
+        {
+          "letra": "B",
+          "texto": "Planaltos e chapadas do rio Paraíba Clima tropical − cerrado"
+        },
+        {
+          "letra": "C",
+          "texto": "Depressão sertaneja e do São Francisco Clima semi-árido − caatinga"
+        },
+        {
+          "letra": "D",
+          "texto": "Planícies e tabuleiros Clima semi-árido − caatinga"
+        },
+        {
+          "letra": "E",
+          "texto": "Planaltos e serras do leste-sudeste Clima tropical − cerrado"
+        }
+      ]
+    },
+    {
+      "numero": 37,
+      "materia_slug": "geografia",
+      "assunto": "Geografia do Brasil",
+      "enunciado": "Considere as seguintes características da população: I. Ausência de movimentos migratórios internos. II. Taxas de natalidade e mortalidade em declínio. III. Regular distribuição pelo território. IV. Elevada taxa de urbanização. V. Predomínio de adultos e idosos. Caracterizam a atual população brasileira APENAS as características expressas em",
+      "texto_apoio": null,
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "I, II e III."
+        },
+        {
+          "letra": "B",
+          "texto": "I, II e IV."
+        },
+        {
+          "letra": "C",
+          "texto": "I, III e V."
+        },
+        {
+          "letra": "D",
+          "texto": "II, IV e V."
+        },
+        {
+          "letra": "E",
+          "texto": "III, IV e V."
+        }
+      ]
+    },
+    {
+      "numero": 38,
+      "materia_slug": "geografia",
+      "assunto": "Geografia do Brasil",
+      "enunciado": "Foi, sobretudo, a partir da década de 1990 que o Brasil ingressou no contexto da globalização promovendo inúmeras transformações econômicas. Dentre as transformações observadas na área industrial pode-se citar",
+      "texto_apoio": null,
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "o rápido processo de privatizações, principalmente nos setores siderúrgico e petroquímico."
+        },
+        {
+          "letra": "B",
+          "texto": "a crescente concentração dos setores produtivos nas áreas metropolitanas do Sudeste e Centro-Oeste."
+        },
+        {
+          "letra": "C",
+          "texto": "a geração de milhares de novos empregos que absorveram grande parte da população desempregada."
+        },
+        {
+          "letra": "D",
+          "texto": "o uso predominante de tecnologias produzidas nos centros de pesquisas das universidades brasileiras."
+        },
+        {
+          "letra": "E",
+          "texto": "a redução do peso do capital internacional nos setores de produção de bens de consumo duráveis."
+        }
+      ]
+    },
+    {
+      "numero": 39,
+      "materia_slug": "geografia",
+      "assunto": "Geografia do Brasil",
+      "enunciado": "Considere o gráfico a seguir. DESMATAMENTO NA AMAZÔNIA 5 0 0 0 1 0 0 0 0 0 1 5 0 0 0 2 0 0 0 0 2 5 0 0 0 3 0 0 0 0 1 99 5 1 9 9 6 1 9 9 7 1 99 8 1 9 9 9 2 00 0 2 00 1 a n o s 2 0 0 2 2 0 03 2 0 04 2 0 0 5 km a n o 2 (Instituto Nacional de Pesquisas Espaciais) A partir da leitura do gráfico e de seus conhecimentos sobre a Amazônia, é correto afirmar que, no período apresentado, o desmatamento deveu-se, entre outros fatores,",
+      "texto_apoio": null,
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": false,
+      "motivo_exclusao": "depende de imagem/figura/tabela não preservada (gráfico)",
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "ao avanço dos países vizinhos que já extinguiram suas reservas de florestas durante os anos de 1980."
+        },
+        {
+          "letra": "B",
+          "texto": "à instalação, na região, de siderúrgicas que utilizam o carvão vegetal para alimentar seus altos fornos."
+        },
+        {
+          "letra": "C",
+          "texto": "à ação dos posseiros que se embrenham pelo interior da região à procura de terras férteis."
+        },
+        {
+          "letra": "D",
+          "texto": "à descoberta de inúmeras jazidas minerais algumas das quais com grande potencial econômico."
+        },
+        {
+          "letra": "E",
+          "texto": "aos avanços da pecuária e dos cultivos de produtos de exportação, principalmente, da soja."
+        }
+      ]
+    },
+    {
+      "numero": 40,
+      "materia_slug": "geografia",
+      "assunto": "Geografia do Brasil",
+      "enunciado": "Considere o gráfico a seguir. Bahia: Participação dos setores econômicos no PIB −−−− 2001 1 2 3 (Gazeta Mercantil – Atlas do mercado brasileiro. março de 2006, p.53) Na composição do PIB (Produto Interno Bruto) do estado da Bahia, o número 1 indica o setor",
+      "texto_apoio": null,
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": false,
+      "motivo_exclusao": "depende de imagem/figura/tabela não preservada (gráfico); depende de formatação não preservada (destacado)",
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "de serviços, principalmente aqueles ligados à área da educação."
+        },
+        {
+          "letra": "B",
+          "texto": "de serviços, onde tem se destacado a indústria do turismo."
+        },
+        {
+          "letra": "C",
+          "texto": "industrial, onde tem se destacado a produção de automóveis."
+        },
+        {
+          "letra": "D",
+          "texto": "agrícola, onde tem se destacado a produção da soja."
+        },
+        {
+          "letra": "E",
+          "texto": "agrícola, devido à grande produção de frutas."
+        }
+      ]
+    },
+    {
+      "numero": 41,
+      "materia_slug": "atualidades",
+      "assunto": "Atualidades",
+      "enunciado": "O Presidente da República do Brasil assinou a Lei no 11.340 de 07/08/06, conhecida como Lei Maria da Penha, que pune a violência doméstica contra a mulher. Esta lei estabelece",
+      "texto_apoio": null,
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "o direito de a mulher, casada ou companheira, receber pensão e herdar bens, em caso de morte de seu cônjuge ou companheiro."
+        },
+        {
+          "letra": "B",
+          "texto": "pena de 6 meses a 6 anos por lesão corporal praticada por qualquer pessoa, seja membro da família ou não."
+        },
+        {
+          "letra": "C",
+          "texto": "que o agressor pode ser preso se cometer qualquer tipo de violência física, psicológica, moral ou sexual contra a mulher."
+        },
+        {
+          "letra": "D",
+          "texto": "que o agressor pode solicitar a transformação da pena de prisão em multa, pensão ou cesta básica para a mulher."
+        },
+        {
+          "letra": "E",
+          "texto": "acompanhamento psicológico para o agressor que for denunciado pela segunda vez pela vítima agredida."
+        }
+      ]
+    },
+    {
+      "numero": 42,
+      "materia_slug": "atualidades",
+      "assunto": "Atualidades",
+      "enunciado": "Novamente o Oriente Médio ocupou as manchetes dos jornais e revistas neste segundo semestre de 2006 − O conflito que gerou centenas de mortos e grandes prejuízos e colocou frente a frente militantes do Hezbollah e soldados de Israel. Sobre esse conflito é correto afirmar:",
+      "texto_apoio": null,
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "O governo do Líbano tem apoiado sistematicamente as guerrilhas de iraquianos contra as forças norteamericanas."
+        },
+        {
+          "letra": "B",
+          "texto": "Ocorreu devido ao apoio econômico e militar do Líbano aos palestinos da Faixa de Gaza."
+        },
+        {
+          "letra": "C",
+          "texto": "O Hezbollah combateu a ação do grupo Hammas e declarou-se inimigo do Ocidente, incluindo Israel."
+        },
+        {
+          "letra": "D",
+          "texto": "O principal destaque foi a questão religiosa devido à hegemonia islâmica em toda a região."
+        },
+        {
+          "letra": "E",
+          "texto": "Uma de suas causas foi o seqüestro de soldados israelenses pelo grupo radical islâmico Hezbollah."
+        }
+      ]
+    },
+    {
+      "numero": 43,
+      "materia_slug": "atualidades",
+      "assunto": "Atualidades",
+      "enunciado": "Os deputados federais são eleitos para a Câmara Federal pelo povo que acaba indicando a composição das bancadas partidárias. Nas eleições de outubro de 2006, os eleitores definiram a nova composição. Os dois partidos com as maiores bancadas são",
+      "texto_apoio": null,
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "PMDB e PT."
+        },
+        {
+          "letra": "B",
+          "texto": "PT e PSDB."
+        },
+        {
+          "letra": "C",
+          "texto": "PSDB e PFL."
+        },
+        {
+          "letra": "D",
+          "texto": "PMDB e PFL."
+        },
+        {
+          "letra": "E",
+          "texto": "PSDB e PMDB."
+        }
+      ]
+    },
+    {
+      "numero": 44,
+      "materia_slug": "atualidades",
+      "assunto": "Atualidades",
+      "enunciado": "Considere a ilustração a seguir. (Editora Abril. Atualidades Vestibular) A ilustração mostra integrantes de um grupo político europeu que, em março de 2006, anunciou, em transmissão de vídeo na TV,",
+      "texto_apoio": null,
+      "gabarito_original": "T",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": false,
+      "motivo_exclusao": "gabarito oficial sem letra A-E (T); depende de imagem/figura/tabela não preservada (ilustração)",
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "a subordinação dos bascos ao domínio francês e espanhol, desistindo da luta pela independência do país basco."
+        },
+        {
+          "letra": "B",
+          "texto": "a reafirmação política da luta, por meio de atentados terroristas, pela independência do país basco."
+        },
+        {
+          "letra": "C",
+          "texto": "o acordo com grupos fundamentalistas islâmicos para intensificar a luta pela independência do país basco."
+        },
+        {
+          "letra": "D",
+          "texto": "o fim do “cessar fogo” e a disposição de continuar a luta pela independência do país basco pela via institucional."
+        },
+        {
+          "letra": "E",
+          "texto": "o abandono da estratégia eleitoral e a volta à luta armada na conquista da independência do país basco."
+        }
+      ]
+    },
+    {
+      "numero": 45,
+      "materia_slug": "atualidades",
+      "assunto": "Atualidades",
+      "enunciado": "Em maio de 2006, uma decisão do governo boliviano provocou grande repercussão na sociedade brasileira, em razão do impacto que poderia causar no setor econômico. Essa decisão estava relacionada",
+      "texto_apoio": null,
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "à privatização de todas as empresas petrolíferas multinacionais que produzissem petróleo na Bolívia."
+        },
+        {
+          "letra": "B",
+          "texto": "à aprovação de uma lei nacionalizando e estatizando a exploração do gás e do petróleo boliviano."
+        },
+        {
+          "letra": "C",
+          "texto": "à construção, em parceria com o Brasil, de um gasoduto para venda do gás petróleo boliviano."
+        },
+        {
+          "letra": "D",
+          "texto": "à permissão para que as empresas multinacionais pudessem explorar o petróleo e o gás boliviano."
+        },
+        {
+          "letra": "E",
+          "texto": "ao incentivo para que as empresas privadas bolivianas comprassem a empresa petrolífera brasileira."
+        }
+      ]
+    },
+    {
+      "numero": 46,
+      "materia_slug": "direito-constitucional",
+      "assunto": "Direito Constitucional",
+      "enunciado": "Conceder-se-á habeas corpus",
+      "texto_apoio": null,
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "para assegurar o conhecimento de informações relativas à pessoa do impetrante, constantes de registros de entidades governamentais."
+        },
+        {
+          "letra": "B",
+          "texto": "para proteger qualquer direito líquido, ainda que incerto, quando o responsável pelo abuso de poder for autoridade pública."
+        },
+        {
+          "letra": "C",
+          "texto": "sempre que a falta de norma regulamentadora torne inviável o exercício dos direitos e liberdades constitucionais e das prerrogativas inerentes à nacionalidade."
+        },
+        {
+          "letra": "D",
+          "texto": "sempre que alguém sofrer ou se achar ameaçado de sofrer violência ou coação em sua liberdade de locomoção, por ilegalidade ou abuso de poder."
+        },
+        {
+          "letra": "E",
+          "texto": "para a retificação de dados, quando não se prefira fazê-lo por processo sigiloso, judicial ou administrativo."
+        }
+      ]
+    },
+    {
+      "numero": 47,
+      "materia_slug": "direito-constitucional",
+      "assunto": "Direito Constitucional",
+      "enunciado": "Mário é brasileiro nato; João é brasileiro naturalizado; e Joaquim é estrangeiro, filho de australianos. De acordo com a Constituição Federal brasileira, os cargos de Ministro de Estado da Defesa e de oficial das Forças Armadas, poderão ser ocupados por",
+      "texto_apoio": null,
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Mário."
+        },
+        {
+          "letra": "B",
+          "texto": "Mário e João, respectivamente."
+        },
+        {
+          "letra": "C",
+          "texto": "João e Mário, respectivamente."
+        },
+        {
+          "letra": "D",
+          "texto": "Mário, João e Joaquim."
+        },
+        {
+          "letra": "E",
+          "texto": "João."
+        }
+      ]
+    },
+    {
+      "numero": 48,
+      "materia_slug": "direito-constitucional",
+      "assunto": "Direito Constitucional",
+      "enunciado": "Considere as seguintes assertivas a respeito das Forças Armadas: I. As Forças Armadas, constituídas pela Marinha, pelo Exército e pela Aeronáutica, são instituições nacionais permanentes e regulares, organizadas com base na hierarquia e na disciplina. II. O militar das Forças Armadas, em atividade, que tomar posse em cargo ou emprego público civil permanente será transferido para a reserva, nos termos da lei. III. O militar das Forças Armadas, ativo ou em reserva, pode estar filiado a partidos políticos, ser sindicalizado e exercer o direito de greve. De acordo com a Constituição Federal está correto o que se afirma APENAS em",
+      "texto_apoio": null,
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "II e III."
+        },
+        {
+          "letra": "B",
+          "texto": "I e II."
+        },
+        {
+          "letra": "C",
+          "texto": "I e III."
+        },
+        {
+          "letra": "D",
+          "texto": "III."
+        },
+        {
+          "letra": "E",
+          "texto": "I."
+        }
+      ]
+    },
+    {
+      "numero": 49,
+      "materia_slug": "direito-constitucional",
+      "assunto": "Direito Constitucional",
+      "enunciado": "De acordo com a Constituição Federal brasileira, em regra, às polícias militares cabem",
+      "texto_apoio": null,
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "exercer as funções de polícia marítima e aeroportuária."
+        },
+        {
+          "letra": "B",
+          "texto": "apurar infrações penais contra a ordem política e social."
+        },
+        {
+          "letra": "C",
+          "texto": "a polícia ostensiva e a preservação da ordem pública."
+        },
+        {
+          "letra": "D",
+          "texto": "exercer, com exclusividade, as funções de polícia judiciária da União."
+        },
+        {
+          "letra": "E",
+          "texto": "o patrulhamento ostensivo das rodovias federais."
+        }
+      ]
+    },
+    {
+      "numero": 50,
+      "materia_slug": "direito-constitucional",
+      "assunto": "Direito Constitucional",
+      "enunciado": "O Poder Legislativo é exercido",
+      "texto_apoio": null,
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "pelo Presidente da República, com o auxílio do Congresso Nacional e do Senado Federal."
+        },
+        {
+          "letra": "B",
+          "texto": "pela Câmara dos Deputados, que se compõe do Congresso Nacional e do Senado Federal."
+        },
+        {
+          "letra": "C",
+          "texto": "pelo Senado Federal, que se compõe do Congresso Nacional e da Câmara dos Deputados."
+        },
+        {
+          "letra": "D",
+          "texto": "pelo Presidente da República, com o auxílio da Câmara dos Deputados e do Senado Federal."
+        },
+        {
+          "letra": "E",
+          "texto": "pelo Congresso Nacional, que se compõe da Câmara dos Deputados e do Senado Federal."
+        }
+      ]
+    },
+    {
+      "numero": 51,
+      "materia_slug": "direito-constitucional",
+      "assunto": "Direito Constitucional",
+      "enunciado": "Compete privativamente à Câmara dos Deputados",
+      "texto_apoio": null,
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "processar e julgar o Procurador-Geral da República nos crimes de responsabilidade."
+        },
+        {
+          "letra": "B",
+          "texto": "processar e julgar os membros do Conselho Nacional de Justiça e do Conselho Nacional do Ministério Público."
+        },
+        {
+          "letra": "C",
+          "texto": "autorizar operações externas de natureza financeira, de interesse da União, dos Estados, do Distrito Federal, dos Territórios e dos Municípios."
+        },
+        {
+          "letra": "D",
+          "texto": "dispor sobre limites e condições para a concessão de garantia da União em operações de crédito ex-terno e interno."
+        },
+        {
+          "letra": "E",
+          "texto": "autorizar, por dois terços de seus membros, a instauração de processo contra o Presidente e o Vice-Presidente da República e os Ministros de Estado."
+        }
+      ]
+    },
+    {
+      "numero": 52,
+      "materia_slug": "direitos-humanos",
+      "assunto": "Direitos Humanos",
+      "enunciado": "De acordo com a Convenção Americana sobre Direitos Humanos/1969 (Pacto de São José da Costa Rica), considere as seguintes assertivas a respeito da pena de morte: I. Em regra, a pena de morte poderá ser restabelecida nos Estados que a hajam abolido, quando houver mudança no sistema político, social ou econômico. II. Em nenhum caso pode a pena de morte ser aplicada a delitos políticos, nem a delitos comuns co-nexos com delitos políticos. III. Não se deve impor a pena de morte a pessoa que, no momento da perpetração do delito, for menor de dezoito anos, ou maior de setenta. Está correto o que se afirma APENAS em",
+      "texto_apoio": null,
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "I e II."
+        },
+        {
+          "letra": "B",
+          "texto": "I e III."
+        },
+        {
+          "letra": "C",
+          "texto": "II e III."
+        },
+        {
+          "letra": "D",
+          "texto": "I."
+        },
+        {
+          "letra": "E",
+          "texto": "II."
+        }
+      ]
+    },
+    {
+      "numero": 53,
+      "materia_slug": "direitos-humanos",
+      "assunto": "Direitos Humanos",
+      "enunciado": "De acordo com a Declaração Universal dos Direitos Humanos/1948 é correto afirmar:",
+      "texto_apoio": null,
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Todo ser humano tem direito à propriedade, só ou em sociedade com outros, e ninguém será arbitrariamente privado de sua propriedade."
+        },
+        {
+          "letra": "B",
+          "texto": "Todo ser humano tem direito à ampla liberdade de locomoção e residência dentro e fora das fronteiras de cada Estado."
+        },
+        {
+          "letra": "C",
+          "texto": "Qualquer pessoa poderá ser arbitrariamente privada de sua nacionalidade, bem como poderá haver restrições quanto ao direito de mudar de nacionalidade."
+        },
+        {
+          "letra": "D",
+          "texto": "Todo ser humano tem direito à liberdade de religião, podendo ser restrita, entretanto, através de regras predefinidas, a liberdade de manifestar essa religião pelo culto."
+        },
+        {
+          "letra": "E",
+          "texto": "Todo ser humano tem direito à instrução gratuita nos graus elementares e fundamentais, sendo a instrução elementar facultativa."
+        }
+      ]
+    },
+    {
+      "numero": 54,
+      "materia_slug": "direitos-humanos",
+      "assunto": "Direitos Humanos",
+      "enunciado": "Prevê o Pacto Internacional dos Direitos Civis e Políticos/1966 que ninguém poderá ser preso ou encarcerado arbitrariamente. Com relação à prisão é correto afirmar:",
+      "texto_apoio": null,
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "As pessoas processadas, em regra, não deverão ser separadas das pessoas condenadas, obedecendose, assim, ao princípio da igualdade."
+        },
+        {
+          "letra": "B",
+          "texto": "Qualquer pessoa, ao ser presa, não deverá ser informada das razões da prisão, sendo apenas notificada das acusações formuladas contra ela."
+        },
+        {
+          "letra": "C",
+          "texto": "A prisão preventiva de pessoas que aguardam julgamento deverá constituir a regra geral."
+        },
+        {
+          "letra": "D",
+          "texto": "Ninguém poderá ser preso apenas por não poder cumprir uma obrigação contratual."
+        },
+        {
+          "letra": "E",
+          "texto": "Não há direito à reparação para pessoa vítima de prisão ou encarceramento ilegal, uma vez que o Estado goza de ampla supremacia."
+        }
+      ]
+    },
+    {
+      "numero": 55,
+      "materia_slug": "direito-administrativo",
+      "assunto": "Direito Administrativo",
+      "enunciado": "Considere as seguintes assertivas a respeito da hierarquia policial militar: I. Posto é o grau hierárquico do Praça conferido pelo Comandante Geral da Polícia Militar. II. Graduação é o grau hierárquico do Oficial, conferido por ato do Governador do Estado e registrado em Carta Patente. III. Em igualdade de posto ou graduação, os policiais militares da ativa têm precedência sobre os da inatividade. IV. O Aspirante Oficial é hierarquicamente superior aos praças e o Aluno Oficial é hierarquicamente superior aos Subtenentes. De acordo com o Estatuto dos Policiais Militares do Estado da Bahia, está correto o que se afirma APENAS em",
+      "texto_apoio": null,
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "I, II e IV."
+        },
+        {
+          "letra": "B",
+          "texto": "I e II."
+        },
+        {
+          "letra": "C",
+          "texto": "I e III."
+        },
+        {
+          "letra": "D",
+          "texto": "II e IV."
+        },
+        {
+          "letra": "E",
+          "texto": "III e IV."
+        }
+      ]
+    },
+    {
+      "numero": 56,
+      "materia_slug": "direito-administrativo",
+      "assunto": "Direito Administrativo",
+      "enunciado": "Com relação aos atributos dos atos administrativos é correto afirmar:",
+      "texto_apoio": null,
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "A imperatividade está presente em todos os atos administrativos, qualquer que seja a sua categoria ou espécie."
+        },
+        {
+          "letra": "B",
+          "texto": "A imperatividade decorre da só existência do ato administrativo, não dependendo de sua declaração de validade ou invalidade."
+        },
+        {
+          "letra": "C",
+          "texto": "A auto-executoriedade consiste na dependência de ordem judicial para que certos atos administrativos sejam executados pela própria Administração."
+        },
+        {
+          "letra": "D",
+          "texto": "A presunção de legitimidade, sempre dependerá de norma legal que a estabeleça."
+        },
+        {
+          "letra": "E",
+          "texto": "A presunção de legitimidade não transfere o ônus da prova de invalidade do ato administrativo para quem a invoca, por expressa determinação legal."
+        }
+      ]
+    },
+    {
+      "numero": 57,
+      "materia_slug": "direito-administrativo",
+      "assunto": "Direito Administrativo",
+      "enunciado": "O Poder de que dispõe o Executivo para distribuir e escalonar as funções de seus órgãos, ordenando e revendo a atuação de seus agentes, estabelecendo a relação de subordinação entre os servidores do seu quadro de pessoal é denominado Poder",
+      "texto_apoio": null,
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "de polícia."
+        },
+        {
+          "letra": "B",
+          "texto": "disciplinar."
+        },
+        {
+          "letra": "C",
+          "texto": "hierárquico."
+        },
+        {
+          "letra": "D",
+          "texto": "regulamentar."
+        },
+        {
+          "letra": "E",
+          "texto": "regrado."
+        }
+      ]
+    },
+    {
+      "numero": 58,
+      "materia_slug": "direito-penal",
+      "assunto": "Direito Penal",
+      "enunciado": "Aquele que solicita, para si ou para outrem, direta ou indiretamente, ainda que fora da função ou antes de assumi-la, mas em razão dela, vantagem indevida comete crime de",
+      "texto_apoio": null,
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "corrupção passiva."
+        },
+        {
+          "letra": "B",
+          "texto": "concussão."
+        },
+        {
+          "letra": "C",
+          "texto": "corrupção ativa."
+        },
+        {
+          "letra": "D",
+          "texto": "peculato."
+        },
+        {
+          "letra": "E",
+          "texto": "prevaricação."
+        }
+      ]
+    },
+    {
+      "numero": 59,
+      "materia_slug": "direito-penal",
+      "assunto": "Direito Penal",
+      "enunciado": "É causa excludente da ilicitude, dentre outras,",
+      "texto_apoio": null,
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "a legítima defesa putativa."
+        },
+        {
+          "letra": "B",
+          "texto": "a coação irresistível."
+        },
+        {
+          "letra": "C",
+          "texto": "a obediência hierárquica."
+        },
+        {
+          "letra": "D",
+          "texto": "o estado de necessidade."
+        },
+        {
+          "letra": "E",
+          "texto": "o erro inevitável sobre a ilicitude do fato."
+        }
+      ]
+    },
+    {
+      "numero": 60,
+      "materia_slug": "direito-penal",
+      "assunto": "Direito Penal",
+      "enunciado": "Aquele que obtém, para outrem, vantagem ilícita, em prejuízo alheio, induzindo ou mantendo alguém em erro, mediante artifício, ardil, ou outro meio fraudulento, comete crime de",
+      "texto_apoio": null,
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "extorsão."
+        },
+        {
+          "letra": "B",
+          "texto": "estelionato."
+        },
+        {
+          "letra": "C",
+          "texto": "receptação."
+        },
+        {
+          "letra": "D",
+          "texto": "apropriação indébita."
+        },
+        {
+          "letra": "E",
+          "texto": "furto."
+        }
+      ]
+    }
+  ]
+}
