@@ -17,7 +17,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
       <header className="pt-bar sticky top-0 z-20 border-b border-[#0b1220]/5 bg-[#f7f2e8]/95 backdrop-blur">
         <div className="flex items-center justify-between gap-3 px-5 py-4">
           <Logo tamanho="sm" />
-          <span className="min-w-0 truncate text-[11px] font-semibold text-[#667085]">
+          <span className="min-w-0 truncate rounded-full bg-[#08101f] px-3 py-1.5 text-xs font-bold tracking-wide text-[#e4b94f]">
             {concursoCurto} · {resumo.cargo.nome}
           </span>
         </div>
