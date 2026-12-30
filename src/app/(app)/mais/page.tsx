@@ -5,11 +5,11 @@ import {
   IconeAdmin,
   IconeAjuda,
   IconeGrafico,
+  IconePlaylist,
   IconeProva,
   IconeSetaDireita,
   IconeUsuario,
 } from "@/components/icons";
-import { PlaylistsRecomendadas } from "@/components/playlists-recomendadas";
 import { getPapel } from "@/lib/queries";
 
 export const metadata: Metadata = { title: "Mais" };
@@ -27,6 +27,12 @@ const ITENS_BASE: ItemMais[] = [
     rotulo: "Simulados",
     descricao: "Provas por ano e simulado misto para estudar com calma.",
     Icone: IconeProva,
+  },
+  {
+    href: "/mais/estudo-complementar",
+    rotulo: "Estudo complementar",
+    descricao: "Playlists públicas do YouTube por área do edital.",
+    Icone: IconePlaylist,
   },
   {
     href: "/desempenho",
@@ -90,13 +96,7 @@ export default async function MaisPage() {
       </section>
 
       <div className="space-y-3">
-        <CartaoMais {...itens[0]} />
-      </div>
-
-      <PlaylistsRecomendadas />
-
-      <div className="space-y-3">
-        {itens.slice(1).map((item) => (
+        {itens.map((item) => (
           <CartaoMais key={item.href} {...item} />
         ))}
       </div>

@@ -27,7 +27,7 @@ export function PlaylistsRecomendadas() {
           </span>
           <div className="min-w-0">
             <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#e4b94f]">
-              Estudo complementar
+              Curadoria por área
             </p>
             <h2
               id="titulo-playlists-recomendadas"
