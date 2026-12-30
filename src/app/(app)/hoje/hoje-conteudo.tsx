@@ -15,10 +15,6 @@ import {
 import { primeiroNome } from "@/lib/format";
 import type { DesempenhoMateria, ResumoUsuario } from "@/lib/types";
 
-function textoTempo(n: number): string {
-  return `${n} ${n === 1 ? "dia" : "dias"}`;
-}
-
 function LinhaAcao({
   titulo,
   texto,
@@ -80,7 +76,6 @@ export function HojeConteudo({
   const refeitas = Math.min(caderno.total, caderno.refeitas_hoje);
   const restantesCaderno = Math.max(0, caderno.total - refeitas);
   const cadernoPendente = caderno.total > 0 && restantesCaderno > 0;
-  const faltamMeta = Math.max(0, meta.meta - meta.respondidas);
   const percentualMeta = Math.min(100, Math.max(0, meta.percentual));
 
   const materiasComDados = desempenho.filter((m) => m.total >= 5);
@@ -98,7 +93,6 @@ export function HojeConteudo({
     eyebrow: string;
     numero: string;
     sufixo: string;
-    detalhe: string;
     cta: string;
     href: string;
   } = (() => {
@@ -107,7 +101,6 @@ export function HojeConteudo({
         eyebrow: "Simulado de hoje",
         numero: String(simIniciado.respondidas),
         sufixo: `de ${simIniciado.total} questões`,
-        detalhe: "Continue de onde parou.",
         cta: "Continuar simulado",
         href: "/simulado",
       };
@@ -115,9 +108,8 @@ export function HojeConteudo({
     if (!simFinalizado) {
       return {
         eyebrow: "Simulado de hoje",
-        numero: "10",
-        sufixo: "questões",
-        detalhe: "Seu treino diário começa aqui.",
+        numero: "0",
+        sufixo: "de 10 questões",
         cta: "Começar simulado",
         href: "/simulado",
       };
@@ -127,7 +119,6 @@ export function HojeConteudo({
         eyebrow: "Desafio rápido de hoje",
         numero: String(sprintAndamento.respondidas),
         sufixo: `de ${sprintAndamento.total} questões`,
-        detalhe: "Continue o desafio rápido.",
         cta: "Continuar desafio rápido",
         href: "/sprint",
       };
@@ -135,9 +126,8 @@ export function HojeConteudo({
     if (!sprintFinalizado) {
       return {
         eyebrow: "Desafio rápido de hoje",
-        numero: "5",
-        sufixo: "questões",
-        detalhe: "Para o intervalo.",
+        numero: "0",
+        sufixo: "de 5 questões",
         cta: "Fazer desafio rápido",
         href: "/sprint",
       };
@@ -147,7 +137,6 @@ export function HojeConteudo({
         eyebrow: "Desforra em andamento",
         numero: String(desforraAndamento.respondidas),
         sufixo: `de ${desforraAndamento.total} questões`,
-        detalhe: "O prazo continua correndo.",
         cta: "Continuar Desforra",
         href: "/desforra",
       };
@@ -157,7 +146,6 @@ export function HojeConteudo({
         eyebrow: "Caderno de erros",
         numero: String(restantesCaderno),
         sufixo: restantesCaderno === 1 ? "questão para revisar" : "questões para revisar",
-        detalhe: "Revise o que errou hoje.",
         cta: "Revisar o caderno",
         href: "/caderno",
       };
@@ -166,16 +154,10 @@ export function HojeConteudo({
       eyebrow: "Dia concluído",
       numero: String(ofensiva.atual),
       sufixo: ofensiva.atual === 1 ? "dia de ofensiva" : "dias de ofensiva",
-      detalhe: "Você concluiu o treino de hoje.",
       cta: "Ver meu desempenho",
       href: "/desempenho",
     };
   })();
-
-  const streakLabel =
-    ofensiva.atual > 0
-      ? `${textoTempo(ofensiva.atual)} ${ofensiva.atual === 1 ? "seguido" : "seguidos"}`
-      : "comece hoje";
 
   return (
     <div className="animate-fade-up space-y-6">
@@ -201,27 +183,18 @@ export function HojeConteudo({
         aria-labelledby="titulo-acao-principal"
         className="rounded-[28px] bg-[#08101f] p-5 text-white shadow-[0_14px_30px_rgba(8,16,31,0.18)]"
       >
-        <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0">
-            <p className="text-sm font-extrabold uppercase tracking-[0.14em] text-[#e4b94f]">
-              {hero.eyebrow}
-            </p>
-            <h2 id="titulo-acao-principal" className="sr-only">
-              {hero.cta}
-            </h2>
-            <div className="mt-4 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-              <span className="text-[54px] font-extrabold leading-[0.85] tracking-[-0.05em] tabular-nums text-[#fbf8f2]">
-                {hero.numero}
-              </span>
-              <span className="text-sm text-[#d7deea]">{hero.sufixo}</span>
-            </div>
-          </div>
-          <span className="shrink-0 rounded-full bg-[#e4b94f]/10 px-3 py-1.5 text-sm font-bold text-[#e4b94f]">
-            {streakLabel}
+        <p className="text-sm font-extrabold uppercase tracking-[0.14em] text-[#e4b94f]">
+          {hero.eyebrow}
+        </p>
+        <h2 id="titulo-acao-principal" className="sr-only">
+          {hero.cta}
+        </h2>
+        <div className="mt-4 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+          <span className="text-[54px] font-extrabold leading-[0.85] tracking-[-0.05em] tabular-nums text-[#fbf8f2]">
+            {hero.numero}
           </span>
+          <span className="text-sm text-[#d7deea]">{hero.sufixo}</span>
         </div>
-
-        <p className="mt-4 text-sm leading-relaxed text-[#d7deea]">{hero.detalhe}</p>
 
         <Link
           href={hero.href}
@@ -230,68 +203,44 @@ export function HojeConteudo({
           {hero.cta}
         </Link>
 
-        <div className="mt-5 border-t border-white/10 pt-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="min-w-0">
-              <p className="text-sm font-bold text-[#fbf8f2]">
-                Meta de hoje: {meta.respondidas} de {meta.meta}
-              </p>
-              <p className="mt-0.5 text-sm text-[#d7deea]">
-                {percentualMeta}% da meta · bônus +{meta.pontos_bonus}
-              </p>
+        <div className="mt-5 space-y-3 border-t border-white/10 pt-4">
+          <div className="flex flex-wrap items-center gap-3">
+            <p className="shrink-0 text-sm font-bold text-[#fbf8f2]">
+              Meta: {meta.respondidas} de {meta.meta}
+            </p>
+            <div
+              className="h-2 min-w-[72px] flex-1 overflow-hidden rounded-full bg-[#223552]"
+              role="progressbar"
+              aria-label="Progresso da meta de hoje"
+              aria-valuemin={0}
+              aria-valuemax={meta.meta}
+              aria-valuenow={Math.min(meta.respondidas, meta.meta)}
+            >
+              <div
+                className={`h-full rounded-full transition-all ${meta.batida ? "bg-emerald-400" : "bg-[#e4b94f]"}`}
+                style={{ width: `${percentualMeta}%` }}
+              />
             </div>
             <EditarMeta metaDiaria={resumo.meta_diaria} metaHoje={meta.meta} />
           </div>
 
-          <div
-            className="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-[#223552]"
-            role="progressbar"
-            aria-label="Progresso da meta de hoje"
-            aria-valuemin={0}
-            aria-valuemax={meta.meta}
-            aria-valuenow={Math.min(meta.respondidas, meta.meta)}
-          >
-            <div
-              className={`h-full rounded-full transition-all ${meta.batida ? "bg-emerald-400" : "bg-[#e4b94f]"}`}
-              style={{ width: `${percentualMeta}%` }}
-            />
-          </div>
-
-          <p
-            className={`mt-3 text-sm font-semibold leading-relaxed ${
-              meta.batida ? "text-emerald-300" : "text-[#f0cf7a]"
-            }`}
-          >
-            {meta.batida
-              ? `Meta batida! +${meta.pontos_bonus} pontos creditados hoje.`
-              : `Faltam ${faltamMeta} ${faltamMeta === 1 ? "questão" : "questões"} para bater a meta.`}
-          </p>
-
-          <div className="mt-4 flex items-center gap-3 rounded-2xl bg-[#0d1b31] p-3.5">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#e4b94f]/15 text-[#e4b94f]">
-              <IconeFogo className="h-5 w-5" />
-            </span>
-            <div className="min-w-0 flex-1">
-              <p className="text-sm font-bold leading-snug text-[#fbf8f2]">
-                {ofensiva.atual} {ofensiva.atual === 1 ? "dia" : "dias"} de ofensiva
-              </p>
-              <p className="mt-1 text-sm leading-snug text-[#d7deea]">
-                Recorde: {textoTempo(ofensiva.recorde)} ·{" "}
-                {ofensiva.congelamentos === 0
-                  ? "sem congelamentos"
-                  : `${ofensiva.congelamentos} ${ofensiva.congelamentos === 1 ? "congelamento" : "congelamentos"}`}
-              </p>
-            </div>
-            {meta.batida && <IconeCheck className="h-5 w-5 shrink-0 text-[#e4b94f]" />}
+          <div className="flex items-center gap-2 text-sm text-[#d7deea]">
+            <IconeFogo className="h-4 w-4 shrink-0 text-[#e4b94f]" />
+            <p>
+              {ofensiva.atual} {ofensiva.atual === 1 ? "dia" : "dias"} de ofensiva ·{" "}
+              {ofensiva.congelamentos === 0
+                ? "sem congelamentos"
+                : `${ofensiva.congelamentos} ${ofensiva.congelamentos === 1 ? "congelamento" : "congelamentos"}`}
+            </p>
           </div>
 
           {ofensiva.congelou_ultimo_dia && (
-            <p className="mt-3 rounded-xl bg-white/5 px-3.5 py-2.5 text-sm leading-relaxed text-[#f0cf7a]">
+            <p className="rounded-xl bg-white/5 px-3.5 py-2.5 text-sm leading-relaxed text-[#f0cf7a]">
               Um congelamento foi usado ontem e manteve sua ofensiva.
             </p>
           )}
           {meta.mudou_para_amanha && (
-            <p className="mt-3 rounded-xl bg-white/5 px-3.5 py-2.5 text-sm leading-relaxed text-[#f0cf7a]">
+            <p className="rounded-xl bg-white/5 px-3.5 py-2.5 text-sm leading-relaxed text-[#f0cf7a]">
               Nova meta de <strong>{resumo.meta_diaria}</strong> salva. Ela passa a valer a partir de
               amanhã; hoje continua valendo <strong>{meta.meta}</strong>.
             </p>

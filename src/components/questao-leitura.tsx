@@ -131,7 +131,7 @@ export function QuestaoLeitura({
         <span className="rounded-full bg-[#efe7d7] px-2.5 py-1 font-medium text-[#384357]">
           {questao.banca} · {questao.ano}
         </span>
-        {questao.is_teste && (
+        {questao.is_teste && questao.banca.toLocaleLowerCase("pt-BR") !== "teste" && (
           <span
             className="rounded-full bg-[#efe7d7] px-2.5 py-1 font-semibold text-[#384357]"
             title="Questão fictícia, usada só para testar o app"
@@ -298,6 +298,7 @@ type ProgressoQuestaoProps = {
   total: number;
   respondidas: number;
   descricao?: string | null;
+  simples?: boolean;
 };
 
 /** Cabeçalho de progresso dos treinos de questão. */
@@ -307,8 +308,31 @@ export function ProgressoQuestao({
   total,
   respondidas,
   descricao,
+  simples = false,
 }: ProgressoQuestaoProps) {
   const percentual = total > 0 ? Math.min(100, (respondidas / total) * 100) : 0;
+  if (simples) {
+    return (
+      <section className="rounded-[28px] bg-[#fffdf8] p-4 shadow-sm shadow-slate-200/60">
+        <p className="text-sm font-bold tabular-nums text-[#0b1220]">
+          Questão {atual} de {total}
+        </p>
+        <div
+          className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#efe7d7]"
+          role="progressbar"
+          aria-label="Progresso do desafio rápido"
+          aria-valuemin={0}
+          aria-valuemax={total}
+          aria-valuenow={respondidas}
+        >
+          <div
+            className="h-full rounded-full bg-[#e4b94f] transition-all duration-300"
+            style={{ width: `${percentual}%` }}
+          />
+        </div>
+      </section>
+    );
+  }
   return (
     <section className="rounded-[28px] bg-[#fffdf8] p-4 shadow-sm shadow-slate-200/60">
       <div className="flex items-center justify-between gap-3">

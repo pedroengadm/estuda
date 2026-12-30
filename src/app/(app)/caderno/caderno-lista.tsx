@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { IconeCheck, IconeLivro, IconeRelogio, IconeSetaDireita, IconeX } from "@/components/icons";
-import { BOTAO_PRIMARIO, BOTAO_SUAVE } from "@/components/ui";
+import { BOTAO_SUAVE } from "@/components/ui";
 import type { CadernoItem } from "@/lib/types";
 
 function formatarDataHora(iso: string): string {
@@ -63,9 +63,6 @@ export function CadernoLista({ itens, refeitasHoje }: { itens: CadernoItem[]; re
         <p className="mt-1 text-sm leading-relaxed text-slate-600">
           As questões que você errar no simulado ou no desafio rápido aparecem aqui.
         </p>
-        <Link href="/hoje" className={`mt-5 ${BOTAO_PRIMARIO}`}>
-          Ir para Hoje
-        </Link>
       </section>
     );
   }
@@ -79,28 +76,15 @@ export function CadernoLista({ itens, refeitasHoje }: { itens: CadernoItem[]; re
             className="pointer-events-none absolute -right-10 -top-12 h-40 w-40 rounded-full bg-white/10"
           />
           <div className="relative">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-blue-50">
-              Caderno de erros
-            </p>
-            <h2 className="mt-2 text-2xl font-extrabold leading-tight tracking-tight">
+            <h2 className="text-2xl font-extrabold leading-tight tracking-tight">
               {pendentes.length}{" "}
               {pendentes.length === 1 ? "questão para revisar" : "questões para revisar"}
             </h2>
-            <div className="mt-4 grid grid-cols-2 gap-2 rounded-2xl bg-blue-900/30 p-3 text-center">
-              <div>
-                <p className="text-xl font-bold tabular-nums">{itens.length}</p>
-                <p className="mt-0.5 text-[11px] font-medium text-blue-50">no caderno</p>
-              </div>
-              <div>
-                <p className="text-xl font-bold tabular-nums">{refeitasHoje}</p>
-                <p className="mt-0.5 text-[11px] font-medium text-blue-50">refeitas hoje</p>
-              </div>
-            </div>
             <Link
               href={`/caderno/refazer?questao=${pendentes[0].questao_id}`}
               className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-white px-5 text-base font-bold text-blue-700 shadow-sm transition hover:bg-blue-50 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              Refazer pendentes ({pendentes.length})
+              Refazer pendentes
               <IconeSetaDireita className="h-5 w-5" />
             </Link>
           </div>
@@ -169,7 +153,7 @@ export function CadernoLista({ itens, refeitasHoje }: { itens: CadernoItem[]; re
                 : "bg-white text-slate-700 shadow-sm shadow-slate-200/70 hover:bg-blue-50 hover:text-blue-700"
             }`}
           >
-            Todas ({itens.length})
+            Todas
           </button>
           {materias.map((m) => (
             <button
@@ -183,7 +167,7 @@ export function CadernoLista({ itens, refeitasHoje }: { itens: CadernoItem[]; re
                   : "bg-white text-slate-700 shadow-sm shadow-slate-200/70 hover:bg-blue-50 hover:text-blue-700"
               }`}
             >
-              {m.nome} ({m.total})
+              {m.nome}
             </button>
           ))}
         </div>
@@ -206,7 +190,7 @@ export function CadernoLista({ itens, refeitasHoje }: { itens: CadernoItem[]; re
                   <span className="rounded-full bg-slate-100 px-2.5 py-1 font-medium text-slate-700">
                     {item.banca} · {item.ano}
                   </span>
-                  {item.is_teste && (
+                  {item.is_teste && item.banca.toLocaleLowerCase("pt-BR") !== "teste" && (
                     <span className="rounded-full bg-slate-100 px-2.5 py-1 font-semibold text-slate-700">
                       Teste
                     </span>

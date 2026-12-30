@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { IconeArquivo, IconeCadeado, IconeSetaEsquerda } from "@/components/icons";
-import { BOTAO_PRIMARIO } from "@/components/ui";
+import { IconeArquivo, IconeCadeado } from "@/components/icons";
 import { formatarDia } from "@/lib/format";
 import { formatarBytes, rotuloCategoria } from "@/lib/materiais";
 import { getMateriaisAluno, getMeuPlano } from "@/lib/queries";
@@ -55,9 +53,6 @@ export default async function MateriaisPage() {
           <p className="mt-1 text-sm leading-relaxed text-[#667085]">
             Quando a administração publicar PDFs para o seu concurso, eles aparecerão aqui.
           </p>
-          <Link href="/hoje" className={`mt-5 ${BOTAO_PRIMARIO}`}>
-            Voltar para Hoje
-          </Link>
         </section>
       ) : (
         <>
@@ -161,13 +156,6 @@ export default async function MateriaisPage() {
           )}
         </>
       )}
-
-      <div className="grid gap-2.5">
-        <Link href="/hoje" className={BOTAO_PRIMARIO}>
-          <IconeSetaEsquerda className="h-5 w-5" />
-          Voltar para Hoje
-        </Link>
-      </div>
     </div>
   );
 }

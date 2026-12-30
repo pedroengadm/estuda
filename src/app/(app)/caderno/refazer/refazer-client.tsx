@@ -193,9 +193,6 @@ export function RefazerClient({ questaoInicial }: { questaoInicial: string | nul
           Erre uma questão no simulado ou no desafio rápido para ela aparecer aqui.
         </p>
         <div className="mt-5 grid gap-2.5">
-          <Link href="/hoje" className={BOTAO_PRIMARIO}>
-            Ir para Hoje
-          </Link>
           <Link href="/caderno" className={BOTAO_SECUNDARIO}>
             Voltar ao caderno
           </Link>

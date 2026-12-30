@@ -1,11 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { IconeSetaDireita, IconeSpinner, IconeX } from "@/components/icons";
 import { ProgressoQuestao, QuestaoLeitura } from "@/components/questao-leitura";
-import { BOTAO_CONCLUIR, BOTAO_PRIMARIO, BOTAO_SECUNDARIO } from "@/components/ui";
+import { BOTAO_CONCLUIR, BOTAO_PRIMARIO } from "@/components/ui";
 import { mensagemDeErro } from "@/lib/errors";
 import { createClient } from "@/lib/supabase/client";
 import type { CorrecaoResposta, SprintPayload } from "@/lib/types";
@@ -182,9 +181,6 @@ export function SprintClient() {
           <button type="button" onClick={tentarNovamente} className={BOTAO_PRIMARIO}>
             Tentar novamente
           </button>
-          <Link href="/hoje" className={BOTAO_SECUNDARIO}>
-            Voltar para Hoje
-          </Link>
         </div>
       </div>
     );
@@ -193,10 +189,6 @@ export function SprintClient() {
   // ------------------------------------------------------------------ sprint
   const respondida = questao.resposta !== null;
   const ehUltima = indice === total - 1;
-  const rotuloModo =
-    payload.sprint.modo === "materia_fraca" && payload.sprint.materia
-      ? `Matéria fraca · ${payload.sprint.materia}`
-      : "Sorteio variado entre matérias";
   const feedbackDetalhe = respondida
     ? questao.correta === true
       ? `Você marcou ${questao.resposta}. +10 pontos ao finalizar.`
@@ -210,7 +202,7 @@ export function SprintClient() {
         atual={indice + 1}
         total={total}
         respondidas={respondidas}
-        descricao={rotuloModo}
+        simples
       />
 
       <QuestaoLeitura

@@ -66,7 +66,7 @@ export function EditarMeta({ metaDiaria, metaHoje }: { metaDiaria: number; metaH
           onClick={abrir}
           className="inline-flex h-9 shrink-0 items-center justify-center rounded-full border border-white/15 px-3 text-sm font-semibold text-[#d7deea] transition hover:border-[#e4b94f]/60 hover:text-[#e4b94f] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f0cf7a]"
         >
-          Editar meta
+          Editar
         </button>
       )}
 
