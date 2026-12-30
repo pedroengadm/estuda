@@ -394,3 +394,15 @@ export type ResultadoAcaoAdmin =
 export type UsoStorage =
   | { ok: true; bytes: number; arquivos: number; limiteBytes: number }
   | { ok: false; erro: string };
+
+export type SugestaoAdmin = {
+  id: string;
+  user_id: string;
+  nome: string;
+  data: string;
+  criado_em: string;
+  tipo: string;
+  texto: string;
+  status: string;
+  atualizado_em: string;
+};

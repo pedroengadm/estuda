@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   IconeAdmin,
+  IconeAjuda,
   IconeGrafico,
   IconeSetaDireita,
   IconeUsuario,
@@ -11,6 +12,12 @@ import { getPapel } from "@/lib/queries";
 export const metadata: Metadata = { title: "Mais" };
 
 const ITENS_BASE = [
+  {
+    href: "/mais/sugestoes",
+    rotulo: "Como podemos melhorar?",
+    descricao: "Envie uma sugestão, relate um erro ou problema.",
+    Icone: IconeAjuda,
+  },
   {
     href: "/desempenho",
     rotulo: "Desempenho",

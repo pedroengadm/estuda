@@ -15,6 +15,7 @@ import type {
   ResultadoSimulado,
   ResultadoSprint,
   ResumoUsuario,
+  SugestaoAdmin,
 } from "./types";
 
 // Leituras das telas autenticadas. Tudo passa pelas RPCs do banco (001_schema.sql + 004);
@@ -140,4 +141,11 @@ export const getAdminAlunos = cache(async (busca: string | null = null): Promise
   const { data, error } = await supabase.rpc("admin_listar_alunos", { p_busca: busca });
   if (error) throw new Error(mensagemDeErro(error));
   return (data ?? []) as unknown as AlunoAdmin[];
+});
+
+export const getAdminSugestoes = cache(async (): Promise<SugestaoAdmin[]> => {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("admin_listar_sugestoes", { p_status: null });
+  if (error) throw new Error(mensagemDeErro(error));
+  return (data ?? []) as unknown as SugestaoAdmin[];
 });

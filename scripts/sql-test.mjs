@@ -3213,6 +3213,172 @@ check(
 );
 
 // ---------------------------------------------------------------------------
+// 16. Migração 009: sugestões ("Como podemos melhorar?")
+// ---------------------------------------------------------------------------
+const migracao009Sql = await fs.readFile(
+  path.join(root, 'supabase/migrations/009_sugestoes.sql'),
+  'utf8',
+);
+try {
+  await db.exec(migracao009Sql);
+  check('009 aplica depois de 001–008 sem erros', true);
+} catch (e) {
+  check('009 aplica depois de 001–008 sem erros', false, msgErro(e));
+  process.exit(1);
+}
+
+const rls009 = (
+  await db.query(`
+    select count(*) filter (where c.relrowsecurity)::int as com_rls,
+           count(*)::int as total
+      from pg_class c
+      join pg_namespace n on n.oid = c.relnamespace
+     where n.nspname = 'public' and c.relname = 'sugestoes'
+  `)
+).rows[0];
+check('009 cria sugestoes com RLS habilitado', rls009.total === 1 && rls009.com_rls === 1, JSON.stringify(rls009));
+
+const privilegios009 = (
+  await db.query(`
+    select
+      has_table_privilege('service_role', 'public.sugestoes', 'SELECT') as sv_select,
+      has_table_privilege('service_role', 'public.sugestoes', 'INSERT') as sv_insert,
+      has_table_privilege('service_role', 'public.sugestoes', 'UPDATE') as sv_update,
+      has_table_privilege('service_role', 'public.sugestoes', 'DELETE') as sv_delete,
+      has_table_privilege('authenticated', 'public.sugestoes', 'SELECT') as auth_select,
+      has_table_privilege('authenticated', 'public.sugestoes', 'INSERT') as auth_insert,
+      has_table_privilege('authenticated', 'public.sugestoes', 'UPDATE') as auth_update,
+      has_table_privilege('authenticated', 'public.sugestoes', 'DELETE') as auth_delete,
+      has_table_privilege('anon', 'public.sugestoes', 'SELECT') as anon_select,
+      has_table_privilege('anon', 'public.sugestoes', 'INSERT') as anon_insert,
+      has_table_privilege('anon', 'public.sugestoes', 'UPDATE') as anon_update,
+      has_table_privilege('anon', 'public.sugestoes', 'DELETE') as anon_delete
+  `)
+).rows[0];
+check(
+  '009 dá DML explícito só ao service_role e nega tabela para authenticated/anon',
+  privilegios009.sv_select && privilegios009.sv_insert && privilegios009.sv_update && privilegios009.sv_delete &&
+    !privilegios009.auth_select && !privilegios009.auth_insert && !privilegios009.auth_update && !privilegios009.auth_delete &&
+    !privilegios009.anon_select && !privilegios009.anon_insert && !privilegios009.anon_update && !privilegios009.anon_delete,
+  JSON.stringify(privilegios009),
+);
+
+const S009 = '11111111-1111-4111-8111-000000000051';
+await criarUsuario(S009, 'nina009@teste.local', 'Nina');
+
+await como(S009, async () => {
+  await esperaErro('009: aluno NÃO lê sugestoes direto', () => db.query('select * from public.sugestoes'), 'permission denied');
+  await esperaErro('009: aluno NÃO insere sugestao direto', () =>
+    db.query("insert into public.sugestoes (user_id, dia, tipo, texto) values ($1, public.dia_atual(), 'sugestao', 'x')", [S009]), 'permission denied');
+  await esperaErro('009: aluno NÃO altera sugestao direto', () => db.query("update public.sugestoes set status = 'feita'"), 'permission denied');
+  await esperaErro('009: aluno NÃO apaga sugestao direto', () => db.query('delete from public.sugestoes'), 'permission denied');
+  await esperaErro('009: aluno NÃO executa admin_listar_sugestoes', () => db.query('select public.admin_listar_sugestoes(null)'), 'acesso restrito');
+  await esperaErro('009: aluno NÃO executa admin_definir_status_sugestao', () =>
+    db.query("select public.admin_definir_status_sugestao($1, 'feita')", [S009]), 'acesso restrito');
+});
+
+await como(null, async () => {
+  await esperaErro('009: anônimo NÃO lê sugestoes', () => db.query('select * from public.sugestoes'), 'permission denied');
+  await esperaErro('009: anônimo NÃO executa enviar_sugestao', () =>
+    db.query("select public.enviar_sugestao('sugestao','teste')"), 'permission denied');
+  await esperaErro('009: anônimo NÃO executa admin_listar_sugestoes', () =>
+    db.query('select public.admin_listar_sugestoes(null)'), 'permission denied');
+});
+
+await db.exec('reset role; set role authenticated');
+await db.query("select set_config('request.jwt.claims', '', false)");
+await esperaErro('009: authenticated sem sessão NÃO envia sugestão', () =>
+  db.query("select public.enviar_sugestao('sugestao','teste')"), 'não autenticado');
+await db.exec('reset role');
+
+await esperaErro('009: tipo inválido é rejeitado', () => rpc(S009, 'enviar_sugestao', ['invalido', 'texto']), 'tipo de sugestão inválido');
+await esperaErro('009: texto vazio é rejeitado', () => rpc(S009, 'enviar_sugestao', ['sugestao', '   ']), 'entre 1 e 1000');
+await esperaErro('009: texto com mais de 1000 caracteres é rejeitado', () =>
+  rpc(S009, 'enviar_sugestao', ['outro', 'a'.repeat(1001)]), 'entre 1 e 1000');
+const qtdAposInvalidos009 = (await db.query('select count(*)::int as n from public.sugestoes where user_id = $1', [S009])).rows[0].n;
+check('009: tentativas inválidas não consomem o limite diário', qtdAposInvalidos009 === 0, qtdAposInvalidos009);
+
+const textoHtml009 = '  <b>Questão</b> com erro & <script>alert(1)</script>  ';
+const sug009_1 = await rpc(S009, 'enviar_sugestao', ['erro_questao', textoHtml009]);
+check(
+  '009: aluno envia sugestão por RPC e recebe confirmação com status nova',
+  sug009_1?.status === 'nova' &&
+    sug009_1?.tipo === 'erro_questao' &&
+    sug009_1?.texto === textoHtml009.trim() &&
+    typeof sug009_1?.id === 'string' &&
+    typeof sug009_1?.criado_em === 'string',
+  JSON.stringify(sug009_1),
+);
+const ids009 = [sug009_1.id];
+for (let i = 0; i < 4; i += 1) {
+  const texto = i === 3 ? 'a'.repeat(1000) : `Sugestão de teste ${i + 2}`;
+  const tipo = ['sugestao', 'problema_app', 'outro', 'sugestao'][i];
+  const r = await rpc(S009, 'enviar_sugestao', [tipo, texto]);
+  if (typeof r?.id === 'string') ids009.push(r.id);
+  if (i === 3) {
+    check('009: texto com exatamente 1000 caracteres é aceito', r?.texto?.length === 1000 && r?.status === 'nova', JSON.stringify({ len: r?.texto?.length, status: r?.status }));
+  }
+}
+const totalS009 = (await db.query("select count(*)::int as n from public.sugestoes where user_id = $1 and dia = public.dia_atual()", [S009])).rows[0].n;
+check('009: aluno consegue 5 envios no mesmo dia', totalS009 === 5 && ids009.length === 5, `total=${totalS009}`);
+await esperaErro('009: sexto envio no mesmo dia é rejeitado', () =>
+  rpc(S009, 'enviar_sugestao', ['sugestao', 'Sexta tentativa']), 'limite de 5 sugestões');
+const totalS009Depois = (await db.query('select count(*)::int as n from public.sugestoes where user_id = $1', [S009])).rows[0].n;
+check('009: sexto envio não grava linha extra', totalS009Depois === 5, totalS009Depois);
+
+const guardadas009 = (
+  await db.query(
+    'select id, texto, status, dia = public.dia_atual() as hoje from public.sugestoes where user_id = $1 order by criado_em asc, id asc',
+    [S009],
+  )
+).rows;
+const itemHtml009 = guardadas009.find((r) => r.id === sug009_1.id);
+check(
+  '009: texto é guardado como texto puro, sem interpretar/remover HTML',
+  itemHtml009?.texto === textoHtml009.trim() && itemHtml009?.status === 'nova' && guardadas009.every((r) => r.hoje === true),
+  JSON.stringify(itemHtml009),
+);
+
+await esperaErro('009: aluno NÃO lista sugestões pelo admin', () => rpc(S009, 'admin_listar_sugestoes', [null]), 'acesso restrito');
+await esperaErro('009: aluno NÃO altera status pelo admin', () =>
+  rpc(S009, 'admin_definir_status_sugestao', [sug009_1.id, 'feita']), 'acesso restrito');
+
+const listaSug009 = await rpc(L, 'admin_listar_sugestoes', [null]);
+const itemLista009 = Array.isArray(listaSug009) ? listaSug009.find((s) => s.id === sug009_1.id) : null;
+check(
+  '009: admin lista nome, data, tipo, texto e status das sugestões',
+  Array.isArray(listaSug009) &&
+    listaSug009.length === 5 &&
+    itemLista009?.nome === 'Nina' &&
+    itemLista009?.tipo === 'erro_questao' &&
+    itemLista009?.texto === textoHtml009.trim() &&
+    itemLista009?.status === 'nova' &&
+    typeof itemLista009?.criado_em === 'string' &&
+    typeof itemLista009?.data === 'string',
+  JSON.stringify(itemLista009),
+);
+await esperaErro('009: admin rejeita filtro de status inválido', () => rpc(L, 'admin_listar_sugestoes', ['invalido']), 'status inválido');
+const listaPlanejada009 = await rpc(L, 'admin_listar_sugestoes', ['planejada']);
+check('009: filtro por status funciona', Array.isArray(listaPlanejada009) && listaPlanejada009.length === 0, JSON.stringify(listaPlanejada009?.length));
+
+const statusPlanejada009 = await rpc(L, 'admin_definir_status_sugestao', [sug009_1.id, 'planejada']);
+check('009: admin altera status para planejada', statusPlanejada009?.status === 'planejada', JSON.stringify(statusPlanejada009));
+const statusFeita009 = await rpc(L, 'admin_definir_status_sugestao', [sug009_1.id, 'feita']);
+check('009: admin altera status para feita', statusFeita009?.status === 'feita', JSON.stringify(statusFeita009));
+const listaFeita009 = await rpc(L, 'admin_listar_sugestoes', ['feita']);
+check('009: lista do admin reflete o status atualizado', Array.isArray(listaFeita009) && listaFeita009.length === 1 && listaFeita009[0].id === sug009_1.id, JSON.stringify(listaFeita009));
+await esperaErro('009: admin rejeita status inválido ao atualizar', () =>
+  rpc(L, 'admin_definir_status_sugestao', [sug009_1.id, 'arquivada']), 'status inválido');
+await esperaErro('009: admin recebe erro para sugestão inexistente', () =>
+  rpc(L, 'admin_definir_status_sugestao', ['f9000000-0000-4000-8000-000000000001', 'feita']), 'sugestão não encontrada');
+
+const servicoLe009 = await comoService(async () => {
+  const r = await db.query('select count(*)::int as n from public.sugestoes where user_id = $1', [S009]);
+  return r.rows[0].n;
+});
+check('009: service_role lê sugestões direto com o grant explícito', servicoLe009 === 5, servicoLe009);
+
+// ---------------------------------------------------------------------------
 // Resumo
 // ---------------------------------------------------------------------------
 await db.close();

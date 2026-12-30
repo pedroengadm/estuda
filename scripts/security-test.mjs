@@ -29,7 +29,12 @@
 //     material_obter_download, não lê nem assina objeto direto do bucket
 //     privado materiais, material bloqueado não expõe nome/tamanho/caminho e
 //     a rota /api/materiais/[id]/arquivo nega sem login, plano errado, plano
-//     vencido e material despublicado.
+//     vencido e material despublicado;
+//   * cobre a migração 009 (Sugestões): aluno envia por RPC, limite de 5/dia,
+//     texto é guardado como texto puro, aluno não lê/insere/altera direto nem
+//     chama RPCs administrativas, anônimo bloqueado, admin lista e muda status
+//     (nova/planejada/feita), B não interfere e service_role lê com grant
+//     explícito.
 //
 // Para a seção 006 são necessários:
 //   * SUPABASE_SERVICE_ROLE_KEY no .env.local (usada só para criar/limpar os
@@ -2169,6 +2174,194 @@ check(
     materiais: limpezaMateriais006.error?.message ?? "ok",
     objeto: limpezaObjeto006.error?.message ?? "ok",
     acesso: limpezaAcesso006.error?.message ?? "ok",
+  }),
+);
+
+// ---------------------------------------------------------------------------
+// 10. Migração 009: sugestões dos alunos ("Como podemos melhorar?")
+// ---------------------------------------------------------------------------
+const emailC009 = `estuda-teste-${sufixo}-admin@example.com`;
+const cadC009 = await cadastrar(emailC009, "Admin Teste 009");
+if (cadC009.erro) {
+  check("009: criar admin descartável para testar sugestões", false, cadC009.erro);
+  console.log(`RESULTADO: ${total - falhas}/${total} verificações passaram, ${falhas} falha(s).`);
+  process.exit(1);
+}
+const admin009 = cadC009.cliente;
+const idC009 = cadC009.user.id;
+check("009: admin descartável criado e autenticado", !!idC009);
+const promoC009 = await service.from("profiles").update({ papel: "admin" }).eq("id", idC009);
+check("009: admin descartável promovido via service_role", !promoC009.error, promoC009.error?.message);
+
+await deveFalhar("009: aluno NÃO lê sugestoes direto", () => a.from("sugestoes").select("id").limit(1), PERM);
+await deveFalhar(
+  "009: aluno NÃO insere sugestao direto",
+  () =>
+    a.from("sugestoes").insert({
+      user_id: idA,
+      dia: diaHoje,
+      tipo: "sugestao",
+      texto: "tentativa direta",
+    }),
+  PERM,
+);
+await deveFalhar(
+  "009: aluno NÃO altera sugestao direto",
+  () => a.from("sugestoes").update({ status: "feita" }).eq("id", randomUUID()).select("id"),
+  PERM,
+);
+await deveFalhar(
+  "009: aluno NÃO apaga sugestao direto",
+  () => a.from("sugestoes").delete().eq("id", randomUUID()).select("id"),
+  PERM,
+);
+await deveFalhar(
+  "009: aluno NÃO executa admin_listar_sugestoes",
+  () => a.rpc("admin_listar_sugestoes", { p_status: null }),
+  /acesso restrito/i,
+);
+await deveFalhar(
+  "009: aluno NÃO executa admin_definir_status_sugestao",
+  () => a.rpc("admin_definir_status_sugestao", { p_sugestao_id: randomUUID(), p_status: "feita" }),
+  /acesso restrito/i,
+);
+await deveFalhar(
+  "009: aluno B NÃO lê sugestões direto",
+  () => b.from("sugestoes").select("id").limit(1),
+  PERM,
+);
+await deveFalhar(
+  "009: aluno B NÃO executa admin_listar_sugestoes",
+  () => b.rpc("admin_listar_sugestoes", { p_status: null }),
+  /acesso restrito/i,
+);
+
+await deveFalhar(
+  "009: tipo inválido é rejeitado",
+  () => a.rpc("enviar_sugestao", { p_tipo: "invalido", p_texto: "texto" }),
+  /tipo de sugestão inválido/i,
+);
+await deveFalhar(
+  "009: texto vazio é rejeitado",
+  () => a.rpc("enviar_sugestao", { p_tipo: "sugestao", p_texto: "   " }),
+  /entre 1 e 1000/i,
+);
+await deveFalhar(
+  "009: texto acima de 1000 caracteres é rejeitado",
+  () => a.rpc("enviar_sugestao", { p_tipo: "outro", p_texto: "a".repeat(1001) }),
+  /entre 1 e 1000/i,
+);
+const textoA009 = `  <b>Teste 009 ${sufixo}</b> & <script>alert(1)</script>  `;
+const sugA009 = [];
+const primSugA009 = await a.rpc("enviar_sugestao", {
+  p_tipo: "erro_questao",
+  p_texto: textoA009,
+});
+if (!primSugA009.error && primSugA009.data?.id) sugA009.push(primSugA009.data.id);
+check(
+  "009: aluno envia sugestão e recebe confirmação com status nova",
+  !primSugA009.error &&
+    primSugA009.data?.status === "nova" &&
+    primSugA009.data?.tipo === "erro_questao" &&
+    primSugA009.data?.texto === textoA009.trim() &&
+    typeof primSugA009.data?.id === "string",
+  primSugA009.error?.message ?? resumir(primSugA009.data),
+);
+for (let i = 0; i < 4; i += 1) {
+  const r = await a.rpc("enviar_sugestao", {
+    p_tipo: ["sugestao", "problema_app", "outro", "sugestao"][i],
+    p_texto: i === 3 ? "b".repeat(1000) : `Sugestão teste 009 ${sufixo} ${i + 2}`,
+  });
+  if (r.error || !r.data?.id) {
+    check(`009: envio válido ${i + 2}`, false, r.error?.message ?? resumir(r.data));
+  } else {
+    sugA009.push(r.data.id);
+  }
+}
+check("009: aluno consegue 5 envios válidos no mesmo dia", sugA009.length === 5, sugA009.length);
+await deveFalhar(
+  "009: sexto envio no mesmo dia é rejeitado",
+  () => a.rpc("enviar_sugestao", { p_tipo: "sugestao", p_texto: "sexto envio" }),
+  /limite de 5 sugestões/i,
+);
+const lidasServico009 = await service
+  .from("sugestoes")
+  .select("id, texto, status, dia")
+  .eq("user_id", idA);
+const itemHtmlServico009 = (lidasServico009.data ?? []).find((s) => s.id === sugA009[0]);
+check(
+  "009: service_role lê as 5 sugestões com grant explícito e texto guardado como texto puro",
+  !lidasServico009.error &&
+    lidasServico009.data?.length === 5 &&
+    lidasServico009.data.every((s) => s.status === "nova" && s.dia === diaHoje) &&
+    itemHtmlServico009?.texto === textoA009.trim(),
+  lidasServico009.error?.message ?? resumir({ n: lidasServico009.data?.length, texto: itemHtmlServico009?.texto }),
+);
+
+const listaAdmin009 = await admin009.rpc("admin_listar_sugestoes", { p_status: null });
+const itensAdmin009 = Array.isArray(listaAdmin009.data) ? listaAdmin009.data : [];
+const itensA009 = itensAdmin009.filter((s) => sugA009.includes(s.id));
+const itemAdmin009 = itensAdmin009.find((s) => s.id === sugA009[0]);
+check(
+  "009: admin lista nome, data, tipo, texto e status das sugestões",
+  !listaAdmin009.error &&
+    itensA009.length === 5 &&
+    typeof itemAdmin009?.nome === "string" &&
+    itemAdmin009.nome.length > 0 &&
+    typeof itemAdmin009?.data === "string" &&
+    itemAdmin009?.tipo === "erro_questao" &&
+    itemAdmin009?.texto === textoA009.trim() &&
+    itemAdmin009?.status === "nova" &&
+    typeof itemAdmin009?.criado_em === "string",
+  listaAdmin009.error?.message ?? resumir(itemAdmin009),
+);
+const updPlanejada009 = await admin009.rpc("admin_definir_status_sugestao", {
+  p_sugestao_id: sugA009[0],
+  p_status: "planejada",
+});
+check("009: admin altera status para planejada", !updPlanejada009.error && updPlanejada009.data?.status === "planejada", updPlanejada009.error?.message ?? resumir(updPlanejada009.data));
+const updFeita009 = await admin009.rpc("admin_definir_status_sugestao", {
+  p_sugestao_id: sugA009[0],
+  p_status: "feita",
+});
+check("009: admin altera status para feita", !updFeita009.error && updFeita009.data?.status === "feita", updFeita009.error?.message ?? resumir(updFeita009.data));
+await deveFalhar(
+  "009: admin rejeita status inválido",
+  () => admin009.rpc("admin_definir_status_sugestao", { p_sugestao_id: sugA009[0], p_status: "arquivada" }),
+  /status inválido/i,
+);
+await deveFalhar(
+  "009: aluno B NÃO altera status de sugestão",
+  () => b.rpc("admin_definir_status_sugestao", { p_sugestao_id: sugA009[0], p_status: "nova" }),
+  /acesso restrito/i,
+);
+
+await deveFalhar("009: anônimo NÃO lê sugestoes", () => anon.from("sugestoes").select("id").limit(1), PERM);
+await deveFalhar(
+  "009: anônimo NÃO executa enviar_sugestao",
+  () => anon.rpc("enviar_sugestao", { p_tipo: "sugestao", p_texto: "teste" }),
+  PERM,
+);
+await deveFalhar(
+  "009: anônimo NÃO executa admin_listar_sugestoes",
+  () => anon.rpc("admin_listar_sugestoes", { p_status: null }),
+  PERM,
+);
+await deveFalhar(
+  "009: anônimo NÃO executa admin_definir_status_sugestao",
+  () => anon.rpc("admin_definir_status_sugestao", { p_sugestao_id: sugA009[0], p_status: "feita" }),
+  PERM,
+);
+
+// Limpeza dos fixtures da 009 (se interromper antes: delete from public.sugestoes where texto like '%Teste 009%' etc.)
+const limpezaSug009 = await service.from("sugestoes").delete().eq("user_id", idA);
+const limpezaAdmin009 = await service.auth.admin.deleteUser(idC009);
+check(
+  "009: sugestões de teste e admin descartável removidos",
+  !limpezaSug009.error && !limpezaAdmin009.error,
+  resumir({
+    sugestoes: limpezaSug009.error?.message ?? "ok",
+    admin: limpezaAdmin009.error?.message ?? "ok",
   }),
 );
 

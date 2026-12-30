@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { IconeArquivo, IconeSetaDireita, IconeUsuario } from "@/components/icons";
+import { IconeAjuda, IconeArquivo, IconeSetaDireita, IconeUsuario } from "@/components/icons";
 import { AdminQuestoes } from "@/components/admin-questoes";
 import { mensagemDeErro } from "@/lib/errors";
 import { formatarBytes } from "@/lib/materiais";
@@ -89,6 +89,19 @@ export default async function AdminPage() {
           <span className="min-w-0 flex-1">
             <span className="block text-sm font-bold text-slate-900">Alunos</span>
             <span className="block text-xs text-slate-600">Plano e validade de cada aluno</span>
+          </span>
+          <IconeSetaDireita className="h-4 w-4 shrink-0 text-slate-500" />
+        </Link>
+        <Link
+          href="/admin/sugestoes"
+          className="flex items-center gap-3 rounded-2xl bg-white p-4 shadow-sm shadow-slate-200/70 transition hover:bg-blue-50/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+        >
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-blue-50 text-blue-700">
+            <IconeAjuda className="h-5 w-5" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-sm font-bold text-slate-900">Sugestões</span>
+            <span className="block text-xs text-slate-600">Mensagens dos alunos e status</span>
           </span>
           <IconeSetaDireita className="h-4 w-4 shrink-0 text-slate-500" />
         </Link>

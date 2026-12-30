@@ -10,6 +10,10 @@ export function mensagemDeErro(
   const mapa: [RegExp, string][] = [
     [/não autenticado/i, "Sua sessão expirou. Entre novamente."],
     [/perfil não encontrado/i, "Perfil não encontrado. Saia e entre novamente."],
+    [/limite de 5 sugestões/i, "Você já enviou 5 sugestões hoje. Volte amanhã."],
+    [/tipo de sugestão inválido/i, "Escolha um tipo de sugestão válido."],
+    [/texto deve ter entre 1 e 1000/i, "O texto deve ter entre 1 e 1000 caracteres."],
+    [/sugestão não encontrada/i, "Sugestão não encontrada."],
     [/desforra já foi finalizada/i, "Esta Desforra já foi finalizada."],
     [/tempo da desforra esgotou/i, "O tempo da Desforra esgotou."],
     [/desforra em andamento/i, "Esta questão está em uma Desforra em andamento e não pode ser refeita no Caderno agora."],
