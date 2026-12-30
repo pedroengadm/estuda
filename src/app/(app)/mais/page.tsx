@@ -20,12 +20,6 @@ const ITENS_BASE = [
     Icone: IconeProva,
   },
   {
-    href: "/mais/sugestoes",
-    rotulo: "Como podemos melhorar?",
-    descricao: "Envie uma sugestão, relate um erro ou problema.",
-    Icone: IconeAjuda,
-  },
-  {
     href: "/desempenho",
     rotulo: "Desempenho",
     descricao: "Aproveitamento, ofensiva e estatísticas de estudo.",
@@ -37,6 +31,12 @@ const ITENS_BASE = [
     descricao: "Seus dados, concurso e cargo.",
     Icone: IconeUsuario,
   },
+  {
+    href: "/mais/sugestoes",
+    rotulo: "Como podemos melhorar?",
+    descricao: "Envie uma sugestão, relate um erro ou problema.",
+    Icone: IconeAjuda,
+  },
 ] as const;
 
 export default async function MaisPage() {
@@ -44,13 +44,14 @@ export default async function MaisPage() {
   const itens =
     papel === "admin"
       ? [
-          ...ITENS_BASE,
+          ...ITENS_BASE.slice(0, -1),
           {
             href: "/admin",
             rotulo: "Admin",
             descricao: "Questões, materiais, planos e alunos.",
             Icone: IconeAdmin,
           },
+          ITENS_BASE[ITENS_BASE.length - 1],
         ]
       : ITENS_BASE;
 
