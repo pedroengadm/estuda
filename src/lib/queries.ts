@@ -4,8 +4,13 @@ import { cache } from "react";
 import { createClient } from "./supabase/server";
 import { mensagemDeErro } from "./errors";
 import type {
+  AlunoAdmin,
   CadernoItem,
   DesempenhoMateria,
+  MaterialAdmin,
+  MaterialAluno,
+  MeuPlano,
+  Plano,
   ResultadoDesforra,
   ResultadoSimulado,
   ResultadoSprint,
@@ -85,3 +90,42 @@ export async function obterResultadoDesforra(desforraId: string): Promise<Result
   if (error) throw new Error(mensagemDeErro(error));
   return data as unknown as ResultadoDesforra;
 }
+
+export const getMeuPlano = cache(async (): Promise<MeuPlano> => {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("meu_plano");
+  if (error) throw new Error(mensagemDeErro(error));
+  return data as unknown as MeuPlano;
+});
+
+export const getMateriaisAluno = cache(async (): Promise<MaterialAluno[]> => {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("materiais_listar");
+  if (error) throw new Error(mensagemDeErro(error));
+  return (data ?? []) as unknown as MaterialAluno[];
+});
+
+export const getAdminPlanos = cache(async (): Promise<Plano[]> => {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("admin_listar_planos");
+  if (error) throw new Error(mensagemDeErro(error));
+  return (data ?? []) as unknown as Plano[];
+});
+
+export const getAdminMateriais = cache(async (): Promise<MaterialAdmin[]> => {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("admin_listar_materiais", {
+    p_status: null,
+    p_concurso_id: null,
+    p_categoria: null,
+  });
+  if (error) throw new Error(mensagemDeErro(error));
+  return (data ?? []) as unknown as MaterialAdmin[];
+});
+
+export const getAdminAlunos = cache(async (busca: string | null = null): Promise<AlunoAdmin[]> => {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("admin_listar_alunos", { p_busca: busca });
+  if (error) throw new Error(mensagemDeErro(error));
+  return (data ?? []) as unknown as AlunoAdmin[];
+});

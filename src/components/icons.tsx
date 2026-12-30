@@ -162,6 +162,33 @@ export function IconeAdmin(props: IconProps) {
   );
 }
 
+export function IconeArquivo(props: IconProps) {
+  return (
+    <Icone {...props}>
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+      <path d="M14 2v6h6" />
+      <path d="M8 13h8M8 17h6" />
+    </Icone>
+  );
+}
+
+export function IconeMenu(props: IconProps) {
+  return (
+    <Icone {...props}>
+      <path d="M4 7h16M4 12h16M4 17h16" />
+    </Icone>
+  );
+}
+
+export function IconeCadeado(props: IconProps) {
+  return (
+    <Icone {...props}>
+      <rect x="4" y="11" width="16" height="10" rx="2" />
+      <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+    </Icone>
+  );
+}
+
 export function IconeSpinner({ className = "h-5 w-5", ...props }: IconProps) {
   return (
     <Icone className={`animate-spin ${className}`} {...props}>

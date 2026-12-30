@@ -89,6 +89,7 @@ const db = new PGlite();
 await db.exec(`
   create role anon nologin;
   create role authenticated nologin;
+  create role service_role nologin;
   create schema auth;
   create table auth.users (
     id uuid primary key,
@@ -102,6 +103,15 @@ await db.exec(`
   $$;
   grant usage on schema auth to anon, authenticated;
   grant execute on function auth.uid() to anon, authenticated;
+  create schema storage;
+  create table storage.buckets (
+    id text primary key,
+    name text not null,
+    public boolean not null default false,
+    file_size_limit bigint,
+    allowed_mime_types text[]
+  );
+  grant usage on schema storage to anon, authenticated, service_role;
 `);
 
 // ---------------------------------------------------------------------------
@@ -2380,6 +2390,426 @@ check(
   JSON.stringify(desAA.desforra),
 );
 await rpc(L, 'admin_definir_tempo_prova', [CONCURSO, 270, 80, 70, 'Edital Soldado PM-BA 2023 (FCC), itens 7.1, 7.3, 7.4 e 9.2']);
+
+// ---------------------------------------------------------------------------
+// 13. Migração 006: planos, materiais em PDF e acesso por plano
+// ---------------------------------------------------------------------------
+const migracao006Sql = await fs.readFile(
+  path.join(root, 'supabase/migrations/006_planos_materiais.sql'),
+  'utf8',
+);
+try {
+  await db.exec(migracao006Sql);
+  check('006 aplica depois de 001–005 sem erros', true);
+} catch (e) {
+  check('006 aplica depois de 001–005 sem erros', false, msgErro(e));
+  process.exit(1);
+}
+
+async function comoService(fn) {
+  await db.exec('reset role');
+  await db.query("select set_config('request.jwt.claims', '', false)");
+  await db.exec('set role service_role');
+  try {
+    return await fn();
+  } finally {
+    await db.exec('reset role');
+  }
+}
+
+const rls006 = (
+  await db.query(`
+    select count(*) filter (where c.relrowsecurity)::int as com_rls,
+           count(*)::int as total
+      from pg_class c
+      join pg_namespace n on n.oid = c.relnamespace
+     where n.nspname = 'public'
+       and c.relname in ('planos', 'acessos_alunos', 'materiais', 'material_planos')
+  `)
+).rows[0];
+check('006 cria as 4 tabelas novas todas com RLS', rls006.total === 4 && rls006.com_rls === 4, JSON.stringify(rls006));
+
+const planosSeed = (await db.query('select id, codigo, nome, ordem, ativo from public.planos order by ordem')).rows;
+check(
+  '006 cria Recruta, Soldado e Comando na ordem, todos ativos',
+  planosSeed.length === 3 &&
+    JSON.stringify(planosSeed.map((p) => [p.codigo, p.nome, p.ordem, p.ativo])) ===
+      JSON.stringify([
+        ['recruta', 'Recruta', 1, true],
+        ['soldado', 'Soldado', 2, true],
+        ['comando', 'Comando', 3, true],
+      ]),
+  JSON.stringify(planosSeed),
+);
+const PLANO_RECRUTA = planosSeed.find((p) => p.codigo === 'recruta').id;
+const PLANO_SOLDADO = planosSeed.find((p) => p.codigo === 'soldado').id;
+const PLANO_COMANDO = planosSeed.find((p) => p.codigo === 'comando').id;
+
+const bucketMateriais = (await db.query("select id, public, file_size_limit, allowed_mime_types from storage.buckets where id = 'materiais'")).rows[0];
+check(
+  '006 cria o bucket materiais privado, PDF e com teto de 20 MB',
+  bucketMateriais?.public === false &&
+    bucketMateriais?.file_size_limit === 20971520 &&
+    Array.isArray(bucketMateriais?.allowed_mime_types) &&
+    bucketMateriais.allowed_mime_types.includes('application/pdf'),
+  JSON.stringify(bucketMateriais),
+);
+
+// Backfill e trigger do plano Recruta
+const acessosBackfill = (
+  await db.query(`
+    select count(*)::int as perfis,
+           count(*) filter (where aa.plano_id = $1 and aa.valido_ate is null and aa.origem = 'padrao')::int as recrutas
+      from public.profiles p
+      left join public.acessos_alunos aa on aa.user_id = p.id
+  `, [PLANO_RECRUTA])
+).rows[0];
+check('006 dá Recruta sem validade a todos os perfis existentes', acessosBackfill.perfis > 0 && acessosBackfill.perfis === acessosBackfill.recrutas, JSON.stringify(acessosBackfill));
+
+const AB = '11111111-1111-4111-8111-000000000034';
+await criarUsuario(AB, 'alberto@teste.local', 'Alberto');
+const acessoAB = (await db.query('select plano_id, valido_ate, origem from public.acessos_alunos where user_id = $1', [AB])).rows[0];
+check(
+  '006 trigger cria acesso Recruta sem validade para usuário novo',
+  acessoAB?.plano_id === PLANO_RECRUTA && acessoAB?.valido_ate === null && acessoAB?.origem === 'padrao',
+  JSON.stringify(acessoAB),
+);
+
+// Segurança básica das tabelas e funções
+await como(X, async () => {
+  const planos = (await db.query('select count(*)::int as n from public.planos')).rows[0].n;
+  const acessos = (await db.query('select user_id from public.acessos_alunos')).rows;
+  check('X lê catálogo de planos e só o próprio acesso (RLS)', planos === 3 && acessos.length === 1 && acessos[0].user_id === X, JSON.stringify({ planos, acessos }));
+  await esperaErro('X NÃO lê materiais direto', () => db.query('select * from public.materiais'), 'permission denied');
+  await esperaErro('X NÃO lê material_planos direto', () => db.query('select * from public.material_planos'), 'permission denied');
+  await esperaErro('X NÃO altera planos direto', () => db.query("update public.planos set nome = 'Hack' where id = $1", [PLANO_RECRUTA]), 'permission denied');
+  await esperaErro('X NÃO insere material direto', () =>
+    db.query("insert into public.materiais (concurso_id, categoria, titulo, arquivo_path, arquivo_nome_original, arquivo_tamanho_bytes) values ($1,'provas','X','x.pdf','x.pdf',10)", [CONCURSO]), 'permission denied');
+  await esperaErro('X NÃO altera o próprio plano direto', () => db.query('update public.acessos_alunos set plano_id = $1 where user_id = $2', [PLANO_COMANDO, X]), 'permission denied');
+  await esperaErro('X NÃO executa plano_efetivo_id', () => db.query('select public.plano_efetivo_id($1)', [X]), 'permission denied');
+  await esperaErro('X NÃO executa material_liberado', () => db.query('select public.material_liberado($1,$2)', [X, X]), 'permission denied');
+  await esperaErro('X NÃO executa admin_listar_planos', () => db.query('select public.admin_listar_planos()'), 'acesso restrito');
+  await esperaErro('X NÃO executa admin_editar_plano', () => db.query("select public.admin_editar_plano($1,'Hack','x',9,true)", [PLANO_RECRUTA]), 'acesso restrito');
+  await esperaErro('X NÃO executa admin_listar_alunos', () => db.query('select public.admin_listar_alunos(null)'), 'acesso restrito');
+  await esperaErro('X NÃO executa admin_definir_plano_aluno', () => db.query("select public.admin_definir_plano_aluno($1,$2,'2030-01-01')", [X, PLANO_COMANDO]), 'acesso restrito');
+  await esperaErro('X NÃO executa admin_listar_materiais', () => db.query('select public.admin_listar_materiais()'), 'acesso restrito');
+  await esperaErro('X NÃO executa admin_editar_material', () => db.query("select public.admin_editar_material($1,'{}'::jsonb)", [X]), 'acesso restrito');
+  await esperaErro('X NÃO executa admin_definir_status_material', () => db.query("select public.admin_definir_status_material($1,'publicado')", [X]), 'acesso restrito');
+  await esperaErro('X NÃO executa admin_excluir_material', () => db.query('select public.admin_excluir_material($1)', [X]), 'acesso restrito');
+  await esperaErro('X NÃO executa registrar_material_arquivo', () => db.query("select public.registrar_material_arquivo($1,null,'{}'::jsonb,'x.pdf','x.pdf',10)", [L]), 'permission denied');
+  await esperaErro('X NÃO executa material_obter_download', () => db.query('select public.material_obter_download($1,$2)', [X, X]), 'permission denied');
+});
+
+await como(null, async () => {
+  await esperaErro('anônimo NÃO lê planos', () => db.query('select * from public.planos'), 'permission denied');
+  await esperaErro('anônimo NÃO lê acessos_alunos', () => db.query('select * from public.acessos_alunos'), 'permission denied');
+  await esperaErro('anônimo NÃO lê materiais', () => db.query('select * from public.materiais'), 'permission denied');
+  await esperaErro('anônimo NÃO executa meu_plano', () => db.query('select public.meu_plano()'), 'permission denied');
+  await esperaErro('anônimo NÃO executa materiais_listar', () => db.query('select public.materiais_listar()'), 'permission denied');
+  await esperaErro('anônimo NÃO executa registrar_material_arquivo', () => db.query("select public.registrar_material_arquivo($1,null,'{}'::jsonb,'x.pdf','x.pdf',10)", [L]), 'permission denied');
+  await esperaErro('anônimo NÃO executa material_obter_download', () => db.query('select public.material_obter_download($1,$2)', [X, X]), 'permission denied');
+});
+
+await db.exec('reset role; set role authenticated');
+await db.query("select set_config('request.jwt.claims', '', false)");
+await esperaErro('authenticated sem sessão NÃO executa meu_plano', () => db.query('select public.meu_plano()'), 'não autenticado');
+await esperaErro('authenticated sem sessão NÃO executa materiais_listar', () => db.query('select public.materiais_listar()'), 'não autenticado');
+await db.exec('reset role');
+
+// Planos editáveis (nome) e regras do Recruta
+const planosAdmin = await rpc(L, 'admin_listar_planos');
+check('admin lista os 3 planos', Array.isArray(planosAdmin) && planosAdmin.length === 3, JSON.stringify(planosAdmin?.length));
+const planoSoldadoEditado = await rpc(L, 'admin_editar_plano', [PLANO_SOLDADO, 'Soldado PDF', 'Provas em PDF', 2, true]);
+check(
+  'admin renomeia Soldado mantendo o código fixo',
+  planoSoldadoEditado?.codigo === 'soldado' && planoSoldadoEditado?.nome === 'Soldado PDF' && planoSoldadoEditado?.ativo === true,
+  JSON.stringify(planoSoldadoEditado),
+);
+await esperaErro('admin não consegue desativar o Recruta', () => rpc(L, 'admin_editar_plano', [PLANO_RECRUTA, 'Recruta', 'grátis', 1, false]), 'não pode ser desativado');
+await esperaErro('admin não aceita nome vazio de plano', () => rpc(L, 'admin_editar_plano', [PLANO_COMANDO, '   ', 'x', 3, true]), 'nome do plano inválido');
+await rpc(L, 'admin_editar_plano', [PLANO_SOLDADO, 'Soldado', 'PDFs das provas', 2, true]);
+
+// Definição de plano e validade (fim do dia America/Bahia)
+const planoHoje = await rpc(L, 'admin_definir_plano_aluno', [X, PLANO_SOLDADO, '2026-01-01']);
+const meuPlanoX = await rpc(X, 'meu_plano');
+check('admin define plano e validade; aluno lê o próprio plano (validade no passado ainda não usada aqui)', planoHoje?.plano_codigo === 'soldado' && planoHoje?.valido_ate === '2026-01-01' && meuPlanoX?.codigo === 'recruta' && meuPlanoX?.expirado === true && meuPlanoX?.plano_contratado_nome === 'Soldado', JSON.stringify({ planoHoje, meuPlanoX }));
+
+const validadeHoje = (await db.query('select public.dia_atual()::text as d')).rows[0].d;
+const validadeOntem = (await db.query("select (public.dia_atual() - 1)::text as d")).rows[0].d;
+const planoHojeX = await rpc(L, 'admin_definir_plano_aluno', [X, PLANO_SOLDADO, validadeHoje]);
+const meuPlanoHojeX = await rpc(X, 'meu_plano');
+check(
+  'validade vale até o fim do dia no fuso America/Bahia (hoje ainda é Soldado)',
+  planoHojeX?.valido_ate === validadeHoje && meuPlanoHojeX?.codigo === 'soldado' && meuPlanoHojeX?.expirado === false && meuPlanoHojeX?.nome === 'Soldado',
+  JSON.stringify({ validadeHoje, meuPlanoHojeX }),
+);
+await rpc(L, 'admin_definir_plano_aluno', [X, PLANO_SOLDADO, validadeOntem]);
+const meuPlanoVencidoX = await rpc(X, 'meu_plano');
+check(
+  'plano vencido cai automaticamente para Recruta e informa o plano contratado',
+  meuPlanoVencidoX?.codigo === 'recruta' && meuPlanoVencidoX?.expirado === true && meuPlanoVencidoX?.plano_contratado_nome === 'Soldado' && meuPlanoVencidoX?.valido_ate === validadeOntem,
+  JSON.stringify(meuPlanoVencidoX),
+);
+await esperaErro('plano pago sem validade é rejeitado', () => rpc(L, 'admin_definir_plano_aluno', [X, PLANO_COMANDO, null]), 'plano pago exige data de validade');
+const planoRecrutaX = await rpc(L, 'admin_definir_plano_aluno', [X, PLANO_RECRUTA, '2030-01-01']);
+const meuPlanoRecrutaX = await rpc(X, 'meu_plano');
+check('Recruta força validade nula e fica ativo', planoRecrutaX?.valido_ate === null && meuPlanoRecrutaX?.codigo === 'recruta' && meuPlanoRecrutaX?.expirado === false, JSON.stringify({ planoRecrutaX, meuPlanoRecrutaX }));
+await rpc(L, 'admin_definir_plano_aluno', [X, PLANO_SOLDADO, validadeHoje]);
+
+const alunosAdmin = await rpc(L, 'admin_listar_alunos', ['xavier']);
+check(
+  'admin lista alunos com plano, validade, situação e e-mail',
+  Array.isArray(alunosAdmin) && alunosAdmin.length === 1 && alunosAdmin[0].id === X && alunosAdmin[0].email === 'xavier@teste.local' && alunosAdmin[0].plano_codigo === 'soldado' && alunosAdmin[0].valido_ate === validadeHoje && alunosAdmin[0].situacao === 'ativo',
+  JSON.stringify(alunosAdmin),
+);
+await como(B, async () => {
+  const acessos = (await db.query('select user_id from public.acessos_alunos')).rows;
+  check('RLS: B lê só o próprio acesso, não o de X', acessos.length === 1 && acessos[0].user_id === B, JSON.stringify(acessos));
+});
+
+// Materiais: criação validada só via service_role
+const outroConcursoId = 'c0000000-0000-4000-8000-000000000099';
+await db.query("insert into public.concursos (id, slug, nome, uf) values ($1, 'outro-teste', 'Outro concurso', 'BA') on conflict do nothing", [outroConcursoId]);
+
+async function registrarMaterialService(adminId, materialId, dados, path, nome, tamanho) {
+  return comoService(async () => {
+    const r = await db.query(
+      'select public.registrar_material_arquivo($1,$2,$3::jsonb,$4,$5,$6) as r',
+      [adminId, materialId, JSON.stringify(dados), path, nome, tamanho],
+    );
+    return r.rows[0].r;
+  });
+}
+
+await esperaErro(
+  'service role exige admin válido para registrar arquivo',
+  () => registrarMaterialService(X, null, {
+    concurso_id: CONCURSO, categoria: 'provas', titulo: 'X', descricao: null, modulo: null, ordem: 1, planos: [PLANO_SOLDADO],
+  }, 'x/adm.pdf', 'adm.pdf', 100),
+  'acesso restrito',
+);
+
+const dadosM1 = {
+  concurso_id: CONCURSO,
+  categoria: 'provas',
+  modulo: null,
+  titulo: 'Prova PM-BA 2023',
+  descricao: 'Caderno de prova',
+  ordem: 1,
+  planos: [PLANO_SOLDADO, PLANO_COMANDO],
+};
+const m1Reg = await registrarMaterialService(L, null, dadosM1, 'mat-teste/m1.pdf', 'prova-2023.pdf', 2048);
+check(
+  'material novo nasce despublicado com arquivo PDF validado',
+  !!m1Reg?.id && m1Reg.status === 'despublicado' && m1Reg.arquivo_path === 'mat-teste/m1.pdf' && m1Reg.arquivo_path_anterior === null,
+  JSON.stringify(m1Reg),
+);
+const M1 = m1Reg.id;
+const M1_PLANOS = (await db.query('select plano_id from public.material_planos where material_id = $1 order by plano_id', [M1])).rows.map((r) => r.plano_id);
+check('material guarda os planos escolhidos', M1_PLANOS.length === 2 && M1_PLANOS.includes(PLANO_SOLDADO) && M1_PLANOS.includes(PLANO_COMANDO), JSON.stringify(M1_PLANOS));
+
+const m2Reg = await registrarMaterialService(L, null, {
+  concurso_id: CONCURSO,
+  categoria: 'modulos',
+  modulo: 'Módulo 1 — Português',
+  titulo: 'Módulo de Português',
+  descricao: 'Estudo guiado',
+  ordem: 1,
+  planos: [PLANO_COMANDO],
+}, 'mat-teste/m2.pdf', 'modulo-portugues.pdf', 4096);
+const M2 = m2Reg.id;
+const m3Reg = await registrarMaterialService(L, null, {
+  concurso_id: CONCURSO,
+  categoria: 'provas',
+  modulo: null,
+  titulo: 'Prova despublicada',
+  descricao: null,
+  ordem: 2,
+  planos: [PLANO_SOLDADO],
+}, 'mat-teste/m3.pdf', 'prova-despublicada.pdf', 512);
+const M3 = m3Reg.id;
+const m4Reg = await registrarMaterialService(L, null, {
+  concurso_id: CONCURSO,
+  categoria: 'editais',
+  modulo: null,
+  titulo: 'Edital gratuito',
+  descricao: null,
+  ordem: 1,
+  planos: [PLANO_RECRUTA],
+}, 'mat-teste/m4.pdf', 'edital.pdf', 1024);
+const M4 = m4Reg.id;
+const m5Reg = await registrarMaterialService(L, null, {
+  concurso_id: outroConcursoId,
+  categoria: 'provas',
+  modulo: null,
+  titulo: 'Material de outro concurso',
+  descricao: null,
+  ordem: 1,
+  planos: [PLANO_SOLDADO],
+}, 'mat-teste/m5.pdf', 'outro.pdf', 1024);
+const M5 = m5Reg.id;
+await esperaErro('registrar_material_arquivo rejeita PDF acima de 20 MB', () => registrarMaterialService(L, null, dadosM1, 'mat-teste/grande.pdf', 'grande.pdf', 20971521), 'tamanho do arquivo inválido');
+await esperaErro('registrar_material_arquivo rejeita material sem plano', () => registrarMaterialService(L, null, { ...dadosM1, titulo: 'Sem plano', planos: [] }, 'mat-teste/semplano.pdf', 'semplano.pdf', 100), 'ao menos um plano');
+
+// Publicação exige validação e é ação de admin
+await rpc(L, 'admin_definir_status_material', [M1, 'publicado']);
+await rpc(L, 'admin_definir_status_material', [M2, 'publicado']);
+await rpc(L, 'admin_definir_status_material', [M4, 'publicado']);
+await rpc(L, 'admin_definir_status_material', [M5, 'publicado']);
+const m1Validado = (await db.query('select status, arquivo_validado_em, publicado_em from public.materiais where id = $1', [M1])).rows[0];
+check('publicar valida e grava publicado_em', m1Validado.status === 'publicado' && m1Validado.arquivo_validado_em !== null && m1Validado.publicado_em !== null, JSON.stringify(m1Validado));
+
+// Tentativa de material sem validação não publica
+const INVALIDO_ID = 'd2000000-0000-4000-8000-000000000001';
+await db.query(
+  `insert into public.materiais
+     (id, concurso_id, categoria, titulo, arquivo_path, arquivo_nome_original, arquivo_tamanho_bytes)
+   values ($1,$2,'provas','Sem validação','mat-teste/invalido.pdf','invalido.pdf',100)`,
+  [INVALIDO_ID, CONCURSO],
+);
+await esperaErro('material sem arquivo_validado_em não pode ser publicado', () => rpc(L, 'admin_definir_status_material', [INVALIDO_ID, 'publicado']), 'ainda não foi validado');
+await db.query("delete from public.materiais where id = $1", [INVALIDO_ID]);
+
+// Edição de metadados/planos não mexe no arquivo nem no status
+const m1AntesEdicao = (await db.query('select arquivo_path, arquivo_tamanho_bytes, status from public.materiais where id = $1', [M1])).rows[0];
+await rpc(L, 'admin_editar_material', [M1, {
+  concurso_id: CONCURSO,
+  categoria: 'provas',
+  modulo: 'Bloco 1',
+  titulo: 'Prova PM-BA 2023 (editada)',
+  descricao: 'Descrição nova',
+  ordem: 3,
+  planos: [PLANO_SOLDADO, PLANO_COMANDO],
+}]);
+const m1DepoisEdicao = (await db.query('select titulo, modulo, ordem, arquivo_path, arquivo_tamanho_bytes, status from public.materiais where id = $1', [M1])).rows[0];
+check(
+  'admin edita metadados do material sem alterar arquivo, tamanho ou status',
+  m1DepoisEdicao.titulo === 'Prova PM-BA 2023 (editada)' && m1DepoisEdicao.modulo === 'Bloco 1' && m1DepoisEdicao.ordem === 3 &&
+    m1DepoisEdicao.arquivo_path === m1AntesEdicao.arquivo_path && m1DepoisEdicao.arquivo_tamanho_bytes === m1AntesEdicao.arquivo_tamanho_bytes &&
+    m1DepoisEdicao.status === 'publicado',
+  JSON.stringify({ m1AntesEdicao, m1DepoisEdicao }),
+);
+await esperaErro('admin_editar_material exige ao menos um plano', () => rpc(L, 'admin_editar_material', [M1, {
+  concurso_id: CONCURSO, categoria: 'provas', modulo: null, titulo: 'X', descricao: null, ordem: 1, planos: [],
+}]), 'ao menos um plano');
+
+const listaAdminMateriais = await rpc(L, 'admin_listar_materiais');
+check(
+  'admin lista materiais publicados e despublicados, sem expor arquivo_path',
+  Array.isArray(listaAdminMateriais) && listaAdminMateriais.length >= 5 &&
+    listaAdminMateriais.some((m) => m.id === M3 && m.status === 'despublicado') &&
+    !JSON.stringify(listaAdminMateriais).includes('mat-teste/'),
+  JSON.stringify(listaAdminMateriais?.map((m) => [m.titulo, m.status])),
+);
+
+// Listagem do aluno: liberado x bloqueado, sem vazar arquivo do bloqueado
+const listaSoldado = await rpc(X, 'materiais_listar');
+const itemM1 = listaSoldado.find((m) => m.id === M1);
+const itemM2 = listaSoldado.find((m) => m.id === M2);
+const itemM3 = listaSoldado.find((m) => m.id === M3);
+const itemM5 = listaSoldado.find((m) => m.id === M5);
+const itemM4 = listaSoldado.find((m) => m.id === M4);
+check(
+  'aluno Soldado vê M1 liberado e M2/M4 bloqueados (sem caminho/arquivo), sem M3/M5',
+  Array.isArray(listaSoldado) &&
+    itemM1?.liberado === true && itemM1?.arquivo_nome_original === 'prova-2023.pdf' &&
+    itemM2?.liberado === false && itemM2?.arquivo_nome_original === null && itemM2?.arquivo_tamanho_bytes === null &&
+    itemM4?.liberado === false && itemM3 === undefined && itemM5 === undefined &&
+    !JSON.stringify(listaSoldado).includes('"arquivo_path"') &&
+    !JSON.stringify(listaSoldado).includes('mat-teste/'),
+  JSON.stringify({ m1: itemM1?.liberado, m2: itemM2, m4: itemM4?.liberado }),
+);
+check(
+  'lista do aluno mostra os nomes dos planos de cada material',
+  Array.isArray(itemM1?.planos) && itemM1.planos.includes('Soldado') && itemM1.planos.includes('Comando') &&
+    Array.isArray(itemM2?.planos) && itemM2.planos.length === 1 && itemM2.planos[0] === 'Comando',
+  JSON.stringify({ m1: itemM1?.planos, m2: itemM2?.planos }),
+);
+
+// Aluno Recruta (depois de vencer) só desbloqueia M4
+await rpc(L, 'admin_definir_plano_aluno', [X, PLANO_SOLDADO, validadeOntem]);
+const listaRecruta = await rpc(X, 'materiais_listar');
+const m4Recruta = listaRecruta.find((m) => m.id === M4);
+const m1Recruta = listaRecruta.find((m) => m.id === M1);
+check(
+  'aluno com plano vencido cai para Recruta: M4 libera, M1/M2 bloqueiam',
+  m4Recruta?.liberado === true && m1Recruta?.liberado === false && listaRecruta.find((m) => m.id === M2)?.liberado === false,
+  JSON.stringify(listaRecruta.map((m) => [m.id, m.liberado])),
+);
+
+// Download autorizado só via service_role
+const downloadM1 = await comoService(async () => {
+  const r = await db.query('select public.material_obter_download($1,$2) as r', [X, M1]);
+  return r.rows[0].r;
+}).catch((e) => ({ erro: msgErro(e) }));
+check('material_obter_download nega M1 para aluno com plano vencido', typeof downloadM1?.erro === 'string' && /não disponível/i.test(downloadM1.erro), JSON.stringify(downloadM1));
+
+await rpc(L, 'admin_definir_plano_aluno', [X, PLANO_SOLDADO, validadeHoje]);
+const downloadM1Ok = await comoService(async () => {
+  const r = await db.query('select public.material_obter_download($1,$2) as r', [X, M1]);
+  return r.rows[0].r;
+});
+check(
+  'material_obter_download devolve o caminho do M1 para Soldado ativo',
+  downloadM1Ok?.arquivo_path === 'mat-teste/m1.pdf' && downloadM1Ok?.arquivo_nome_original === 'prova-2023.pdf' && downloadM1Ok?.arquivo_mime === 'application/pdf',
+  JSON.stringify(downloadM1Ok),
+);
+const downloadM2 = await comoService(async () => {
+  const r = await db.query('select public.material_obter_download($1,$2) as r', [X, M2]);
+  return r.rows[0].r;
+}).catch((e) => ({ erro: msgErro(e) }));
+check('material_obter_download nega M2 (só Comando) para Soldado', typeof downloadM2?.erro === 'string' && /não disponível/i.test(downloadM2.erro), JSON.stringify(downloadM2));
+const downloadM5 = await comoService(async () => {
+  const r = await db.query('select public.material_obter_download($1,$2) as r', [X, M5]);
+  return r.rows[0].r;
+}).catch((e) => ({ erro: msgErro(e) }));
+check('material_obter_download nega material de outro concurso', typeof downloadM5?.erro === 'string' && /não disponível/i.test(downloadM5.erro), JSON.stringify(downloadM5));
+
+// Despublicar tira da lista e do download
+await rpc(L, 'admin_definir_status_material', [M1, 'despublicado']);
+const listaPosDespublicar = await rpc(X, 'materiais_listar');
+const downloadM1Despub = await comoService(async () => {
+  const r = await db.query('select public.material_obter_download($1,$2) as r', [X, M1]);
+  return r.rows[0].r;
+}).catch((e) => ({ erro: msgErro(e) }));
+check(
+  'despublicar esconde o material da lista e bloqueia o download',
+  !listaPosDespublicar.some((m) => m.id === M1) && typeof downloadM1Despub?.erro === 'string' && /não disponível/i.test(downloadM1Despub.erro),
+  JSON.stringify({ presente: listaPosDespublicar.some((m) => m.id === M1), download: downloadM1Despub }),
+);
+await rpc(L, 'admin_definir_status_material', [M1, 'publicado']);
+
+// Substituição de arquivo validada devolve o caminho antigo
+const trocaM1 = await registrarMaterialService(L, M1, null, 'mat-teste/m1-v2.pdf', 'prova-2023-v2.pdf', 3072);
+const m1PosTroca = (await db.query('select arquivo_path, arquivo_nome_original, arquivo_tamanho_bytes, status from public.materiais where id = $1', [M1])).rows[0];
+check(
+  'substituir PDF validado atualiza arquivo e devolve caminho antigo, mantendo status',
+  trocaM1?.arquivo_path === 'mat-teste/m1-v2.pdf' && trocaM1?.arquivo_path_anterior === 'mat-teste/m1.pdf' &&
+    m1PosTroca.arquivo_path === 'mat-teste/m1-v2.pdf' && m1PosTroca.arquivo_nome_original === 'prova-2023-v2.pdf' &&
+    m1PosTroca.arquivo_tamanho_bytes === 3072 && m1PosTroca.status === 'publicado',
+  JSON.stringify({ trocaM1, m1PosTroca }),
+);
+
+// Excluir remove metadados e vínculos e devolve caminho para limpeza
+const excluiM3 = await rpc(L, 'admin_excluir_material', [M3]);
+const m3Restante = (await db.query('select count(*)::int as n from public.materiais where id = $1', [M3])).rows[0].n;
+const m3Vinculos = (await db.query('select count(*)::int as n from public.material_planos where material_id = $1', [M3])).rows[0].n;
+check(
+  'admin exclui material, apaga vínculos e devolve caminho do objeto',
+  excluiM3?.arquivo_path === 'mat-teste/m3.pdf' && m3Restante === 0 && m3Vinculos === 0,
+  JSON.stringify({ excluiM3, m3Restante, m3Vinculos }),
+);
+await esperaErro('excluir material inexistente é rejeitado', () => rpc(L, 'admin_excluir_material', [M3]), 'não encontrado');
+
+// Serviço de download continua bloqueado para authenticated/anon após 006
+await como(X, async () => {
+  await esperaErro('X autenticado NÃO executa registrar_material_arquivo', () => db.query("select public.registrar_material_arquivo($1,null,'{}'::jsonb,'x.pdf','x.pdf',10)", [L]), 'permission denied');
+  await esperaErro('X autenticado NÃO executa material_obter_download', () => db.query('select public.material_obter_download($1,$2)', [X, M1]), 'permission denied');
+});
+await como(null, async () => {
+  await esperaErro('anônimo NÃO executa registrar_material_arquivo', () => db.query("select public.registrar_material_arquivo($1,null,'{}'::jsonb,'x.pdf','x.pdf',10)", [L]), 'permission denied');
+  await esperaErro('anônimo NÃO executa material_obter_download', () => db.query('select public.material_obter_download($1,$2)', [X, M1]), 'permission denied');
+});
 
 // ---------------------------------------------------------------------------
 // Resumo

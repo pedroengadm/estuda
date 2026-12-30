@@ -314,3 +314,83 @@ export type QuestaoAdmin = {
   materia: string;
   alternativas: Alternativa[];
 };
+
+export type CodigoPlano = "recruta" | "soldado" | "comando";
+
+export type Plano = {
+  id: string;
+  codigo: CodigoPlano;
+  nome: string;
+  descricao: string | null;
+  ordem: number;
+  ativo: boolean;
+  atualizado_em?: string;
+};
+
+export type MeuPlano = {
+  plano_id: string;
+  codigo: CodigoPlano;
+  nome: string;
+  valido_ate: string | null;
+  expirado: boolean;
+  plano_contratado_nome: string | null;
+  origem: "padrao" | "manual" | "mercadopago";
+};
+
+export type MaterialAluno = {
+  id: string;
+  concurso_id: string;
+  categoria: "provas" | "modulos" | "editais" | "outros";
+  modulo: string | null;
+  titulo: string;
+  descricao: string | null;
+  ordem: number;
+  liberado: boolean;
+  planos: string[];
+  arquivo_nome_original: string | null;
+  arquivo_tamanho_bytes: number | null;
+};
+
+export type MaterialAdmin = {
+  id: string;
+  concurso_id: string;
+  concurso_nome: string;
+  categoria: "provas" | "modulos" | "editais" | "outros";
+  modulo: string | null;
+  titulo: string;
+  descricao: string | null;
+  ordem: number;
+  status: "despublicado" | "publicado";
+  arquivo_nome_original: string;
+  arquivo_mime: "application/pdf";
+  arquivo_tamanho_bytes: number;
+  arquivo_validado_em: string | null;
+  publicado_em: string | null;
+  criado_em: string;
+  atualizado_em: string;
+  planos: { id: string; codigo: CodigoPlano; nome: string }[];
+};
+
+export type AlunoAdmin = {
+  id: string;
+  nome: string;
+  email: string | null;
+  concurso_id: string;
+  concurso_nome: string;
+  plano_id: string;
+  plano_codigo: CodigoPlano;
+  plano_nome: string;
+  valido_ate: string | null;
+  origem: "padrao" | "manual" | "mercadopago";
+  situacao: "gratuito" | "vencido" | "ativo";
+  plano_efetivo_codigo: CodigoPlano;
+  plano_efetivo_nome: string;
+};
+
+export type ResultadoAcaoAdmin =
+  | { ok: true; message: string }
+  | { ok: false; error: string };
+
+export type UsoStorage =
+  | { ok: true; bytes: number; arquivos: number; limiteBytes: number }
+  | { ok: false; erro: string };
