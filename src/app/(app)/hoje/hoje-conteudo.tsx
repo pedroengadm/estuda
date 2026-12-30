@@ -1,7 +1,16 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { ComoFunciona } from "@/components/como-funciona";
 import { EditarMeta } from "@/components/editar-meta";
-import { IconeCheck, IconeEstrela, IconeFogo } from "@/components/icons";
+import {
+  IconeAlvo,
+  IconeCheck,
+  IconeEstrela,
+  IconeFogo,
+  IconeLivro,
+  IconeRaio,
+  IconeRepetir,
+} from "@/components/icons";
 import { primeiroNome } from "@/lib/format";
 import type { DesempenhoMateria, ResumoUsuario } from "@/lib/types";
 
@@ -13,17 +22,27 @@ function LinhaAcao({
   titulo,
   texto,
   href,
+  icone,
+  iconeClasse,
 }: {
   titulo: string;
   texto: string;
   href: string;
+  icone: ReactNode;
+  iconeClasse: string;
 }) {
   return (
     <Link
       href={href}
-      className="flex min-h-[78px] items-center justify-between gap-4 border-b border-[#0b1220]/10 py-3.5 transition hover:text-[#a77b18] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a77b18]"
+      className="flex min-h-[78px] items-center gap-3 border-b border-[#0b1220]/10 py-3.5 transition hover:text-[#a77b18] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a77b18]"
     >
-      <span className="min-w-0">
+      <span
+        aria-hidden="true"
+        className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl ${iconeClasse}`}
+      >
+        {icone}
+      </span>
+      <span className="min-w-0 flex-1">
         <span className="block text-base font-extrabold tracking-[-0.01em] text-[#0b1220]">
           {titulo}
         </span>
@@ -63,7 +82,7 @@ export function HojeConteudo({
   const faltamMeta = Math.max(0, meta.meta - meta.respondidas);
   const percentualMeta = Math.min(100, Math.max(0, meta.percentual));
 
-  const materiasComDados = desempenho.filter((m) => m.total > 0);
+  const materiasComDados = desempenho.filter((m) => m.total >= 5);
   const pontoAtencao =
     materiasComDados.length > 0
       ? [...materiasComDados].sort(
@@ -285,6 +304,8 @@ export function HojeConteudo({
             titulo="Simulado concluído"
             texto={`${simFinalizado.acertos ?? 0} de ${simFinalizado.total} acertos · +${simFinalizado.pontos ?? 0} pontos`}
             href={`/simulado/resultado?simulado=${simFinalizado.simulado_id}`}
+            icone={<IconeCheck className="h-5 w-5" strokeWidth={1.7} />}
+            iconeClasse="bg-[#e7f1ed] text-[#1f6b4f]"
           />
         )}
 
@@ -298,6 +319,8 @@ export function HojeConteudo({
                 : "Rápido, para o intervalo"
           }
           href={sprintFinalizado ? `/sprint/resultado?sprint=${sprintFinalizado.id}` : "/sprint"}
+          icone={<IconeRaio className="h-5 w-5" strokeWidth={1.7} />}
+          iconeClasse="bg-[#f6eedc] text-[#8a6110]"
         />
 
         <LinhaAcao
@@ -310,6 +333,8 @@ export function HojeConteudo({
                 : "Refaça o que errou, vale 1,5x"
           }
           href={desforraFinalizada ? `/desforra/resultado?desforra=${desforraFinalizada.id}` : "/desforra"}
+          icone={<IconeRepetir className="h-5 w-5" strokeWidth={1.7} />}
+          iconeClasse="bg-[#f5e8e9] text-[#7b2d35]"
         />
 
         <LinhaAcao
@@ -320,6 +345,8 @@ export function HojeConteudo({
               : `${refeitas} de ${caderno.total} refeitas hoje`
           }
           href="/caderno"
+          icone={<IconeLivro className="h-5 w-5" strokeWidth={1.7} />}
+          iconeClasse="bg-[#e8edf5] text-[#0b1f3a]"
         />
 
         <LinhaAcao
@@ -327,9 +354,11 @@ export function HojeConteudo({
           texto={
             pontoAtencao
               ? `${pontoAtencao.materia} · ${pontoAtencao.percentual}% de aproveitamento`
-              : "Responda um simulado para descobrir"
+              : "Responda mais questões para descobrir"
           }
           href="/desempenho"
+          icone={<IconeAlvo className="h-5 w-5" strokeWidth={1.7} />}
+          iconeClasse="bg-[#fbeee2] text-[#b5541c]"
         />
       </section>
 
