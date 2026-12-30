@@ -16,6 +16,16 @@ export const getUsuario = cache(async () => {
   return user;
 });
 
+export const getPapel = cache(async (): Promise<"admin" | "usuario" | null> => {
+  const user = await getUsuario();
+  if (!user) return null;
+
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("profiles").select("papel").eq("id", user.id).maybeSingle();
+  if (error || !data) return "usuario";
+  return data.papel === "admin" ? "admin" : "usuario";
+});
+
 export const getResumo = cache(async (): Promise<ResumoUsuario> => {
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("resumo_usuario");

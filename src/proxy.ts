@@ -2,7 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { getSupabaseEnv } from "@/lib/supabase/env";
 
-const ROTAS_PROTEGIDAS = ["/hoje", "/simulado", "/desempenho", "/perfil"];
+const ROTAS_PROTEGIDAS = ["/hoje", "/simulado", "/desempenho", "/perfil", "/admin"];
 const ROTAS_DE_AUTH = ["/login", "/cadastro"];
 
 export async function proxy(request: NextRequest) {

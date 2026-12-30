@@ -104,3 +104,28 @@ export type AuthState = {
   error?: string;
   message?: string;
 } | null;
+
+export type StatusQuestao = "rascunho" | "revisao" | "possivelmente_desatualizada" | "publicado";
+
+export type QuestaoAdmin = {
+  id: string;
+  materia_id: string;
+  assunto: string;
+  banca: string;
+  ano: number;
+  numero: number | null;
+  enunciado: string;
+  texto_apoio: string | null;
+  imagem_url: string | null;
+  origem_url: string | null;
+  gabarito_tipo: "preliminar" | "definitivo";
+  correta: string | null;
+  anulada: boolean;
+  is_teste: boolean;
+  ativo: boolean;
+  criado_em: string;
+  status: StatusQuestao;
+  observacao_importacao: string | null;
+  materia: string;
+  alternativas: Alternativa[];
+};

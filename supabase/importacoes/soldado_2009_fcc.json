@@ -1,0 +1,2086 @@
+{
+  "prova": {
+    "slug": "soldado-pm-ba-2009-fcc",
+    "titulo": "Soldado PM-BA — FCC 2009",
+    "concurso_slug": "pm-ba",
+    "cargo_slug": "soldado",
+    "banca": "FCC",
+    "ano": 2009,
+    "data_prova": "2009-03-08",
+    "edital": "Edital SAEB/01/2008 (republicado)",
+    "arquivo_prova": "provas-pm-ba/soldado/2009_fcc/prova.pdf",
+    "arquivo_gabarito": "provas-pm-ba/soldado/2009_fcc/gabarito.pdf",
+    "gabarito_tipo": "definitivo",
+    "fonte_url": null,
+    "observacoes": "Piloto da Fase 1. Foram importadas as 60 questões objetivas; a prova discursiva (redação) não faz parte do simulado. Gabarito oficial definitivo — PMM, Soldado Policial Militar Masculino, tipo 1."
+  },
+  "materias": [
+    {
+      "slug": "historia",
+      "nome": "História",
+      "ordem": 5
+    },
+    {
+      "slug": "geografia",
+      "nome": "Geografia",
+      "ordem": 6
+    },
+    {
+      "slug": "atualidades",
+      "nome": "Atualidades",
+      "ordem": 7
+    },
+    {
+      "slug": "direitos-humanos",
+      "nome": "Direitos Humanos",
+      "ordem": 10
+    },
+    {
+      "slug": "direito-penal",
+      "nome": "Direito Penal",
+      "ordem": 12
+    }
+  ],
+  "questoes": [
+    {
+      "numero": 1,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Interpretação de texto",
+      "enunciado": "De acordo com o texto, os benefícios trazidos pela evolução tecnológica",
+      "texto_apoio": "Na sociedade tecnológica se desfaz a noção de espaço, pois, graças à rapidez das informações, o tempo real exerce tirania sobre o espaço real: o mundo está em cada local. Assumem relevo o imediatismo e a interatividade, em razão de que na civilização da pressa não há lugar para a meditação, para a vivência do hábito da leitura e da análise da realidade, para o aprofundamento de dúvidas existenciais.\n\nO habitante do tempo, e não mais do espaço, vive o desenraizamento: está a todo o tempo em toda parte. Como destinatário de completas informações sobre o acontecido a cada instante, não mais se permitem ao homem o silêncio, o recolhimento, a reflexão, a intimidade. Na época do Orkut e do YouTube se torna público o privado e ocorre a rápida obsolescência do up to date*. A sociedade torna-se histérica à procura do novo que satisfaça, sôfrega na procura de emoções que não sejam virtuais, por meios virtuais.\n\nDentro dessa atmosfera, as relações interpessoais fundam-se apenas na possibilidade de o outro satisfazer necessidades sensíveis. O outro se torna um objeto e logo cada qual vira também objeto do outro, com perda do recíproco respeito. Este quadro moral levou a duas situações dramáticas: o gosto do mal e o mau gosto.\n\nO gosto do mal consiste na busca crescente de registros na internet de filmes sobre sevícias, torturas e até assassinatos reais, efetivamente ocorridos, muitas vezes só para serem divulgados. O horror vira espetáculo. Hoje se multiplicam as filmagens ou fotografias com celular de cenas de brutalidade contra as pessoas, para puro e simples divertimento.\n\nDe outra parte, os meios de comunicação, na busca desenfreada de audiência, recorrem a programações que satisfaçam mais facilmente os instintos do telespectador. Os índices de audiência passam a ser a régua pela qual se faz o juízo positivo ou negativo de um programa televisivo. Rompem-se, na conquista de índices de popularidade, as fronteiras da ética. Instala-se o império do mau gosto.\n\nO gosto do mal e o mau gosto são igualmente sinais dos tempos, caracterizados pela decomposição dos valores da pessoa humana, portadora de dignidade só realizável se fixados limites intransponíveis de respeito a si próprio e ao próximo, de preservação da privacidade e de vivência da solidariedade na comunhão social. O grande desafio de hoje é de ordem ética: construir uma vida em que o outro não valha apenas por satisfazer necessidades sensíveis. *up to date = em dia, atualizado. (Miguel Reale Junior. O Estado de S.Paulo, A2 Espaço Aberto, 2 de fevereiro de 2008, com adaptações)",
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "reforçam o sentimento de orgulho pelo local onde se vive, com a divulgação, pela mídia, de fatos reais e positivos."
+        },
+        {
+          "letra": "B",
+          "texto": "possibilitam o surgimento de incertezas, em grande parte das pessoas, quanto à realidade dos fatos divulgados a todo momento."
+        },
+        {
+          "letra": "C",
+          "texto": "permitem a troca de ideias em todo o mundo, por facilitar a exposição pública das pessoas, até mesmo de sua intimidade."
+        },
+        {
+          "letra": "D",
+          "texto": "dificultam a percepção individual de fazer parte de uma realidade, já que ela se altera continuamente em todo lugar."
+        },
+        {
+          "letra": "E",
+          "texto": "facilitam uma valorização do sentimento de solidariedade, pela projeção constante de fatos, tanto os reais quanto os virtuais."
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Interpretação de texto",
+      "enunciado": "Considerando-se o título do texto, é correto afirmar, após a leitura, que",
+      "texto_apoio": "Na sociedade tecnológica se desfaz a noção de espaço, pois, graças à rapidez das informações, o tempo real exerce tirania sobre o espaço real: o mundo está em cada local. Assumem relevo o imediatismo e a interatividade, em razão de que na civilização da pressa não há lugar para a meditação, para a vivência do hábito da leitura e da análise da realidade, para o aprofundamento de dúvidas existenciais.\n\nO habitante do tempo, e não mais do espaço, vive o desenraizamento: está a todo o tempo em toda parte. Como destinatário de completas informações sobre o acontecido a cada instante, não mais se permitem ao homem o silêncio, o recolhimento, a reflexão, a intimidade. Na época do Orkut e do YouTube se torna público o privado e ocorre a rápida obsolescência do up to date*. A sociedade torna-se histérica à procura do novo que satisfaça, sôfrega na procura de emoções que não sejam virtuais, por meios virtuais.\n\nDentro dessa atmosfera, as relações interpessoais fundam-se apenas na possibilidade de o outro satisfazer necessidades sensíveis. O outro se torna um objeto e logo cada qual vira também objeto do outro, com perda do recíproco respeito. Este quadro moral levou a duas situações dramáticas: o gosto do mal e o mau gosto.\n\nO gosto do mal consiste na busca crescente de registros na internet de filmes sobre sevícias, torturas e até assassinatos reais, efetivamente ocorridos, muitas vezes só para serem divulgados. O horror vira espetáculo. Hoje se multiplicam as filmagens ou fotografias com celular de cenas de brutalidade contra as pessoas, para puro e simples divertimento.\n\nDe outra parte, os meios de comunicação, na busca desenfreada de audiência, recorrem a programações que satisfaçam mais facilmente os instintos do telespectador. Os índices de audiência passam a ser a régua pela qual se faz o juízo positivo ou negativo de um programa televisivo. Rompem-se, na conquista de índices de popularidade, as fronteiras da ética. Instala-se o império do mau gosto.\n\nO gosto do mal e o mau gosto são igualmente sinais dos tempos, caracterizados pela decomposição dos valores da pessoa humana, portadora de dignidade só realizável se fixados limites intransponíveis de respeito a si próprio e ao próximo, de preservação da privacidade e de vivência da solidariedade na comunhão social. O grande desafio de hoje é de ordem ética: construir uma vida em que o outro não valha apenas por satisfazer necessidades sensíveis. *up to date = em dia, atualizado. (Miguel Reale Junior. O Estado de S.Paulo, A2 Espaço Aberto, 2 de fevereiro de 2008, com adaptações)",
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "a diferença de sentidos ocorre com a alteração na colocação da palavra gosto."
+        },
+        {
+          "letra": "B",
+          "texto": "não se percebe alteração de sentido entre gosto do mal e mau gosto."
+        },
+        {
+          "letra": "C",
+          "texto": "o sentido particular atribuído a cada uma das expressões é desenvolvido ao longo do texto."
+        },
+        {
+          "letra": "D",
+          "texto": "nenhuma das expressões utilizadas estabelece relação coerente com o contexto."
+        },
+        {
+          "letra": "E",
+          "texto": "ambas as expressões explicam perfeitamente o raciocínio exposto no 1º parágrafo."
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Interpretação de texto",
+      "enunciado": "Considere as afirmativas seguintes:\nI. O 1º parágrafo constitui uma denúncia da superficialidade resultante da rapidez na divulgação dos fatos.\nII. No 2º parágrafo aponta-se o predomínio da exterioridade e da exposição pública nas relações sociais.\nIII. O 3º parágrafo apresenta-se como um desdobramento do que foi exposto nos dois primeiros. Está correto o que se afirma em",
+      "texto_apoio": "Na sociedade tecnológica se desfaz a noção de espaço, pois, graças à rapidez das informações, o tempo real exerce tirania sobre o espaço real: o mundo está em cada local. Assumem relevo o imediatismo e a interatividade, em razão de que na civilização da pressa não há lugar para a meditação, para a vivência do hábito da leitura e da análise da realidade, para o aprofundamento de dúvidas existenciais.\n\nO habitante do tempo, e não mais do espaço, vive o desenraizamento: está a todo o tempo em toda parte. Como destinatário de completas informações sobre o acontecido a cada instante, não mais se permitem ao homem o silêncio, o recolhimento, a reflexão, a intimidade. Na época do Orkut e do YouTube se torna público o privado e ocorre a rápida obsolescência do up to date*. A sociedade torna-se histérica à procura do novo que satisfaça, sôfrega na procura de emoções que não sejam virtuais, por meios virtuais.\n\nDentro dessa atmosfera, as relações interpessoais fundam-se apenas na possibilidade de o outro satisfazer necessidades sensíveis. O outro se torna um objeto e logo cada qual vira também objeto do outro, com perda do recíproco respeito. Este quadro moral levou a duas situações dramáticas: o gosto do mal e o mau gosto.\n\nO gosto do mal consiste na busca crescente de registros na internet de filmes sobre sevícias, torturas e até assassinatos reais, efetivamente ocorridos, muitas vezes só para serem divulgados. O horror vira espetáculo. Hoje se multiplicam as filmagens ou fotografias com celular de cenas de brutalidade contra as pessoas, para puro e simples divertimento.\n\nDe outra parte, os meios de comunicação, na busca desenfreada de audiência, recorrem a programações que satisfaçam mais facilmente os instintos do telespectador. Os índices de audiência passam a ser a régua pela qual se faz o juízo positivo ou negativo de um programa televisivo. Rompem-se, na conquista de índices de popularidade, as fronteiras da ética. Instala-se o império do mau gosto.\n\nO gosto do mal e o mau gosto são igualmente sinais dos tempos, caracterizados pela decomposição dos valores da pessoa humana, portadora de dignidade só realizável se fixados limites intransponíveis de respeito a si próprio e ao próximo, de preservação da privacidade e de vivência da solidariedade na comunhão social. O grande desafio de hoje é de ordem ética: construir uma vida em que o outro não valha apenas por satisfazer necessidades sensíveis. *up to date = em dia, atualizado. (Miguel Reale Junior. O Estado de S.Paulo, A2 Espaço Aberto, 2 de fevereiro de 2008, com adaptações)",
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "II, apenas."
+        },
+        {
+          "letra": "B",
+          "texto": "I e II, apenas."
+        },
+        {
+          "letra": "C",
+          "texto": "II e III, apenas."
+        },
+        {
+          "letra": "D",
+          "texto": "I e III, apenas."
+        },
+        {
+          "letra": "E",
+          "texto": "I, II e III."
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Interpretação de texto",
+      "enunciado": "O grande desafio referido no final do texto consiste, em suma, na",
+      "texto_apoio": "Na sociedade tecnológica se desfaz a noção de espaço, pois, graças à rapidez das informações, o tempo real exerce tirania sobre o espaço real: o mundo está em cada local. Assumem relevo o imediatismo e a interatividade, em razão de que na civilização da pressa não há lugar para a meditação, para a vivência do hábito da leitura e da análise da realidade, para o aprofundamento de dúvidas existenciais.\n\nO habitante do tempo, e não mais do espaço, vive o desenraizamento: está a todo o tempo em toda parte. Como destinatário de completas informações sobre o acontecido a cada instante, não mais se permitem ao homem o silêncio, o recolhimento, a reflexão, a intimidade. Na época do Orkut e do YouTube se torna público o privado e ocorre a rápida obsolescência do up to date*. A sociedade torna-se histérica à procura do novo que satisfaça, sôfrega na procura de emoções que não sejam virtuais, por meios virtuais.\n\nDentro dessa atmosfera, as relações interpessoais fundam-se apenas na possibilidade de o outro satisfazer necessidades sensíveis. O outro se torna um objeto e logo cada qual vira também objeto do outro, com perda do recíproco respeito. Este quadro moral levou a duas situações dramáticas: o gosto do mal e o mau gosto.\n\nO gosto do mal consiste na busca crescente de registros na internet de filmes sobre sevícias, torturas e até assassinatos reais, efetivamente ocorridos, muitas vezes só para serem divulgados. O horror vira espetáculo. Hoje se multiplicam as filmagens ou fotografias com celular de cenas de brutalidade contra as pessoas, para puro e simples divertimento.\n\nDe outra parte, os meios de comunicação, na busca desenfreada de audiência, recorrem a programações que satisfaçam mais facilmente os instintos do telespectador. Os índices de audiência passam a ser a régua pela qual se faz o juízo positivo ou negativo de um programa televisivo. Rompem-se, na conquista de índices de popularidade, as fronteiras da ética. Instala-se o império do mau gosto.\n\nO gosto do mal e o mau gosto são igualmente sinais dos tempos, caracterizados pela decomposição dos valores da pessoa humana, portadora de dignidade só realizável se fixados limites intransponíveis de respeito a si próprio e ao próximo, de preservação da privacidade e de vivência da solidariedade na comunhão social. O grande desafio de hoje é de ordem ética: construir uma vida em que o outro não valha apenas por satisfazer necessidades sensíveis. *up to date = em dia, atualizado. (Miguel Reale Junior. O Estado de S.Paulo, A2 Espaço Aberto, 2 de fevereiro de 2008, com adaptações)",
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "aceitação de que os inúmeros recursos oferecidos pela tecnologia possam despertar com eficácia a atenção do público."
+        },
+        {
+          "letra": "B",
+          "texto": "revalorização da dignidade das pessoas em uma sociedade marcada pelo imediatismo e até mesmo pela inconsequência."
+        },
+        {
+          "letra": "C",
+          "texto": "divulgação pela mídia de programações que possam realmente divertir um público cada vez maior, sejam elas positivas, sejam negativas."
+        },
+        {
+          "letra": "D",
+          "texto": "transformação em espetáculos virtuais, com os recursos tecnológicos acessíveis à televisão, dos fatos verdadeiramente ocorridos."
+        },
+        {
+          "letra": "E",
+          "texto": "percepção de que o mundo globalizado tem tornado cada vez mais difícil o acompanhamento do que ocorre diariamente."
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Interpretação de texto",
+      "enunciado": "A sociedade torna-se histérica à procura do novo que satisfaça. (linhas 15 a 17) O sentido da afirmativa acima está corretamente reproduzido, com outras palavras, em:",
+      "texto_apoio": "Na sociedade tecnológica se desfaz a noção de espaço, pois, graças à rapidez das informações, o tempo real exerce tirania sobre o espaço real: o mundo está em cada local. Assumem relevo o imediatismo e a interatividade, em razão de que na civilização da pressa não há lugar para a meditação, para a vivência do hábito da leitura e da análise da realidade, para o aprofundamento de dúvidas existenciais.\n\nO habitante do tempo, e não mais do espaço, vive o desenraizamento: está a todo o tempo em toda parte. Como destinatário de completas informações sobre o acontecido a cada instante, não mais se permitem ao homem o silêncio, o recolhimento, a reflexão, a intimidade. Na época do Orkut e do YouTube se torna público o privado e ocorre a rápida obsolescência do up to date*. A sociedade torna-se histérica à procura do novo que satisfaça, sôfrega na procura de emoções que não sejam virtuais, por meios virtuais.\n\nDentro dessa atmosfera, as relações interpessoais fundam-se apenas na possibilidade de o outro satisfazer necessidades sensíveis. O outro se torna um objeto e logo cada qual vira também objeto do outro, com perda do recíproco respeito. Este quadro moral levou a duas situações dramáticas: o gosto do mal e o mau gosto.\n\nO gosto do mal consiste na busca crescente de registros na internet de filmes sobre sevícias, torturas e até assassinatos reais, efetivamente ocorridos, muitas vezes só para serem divulgados. O horror vira espetáculo. Hoje se multiplicam as filmagens ou fotografias com celular de cenas de brutalidade contra as pessoas, para puro e simples divertimento.\n\nDe outra parte, os meios de comunicação, na busca desenfreada de audiência, recorrem a programações que satisfaçam mais facilmente os instintos do telespectador. Os índices de audiência passam a ser a régua pela qual se faz o juízo positivo ou negativo de um programa televisivo. Rompem-se, na conquista de índices de popularidade, as fronteiras da ética. Instala-se o império do mau gosto.\n\nO gosto do mal e o mau gosto são igualmente sinais dos tempos, caracterizados pela decomposição dos valores da pessoa humana, portadora de dignidade só realizável se fixados limites intransponíveis de respeito a si próprio e ao próximo, de preservação da privacidade e de vivência da solidariedade na comunhão social. O grande desafio de hoje é de ordem ética: construir uma vida em que o outro não valha apenas por satisfazer necessidades sensíveis. *up to date = em dia, atualizado. (Miguel Reale Junior. O Estado de S.Paulo, A2 Espaço Aberto, 2 de fevereiro de 2008, com adaptações)",
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Os fatos sociais, especialmente os mais recentes, são interpretados com a devida importância por um público curioso."
+        },
+        {
+          "letra": "B",
+          "texto": "Há uma curiosidade generalizada por tudo aquilo que possa ter significado real para os espectadores."
+        },
+        {
+          "letra": "C",
+          "texto": "As pessoas manifestam ânsia incontida por novidades que correspondam a seus desejos."
+        },
+        {
+          "letra": "D",
+          "texto": "É quase impossível a qualquer pessoa contentar-se com as novidades que acontecem a todo instante."
+        },
+        {
+          "letra": "E",
+          "texto": "A acomodação no meio social surge a cada nova informação veiculada."
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Semântica",
+      "enunciado": "O segmento cujo sentido está reproduzido corretamente com outras palavras é:",
+      "texto_apoio": "Na sociedade tecnológica se desfaz a noção de espaço, pois, graças à rapidez das informações, o tempo real exerce tirania sobre o espaço real: o mundo está em cada local. Assumem relevo o imediatismo e a interatividade, em razão de que na civilização da pressa não há lugar para a meditação, para a vivência do hábito da leitura e da análise da realidade, para o aprofundamento de dúvidas existenciais.\n\nO habitante do tempo, e não mais do espaço, vive o desenraizamento: está a todo o tempo em toda parte. Como destinatário de completas informações sobre o acontecido a cada instante, não mais se permitem ao homem o silêncio, o recolhimento, a reflexão, a intimidade. Na época do Orkut e do YouTube se torna público o privado e ocorre a rápida obsolescência do up to date*. A sociedade torna-se histérica à procura do novo que satisfaça, sôfrega na procura de emoções que não sejam virtuais, por meios virtuais.\n\nDentro dessa atmosfera, as relações interpessoais fundam-se apenas na possibilidade de o outro satisfazer necessidades sensíveis. O outro se torna um objeto e logo cada qual vira também objeto do outro, com perda do recíproco respeito. Este quadro moral levou a duas situações dramáticas: o gosto do mal e o mau gosto.\n\nO gosto do mal consiste na busca crescente de registros na internet de filmes sobre sevícias, torturas e até assassinatos reais, efetivamente ocorridos, muitas vezes só para serem divulgados. O horror vira espetáculo. Hoje se multiplicam as filmagens ou fotografias com celular de cenas de brutalidade contra as pessoas, para puro e simples divertimento.\n\nDe outra parte, os meios de comunicação, na busca desenfreada de audiência, recorrem a programações que satisfaçam mais facilmente os instintos do telespectador. Os índices de audiência passam a ser a régua pela qual se faz o juízo positivo ou negativo de um programa televisivo. Rompem-se, na conquista de índices de popularidade, as fronteiras da ética. Instala-se o império do mau gosto.\n\nO gosto do mal e o mau gosto são igualmente sinais dos tempos, caracterizados pela decomposição dos valores da pessoa humana, portadora de dignidade só realizável se fixados limites intransponíveis de respeito a si próprio e ao próximo, de preservação da privacidade e de vivência da solidariedade na comunhão social. O grande desafio de hoje é de ordem ética: construir uma vida em que o outro não valha apenas por satisfazer necessidades sensíveis. *up to date = em dia, atualizado. (Miguel Reale Junior. O Estado de S.Paulo, A2 Espaço Aberto, 2 de fevereiro de 2008, com adaptações)",
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "exerce tirania sobre = recebe a influência de"
+        },
+        {
+          "letra": "B",
+          "texto": "aprofundamento das dúvidas existenciais = surgimento de questões não explicadas"
+        },
+        {
+          "letra": "C",
+          "texto": "vive o desenraizamento = não compreende o mundo"
+        },
+        {
+          "letra": "D",
+          "texto": "na busca desenfreada de audiência = para aumentar a qualquer preço o número de espectadores"
+        },
+        {
+          "letra": "E",
+          "texto": "de preservação da privacidade = tornando público o que deveria ser privativo"
+        }
+      ]
+    },
+    {
+      "numero": 7,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Relações de sentido",
+      "enunciado": "Há noção de causa em:",
+      "texto_apoio": "Na sociedade tecnológica se desfaz a noção de espaço, pois, graças à rapidez das informações, o tempo real exerce tirania sobre o espaço real: o mundo está em cada local. Assumem relevo o imediatismo e a interatividade, em razão de que na civilização da pressa não há lugar para a meditação, para a vivência do hábito da leitura e da análise da realidade, para o aprofundamento de dúvidas existenciais.\n\nO habitante do tempo, e não mais do espaço, vive o desenraizamento: está a todo o tempo em toda parte. Como destinatário de completas informações sobre o acontecido a cada instante, não mais se permitem ao homem o silêncio, o recolhimento, a reflexão, a intimidade. Na época do Orkut e do YouTube se torna público o privado e ocorre a rápida obsolescência do up to date*. A sociedade torna-se histérica à procura do novo que satisfaça, sôfrega na procura de emoções que não sejam virtuais, por meios virtuais.\n\nDentro dessa atmosfera, as relações interpessoais fundam-se apenas na possibilidade de o outro satisfazer necessidades sensíveis. O outro se torna um objeto e logo cada qual vira também objeto do outro, com perda do recíproco respeito. Este quadro moral levou a duas situações dramáticas: o gosto do mal e o mau gosto.\n\nO gosto do mal consiste na busca crescente de registros na internet de filmes sobre sevícias, torturas e até assassinatos reais, efetivamente ocorridos, muitas vezes só para serem divulgados. O horror vira espetáculo. Hoje se multiplicam as filmagens ou fotografias com celular de cenas de brutalidade contra as pessoas, para puro e simples divertimento.\n\nDe outra parte, os meios de comunicação, na busca desenfreada de audiência, recorrem a programações que satisfaçam mais facilmente os instintos do telespectador. Os índices de audiência passam a ser a régua pela qual se faz o juízo positivo ou negativo de um programa televisivo. Rompem-se, na conquista de índices de popularidade, as fronteiras da ética. Instala-se o império do mau gosto.\n\nO gosto do mal e o mau gosto são igualmente sinais dos tempos, caracterizados pela decomposição dos valores da pessoa humana, portadora de dignidade só realizável se fixados limites intransponíveis de respeito a si próprio e ao próximo, de preservação da privacidade e de vivência da solidariedade na comunhão social. O grande desafio de hoje é de ordem ética: construir uma vida em que o outro não valha apenas por satisfazer necessidades sensíveis. *up to date = em dia, atualizado. (Miguel Reale Junior. O Estado de S.Paulo, A2 Espaço Aberto, 2 de fevereiro de 2008, com adaptações)",
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "... graças à rapidez das informações (linha 2) ."
+        },
+        {
+          "letra": "B",
+          "texto": "... as relações interpessoais fundam-se apenas na possibilidade... (linhas 19 e 20)"
+        },
+        {
+          "letra": "C",
+          "texto": "... e logo cada qual vira também objeto do outro... (linhas 21 e 22)"
+        },
+        {
+          "letra": "D",
+          "texto": "... caracterizados pela decomposição dos valores da pessoa humana... (linhas 40 e 41)"
+        },
+        {
+          "letra": "E",
+          "texto": "... se fixados limites intransponíveis de respeito... (linhas 41 e 42)"
+        }
+      ]
+    },
+    {
+      "numero": 8,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Concordância verbal",
+      "enunciado": "Passando para o plural o segmento grifado, o verbo que deverá permanecer no singular está em:",
+      "texto_apoio": "Na sociedade tecnológica se desfaz a noção de espaço, pois, graças à rapidez das informações, o tempo real exerce tirania sobre o espaço real: o mundo está em cada local. Assumem relevo o imediatismo e a interatividade, em razão de que na civilização da pressa não há lugar para a meditação, para a vivência do hábito da leitura e da análise da realidade, para o aprofundamento de dúvidas existenciais.\n\nO habitante do tempo, e não mais do espaço, vive o desenraizamento: está a todo o tempo em toda parte. Como destinatário de completas informações sobre o acontecido a cada instante, não mais se permitem ao homem o silêncio, o recolhimento, a reflexão, a intimidade. Na época do Orkut e do YouTube se torna público o privado e ocorre a rápida obsolescência do up to date*. A sociedade torna-se histérica à procura do novo que satisfaça, sôfrega na procura de emoções que não sejam virtuais, por meios virtuais.\n\nDentro dessa atmosfera, as relações interpessoais fundam-se apenas na possibilidade de o outro satisfazer necessidades sensíveis. O outro se torna um objeto e logo cada qual vira também objeto do outro, com perda do recíproco respeito. Este quadro moral levou a duas situações dramáticas: o gosto do mal e o mau gosto.\n\nO gosto do mal consiste na busca crescente de registros na internet de filmes sobre sevícias, torturas e até assassinatos reais, efetivamente ocorridos, muitas vezes só para serem divulgados. O horror vira espetáculo. Hoje se multiplicam as filmagens ou fotografias com celular de cenas de brutalidade contra as pessoas, para puro e simples divertimento.\n\nDe outra parte, os meios de comunicação, na busca desenfreada de audiência, recorrem a programações que satisfaçam mais facilmente os instintos do telespectador. Os índices de audiência passam a ser a régua pela qual se faz o juízo positivo ou negativo de um programa televisivo. Rompem-se, na conquista de índices de popularidade, as fronteiras da ética. Instala-se o império do mau gosto.\n\nO gosto do mal e o mau gosto são igualmente sinais dos tempos, caracterizados pela decomposição dos valores da pessoa humana, portadora de dignidade só realizável se fixados limites intransponíveis de respeito a si próprio e ao próximo, de preservação da privacidade e de vivência da solidariedade na comunhão social. O grande desafio de hoje é de ordem ética: construir uma vida em que o outro não valha apenas por satisfazer necessidades sensíveis. *up to date = em dia, atualizado. (Miguel Reale Junior. O Estado de S.Paulo, A2 Espaço Aberto, 2 de fevereiro de 2008, com adaptações)",
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": "O PDF destaca um trecho sublinhado/em negrito que não é preservado na extração de texto; confira a formatação no PDF original antes de aprovar.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "... se desfaz a noção de espaço..."
+        },
+        {
+          "letra": "B",
+          "texto": "... não há lugar para a meditação..."
+        },
+        {
+          "letra": "C",
+          "texto": "... à procura do novo que satisfaça..."
+        },
+        {
+          "letra": "D",
+          "texto": "Este quadro moral levou a duas situações dramáticas..."
+        },
+        {
+          "letra": "E",
+          "texto": "... pela qual se faz o juízo positivo ou negativo..."
+        }
+      ]
+    },
+    {
+      "numero": 9,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Tempos verbais",
+      "enunciado": "... construir uma vida em que o outro não valha apenas por satisfazer necessidades sensíveis. (linhas 45 e 46) O verbo que se encontra nos mesmos tempo e modo que os do grifado acima está na frase:",
+      "texto_apoio": "Na sociedade tecnológica se desfaz a noção de espaço, pois, graças à rapidez das informações, o tempo real exerce tirania sobre o espaço real: o mundo está em cada local. Assumem relevo o imediatismo e a interatividade, em razão de que na civilização da pressa não há lugar para a meditação, para a vivência do hábito da leitura e da análise da realidade, para o aprofundamento de dúvidas existenciais.\n\nO habitante do tempo, e não mais do espaço, vive o desenraizamento: está a todo o tempo em toda parte. Como destinatário de completas informações sobre o acontecido a cada instante, não mais se permitem ao homem o silêncio, o recolhimento, a reflexão, a intimidade. Na época do Orkut e do YouTube se torna público o privado e ocorre a rápida obsolescência do up to date*. A sociedade torna-se histérica à procura do novo que satisfaça, sôfrega na procura de emoções que não sejam virtuais, por meios virtuais.\n\nDentro dessa atmosfera, as relações interpessoais fundam-se apenas na possibilidade de o outro satisfazer necessidades sensíveis. O outro se torna um objeto e logo cada qual vira também objeto do outro, com perda do recíproco respeito. Este quadro moral levou a duas situações dramáticas: o gosto do mal e o mau gosto.\n\nO gosto do mal consiste na busca crescente de registros na internet de filmes sobre sevícias, torturas e até assassinatos reais, efetivamente ocorridos, muitas vezes só para serem divulgados. O horror vira espetáculo. Hoje se multiplicam as filmagens ou fotografias com celular de cenas de brutalidade contra as pessoas, para puro e simples divertimento.\n\nDe outra parte, os meios de comunicação, na busca desenfreada de audiência, recorrem a programações que satisfaçam mais facilmente os instintos do telespectador. Os índices de audiência passam a ser a régua pela qual se faz o juízo positivo ou negativo de um programa televisivo. Rompem-se, na conquista de índices de popularidade, as fronteiras da ética. Instala-se o império do mau gosto.\n\nO gosto do mal e o mau gosto são igualmente sinais dos tempos, caracterizados pela decomposição dos valores da pessoa humana, portadora de dignidade só realizável se fixados limites intransponíveis de respeito a si próprio e ao próximo, de preservação da privacidade e de vivência da solidariedade na comunhão social. O grande desafio de hoje é de ordem ética: construir uma vida em que o outro não valha apenas por satisfazer necessidades sensíveis. *up to date = em dia, atualizado. (Miguel Reale Junior. O Estado de S.Paulo, A2 Espaço Aberto, 2 de fevereiro de 2008, com adaptações)",
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": "O PDF destaca o verbo grifado com formatação que não é preservada na extração; confira no PDF original antes de aprovar.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "... o mundo está em cada local."
+        },
+        {
+          "letra": "B",
+          "texto": "O outro se torna um objeto..."
+        },
+        {
+          "letra": "C",
+          "texto": "... muitas vezes só para serem divulgados."
+        },
+        {
+          "letra": "D",
+          "texto": "... que satisfaçam mais facilmente os instintos do telespectador."
+        },
+        {
+          "letra": "E",
+          "texto": "Os índices de audiência passam a ser a régua..."
+        }
+      ]
+    },
+    {
+      "numero": 10,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Pontuação",
+      "enunciado": "Este quadro moral levou a duas situações dramáticas: o gosto do mal e o mau gosto. (linhas 23 e 24) O grande desafio de hoje é de ordem ética: construir uma vida em que o outro não valha apenas por satisfazer necessidades sensíveis. (linhas 44 a 46) Considerando-se o emprego dos dois-pontos nos períodos acima, é correto o que se afirma em:",
+      "texto_apoio": "Na sociedade tecnológica se desfaz a noção de espaço, pois, graças à rapidez das informações, o tempo real exerce tirania sobre o espaço real: o mundo está em cada local. Assumem relevo o imediatismo e a interatividade, em razão de que na civilização da pressa não há lugar para a meditação, para a vivência do hábito da leitura e da análise da realidade, para o aprofundamento de dúvidas existenciais.\n\nO habitante do tempo, e não mais do espaço, vive o desenraizamento: está a todo o tempo em toda parte. Como destinatário de completas informações sobre o acontecido a cada instante, não mais se permitem ao homem o silêncio, o recolhimento, a reflexão, a intimidade. Na época do Orkut e do YouTube se torna público o privado e ocorre a rápida obsolescência do up to date*. A sociedade torna-se histérica à procura do novo que satisfaça, sôfrega na procura de emoções que não sejam virtuais, por meios virtuais.\n\nDentro dessa atmosfera, as relações interpessoais fundam-se apenas na possibilidade de o outro satisfazer necessidades sensíveis. O outro se torna um objeto e logo cada qual vira também objeto do outro, com perda do recíproco respeito. Este quadro moral levou a duas situações dramáticas: o gosto do mal e o mau gosto.\n\nO gosto do mal consiste na busca crescente de registros na internet de filmes sobre sevícias, torturas e até assassinatos reais, efetivamente ocorridos, muitas vezes só para serem divulgados. O horror vira espetáculo. Hoje se multiplicam as filmagens ou fotografias com celular de cenas de brutalidade contra as pessoas, para puro e simples divertimento.\n\nDe outra parte, os meios de comunicação, na busca desenfreada de audiência, recorrem a programações que satisfaçam mais facilmente os instintos do telespectador. Os índices de audiência passam a ser a régua pela qual se faz o juízo positivo ou negativo de um programa televisivo. Rompem-se, na conquista de índices de popularidade, as fronteiras da ética. Instala-se o império do mau gosto.\n\nO gosto do mal e o mau gosto são igualmente sinais dos tempos, caracterizados pela decomposição dos valores da pessoa humana, portadora de dignidade só realizável se fixados limites intransponíveis de respeito a si próprio e ao próximo, de preservação da privacidade e de vivência da solidariedade na comunhão social. O grande desafio de hoje é de ordem ética: construir uma vida em que o outro não valha apenas por satisfazer necessidades sensíveis. *up to date = em dia, atualizado. (Miguel Reale Junior. O Estado de S.Paulo, A2 Espaço Aberto, 2 de fevereiro de 2008, com adaptações)",
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Os dois-pontos introduzem segmentos de sentido enumerativo e conclusivo, respectivamente, assinalando uma pausa maior em cada um deles."
+        },
+        {
+          "letra": "B",
+          "texto": "Os segmentos introduzidos pelos dois-pontos apresentam sentido idêntico, de realce."
+        },
+        {
+          "letra": "C",
+          "texto": "Os sinais marcam a presença de afirmativas redundantes no contexto, mas que reforçam a opinião do autor."
+        },
+        {
+          "letra": "D",
+          "texto": "Os dois-pontos indicam a interferência de um novo interlocutor no contexto, representando o diálogo com o leitor."
+        },
+        {
+          "letra": "E",
+          "texto": "Os dois segmentos introduzidos pelos dois-pontos são inteiramente dispensáveis, pois seu sentido está exposto com clareza nas afirmativas anteriores a eles. Atenção: As questões de números 11 a 19 baseiam-se no texto apresentado abaixo. 5 10 15 20 25 30 35 40 Alguns personagens históricos se tornaram conhecidos por terem ouvidos de pedra. Os presidentes americanos Ulysses Grant e Theodore Roosevelt, e o guerrilheiro argentino Che Guevara fazem parte desse grupo, assim como o romancista russo Vladimir Nabokov, que registrou: “A música me afeta como uma sucessão arbitrária de sons mais ou menos irritantes.” Por muito tempo, eles foram considerados exemplos da surdez para tons, uma insensibilidade relativa para a música que se estima estar presente em 5% da população. Para a maioria das pessoas, é difícil conceber uma situação como essa. A música carrega memórias e emoções e está profundamente entranhada em nossa experiência íntima. Mais do que isso. Nenhuma cultura conhecida foi desprovida de música, e alguns dos artefatos mais antigos encontrados em sítios arqueológicos são flautas e tambores. Ao nascer, os bebês já distinguem escalas musicais, preferem a harmonia à dissonância e são capazes de reconhecer canções. Seu cérebro está pronto para decifrar musicalmente o mundo. Diversos estudos recentes demonstram como o cérebro é esculpido pela música. Descobertas a esse respeito levaram alguns a sugerir que expor crianças pequenas à música clássica lhes daria uma vantagem intelectual, mas essa ideia não é corroborada pela neurociência. As mudanças causadas pela música são específicas e talvez se deem à custa de outras funções cerebrais. Ouvir Mozart na infância certamente ajuda a ouvir Mozart na idade adulta − mas não traz necessariamente outros ganhos cognitivos. O que esses estudos ressaltam é a plasticidade do cérebro e como ele é moldado pela experiência individual. Outra pesquisa aponta que crianças chinesas têm mais chance de adquirir ouvido absoluto, que identifica automaticamente a altura de qualquer nota. Não pela raça, mas porque crescem ouvindo chinês, língua com grandes alterações tonais. Um enigma desvendado é a razão fisiológica dos prazeres causados pela música. Experiências permitem concluir que os aspectos agradáveis e estimulantes da audição musical parecem ser resultado do aumento de dopamina no cérebro e da contribuição do cerebelo na regulação das emoções. A música é uma forma de melhorar o ânimo das pessoas e agora os pesquisadores acreditam saber por quê. (Adaptado de Carlos Graieb. Veja, 26 de setembro de 2007, p. 103-105)"
+        }
+      ]
+    },
+    {
+      "numero": 11,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Interpretação de texto",
+      "enunciado": "Mais do que isso. (linha 14) A afirmativa acima significa, no contexto, que",
+      "texto_apoio": "Alguns personagens históricos se tornaram conhecidos por terem ouvidos de pedra. Os presidentes americanos Ulysses Grant e Theodore Roosevelt, e o guerrilheiro argentino Che Guevara fazem parte desse grupo, assim como o romancista russo Vladimir Nabokov, que registrou: “A música me afeta como uma sucessão arbitrária de sons mais ou menos irritantes.” Por muito tempo, eles foram considerados exemplos da surdez para tons, uma insensibilidade relativa para a música que se estima estar presente em 5% da população.\n\nPara a maioria das pessoas, é difícil conceber uma situação como essa. A música carrega memórias e emoções e está profundamente entranhada em nossa experiência íntima. Mais do que isso. Nenhuma cultura conhecida foi desprovida de música, e alguns dos artefatos mais antigos encontrados em sítios arqueológicos são flautas e tambores. Ao nascer, os bebês já distinguem escalas musicais, preferem a harmonia à dissonância e são capazes de reconhecer canções. Seu cérebro está pronto para decifrar musicalmente o mundo.\n\nDiversos estudos recentes demonstram como o cérebro é esculpido pela música. Descobertas a esse respeito levaram alguns a sugerir que expor crianças pequenas à música clássica lhes daria uma vantagem intelectual, mas essa ideia não é corroborada pela neurociência. As mudanças causadas pela música são específicas e talvez se deem à custa de outras funções cerebrais. Ouvir Mozart na infância certamente ajuda a ouvir Mozart na idade adulta − mas não traz necessariamente outros ganhos cognitivos. O que esses estudos ressaltam é a plasticidade do cérebro e como ele é moldado pela experiência individual. Outra pesquisa aponta que crianças chinesas têm mais chance de adquirir ouvido absoluto, que identifica automaticamente a altura de qualquer nota. Não pela raça, mas porque crescem ouvindo chinês, língua com grandes alterações tonais.\n\nUm enigma desvendado é a razão fisiológica dos prazeres causados pela música. Experiências permitem concluir que os aspectos agradáveis e estimulantes da audição musical parecem ser resultado do aumento de dopamina no cérebro e da contribuição do cerebelo na regulação das emoções. A música é uma forma de melhorar o ânimo das pessoas e agora os pesquisadores acreditam saber por quê. (Adaptado de Carlos Graieb. Veja, 26 de setembro de 2007, p. 103-105)",
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "os seres humanos são perfeitamente capazes de ouvir e reconhecer os sons musicais."
+        },
+        {
+          "letra": "B",
+          "texto": "a música não é somente expressão de sentimentos pessoais, pois faz parte da história da humanidade."
+        },
+        {
+          "letra": "C",
+          "texto": "o desenvolvimento da arte, em especial da música, foi garantia do processo evolutivo do homem."
+        },
+        {
+          "letra": "D",
+          "texto": "um número bem maior de pessoas, além do previsto por pesquisadores, é incapaz de reconhecer os sons musicais."
+        },
+        {
+          "letra": "E",
+          "texto": "o gosto pela música deve ser reconhecido unicamente como uma experiência bastante pessoal e íntima."
+        }
+      ]
+    },
+    {
+      "numero": 12,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Interpretação de texto",
+      "enunciado": "Seu cérebro está pronto para decifrar musicalmente o mundo. (linhas 19 e 20) É correto concluir da afirmativa acima que",
+      "texto_apoio": "Alguns personagens históricos se tornaram conhecidos por terem ouvidos de pedra. Os presidentes americanos Ulysses Grant e Theodore Roosevelt, e o guerrilheiro argentino Che Guevara fazem parte desse grupo, assim como o romancista russo Vladimir Nabokov, que registrou: “A música me afeta como uma sucessão arbitrária de sons mais ou menos irritantes.” Por muito tempo, eles foram considerados exemplos da surdez para tons, uma insensibilidade relativa para a música que se estima estar presente em 5% da população.\n\nPara a maioria das pessoas, é difícil conceber uma situação como essa. A música carrega memórias e emoções e está profundamente entranhada em nossa experiência íntima. Mais do que isso. Nenhuma cultura conhecida foi desprovida de música, e alguns dos artefatos mais antigos encontrados em sítios arqueológicos são flautas e tambores. Ao nascer, os bebês já distinguem escalas musicais, preferem a harmonia à dissonância e são capazes de reconhecer canções. Seu cérebro está pronto para decifrar musicalmente o mundo.\n\nDiversos estudos recentes demonstram como o cérebro é esculpido pela música. Descobertas a esse respeito levaram alguns a sugerir que expor crianças pequenas à música clássica lhes daria uma vantagem intelectual, mas essa ideia não é corroborada pela neurociência. As mudanças causadas pela música são específicas e talvez se deem à custa de outras funções cerebrais. Ouvir Mozart na infância certamente ajuda a ouvir Mozart na idade adulta − mas não traz necessariamente outros ganhos cognitivos. O que esses estudos ressaltam é a plasticidade do cérebro e como ele é moldado pela experiência individual. Outra pesquisa aponta que crianças chinesas têm mais chance de adquirir ouvido absoluto, que identifica automaticamente a altura de qualquer nota. Não pela raça, mas porque crescem ouvindo chinês, língua com grandes alterações tonais.\n\nUm enigma desvendado é a razão fisiológica dos prazeres causados pela música. Experiências permitem concluir que os aspectos agradáveis e estimulantes da audição musical parecem ser resultado do aumento de dopamina no cérebro e da contribuição do cerebelo na regulação das emoções. A música é uma forma de melhorar o ânimo das pessoas e agora os pesquisadores acreditam saber por quê. (Adaptado de Carlos Graieb. Veja, 26 de setembro de 2007, p. 103-105)",
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "o gosto particular pela audição de obras musicais de diferentes compositores se instala já desde o berço."
+        },
+        {
+          "letra": "B",
+          "texto": "a comunicação com bebês é bastante facilitada com o uso de canções entoadas pelos adultos."
+        },
+        {
+          "letra": "C",
+          "texto": "a ausência da música não impede o desenvolvimento pleno do cérebro do ser humano."
+        },
+        {
+          "letra": "D",
+          "texto": "até mesmo os bebês conseguem reconhecer sons de tambores e de flautas, desde seu nascimento."
+        },
+        {
+          "letra": "E",
+          "texto": "a percepção musical dos bebês resulta de todo um processo evolutivo do ser humano."
+        }
+      ]
+    },
+    {
+      "numero": 13,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Figuras de linguagem",
+      "enunciado": "O sentido de por terem ouvidos de pedra (linha 2), reaparece em:",
+      "texto_apoio": "Alguns personagens históricos se tornaram conhecidos por terem ouvidos de pedra. Os presidentes americanos Ulysses Grant e Theodore Roosevelt, e o guerrilheiro argentino Che Guevara fazem parte desse grupo, assim como o romancista russo Vladimir Nabokov, que registrou: “A música me afeta como uma sucessão arbitrária de sons mais ou menos irritantes.” Por muito tempo, eles foram considerados exemplos da surdez para tons, uma insensibilidade relativa para a música que se estima estar presente em 5% da população.\n\nPara a maioria das pessoas, é difícil conceber uma situação como essa. A música carrega memórias e emoções e está profundamente entranhada em nossa experiência íntima. Mais do que isso. Nenhuma cultura conhecida foi desprovida de música, e alguns dos artefatos mais antigos encontrados em sítios arqueológicos são flautas e tambores. Ao nascer, os bebês já distinguem escalas musicais, preferem a harmonia à dissonância e são capazes de reconhecer canções. Seu cérebro está pronto para decifrar musicalmente o mundo.\n\nDiversos estudos recentes demonstram como o cérebro é esculpido pela música. Descobertas a esse respeito levaram alguns a sugerir que expor crianças pequenas à música clássica lhes daria uma vantagem intelectual, mas essa ideia não é corroborada pela neurociência. As mudanças causadas pela música são específicas e talvez se deem à custa de outras funções cerebrais. Ouvir Mozart na infância certamente ajuda a ouvir Mozart na idade adulta − mas não traz necessariamente outros ganhos cognitivos. O que esses estudos ressaltam é a plasticidade do cérebro e como ele é moldado pela experiência individual. Outra pesquisa aponta que crianças chinesas têm mais chance de adquirir ouvido absoluto, que identifica automaticamente a altura de qualquer nota. Não pela raça, mas porque crescem ouvindo chinês, língua com grandes alterações tonais.\n\nUm enigma desvendado é a razão fisiológica dos prazeres causados pela música. Experiências permitem concluir que os aspectos agradáveis e estimulantes da audição musical parecem ser resultado do aumento de dopamina no cérebro e da contribuição do cerebelo na regulação das emoções. A música é uma forma de melhorar o ânimo das pessoas e agora os pesquisadores acreditam saber por quê. (Adaptado de Carlos Graieb. Veja, 26 de setembro de 2007, p. 103-105)",
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "... eles foram considerados exemplos da surdez para tons..."
+        },
+        {
+          "letra": "B",
+          "texto": "... preferem a harmonia à dissonância..."
+        },
+        {
+          "letra": "C",
+          "texto": "... e talvez se deem à custa de outras funções cerebrais."
+        },
+        {
+          "letra": "D",
+          "texto": "... mas não traz necessariamente outros ganhos cognitivos."
+        },
+        {
+          "letra": "E",
+          "texto": "... mas porque crescem ouvindo chinês..."
+        }
+      ]
+    },
+    {
+      "numero": 14,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Pontuação",
+      "enunciado": "O emprego das aspas, no 1º parágrafo, assinala",
+      "texto_apoio": "Alguns personagens históricos se tornaram conhecidos por terem ouvidos de pedra. Os presidentes americanos Ulysses Grant e Theodore Roosevelt, e o guerrilheiro argentino Che Guevara fazem parte desse grupo, assim como o romancista russo Vladimir Nabokov, que registrou: “A música me afeta como uma sucessão arbitrária de sons mais ou menos irritantes.” Por muito tempo, eles foram considerados exemplos da surdez para tons, uma insensibilidade relativa para a música que se estima estar presente em 5% da população.\n\nPara a maioria das pessoas, é difícil conceber uma situação como essa. A música carrega memórias e emoções e está profundamente entranhada em nossa experiência íntima. Mais do que isso. Nenhuma cultura conhecida foi desprovida de música, e alguns dos artefatos mais antigos encontrados em sítios arqueológicos são flautas e tambores. Ao nascer, os bebês já distinguem escalas musicais, preferem a harmonia à dissonância e são capazes de reconhecer canções. Seu cérebro está pronto para decifrar musicalmente o mundo.\n\nDiversos estudos recentes demonstram como o cérebro é esculpido pela música. Descobertas a esse respeito levaram alguns a sugerir que expor crianças pequenas à música clássica lhes daria uma vantagem intelectual, mas essa ideia não é corroborada pela neurociência. As mudanças causadas pela música são específicas e talvez se deem à custa de outras funções cerebrais. Ouvir Mozart na infância certamente ajuda a ouvir Mozart na idade adulta − mas não traz necessariamente outros ganhos cognitivos. O que esses estudos ressaltam é a plasticidade do cérebro e como ele é moldado pela experiência individual. Outra pesquisa aponta que crianças chinesas têm mais chance de adquirir ouvido absoluto, que identifica automaticamente a altura de qualquer nota. Não pela raça, mas porque crescem ouvindo chinês, língua com grandes alterações tonais.\n\nUm enigma desvendado é a razão fisiológica dos prazeres causados pela música. Experiências permitem concluir que os aspectos agradáveis e estimulantes da audição musical parecem ser resultado do aumento de dopamina no cérebro e da contribuição do cerebelo na regulação das emoções. A música é uma forma de melhorar o ânimo das pessoas e agora os pesquisadores acreditam saber por quê. (Adaptado de Carlos Graieb. Veja, 26 de setembro de 2007, p. 103-105)",
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "presença de frase cujo sentido é desnecessário no contexto."
+        },
+        {
+          "letra": "B",
+          "texto": "síntese importante do que vem sendo exposto desde o início."
+        },
+        {
+          "letra": "C",
+          "texto": "reprodução fiel das palavras do escritor citado."
+        },
+        {
+          "letra": "D",
+          "texto": "diálogo entre as personagens citadas no parágrafo."
+        },
+        {
+          "letra": "E",
+          "texto": "emprego de palavras e expressões oriundas de outro idioma."
+        }
+      ]
+    },
+    {
+      "numero": 15,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Regência verbal",
+      "enunciado": "... que expor crianças pequenas à música clássica... (linhas 23 e 24) Considerando-se a regência verbal, o mesmo tipo de construção está em:",
+      "texto_apoio": "Alguns personagens históricos se tornaram conhecidos por terem ouvidos de pedra. Os presidentes americanos Ulysses Grant e Theodore Roosevelt, e o guerrilheiro argentino Che Guevara fazem parte desse grupo, assim como o romancista russo Vladimir Nabokov, que registrou: “A música me afeta como uma sucessão arbitrária de sons mais ou menos irritantes.” Por muito tempo, eles foram considerados exemplos da surdez para tons, uma insensibilidade relativa para a música que se estima estar presente em 5% da população.\n\nPara a maioria das pessoas, é difícil conceber uma situação como essa. A música carrega memórias e emoções e está profundamente entranhada em nossa experiência íntima. Mais do que isso. Nenhuma cultura conhecida foi desprovida de música, e alguns dos artefatos mais antigos encontrados em sítios arqueológicos são flautas e tambores. Ao nascer, os bebês já distinguem escalas musicais, preferem a harmonia à dissonância e são capazes de reconhecer canções. Seu cérebro está pronto para decifrar musicalmente o mundo.\n\nDiversos estudos recentes demonstram como o cérebro é esculpido pela música. Descobertas a esse respeito levaram alguns a sugerir que expor crianças pequenas à música clássica lhes daria uma vantagem intelectual, mas essa ideia não é corroborada pela neurociência. As mudanças causadas pela música são específicas e talvez se deem à custa de outras funções cerebrais. Ouvir Mozart na infância certamente ajuda a ouvir Mozart na idade adulta − mas não traz necessariamente outros ganhos cognitivos. O que esses estudos ressaltam é a plasticidade do cérebro e como ele é moldado pela experiência individual. Outra pesquisa aponta que crianças chinesas têm mais chance de adquirir ouvido absoluto, que identifica automaticamente a altura de qualquer nota. Não pela raça, mas porque crescem ouvindo chinês, língua com grandes alterações tonais.\n\nUm enigma desvendado é a razão fisiológica dos prazeres causados pela música. Experiências permitem concluir que os aspectos agradáveis e estimulantes da audição musical parecem ser resultado do aumento de dopamina no cérebro e da contribuição do cerebelo na regulação das emoções. A música é uma forma de melhorar o ânimo das pessoas e agora os pesquisadores acreditam saber por quê. (Adaptado de Carlos Graieb. Veja, 26 de setembro de 2007, p. 103-105)",
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "... fazem parte desse grupo..."
+        },
+        {
+          "letra": "B",
+          "texto": "... e está profundamente entranhada em nossa experiência íntima."
+        },
+        {
+          "letra": "C",
+          "texto": "... para decifrar musicalmente o mundo."
+        },
+        {
+          "letra": "D",
+          "texto": "... lhes daria uma vantagem intelectual..."
+        },
+        {
+          "letra": "E",
+          "texto": "... que identifica automaticamente a altura de qualquer nota."
+        }
+      ]
+    },
+    {
+      "numero": 16,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Voz verbal",
+      "enunciado": "... como o cérebro é esculpido pela música. (linhas 21 e 22) O verbo que admite o mesmo tipo de construção que o grifado acima está também grifado em:",
+      "texto_apoio": "Alguns personagens históricos se tornaram conhecidos por terem ouvidos de pedra. Os presidentes americanos Ulysses Grant e Theodore Roosevelt, e o guerrilheiro argentino Che Guevara fazem parte desse grupo, assim como o romancista russo Vladimir Nabokov, que registrou: “A música me afeta como uma sucessão arbitrária de sons mais ou menos irritantes.” Por muito tempo, eles foram considerados exemplos da surdez para tons, uma insensibilidade relativa para a música que se estima estar presente em 5% da população.\n\nPara a maioria das pessoas, é difícil conceber uma situação como essa. A música carrega memórias e emoções e está profundamente entranhada em nossa experiência íntima. Mais do que isso. Nenhuma cultura conhecida foi desprovida de música, e alguns dos artefatos mais antigos encontrados em sítios arqueológicos são flautas e tambores. Ao nascer, os bebês já distinguem escalas musicais, preferem a harmonia à dissonância e são capazes de reconhecer canções. Seu cérebro está pronto para decifrar musicalmente o mundo.\n\nDiversos estudos recentes demonstram como o cérebro é esculpido pela música. Descobertas a esse respeito levaram alguns a sugerir que expor crianças pequenas à música clássica lhes daria uma vantagem intelectual, mas essa ideia não é corroborada pela neurociência. As mudanças causadas pela música são específicas e talvez se deem à custa de outras funções cerebrais. Ouvir Mozart na infância certamente ajuda a ouvir Mozart na idade adulta − mas não traz necessariamente outros ganhos cognitivos. O que esses estudos ressaltam é a plasticidade do cérebro e como ele é moldado pela experiência individual. Outra pesquisa aponta que crianças chinesas têm mais chance de adquirir ouvido absoluto, que identifica automaticamente a altura de qualquer nota. Não pela raça, mas porque crescem ouvindo chinês, língua com grandes alterações tonais.\n\nUm enigma desvendado é a razão fisiológica dos prazeres causados pela música. Experiências permitem concluir que os aspectos agradáveis e estimulantes da audição musical parecem ser resultado do aumento de dopamina no cérebro e da contribuição do cerebelo na regulação das emoções. A música é uma forma de melhorar o ânimo das pessoas e agora os pesquisadores acreditam saber por quê. (Adaptado de Carlos Graieb. Veja, 26 de setembro de 2007, p. 103-105)",
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": "O PDF usa grifo/negrito que não é preservado na extração de texto; confira a formatação no PDF original antes de aprovar.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Somente uma pequena parte das pessoas não gosta de música."
+        },
+        {
+          "letra": "B",
+          "texto": "Crianças reconhecem harmonia musical desde o nascimento."
+        },
+        {
+          "letra": "C",
+          "texto": "Os sons de uma música permanecem na memória dos ouvintes."
+        },
+        {
+          "letra": "D",
+          "texto": "Nem sempre o estudo da música resulta em diferenças relevantes."
+        },
+        {
+          "letra": "E",
+          "texto": "O cérebro responde aos estímulos do mundo externo com incrível elasticidade."
+        }
+      ]
+    },
+    {
+      "numero": 17,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Concordância verbal e nominal",
+      "enunciado": "A concordância verbal e nominal está inteiramente correta na frase:",
+      "texto_apoio": "Alguns personagens históricos se tornaram conhecidos por terem ouvidos de pedra. Os presidentes americanos Ulysses Grant e Theodore Roosevelt, e o guerrilheiro argentino Che Guevara fazem parte desse grupo, assim como o romancista russo Vladimir Nabokov, que registrou: “A música me afeta como uma sucessão arbitrária de sons mais ou menos irritantes.” Por muito tempo, eles foram considerados exemplos da surdez para tons, uma insensibilidade relativa para a música que se estima estar presente em 5% da população.\n\nPara a maioria das pessoas, é difícil conceber uma situação como essa. A música carrega memórias e emoções e está profundamente entranhada em nossa experiência íntima. Mais do que isso. Nenhuma cultura conhecida foi desprovida de música, e alguns dos artefatos mais antigos encontrados em sítios arqueológicos são flautas e tambores. Ao nascer, os bebês já distinguem escalas musicais, preferem a harmonia à dissonância e são capazes de reconhecer canções. Seu cérebro está pronto para decifrar musicalmente o mundo.\n\nDiversos estudos recentes demonstram como o cérebro é esculpido pela música. Descobertas a esse respeito levaram alguns a sugerir que expor crianças pequenas à música clássica lhes daria uma vantagem intelectual, mas essa ideia não é corroborada pela neurociência. As mudanças causadas pela música são específicas e talvez se deem à custa de outras funções cerebrais. Ouvir Mozart na infância certamente ajuda a ouvir Mozart na idade adulta − mas não traz necessariamente outros ganhos cognitivos. O que esses estudos ressaltam é a plasticidade do cérebro e como ele é moldado pela experiência individual. Outra pesquisa aponta que crianças chinesas têm mais chance de adquirir ouvido absoluto, que identifica automaticamente a altura de qualquer nota. Não pela raça, mas porque crescem ouvindo chinês, língua com grandes alterações tonais.\n\nUm enigma desvendado é a razão fisiológica dos prazeres causados pela música. Experiências permitem concluir que os aspectos agradáveis e estimulantes da audição musical parecem ser resultado do aumento de dopamina no cérebro e da contribuição do cerebelo na regulação das emoções. A música é uma forma de melhorar o ânimo das pessoas e agora os pesquisadores acreditam saber por quê. (Adaptado de Carlos Graieb. Veja, 26 de setembro de 2007, p. 103-105)",
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Exames como a ressonância magnética permite localizar áreas cerebrais envolvido em funções elevadas como raciocínio, decisão moral e prazer estético."
+        },
+        {
+          "letra": "B",
+          "texto": "O cérebro foi considerado por séculos a sede da razão, mas avanços recentes da neurociência abriu caminho para que se obtenha explicações sobre a criação artística."
+        },
+        {
+          "letra": "C",
+          "texto": "Não é só os estudos de música que oferece vantagens no desenvolvimento do cérebro, porque importa também o tipo de aprendizado, voltado a um determinado instrumento."
+        },
+        {
+          "letra": "D",
+          "texto": "Pesquisas recentes comprovaram que tratamentos realizados com uso de música mostra surpreendente resultado na recuperação do cérebro em casos de perda de memória."
+        },
+        {
+          "letra": "E",
+          "texto": "Enquanto procuram compor uma teoria geral do cérebro, cientistas interessados em arte encontram respostas para questões antes formuladas por filósofos e críticos."
+        }
+      ]
+    },
+    {
+      "numero": 18,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Ortografia",
+      "enunciado": "Todas as palavras estão escritas corretamente em:",
+      "texto_apoio": "Alguns personagens históricos se tornaram conhecidos por terem ouvidos de pedra. Os presidentes americanos Ulysses Grant e Theodore Roosevelt, e o guerrilheiro argentino Che Guevara fazem parte desse grupo, assim como o romancista russo Vladimir Nabokov, que registrou: “A música me afeta como uma sucessão arbitrária de sons mais ou menos irritantes.” Por muito tempo, eles foram considerados exemplos da surdez para tons, uma insensibilidade relativa para a música que se estima estar presente em 5% da população.\n\nPara a maioria das pessoas, é difícil conceber uma situação como essa. A música carrega memórias e emoções e está profundamente entranhada em nossa experiência íntima. Mais do que isso. Nenhuma cultura conhecida foi desprovida de música, e alguns dos artefatos mais antigos encontrados em sítios arqueológicos são flautas e tambores. Ao nascer, os bebês já distinguem escalas musicais, preferem a harmonia à dissonância e são capazes de reconhecer canções. Seu cérebro está pronto para decifrar musicalmente o mundo.\n\nDiversos estudos recentes demonstram como o cérebro é esculpido pela música. Descobertas a esse respeito levaram alguns a sugerir que expor crianças pequenas à música clássica lhes daria uma vantagem intelectual, mas essa ideia não é corroborada pela neurociência. As mudanças causadas pela música são específicas e talvez se deem à custa de outras funções cerebrais. Ouvir Mozart na infância certamente ajuda a ouvir Mozart na idade adulta − mas não traz necessariamente outros ganhos cognitivos. O que esses estudos ressaltam é a plasticidade do cérebro e como ele é moldado pela experiência individual. Outra pesquisa aponta que crianças chinesas têm mais chance de adquirir ouvido absoluto, que identifica automaticamente a altura de qualquer nota. Não pela raça, mas porque crescem ouvindo chinês, língua com grandes alterações tonais.\n\nUm enigma desvendado é a razão fisiológica dos prazeres causados pela música. Experiências permitem concluir que os aspectos agradáveis e estimulantes da audição musical parecem ser resultado do aumento de dopamina no cérebro e da contribuição do cerebelo na regulação das emoções. A música é uma forma de melhorar o ânimo das pessoas e agora os pesquisadores acreditam saber por quê. (Adaptado de Carlos Graieb. Veja, 26 de setembro de 2007, p. 103-105)",
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "O dezempenho musical depende não só de treino, mas também de uma disposição cerebral apta a capitar sons."
+        },
+        {
+          "letra": "B",
+          "texto": "Em suas pesquisas, cientistas vizualisam uma espécie de orquestração do cérebro a partir da susseção de sons musicais."
+        },
+        {
+          "letra": "C",
+          "texto": "O fascínio exercido pela música é explicado pelas conexões cerebrais que ativam as áreas envolvidas na sensação de prazer."
+        },
+        {
+          "letra": "D",
+          "texto": "A assossiação entre pesquisas no campo da neurologia e refinados modelos de computador das redes de neurônios levou a descobertas sobre a produção artistica."
+        },
+        {
+          "letra": "E",
+          "texto": "Algumas áreas do cérebro mostram atividade mais intença diante da beleza de quadros espostos numa galeria, enquanto outras preparam o corpo para fugir do grotesco."
+        }
+      ]
+    },
+    {
+      "numero": 19,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Crase",
+      "enunciado": "Quem pensa nas artes como um produto do cérebro logo chega ...... outras questões. Darwin concluiu que a música teve importante papel na evolução, como uma ferramenta ...... mais no processo de seleção natural, porque ajudava ...... atrair o sexo oposto. As lacunas do trecho acima estão corretamente preenchidas, respectivamente, por",
+      "texto_apoio": "Alguns personagens históricos se tornaram conhecidos por terem ouvidos de pedra. Os presidentes americanos Ulysses Grant e Theodore Roosevelt, e o guerrilheiro argentino Che Guevara fazem parte desse grupo, assim como o romancista russo Vladimir Nabokov, que registrou: “A música me afeta como uma sucessão arbitrária de sons mais ou menos irritantes.” Por muito tempo, eles foram considerados exemplos da surdez para tons, uma insensibilidade relativa para a música que se estima estar presente em 5% da população.\n\nPara a maioria das pessoas, é difícil conceber uma situação como essa. A música carrega memórias e emoções e está profundamente entranhada em nossa experiência íntima. Mais do que isso. Nenhuma cultura conhecida foi desprovida de música, e alguns dos artefatos mais antigos encontrados em sítios arqueológicos são flautas e tambores. Ao nascer, os bebês já distinguem escalas musicais, preferem a harmonia à dissonância e são capazes de reconhecer canções. Seu cérebro está pronto para decifrar musicalmente o mundo.\n\nDiversos estudos recentes demonstram como o cérebro é esculpido pela música. Descobertas a esse respeito levaram alguns a sugerir que expor crianças pequenas à música clássica lhes daria uma vantagem intelectual, mas essa ideia não é corroborada pela neurociência. As mudanças causadas pela música são específicas e talvez se deem à custa de outras funções cerebrais. Ouvir Mozart na infância certamente ajuda a ouvir Mozart na idade adulta − mas não traz necessariamente outros ganhos cognitivos. O que esses estudos ressaltam é a plasticidade do cérebro e como ele é moldado pela experiência individual. Outra pesquisa aponta que crianças chinesas têm mais chance de adquirir ouvido absoluto, que identifica automaticamente a altura de qualquer nota. Não pela raça, mas porque crescem ouvindo chinês, língua com grandes alterações tonais.\n\nUm enigma desvendado é a razão fisiológica dos prazeres causados pela música. Experiências permitem concluir que os aspectos agradáveis e estimulantes da audição musical parecem ser resultado do aumento de dopamina no cérebro e da contribuição do cerebelo na regulação das emoções. A música é uma forma de melhorar o ânimo das pessoas e agora os pesquisadores acreditam saber por quê. (Adaptado de Carlos Graieb. Veja, 26 de setembro de 2007, p. 103-105)",
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "a - a - a"
+        },
+        {
+          "letra": "B",
+          "texto": "a - à - a"
+        },
+        {
+          "letra": "C",
+          "texto": "à - a - à"
+        },
+        {
+          "letra": "D",
+          "texto": "à - a - a"
+        },
+        {
+          "letra": "E",
+          "texto": "à - à - a"
+        }
+      ]
+    },
+    {
+      "numero": 20,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Redação oficial",
+      "enunciado": "Ato com força de lei, expedido pelo Presidente da República em casos de urgência ou de interesse público relevantes. Tem vigência imediata com posterior apreciação do Congresso Nacional, que poderá aprovar ou rejeitar tal Ato. \n\nO texto acima identifica corretamente, considerando-se os padrões de Redação Oficial,",
+      "texto_apoio": null,
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "possivelmente_desatualizada",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Ofício."
+        },
+        {
+          "letra": "B",
+          "texto": "Parecer."
+        },
+        {
+          "letra": "C",
+          "texto": "Memorando."
+        },
+        {
+          "letra": "D",
+          "texto": "Exposição de Motivos."
+        },
+        {
+          "letra": "E",
+          "texto": "Medida Provisória."
+        }
+      ]
+    },
+    {
+      "numero": 21,
+      "materia_slug": "raciocinio-logico-matematica",
+      "assunto": "Sentenças lógicas",
+      "enunciado": "Define-se sentença como qualquer oração que tem sujeito (o termo a respeito do qual se declara alguma coisa) e predicado (o que se declara sobre o sujeito). Na relação que segue há expressões e sentenças:\n\n1. Tomara que chova!\n2. Que horas são?\n3. Três vezes dois são cinco.\n4. Quarenta e dois detentos.\n5. Policiais são confiáveis.\n6. Exercícios físicos são saudáveis.\n\nDe acordo com a definição dada, é correto afirmar que, dos itens da relação acima, são sentenças APENAS os de números",
+      "texto_apoio": null,
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "1, 3 e 5."
+        },
+        {
+          "letra": "B",
+          "texto": "2, 3 e 5."
+        },
+        {
+          "letra": "C",
+          "texto": "3, 5 e 6."
+        },
+        {
+          "letra": "D",
+          "texto": "4 e 6."
+        },
+        {
+          "letra": "E",
+          "texto": "5 e 6."
+        }
+      ]
+    },
+    {
+      "numero": 22,
+      "materia_slug": "raciocinio-logico-matematica",
+      "assunto": "Raciocínio lógico",
+      "enunciado": "As letras que aparecem no quadriculado abaixo devem ser substituídas por números a fim de que, em cada uma das linhas, colunas e diagonais, a soma dos três números seja a mesma.\n\nX  7  2\nY  5  W\n8  Z  4\n\nSe X, Y, W e Z satisfazem as condições do problema, então X + Y + W + Z é igual a",
+      "texto_apoio": null,
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "19"
+        },
+        {
+          "letra": "B",
+          "texto": "18"
+        },
+        {
+          "letra": "C",
+          "texto": "17"
+        },
+        {
+          "letra": "D",
+          "texto": "16"
+        },
+        {
+          "letra": "E",
+          "texto": "15"
+        }
+      ]
+    },
+    {
+      "numero": 23,
+      "materia_slug": "raciocinio-logico-matematica",
+      "assunto": "Analogia",
+      "enunciado": "Observe que na sentença abaixo há duas palavras sublinhadas e dois espaços em branco.\n\nCachorro está para . . . . . assim como pernilongo está para . . . . . .\n\nPreenchidos corretamente os espaços, a primeira palavra deve ter com a segunda a mesma relação que a terceira tem com a quarta. Nessas condições, as respectivas palavras que devem ocupar as lacunas são:",
+      "texto_apoio": null,
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": "O PDF sublinha as duas palavras da analogia; o sublinhado não é preservado na extração. Confira no PDF original antes de aprovar.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "cadela − pernalonga"
+        },
+        {
+          "letra": "B",
+          "texto": "pelo − garra"
+        },
+        {
+          "letra": "C",
+          "texto": "mordida − ferrolhada"
+        },
+        {
+          "letra": "D",
+          "texto": "latido − zumbido"
+        },
+        {
+          "letra": "E",
+          "texto": "raiva − picada"
+        }
+      ]
+    },
+    {
+      "numero": 24,
+      "materia_slug": "raciocinio-logico-matematica",
+      "assunto": "Raciocínio lógico",
+      "enunciado": "O esquema abaixo mostra parte de certo bairro de uma cidade, em que um feixe de ruas paralelas às direções I e II intercepta a avenida Brasil nos cruzamentos A, B, C, D, E e F.\n\nConsidere que, certo dia, 32 policiais de um destacamento da Polícia Militar partiram do ponto P em direção à Av. Brasil, caminhando metade deles na direção I e a outra metade na direção II. Se a partir de então, a cada cruzamento atingido o grupo se dividia, seguindo a metade na direção I e os demais na direção II, então é correto afirmar que o total de pessoas que chegaram em B e D foi",
+      "texto_apoio": null,
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": "O esquema de ruas (figura) não foi extraído do PDF; sem ele a questão não pode ser publicada.",
+      "observacao_importacao": "O esquema de ruas (figura) não foi extraído do PDF; sem ele a questão não pode ser publicada.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "10"
+        },
+        {
+          "letra": "B",
+          "texto": "15"
+        },
+        {
+          "letra": "C",
+          "texto": "16"
+        },
+        {
+          "letra": "D",
+          "texto": "18"
+        },
+        {
+          "letra": "E",
+          "texto": "20"
+        }
+      ]
+    },
+    {
+      "numero": 25,
+      "materia_slug": "raciocinio-logico-matematica",
+      "assunto": "Raciocínio espacial",
+      "enunciado": "Considere a figura seguinte:\n\nSe fosse possível deslizar tal figura sobre a folha em que ela está desenhada, certamente ela coincidiria com a figura:",
+      "texto_apoio": null,
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": "A figura e as figuras das alternativas não foram extraídas do PDF; não há alternativas textuais completas.",
+      "observacao_importacao": "A figura e as figuras das alternativas não foram extraídas do PDF; não há alternativas textuais completas.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": ""
+        },
+        {
+          "letra": "B",
+          "texto": ""
+        },
+        {
+          "letra": "C",
+          "texto": ""
+        },
+        {
+          "letra": "D",
+          "texto": ""
+        },
+        {
+          "letra": "E",
+          "texto": ""
+        }
+      ]
+    },
+    {
+      "numero": 26,
+      "materia_slug": "raciocinio-logico-matematica",
+      "assunto": "Sequências",
+      "enunciado": "Os termos da sequência (25; 22; 11; 33; 30; 15; 45; 42; 21; 63; . . .) são obtidos segundo um determinado padrão. De acordo com esse padrão o décimo terceiro termo da sequência deverá ser um número",
+      "texto_apoio": null,
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "não inteiro."
+        },
+        {
+          "letra": "B",
+          "texto": "ímpar."
+        },
+        {
+          "letra": "C",
+          "texto": "maior do que 80."
+        },
+        {
+          "letra": "D",
+          "texto": "divisível por 4."
+        },
+        {
+          "letra": "E",
+          "texto": "múltiplo de 11."
+        }
+      ]
+    },
+    {
+      "numero": 27,
+      "materia_slug": "raciocinio-logico-matematica",
+      "assunto": "Sequências",
+      "enunciado": "Na figura abaixo, as letras do alfabeto foram dispostas na forma de um triângulo, obedecendo a determinado critério.\n\nConsiderando que nessa figura não foram usadas as letras K, W e Y, então, segundo tal critério, a letra que substituiria corretamente o ponto de interrogação é",
+      "texto_apoio": null,
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": "A figura triangular com as letras não foi extraída do PDF; sem ela a sequência não pode ser avaliada.",
+      "observacao_importacao": "A figura triangular com as letras não foi extraída do PDF; sem ela a sequência não pode ser avaliada.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "P"
+        },
+        {
+          "letra": "B",
+          "texto": "Q"
+        },
+        {
+          "letra": "C",
+          "texto": "R"
+        },
+        {
+          "letra": "D",
+          "texto": "S"
+        },
+        {
+          "letra": "E",
+          "texto": "T"
+        }
+      ]
+    },
+    {
+      "numero": 28,
+      "materia_slug": "raciocinio-logico-matematica",
+      "assunto": "Lógica proposicional",
+      "enunciado": "Sejam as afirmações:\n\n– “Todo policial é forte.”\n– “Existem policiais altos.”\n\nConsiderando que as duas afirmações são verdadeiras, então, com certeza, é correto afirmar que:",
+      "texto_apoio": null,
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Todo policial alto não é forte."
+        },
+        {
+          "letra": "B",
+          "texto": "Todo policial forte é alto."
+        },
+        {
+          "letra": "C",
+          "texto": "Existem policiais baixos e fracos."
+        },
+        {
+          "letra": "D",
+          "texto": "Algum policial alto não é forte."
+        },
+        {
+          "letra": "E",
+          "texto": "Algum policial forte é alto."
+        }
+      ]
+    },
+    {
+      "numero": 29,
+      "materia_slug": "raciocinio-logico-matematica",
+      "assunto": "Análise combinatória",
+      "enunciado": "Certo dia, um automóvel passou em alta velocidade por uma avenida, excedendo o limite ali permitido. Um policial de plantão no local tentou anotar o número da placa do carro do infrator, mas não conseguiu fazê-lo por completo: memorizou apenas o prefixo (CSA) e, da parte numérica, lembrava somente que o algarismo da esquerda era ímpar e o da direita era par. Com base nessas informações, o total de possibilidades para o número da placa de tal automóvel é",
+      "texto_apoio": null,
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "2 500"
+        },
+        {
+          "letra": "B",
+          "texto": "2 000"
+        },
+        {
+          "letra": "C",
+          "texto": "1 000"
+        },
+        {
+          "letra": "D",
+          "texto": "250"
+        },
+        {
+          "letra": "E",
+          "texto": "100"
+        }
+      ]
+    },
+    {
+      "numero": 30,
+      "materia_slug": "raciocinio-logico-matematica",
+      "assunto": "Lógica de ordenação",
+      "enunciado": "Certo dia, três policiais militares − Alceste, Belo e Guerra − foram designados para cumprir tarefas distintas entre si.\n\nConsidere as seguintes informações:\n− seus tempos de serviço na Corporação eram: 12, 15 e 19 anos, não respectivamente;\n− as tarefas para as quais eles foram designados eram: patrulhamento de um bairro, acompanhamento de um evento e patrulhamento do trânsito em uma região;\n− a Alceste coube exercer o acompanhamento do evento;\n− na ocasião, Guerra tinha 19 anos de serviço na Corporação;\n− aquele que tinha 12 anos de serviço fez o patrulhamento do trânsito.\n\nCom base nas informações dadas, é correto afirmar que",
+      "texto_apoio": null,
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Alceste tinha 12 anos de serviço na Corporação."
+        },
+        {
+          "letra": "B",
+          "texto": "Belo tinha 12 anos de serviço na Corporação."
+        },
+        {
+          "letra": "C",
+          "texto": "Belo fez o patrulhamento do bairro."
+        },
+        {
+          "letra": "D",
+          "texto": "Alceste não tinha 15 anos de serviço na Corporação."
+        },
+        {
+          "letra": "E",
+          "texto": "Guerra fez o patrulhamento do trânsito."
+        }
+      ]
+    },
+    {
+      "numero": 31,
+      "materia_slug": "historia",
+      "assunto": "Constituição de 1824",
+      "enunciado": "A Constituição de 1824 estabeleceu os princípios fundamentais da organização do Estado Brasileiro. Com base nessa Constituição, o Brasil",
+      "texto_apoio": null,
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "tornou-se uma Monarquia constitucional regida por três poderes: Conselho de Estado, Senado e Câmara dos deputados."
+        },
+        {
+          "letra": "B",
+          "texto": "passou a ter um chefe de Estado e um chefe de governo, representados, respectivamente, pelo poder executivo e pelo primeiro ministro."
+        },
+        {
+          "letra": "C",
+          "texto": "foi dividido em vários estados e municípios, cujos governantes eram eleitos pelo voto direto dos eleitores dessas regiões."
+        },
+        {
+          "letra": "D",
+          "texto": "tornou-se um Estado Laico, em que o governo federal assegurava a liberdade de manifestação religiosa aos cidadãos."
+        },
+        {
+          "letra": "E",
+          "texto": "passou a ter um imperador que utilizava o poder moderador para exercer o controle sobre os demais poderes."
+        }
+      ]
+    },
+    {
+      "numero": 32,
+      "materia_slug": "historia",
+      "assunto": "Brasil Colônia",
+      "enunciado": "Analise o texto. Não era possível explorar a colônia sem, de certo modo, desenvolvê-la; ainda que esse \"desenvolvimento\" se fizesse nas linhas de uma economia dependente, não podia deixar de envolver um aumento necessário de população na colônia, e uma complexidade crescente da sociedade colonial – o que começava a abrir a possibilidade de pouco a pouco se manifestar oposição de interesses entre os colonos e a metrópole. Nesse sentido, o perigo secessionista é inerente ao processo de colonização, e com ele se defrontaram todas as metrópoles. Mas, num segundo plano, e dadas as peculiaridades de relação colônia-metrópole, no caso Brasil-Portugal, o simples crescimento demográfico da colônia já se apresentava como algo ameaçador: quando a descoberta dos metais nobres e o início da mineração provocaram um forte movimento populacional para as Minas Gerais, atemorizam-se os dirigentes metropolitanos. (Fernando A. Novais. Portugal e Brasil na crise do antigo sistema colonial. São Paulo: Hucitec, 1981. p. 142) Uma análise do texto permite afirmar que, no processo de colonização do Brasil,",
+      "texto_apoio": null,
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Portugal, para explorar a colônia, teve que estabelecer as bases do desenvolvimento que, contraditoriamente, acabou despertando ideais de libertação na colônia."
+        },
+        {
+          "letra": "B",
+          "texto": "Portugal, por medo da ameaça dos invasores, deu autonomia às capitanias hereditárias para desenvolverem uma economia diversificada na colônia."
+        },
+        {
+          "letra": "C",
+          "texto": "a Coroa portuguesa, ao permitir, desde o início, a criação de indústrias na colônia, possibilitou o surgimento de grupos políticos interessados na acumulação de riquezas."
+        },
+        {
+          "letra": "D",
+          "texto": "a Coroa portuguesa, para impedir a divisão da colônia, estimulou o crescimento da população com o objetivo de assegurar a posse do território americano."
+        },
+        {
+          "letra": "E",
+          "texto": "a Metrópole portuguesa, com o intuito de promover o desenvolvimento autônomo da colônia, criou um sistema de controle e de fiscalização nas regiões mineradoras."
+        }
+      ]
+    },
+    {
+      "numero": 33,
+      "materia_slug": "historia",
+      "assunto": "Era Vargas",
+      "enunciado": "No período da Segunda Guerra Mundial, o governo de Getúlio Vargas adotou uma política externa de acordo com os seus interesses políticos e econômicos. Com base nessa consideração, é correto afirmar que,\nI. no início da guerra, o governo manteve-se neutro, apesar de o presidente ter manifestado posições políticas que o aproximavam dos países do Eixo;\nII. desde o início da guerra, o governo manteve seu apoio incondicional aos países Aliados, pois defendia princípios políticos do liberalismo clássico;\nIII. a partir de 1942, o governo decidiu, depois de sofrer muitas pressões dos Estados Unidos, alinhar-se ao bloco dos Aliados contra os países do Eixo;\nIV. no final da guerra, o governo resolveu declarar apoio aos países do Eixo, pois percebeu que os Aliados estavam sendo influenciados pela União Soviética.\n\nEstá correto o que se afirma APENAS em",
+      "texto_apoio": null,
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "I e II."
+        },
+        {
+          "letra": "B",
+          "texto": "I e III."
+        },
+        {
+          "letra": "C",
+          "texto": "II e III."
+        },
+        {
+          "letra": "D",
+          "texto": "II e IV."
+        },
+        {
+          "letra": "E",
+          "texto": "III e IV."
+        }
+      ]
+    },
+    {
+      "numero": 34,
+      "materia_slug": "historia",
+      "assunto": "História do Brasil",
+      "enunciado": "Considere a foto. Ernesto \"Che\" Guevara chega ao Brasil para uma visita oficial. ( In: Antonio Pedro, Lizânias S. Lima e Yone de Carvalho. História do mundo Ocidental.) No momento histórico em que chegou ao Brasil, “Che” Guevara foi condecorado com a Ordem do Cruzeiro do Sul por um presidente brasileiro que",
+      "texto_apoio": null,
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": "A foto citada no enunciado não foi extraída do PDF. Confira a imagem original antes de aprovar ou descarte.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "foi deposto por um golpe de Estado porque pretendia realizar, com amplo apoio popular, as reformas de base no país."
+        },
+        {
+          "letra": "B",
+          "texto": "renunciou ao mandato porque foi pressionado pelos poderes legislativo e judiciário, em razão de sua política ultra-esquerdista."
+        },
+        {
+          "letra": "C",
+          "texto": "adotou uma política externa baseada nos princípios da autodeterminação dos povos, agradando com isso setores progressistas."
+        },
+        {
+          "letra": "D",
+          "texto": "rompeu relações diplomáticas com a União Soviética porque realizou acordos bilaterais com os Estados Unidos da América."
+        },
+        {
+          "letra": "E",
+          "texto": "desenvolveu a industrialização com capital externo e com emissões de moeda, criando atrito com o Fundo Monetário Internacional."
+        }
+      ]
+    },
+    {
+      "numero": 35,
+      "materia_slug": "historia",
+      "assunto": "Ditadura Militar",
+      "enunciado": "Os governos militares tiveram em comum o fato de manterem no país um regime político que contrariava os princípios de Estado de direito. Entretanto, cada um desses governos adotou medidas que os diferenciaram. Identifique a alternativa que associa corretamente o presidente e uma decisão política de seu governo:",
+      "texto_apoio": null,
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Arthur da Costa e Silva\nAmpliou os poderes do executivo, que poderia fechar o Congresso Nacional, cassar mandatos e suspender direitos em caso de violações à Lei de Imprensa e à Lei de Segurança Nacional."
+        },
+        {
+          "letra": "B",
+          "texto": "Ernesto Geisel\nDecidiu romper relações diplomáticas com os Estados Unidos da América devido aos protestos realizados pelo governo desse país por causa do seqüestro do embaixador estadunidense."
+        },
+        {
+          "letra": "C",
+          "texto": "Garrastazu Médici\nPromoveu uma restrita abertura política, quando aprovou uma lei concedendo anistia aos exilados e presos políticos da oposição e aos que participaram de órgãos de repressão e de tortura."
+        },
+        {
+          "letra": "D",
+          "texto": "Humberto A. Castelo Branco\nDeixou claro para a nação que seu sucessor seria escolhido por eleição direta, mas não pôde realizar a sua meta política porque acabou sofrendo um golpe dos setores militares de \"linha dura\"."
+        },
+        {
+          "letra": "E",
+          "texto": "João B. Figueiredo\nEnviou, no final do seu mandato político, proposta de eleições diretas para presidente do Congresso Nacional, pois pretendia completar o processo de transição democrática no país."
+        }
+      ]
+    },
+    {
+      "numero": 36,
+      "materia_slug": "geografia",
+      "assunto": "Movimentos de massa",
+      "enunciado": "Anualmente, quando tem início o período de chuvas, ocorrem em várias partes do Brasil cenas de escorregamento como esta. http://correio24horas.com\n\nSobre a situação apresentada, são feitas as seguintes afirmações:\nI. Problemas de deslizamentos de terra em áreas íngremes ocorrem por causa das chuvas e não pela ocupação indevida da área.\nII. As encostas dos morros tornam-se, muitas vezes, a única alternativa de moradia para a população mais pobre.\nIII. As encostas de morros, quando desmatadas e ocupadas por construções irregulares, são consideradas áreas de risco.\n\nEstá correto o que se afirma APENAS em",
+      "texto_apoio": null,
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": "A foto citada no enunciado não foi extraída do PDF. Confira a imagem original antes de aprovar ou descarte.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "I."
+        },
+        {
+          "letra": "B",
+          "texto": "I e II."
+        },
+        {
+          "letra": "C",
+          "texto": "I e III."
+        },
+        {
+          "letra": "D",
+          "texto": "II e III."
+        },
+        {
+          "letra": "E",
+          "texto": "II."
+        }
+      ]
+    },
+    {
+      "numero": 37,
+      "materia_slug": "geografia",
+      "assunto": "Geografia agrária",
+      "enunciado": "Esse produto agrícola foi responsável por uma verdadeira revolução socioeconômica no Brasil moderno. O produto responde por uma entrada de dinheiro para o Brasil de mais de sete bilhões de dólares anuais mais cinco vezes esse valor, se considerados os benefícios que gera ao longo da sua extensa cadeia produtiva. (...) O explosivo crescimento da produção, de quase 260 vezes no transcorrer de apenas quatro décadas, determinou uma série de mudanças sem precedentes na história do país. (<http://:www.embrapa.gov.br>\n\nO produto a que o texto se refere é",
+      "texto_apoio": null,
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "possivelmente_desatualizada",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "o café."
+        },
+        {
+          "letra": "B",
+          "texto": "a cana-de-açúcar."
+        },
+        {
+          "letra": "C",
+          "texto": "a soja."
+        },
+        {
+          "letra": "D",
+          "texto": "o algodão."
+        },
+        {
+          "letra": "E",
+          "texto": "a laranja."
+        }
+      ]
+    },
+    {
+      "numero": 38,
+      "materia_slug": "geografia",
+      "assunto": "Geografia da população",
+      "enunciado": "Considere as pirâmides etárias da população brasileira (1980 e 2005).\n\nA comparação entre as pirâmides etárias revela que no período analisado ocorreu",
+      "texto_apoio": null,
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": "As pirâmides etárias (1980 e 2005) não foram extraídas do PDF; a comparação depende das figuras.",
+      "observacao_importacao": "As pirâmides etárias (1980 e 2005) não foram extraídas do PDF; a comparação depende das figuras.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "inversão na tendência normal, pois em 2005 havia o predomínio da população adulta e idosa masculina."
+        },
+        {
+          "letra": "B",
+          "texto": "aumento do número de crianças e jovens devido à acentuada queda nas taxas de mortalidade infantil."
+        },
+        {
+          "letra": "C",
+          "texto": "pequeno aumento na faixa de idosos, mas a população continuou com predomínio de crianças e jovens."
+        },
+        {
+          "letra": "D",
+          "texto": "sensível aumento da população adulta, consequência da gradativa diminuição da taxa de natalidade."
+        },
+        {
+          "letra": "E",
+          "texto": "diminuição da população adulta masculina em 2005, resultado da grande violência nas áreas urbanas."
+        }
+      ]
+    },
+    {
+      "numero": 39,
+      "materia_slug": "geografia",
+      "assunto": "Relevo",
+      "enunciado": "Considere o perfil topográfico e o mapa do Nordeste apresentados a seguir.\n\nO perfil apresentado destaca as formas de relevo atravessadas pela linha",
+      "texto_apoio": null,
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": "O perfil topográfico e o mapa do Nordeste não foram extraídos do PDF; a questão depende das figuras.",
+      "observacao_importacao": "O perfil topográfico e o mapa do Nordeste não foram extraídos do PDF; a questão depende das figuras.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "1."
+        },
+        {
+          "letra": "B",
+          "texto": "2."
+        },
+        {
+          "letra": "C",
+          "texto": "3."
+        },
+        {
+          "letra": "D",
+          "texto": "4."
+        },
+        {
+          "letra": "E",
+          "texto": "5."
+        }
+      ]
+    },
+    {
+      "numero": 40,
+      "materia_slug": "geografia",
+      "assunto": "Agricultura irrigada",
+      "enunciado": "A região de agricultura irrigada aparece como um verdadeiro oásis, após quilômetros e quilômetros de paisagens áridas, com solos endurecidos e quebradiços e arbustos ressecados. Com seus pomares e hortas cultivados em solos umedecidos, graças a numerosos canais que transportam água em todas as direções. Na paisagem vemos cultivos de frutas variadas, justificando o que dizem seus moradores: “Isso aqui é uma grande salada de frutas”.\n\nO texto faz referência à área baiana indicada pelo número",
+      "texto_apoio": null,
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": "O mapa com as áreas numeradas não foi extraído do PDF; a questão depende da figura.",
+      "observacao_importacao": "O mapa com as áreas numeradas não foi extraído do PDF; a questão depende da figura.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "1."
+        },
+        {
+          "letra": "B",
+          "texto": "2."
+        },
+        {
+          "letra": "C",
+          "texto": "3."
+        },
+        {
+          "letra": "D",
+          "texto": "4."
+        },
+        {
+          "letra": "E",
+          "texto": "5."
+        }
+      ]
+    },
+    {
+      "numero": 41,
+      "materia_slug": "atualidades",
+      "assunto": "Atualidades internacionais",
+      "enunciado": "A Folha de S. Paulo, em 03/12/2008, informava que o ataque filmado pelas câmeras de um hotel era um “dos diversos ataques coordenados que os terroristas realizaram pelas regiões mais nobres de Mumbai, há uma semana. Em três dos alvos − nos hotéis luxuosos Oberoi Trident e Taj Mahal Palace e no centro judaico Chabad Lubavitch − eles mantiveram centenas de pessoas reféns, até sextafeira (28)”. Segundo o jornal, “os ataques, que mataram 172 e feriram cerca de 300, foram assumidos por um grupo desconhecido, Mujahedin de Deccan”. Mumbai é uma das mais importantes cidades",
+      "texto_apoio": null,
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "possivelmente_desatualizada",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "da Turquia."
+        },
+        {
+          "letra": "B",
+          "texto": "do Paquistão."
+        },
+        {
+          "letra": "C",
+          "texto": "do Azerbaijão."
+        },
+        {
+          "letra": "D",
+          "texto": "do Afeganistão."
+        },
+        {
+          "letra": "E",
+          "texto": "da Índia."
+        }
+      ]
+    },
+    {
+      "numero": 42,
+      "materia_slug": "atualidades",
+      "assunto": "Atualidades internacionais",
+      "enunciado": "Os piratas que dominaram o navio petroleiro “Sirius Star” e seqüestraram os seus 25 tripulantes pediram, no dia 20 de novembro de 2008, um resgate de US$ 25 milhões de dólares, que deveriam ser pagos em dez dias a partir daquela data. O navio estava carregado com 300 mil toneladas de petróleo, avaliadas em cerca de 100 milhões de dólares. Os sequestradores são piratas",
+      "texto_apoio": null,
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "possivelmente_desatualizada",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "sudaneses."
+        },
+        {
+          "letra": "B",
+          "texto": "jordanianos."
+        },
+        {
+          "letra": "C",
+          "texto": "somalis."
+        },
+        {
+          "letra": "D",
+          "texto": "sauditas."
+        },
+        {
+          "letra": "E",
+          "texto": "djibutianos."
+        }
+      ]
+    },
+    {
+      "numero": 43,
+      "materia_slug": "atualidades",
+      "assunto": "Atualidades nacionais",
+      "enunciado": "O presidente do Supremo Tribunal Federal, Gilmar Mendes, solicitou que o juiz Fausto De Sanctis fosse intimado pela Corregedoria para se explicar sobre os motivos que o levaram a solicitar a prisão de famoso banqueiro brasileiro. No dia 8 de julho de 2008, De Sanctis decretou, pela primeira vez, a prisão do banqueiro, que foi solto, no dia seguinte, a pedido de Gilmar Mendes. O banqueiro não completou 24 horas em liberdade e teve a sua prisão ordenada por De Sanctis, novamente. A segunda prisão aconteceu por suposta tentativa de suborno de um policial com US$ 1 milhão, feita a pedido do banqueiro",
+      "texto_apoio": null,
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "possivelmente_desatualizada",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Daniel Dantas."
+        },
+        {
+          "letra": "B",
+          "texto": "Salvatore Cacciola."
+        },
+        {
+          "letra": "C",
+          "texto": "Lucio Fábio Godoy de Sá."
+        },
+        {
+          "letra": "D",
+          "texto": "Hugo Chicaroni."
+        },
+        {
+          "letra": "E",
+          "texto": "Naji Nahas."
+        }
+      ]
+    },
+    {
+      "numero": 44,
+      "materia_slug": "atualidades",
+      "assunto": "Atualidades internacionais",
+      "enunciado": "No dia 21 de novembro de 2008, o Brasil convocou para consultas o embaixador Antonino Marques Porto após a decisão do presidente do Equador, Rafael Correa, de iniciar um processo internacional para",
+      "texto_apoio": null,
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "possivelmente_desatualizada",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "não pagar 261 milhões de dólares relativos à compra de 10 aviões modelo tucano para as forças armadas equatorianas."
+        },
+        {
+          "letra": "B",
+          "texto": "não honrar o pagamento de empréstimo de 243 milhões de dólares ao BNDES feito para a construção de usina hidrelética."
+        },
+        {
+          "letra": "C",
+          "texto": "expulsar os mais de 20 mil brasileiros que vivem em território equatoriano."
+        },
+        {
+          "letra": "D",
+          "texto": "interromper o fornecimento de gás natural contratado pelo Brasil para os próximos dez anos, alegando necessidade de reajuste de preços."
+        },
+        {
+          "letra": "E",
+          "texto": "tomar posse das duas refinarias que a Petrobrás mantém em território equatoriano para nacionalizar a exploração de bens naturais."
+        }
+      ]
+    },
+    {
+      "numero": 45,
+      "materia_slug": "atualidades",
+      "assunto": "Atualidades culturais",
+      "enunciado": "E se alguém nascesse velho? É este o mote para o novo filme de David Fincher, que começou a ser exibido no Brasil em 16 de janeiro deste ano. Baseado num conto de F. Scott Fitzgerald, o filme conta a história de um homem que nasceu com aparência de 80 anos e que fica jovem à medida que o tempo passa. Indicado para o Oscar de melhor filme, no Brasil ele recebeu o título de",
+      "texto_apoio": null,
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "possivelmente_desatualizada",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "O curioso caso de Benjamin Button."
+        },
+        {
+          "letra": "B",
+          "texto": "Milk – a voz da liberdade."
+        },
+        {
+          "letra": "C",
+          "texto": "A vida dos outros."
+        },
+        {
+          "letra": "D",
+          "texto": "O cavaleiro das trevas."
+        },
+        {
+          "letra": "E",
+          "texto": "Foi apenas um sonho."
+        }
+      ]
+    },
+    {
+      "numero": 46,
+      "materia_slug": "direito-constitucional",
+      "assunto": "Direitos e garantias fundamentais",
+      "enunciado": "Considere as seguintes assertivas a respeito dos direitos e garantias fundamentais:\nI. Ninguém será preso senão em flagrante delito ou por ordem escrita e fundamentada de autoridade judiciária competente, inclusive nos casos de transgressão militar ou crime propriamente militar, definidos em lei.\nII. Conceder-se-á mandado de segurança para proteger direito líquido e certo amparado por \"habeas-corpus\" ou \"habeas-data\", quando o responsável pela ilegalidade ou abuso de poder for autoridade pública.\nIII. O preso será informado de seus direitos, entre os quais o de permanecer calado, sendo-lhe assegurada a assistência da família e de advogado.\nIV. É assegurada, nos termos da lei, a prestação de assistência religiosa nas entidades civis e militares de internação coletiva.\n\nDe acordo com a Constituição Federal brasileira, está correto o que se afirma APENAS em",
+      "texto_apoio": null,
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "possivelmente_desatualizada",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "I e II."
+        },
+        {
+          "letra": "B",
+          "texto": "I, II e III."
+        },
+        {
+          "letra": "C",
+          "texto": "I, III e IV."
+        },
+        {
+          "letra": "D",
+          "texto": "II, III e IV."
+        },
+        {
+          "letra": "E",
+          "texto": "III e IV."
+        }
+      ]
+    },
+    {
+      "numero": 47,
+      "materia_slug": "direito-constitucional",
+      "assunto": "Sucessão presidencial",
+      "enunciado": "Em caso de impedimento do Presidente e do Vice-Presidente, ou vacância dos respectivos cargos, serão sucessivamente chamados ao exercício da Presidência o Presidente",
+      "texto_apoio": null,
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "possivelmente_desatualizada",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "da Câmara dos Deputados, o do Senado Federal e o do Supremo Tribunal Federal."
+        },
+        {
+          "letra": "B",
+          "texto": "do Supremo Tribunal Federal, o da Câmara dos Deputados e o do Senado Federal."
+        },
+        {
+          "letra": "C",
+          "texto": "do Senado Federal, o do Supremo Tribunal Federal e o da Câmara dos Deputados."
+        },
+        {
+          "letra": "D",
+          "texto": "da Câmara dos Deputados, o do Supremo Tribunal Federal e o do Senado Federal."
+        },
+        {
+          "letra": "E",
+          "texto": "do Supremo Tribunal Federal, o do Senado Federal e o da Câmara dos Deputados."
+        }
+      ]
+    },
+    {
+      "numero": 48,
+      "materia_slug": "direito-constitucional",
+      "assunto": "Estado de Defesa",
+      "enunciado": "Com relação ao Estado de Defesa, é correto afirmar:",
+      "texto_apoio": null,
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "possivelmente_desatualizada",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "O tempo de duração do estado de defesa não será superior a trinta dias, podendo ser prorrogado uma vez, por igual período, se persistirem as razões que justificaram a sua decretação."
+        },
+        {
+          "letra": "B",
+          "texto": "Na vigência do estado de defesa é permitida a incomunicabilidade do preso, havendo dispositivo constitucional expresso."
+        },
+        {
+          "letra": "C",
+          "texto": "Na vigência do estado de defesa, em regra, a prisão ou detenção de qualquer pessoa não poderá ser superior a sessenta dias."
+        },
+        {
+          "letra": "D",
+          "texto": "Decretado o estado de defesa ou sua prorrogação, o Presidente da República, dentro de vinte e quatro horas, submeterá o ato com a respectiva justificação ao Senado Federal."
+        },
+        {
+          "letra": "E",
+          "texto": "Na vigência do Estado de Defesa é vedada, em qualquer hipótese, restrição aos direitos de sigilo de correspondência e de comunicação telegráfica e telefônica."
+        }
+      ]
+    },
+    {
+      "numero": 49,
+      "materia_slug": "direito-constitucional",
+      "assunto": "Segurança pública",
+      "enunciado": "Considere as seguintes assertivas a respeito da Segurança Pública:\nI. Às polícias militares cabem a polícia ostensiva e a preservação da ordem pública; aos corpos de bombeiros militares, além das atribuições definidas em lei, incumbe a execução de atividades de defesa civil.\nII. As polícias militares e corpos de bombeiros militares, subordinam-se, juntamente com as polícias civis, aos Governadores dos Estados e do Distrito Federal.\nIII. A polícia ferroviária federal, órgão temporário, organizado e mantido pelos Estados e Distrito Federal, destina-se, na forma da lei, ao patrulhamento ostensivo das ferrovias federais.\nIV. Às polícias civis, dirigidas por delegados de polícia de carreira, incumbem, ressalvada a competência da União, as funções de polícia judiciária e a apuração de infrações penais, exceto as militares.\n\nDe acordo com a Constituição Federal brasileira, está correto o que se afirma APENAS em",
+      "texto_apoio": null,
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "possivelmente_desatualizada",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "I, II e III."
+        },
+        {
+          "letra": "B",
+          "texto": "I, II e IV."
+        },
+        {
+          "letra": "C",
+          "texto": "I e IV."
+        },
+        {
+          "letra": "D",
+          "texto": "II e III."
+        },
+        {
+          "letra": "E",
+          "texto": "II, III e IV."
+        }
+      ]
+    },
+    {
+      "numero": 50,
+      "materia_slug": "direitos-humanos",
+      "assunto": "Direito à vida",
+      "enunciado": "Considere as seguintes assertivas a respeito do Direito à Vida previsto no Pacto de São José da Costa Rica:\nI. Não se pode restabelecer a pena de morte nos Estados que a hajam abolido.\nII. Em nenhum caso pode a pena de morte ser aplicada a delitos políticos, nem a delitos comuns conexos com delitos políticos.\nIII. Não se deve impor a pena de morte a pessoa que, no momento da perpetração do delito, for menor de vinte e um anos, ou maior de sessenta.\nIV. Toda pessoa condenada à morte tem direito a solicitar anistia, indulto ou comutação da pena, os quais podem ser concedidos em todos os casos. Está correto o que se afirma APENAS em",
+      "texto_apoio": null,
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "possivelmente_desatualizada",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "I e IV."
+        },
+        {
+          "letra": "B",
+          "texto": "I, II e IV."
+        },
+        {
+          "letra": "C",
+          "texto": "II e III."
+        },
+        {
+          "letra": "D",
+          "texto": "II, III e IV."
+        },
+        {
+          "letra": "E",
+          "texto": "I, II e III."
+        }
+      ]
+    },
+    {
+      "numero": 51,
+      "materia_slug": "direitos-humanos",
+      "assunto": "Declaração Universal dos Direitos Humanos",
+      "enunciado": "Considere as seguintes assertivas:\nI. Ninguém será sujeito à interferência em sua vida privada, em sua família, em seu lar ou em sua correspondência, nem a ataque à sua honra e reputação.\nII. Ninguém será arbitrariamente privado de sua nacionalidade, mas poderá, a critério de cada Nação, ser privado do direito de mudar de nacionalidade.\nIII. Todo ser humano tem direito à liberdade de religião; este direito inclui a liberdade de manifestar essa religião ou crença, pelo ensino, pela prática, pelo culto e pela observância, em público ou em particular.\nIV. Todo ser humano tem direito à liberdade de opinião e expressão; este direito inclui a liberdade de, sem interferência, ter opiniões e de procurar, receber e transmitir informações e ideias por quaisquer meios e independentemente de fronteiras.\n\nDe acordo com a Declaração Universal dos Direitos Humanos está correto o que se afirma APENAS em",
+      "texto_apoio": null,
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "possivelmente_desatualizada",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "I, III e IV."
+        },
+        {
+          "letra": "B",
+          "texto": "I, II e III."
+        },
+        {
+          "letra": "C",
+          "texto": "II, III e IV."
+        },
+        {
+          "letra": "D",
+          "texto": "I e II."
+        },
+        {
+          "letra": "E",
+          "texto": "III e IV."
+        }
+      ]
+    },
+    {
+      "numero": 52,
+      "materia_slug": "direitos-humanos",
+      "assunto": "Pacto Internacional dos Direitos Civis e Políticos",
+      "enunciado": "De acordo com o Pacto Internacional dos Direitos Civis e Políticos/1966, é INCORRETO afirmar que",
+      "texto_apoio": null,
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "possivelmente_desatualizada",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "ninguém poderá ser processado ou punido por um delito pelo qual já foi absolvido ou condenado por sentença passada em julgado, em conformidade com a lei e com os procedimentos penais de cada país."
+        },
+        {
+          "letra": "B",
+          "texto": "toda pessoa terá o direito, em qualquer lugar, ao reconhecimento de sua personalidade jurídica."
+        },
+        {
+          "letra": "C",
+          "texto": "ninguém poderá ser preso apenas por não poder cumprir com uma obrigação contratual."
+        },
+        {
+          "letra": "D",
+          "texto": "toda pessoa terá o direito de sair livremente de qualquer país, exceto de seu próprio país."
+        },
+        {
+          "letra": "E",
+          "texto": "toda pessoa que se encontre legalmente no território de um estado terá o direito de nele livremente circular e escolher sua residência. Noções de Direito Administrativo"
+        }
+      ]
+    },
+    {
+      "numero": 53,
+      "materia_slug": "direito-administrativo",
+      "assunto": "Estatuto dos Policiais Militares da Bahia",
+      "enunciado": "Considere as seguintes assertivas a respeito da atribuição de responsabilidades na violação das obrigações e dos deveres policiais militares:\nI. A responsabilidade penal abrange os crimes militares, bem como os crimes de competência da Justiça comum e as contravenções imputados ao policial militar nessa qualidade.\nII. As responsabilidades civil, penal e administrativa poderão cumular-se, sendo independentes entre si.\nIII. A abertura de sindicância ou a instauração de processo disciplinar não interrompe a prescrição até a decisão final por autoridade competente.\nIV. As infrações punidas com demissão prescrevem em três anos, sendo que o prazo de prescrição começa a correr da data em que o fato se tornou conhecido.\n\nDe acordo com o Estatuto dos Policiais Militares do Estado da Bahia está correto o que se afirma APENAS em",
+      "texto_apoio": null,
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "possivelmente_desatualizada",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "I e II."
+        },
+        {
+          "letra": "B",
+          "texto": "I, II e III."
+        },
+        {
+          "letra": "C",
+          "texto": "I e IV."
+        },
+        {
+          "letra": "D",
+          "texto": "II, III e IV."
+        },
+        {
+          "letra": "E",
+          "texto": "III e IV."
+        }
+      ]
+    },
+    {
+      "numero": 54,
+      "materia_slug": "direito-administrativo",
+      "assunto": "Estatuto dos Policiais Militares da Bahia",
+      "enunciado": "De acordo com o Estatuto dos Policiais Militares do Estado da Bahia, considera-se posto de maior escala hierárquica o",
+      "texto_apoio": null,
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "possivelmente_desatualizada",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Major PM."
+        },
+        {
+          "letra": "B",
+          "texto": "Tenente Coronel PM."
+        },
+        {
+          "letra": "C",
+          "texto": "Coronel PM."
+        },
+        {
+          "letra": "D",
+          "texto": "Capitão PM."
+        },
+        {
+          "letra": "E",
+          "texto": "1º Tenente PM."
+        }
+      ]
+    },
+    {
+      "numero": 55,
+      "materia_slug": "direito-administrativo",
+      "assunto": "Atos administrativos",
+      "enunciado": "No tocante à classificação dos Atos Administrativos, com relação aos efeitos, considera ato constitutivo",
+      "texto_apoio": null,
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "possivelmente_desatualizada",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "a homologação."
+        },
+        {
+          "letra": "B",
+          "texto": "a licença."
+        },
+        {
+          "letra": "C",
+          "texto": "a anulação."
+        },
+        {
+          "letra": "D",
+          "texto": "as certidões."
+        },
+        {
+          "letra": "E",
+          "texto": "a permissão."
+        }
+      ]
+    },
+    {
+      "numero": 56,
+      "materia_slug": "direito-administrativo",
+      "assunto": "Organização administrativa",
+      "enunciado": "Com relação à Classificação dos Órgãos Públicos, quanto à posição estatal, as Casas Legislativas e as Secretarias de Estado são, respectivamente, órgãos",
+      "texto_apoio": null,
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "possivelmente_desatualizada",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "independentes e superiores."
+        },
+        {
+          "letra": "B",
+          "texto": "independentes e autônomos."
+        },
+        {
+          "letra": "C",
+          "texto": "autônomos e superiores."
+        },
+        {
+          "letra": "D",
+          "texto": "autônomos e independentes."
+        },
+        {
+          "letra": "E",
+          "texto": "superiores e subalternos."
+        }
+      ]
+    },
+    {
+      "numero": 57,
+      "materia_slug": "direito-penal",
+      "assunto": "Arrependimento eficaz",
+      "enunciado": "Tício, movido pela intenção de matar seu desafeto Paulus, atraiu-o para local ermo e lhe desferiu um golpe de faca, causando-lhe grave ferimento no abdome, com intensa hemorragia e perigo de vida. Ao perceber a gravidade do ferimento causado, Tício se arrependeu e levou Paulus a um hospital, onde este foi operado e salvo. Nesse caso, Tício",
+      "texto_apoio": null,
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "possivelmente_desatualizada",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "responderá por tentativa de homicídio, pois, apesar do arrependimento posterior, a intenção inicial de Tício era de matar Paulus."
+        },
+        {
+          "letra": "B",
+          "texto": "responderá por lesões corporais leves, porque, em razão da intervenção cirúrgica, a vítima se recuperou."
+        },
+        {
+          "letra": "C",
+          "texto": "não responderá por nenhum delito, porque ocorreu arrependimento eficaz e a vítima se recuperou da lesão sofrida."
+        },
+        {
+          "letra": "D",
+          "texto": "responderá por lesão corporal de natureza grave, pois, apesar do arrependimento eficaz, a vítima recebeu ferimento de que resultou perigo de vida."
+        },
+        {
+          "letra": "E",
+          "texto": "responderá por homicídio consumado, pois a lesão era apta a causar a morte de Paulus, que só não morreu em razão da intervenção cirúrgica a que foi submetido."
+        }
+      ]
+    },
+    {
+      "numero": 58,
+      "materia_slug": "direito-penal",
+      "assunto": "Roubo",
+      "enunciado": "João aproximou-se de José numa via pública, enfiou a mão no bolso traseiro de sua calça e subtraiu-lhe a carteira. José, no entanto, percebeu a ação de João e agarrou-lhe a mão. João desferiu vários socos e pontapés em José, causando-lhe ferimentos leves, conseguiu desvencilhar-se e fugir de posse do produto do crime. Nesse caso, João responderá por",
+      "texto_apoio": null,
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "possivelmente_desatualizada",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "tentativa de roubo."
+        },
+        {
+          "letra": "B",
+          "texto": "furto qualificado pela destreza."
+        },
+        {
+          "letra": "C",
+          "texto": "roubo consumado."
+        },
+        {
+          "letra": "D",
+          "texto": "furto simples."
+        },
+        {
+          "letra": "E",
+          "texto": "tentativa de furto qualificado pela destreza."
+        }
+      ]
+    },
+    {
+      "numero": 59,
+      "materia_slug": "direito-penal",
+      "assunto": "Concussão",
+      "enunciado": "Paulo, policial no exercício de fiscalização de trânsito, surpreendeu um motorista dirigindo alcoolizado e pela contramão de direção. Em seguida, exigiu do infrator a quantia de R$ 200,00 para deixá-lo prosseguir livremente. Nesse caso, Paulo responderá pelo crime de",
+      "texto_apoio": null,
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "possivelmente_desatualizada",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "corrupção ativa."
+        },
+        {
+          "letra": "B",
+          "texto": "concussão."
+        },
+        {
+          "letra": "C",
+          "texto": "corrupção passiva."
+        },
+        {
+          "letra": "D",
+          "texto": "prevaricação."
+        },
+        {
+          "letra": "E",
+          "texto": "peculato."
+        }
+      ]
+    },
+    {
+      "numero": 60,
+      "materia_slug": "direito-penal",
+      "assunto": "Excludentes de ilicitude e culpabilidade",
+      "enunciado": "A coação irresistível, o estado de necessidade e a obediência hierárquica são causas excludentes da",
+      "texto_apoio": null,
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "possivelmente_desatualizada",
+      "bloqueio_aprovacao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "culpabilidade."
+        },
+        {
+          "letra": "B",
+          "texto": "ilicitude, da culpabilidade e da ilicitude, respectivamente."
+        },
+        {
+          "letra": "C",
+          "texto": "ilicitude, da ilicitude e da culpabilidade, respectivamente."
+        },
+        {
+          "letra": "D",
+          "texto": "ilicitude."
+        },
+        {
+          "letra": "E",
+          "texto": "culpabilidade, da ilicitude e da culpabilidade, respectivamente."
+        }
+      ]
+    }
+  ]
+}

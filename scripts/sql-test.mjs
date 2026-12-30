@@ -4,7 +4,16 @@
 // Uso: npm run test:sql
 //
 // O que é verificado:
-//   * schema e seed aplicam sem erro; seed é idempotente;
+//   * schema 001, seed 002 e migração 003 aplicam sem erro; seed é idempotente;
+//   * a 003 publica as 20 questões de teste e mantém as reais fora do sorteio se não publicadas;
+//   * sorteio com 0, 5 e 10 questões reais publicadas (reais primeiro, teste completa);
+//   * questão real em rascunho nunca entra no simulado;
+//   * usuário comum é bloqueado nas funções de administração da 003;
+//   * gerador da importação FCC 2009 reproduz exatamente o SQL versionado;
+//   * script de importação FCC 2009 roda depois da 003 (2x), insere 59 questões
+//     como rascunho/is_teste=false, sem publicar e sem entrar no simulado;
+//   * regressão das 48 questões sem observacao_importacao: mesmo que sejam
+//     marcadas como publicadas, reexecutar a importação volta todas a rascunho;
 //   * trigger de perfil (auth.users -> profiles) e default PM-BA/Soldado;
 //   * usuário autenticado só LÊ os próprios dados e NÃO consegue inserir/alterar/
 //     apagar diretamente simulados, respostas, pontos, questões etc.;
@@ -16,7 +25,9 @@
 //   * modelo de questões: 2..26 alternativas, gabarito obrigatório se não
 //     anulada, questão em vários concursos, texto de apoio, imagem etc.
 
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PGlite } from '@electric-sql/pglite';
@@ -24,6 +35,7 @@ import { PGlite } from '@electric-sql/pglite';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const schemaSql = await fs.readFile(path.join(root, 'supabase/migrations/001_schema.sql'), 'utf8');
 const seedSql = await fs.readFile(path.join(root, 'supabase/migrations/002_seed_test_questions.sql'), 'utf8');
+const adminSql = await fs.readFile(path.join(root, 'supabase/migrations/003_admin_status_outdated.sql'), 'utf8');
 
 const CONCURSO = 'c0000000-0000-4000-8000-000000000001';
 const CARGO = 'ca000000-0000-4000-8000-000000000001';
@@ -111,6 +123,42 @@ try {
 } catch (e) {
   check('seed é idempotente (rodar 2x mantém 20 questões)', false, msgErro(e));
 }
+
+// ---------------------------------------------------------------------------
+// Aplica a migração 003 (status, papel de admin e novo sorteio)
+// ---------------------------------------------------------------------------
+try {
+  await db.exec(adminSql);
+  check('migração 003 aplicada sem erros', true);
+} catch (e) {
+  check('migração 003 aplicada sem erros', false, msgErro(e));
+  process.exit(1);
+}
+
+const pos003 = (
+  await db.query(`
+    select count(*) filter (where status = 'publicado')::int as publicadas,
+           count(*) filter (where is_teste and status = 'publicado')::int as teste_publicadas,
+           count(*) filter (where not is_teste)::int as reais
+      from public.questoes
+  `)
+).rows[0];
+check(
+  '003 publica as 20 questões de teste e deixa as 0 reais existentes fora',
+  pos003.publicadas === 20 && pos003.teste_publicadas === 20 && pos003.reais === 0,
+  JSON.stringify(pos003),
+);
+const colunas003 = (
+  await db.query(`
+    select
+      (select count(*)::int from information_schema.columns
+        where table_schema = 'public' and table_name = 'questoes'
+          and column_name in ('status', 'observacao_importacao')) as questoes_cols,
+      (select count(*)::int from information_schema.columns
+        where table_schema = 'public' and table_name = 'profiles' and column_name = 'papel') as perfil_cols
+  `)
+).rows[0];
+check('003 adiciona status/observacao_importacao e profiles.papel', colunas003.questoes_cols === 2 && colunas003.perfil_cols === 1, JSON.stringify(colunas003));
 
 // ---------------------------------------------------------------------------
 // Helpers de sessão
@@ -635,6 +683,386 @@ await como(A, async () => {
   await esperaErro('A NÃO executa dia_atual direto', () => db.query('select public.dia_atual()'), 'permission denied');
   await esperaErro('A NÃO executa validar_questao direto', () => db.query('select public.validar_questao()'), 'permission denied');
 });
+
+// ---------------------------------------------------------------------------
+// 8. Migração 003: sorteio com questões reais publicadas e funções de admin
+// ---------------------------------------------------------------------------
+const I = '11111111-1111-4111-8111-000000000009';
+const J = '11111111-1111-4111-8111-000000000010';
+const K = '11111111-1111-4111-8111-000000000011';
+const L = '11111111-1111-4111-8111-000000000012';
+await criarUsuario(I, 'iana@teste.local', 'Iana');
+await criarUsuario(J, 'joao@teste.local', 'Joao');
+await criarUsuario(K, 'karla@teste.local', 'Karla');
+await criarUsuario(L, 'laura@teste.local', 'Laura');
+
+const realId = (n) => `e0000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
+const REAL_RASCUNHO = realId(1);
+const REAL_PUB = Array.from({ length: 10 }, (_, i) => realId(i + 2));
+let realSeq = 0;
+
+async function criarQuestaoReal({ id, status }) {
+  realSeq += 1;
+  const numero = 100 + realSeq;
+  await db.exec('begin');
+  try {
+    await db.query(
+      `insert into public.questoes
+         (id, materia_id, assunto, banca, ano, numero, enunciado, origem_url, gabarito_tipo, correta, anulada, is_teste, ativo, status)
+       values ($1, $2, 'Sorteio 003', 'FCC', 2009, $3, $4, null, 'definitivo', 'A', false, false, true, $5)`,
+      [id, MAT, numero, `Questão real de teste ${numero}`, status],
+    );
+    for (let i = 0; i < 5; i += 1) {
+      const letra = String.fromCharCode(65 + i);
+      await db.query('insert into public.alternativas (questao_id, ordem, letra, texto) values ($1, $2, $3, $4)', [
+        id,
+        i + 1,
+        letra,
+        `Alternativa ${letra} da questão ${numero}`,
+      ]);
+    }
+    await db.query('insert into public.questao_concursos (questao_id, concurso_id) values ($1, $2)', [id, CONCURSO]);
+    await db.exec('commit');
+  } catch (e) {
+    try {
+      await db.exec('rollback');
+    } catch {
+      /* transação já encerrada */
+    }
+    throw e;
+  }
+}
+
+function ordemValida(sim) {
+  return (
+    JSON.stringify(sim.questoes.map((q) => q.ordem)) === JSON.stringify([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) &&
+    new Set(sim.questoes.map((q) => q.questao_id)).size === 10
+  );
+}
+
+// Questão real em rascunho existe desde o cenário de 0 publicadas
+await criarQuestaoReal({ id: REAL_RASCUNHO, status: 'rascunho' });
+
+// 8.1 Zero questões reais publicadas: completa com 10 questões de teste
+const sim0 = await rpc(I, 'iniciar_simulado');
+check(
+  'sorteio com 0 reais publicadas: 10 questões, todas de teste',
+  sim0.questoes.length === 10 && sim0.questoes.every((q) => q.is_teste === true) && ordemValida(sim0),
+  `${sim0.questoes.length} questões, reais=${sim0.questoes.filter((q) => !q.is_teste).length}`,
+);
+check(
+  'sorteio com 0 reais publicadas: questão real em rascunho fica fora',
+  sim0.questoes.every((q) => q.questao_id !== REAL_RASCUNHO),
+);
+
+// 8.2 Cinco questões reais publicadas: entram as 5, teste completa as outras 5
+for (let i = 0; i < 5; i += 1) await criarQuestaoReal({ id: REAL_PUB[i], status: 'publicado' });
+const sim5 = await rpc(J, 'iniciar_simulado');
+const reais5 = sim5.questoes.filter((q) => q.is_teste === false);
+const teste5 = sim5.questoes.filter((q) => q.is_teste === true);
+check(
+  'sorteio com 5 reais publicadas: 10 questões = 5 reais + 5 de teste',
+  sim5.questoes.length === 10 && reais5.length === 5 && teste5.length === 5 && ordemValida(sim5),
+  `reais=${reais5.length}, teste=${teste5.length}`,
+);
+check(
+  'sorteio com 5 reais publicadas: traz exatamente as 5 reais publicadas',
+  reais5.every((q) => REAL_PUB.slice(0, 5).includes(q.questao_id)),
+  reais5.map((q) => q.questao_id.slice(-4)).join(','),
+);
+check(
+  'sorteio com 5 reais publicadas: questão real em rascunho fica fora',
+  sim5.questoes.every((q) => q.questao_id !== REAL_RASCUNHO),
+);
+
+// 8.3 Dez questões reais publicadas: o simulado é 100% real
+for (let i = 5; i < 10; i += 1) await criarQuestaoReal({ id: REAL_PUB[i], status: 'publicado' });
+const sim10 = await rpc(K, 'iniciar_simulado');
+const reais10 = sim10.questoes.filter((q) => q.is_teste === false);
+check(
+  'sorteio com 10 reais publicadas: 10 questões, todas reais (nenhuma de teste)',
+  sim10.questoes.length === 10 && reais10.length === 10 && ordemValida(sim10),
+  `reais=${reais10.length}, teste=${sim10.questoes.filter((q) => q.is_teste).length}`,
+);
+check(
+  'sorteio com 10 reais publicadas: traz exatamente as 10 reais publicadas',
+  reais10.every((q) => REAL_PUB.includes(q.questao_id)),
+  reais10.map((q) => q.questao_id.slice(-4)).join(','),
+);
+check(
+  'sorteio com 10 reais publicadas: questão real em rascunho fica fora',
+  sim10.questoes.every((q) => q.questao_id !== REAL_RASCUNHO),
+);
+const rascunhoEmSimulados = (
+  await db.query(
+    `select count(*)::int as n
+       from public.simulado_questoes sq
+       join public.simulados s on s.id = sq.simulado_id
+      where s.user_id = any($1::uuid[]) and sq.questao_id = $2`,
+    [[I, J, K], REAL_RASCUNHO],
+  )
+).rows[0].n;
+check('questão real em rascunho não aparece em nenhum simulado (0/5/10 publicadas)', rascunhoEmSimulados === 0, rascunhoEmSimulados);
+
+// 8.4 Usuário comum não acessa as funções de administração da 003
+const papelA = (await db.query('select papel from public.profiles where id = $1', [A])).rows[0].papel;
+check('perfil comum tem papel = usuario por padrão', papelA === 'usuario', papelA);
+await como(A, async () => {
+  await esperaErro(
+    'usuário comum NÃO lista questões (admin_listar_questoes)',
+    () => db.query('select public.admin_listar_questoes()'),
+    'acesso restrito',
+  );
+  await esperaErro(
+    'usuário comum NÃO muda status (admin_mudar_status)',
+    () => db.query("select public.admin_mudar_status($1, 'publicado')", [REAL_RASCUNHO]),
+    'acesso restrito',
+  );
+  await esperaErro(
+    'usuário comum NÃO edita questão (admin_editar_questao)',
+    () => db.query("select public.admin_editar_questao($1, '{\"enunciado\":\"Hackeado\"}'::jsonb)", [REAL_RASCUNHO]),
+    'acesso restrito',
+  );
+  await esperaErro(
+    'usuário comum NÃO executa exigir_admin direto',
+    () => db.query('select public.exigir_admin()'),
+    'permission denied',
+  );
+  await esperaErro(
+    'usuário comum NÃO promove o próprio perfil a admin',
+    () => db.query("update public.profiles set papel = 'admin' where id = $1", [A]),
+    'permission denied',
+  );
+});
+const rascDepois = (await db.query('select status, enunciado from public.questoes where id = $1', [REAL_RASCUNHO])).rows[0];
+check(
+  'tentativas do usuário comum não alteraram a questão em rascunho',
+  rascDepois.status === 'rascunho' && !rascDepois.enunciado.includes('Hackeado'),
+  JSON.stringify(rascDepois),
+);
+const papelADepois = (await db.query('select papel from public.profiles where id = $1', [A])).rows[0].papel;
+check('tentativa de auto-promoção não alterou o papel do usuário comum', papelADepois === 'usuario', papelADepois);
+
+// Anônimo nem chega ao corpo das funções (sem EXECUTE)
+await como(null, async () => {
+  await esperaErro(
+    'anônimo NÃO executa admin_listar_questoes',
+    () => db.query('select public.admin_listar_questoes()'),
+    'permission denied',
+  );
+  await esperaErro(
+    'anônimo NÃO executa admin_mudar_status',
+    () => db.query("select public.admin_mudar_status($1, 'publicado')", [REAL_RASCUNHO]),
+    'permission denied',
+  );
+  await esperaErro(
+    'anônimo NÃO executa admin_editar_questao',
+    () => db.query("select public.admin_editar_questao($1, '{}'::jsonb)", [REAL_RASCUNHO]),
+    'permission denied',
+  );
+});
+
+// 8.5 Admin (papel = admin) consegue usar as funções
+await db.query("update public.profiles set papel = 'admin' where id = $1", [L]);
+const listaRasc = await rpc(L, 'admin_listar_questoes', ['rascunho']);
+check(
+  'admin lista a questão em rascunho',
+  Array.isArray(listaRasc) && listaRasc.length === 1 && listaRasc[0].id === REAL_RASCUNHO,
+  Array.isArray(listaRasc) ? listaRasc.length : typeof listaRasc,
+);
+const listaPub = await rpc(L, 'admin_listar_questoes', ['publicado']);
+check(
+  'admin lista as publicadas (20 de teste + 10 reais)',
+  Array.isArray(listaPub) && listaPub.length === 30 && listaPub.some((q) => q.id === REAL_PUB[0]),
+  Array.isArray(listaPub) ? listaPub.length : typeof listaPub,
+);
+await rpc(L, 'admin_mudar_status', [REAL_RASCUNHO, 'revisao']);
+const statusRevisao = (await db.query('select status from public.questoes where id = $1', [REAL_RASCUNHO])).rows[0].status;
+check('admin muda o status via admin_mudar_status', statusRevisao === 'revisao', statusRevisao);
+await rpc(L, 'admin_mudar_status', [REAL_RASCUNHO, 'rascunho']);
+
+// ---------------------------------------------------------------------------
+// 9. Script de importação FCC 2009 depois da 003 (rascunho, sem publicar)
+// ---------------------------------------------------------------------------
+const normalizarSql = (s) => s.replace(/\r\n/g, '\n');
+const importSql = normalizarSql(
+  await fs.readFile(path.join(root, 'supabase/importacoes/importar_soldado_2009_fcc.sql'), 'utf8'),
+);
+
+// Regenera em arquivo temporário: o teste falha se o gerador voltar a publicar
+// questões sem observacao_importacao ou se o SQL versionado ficar defasado.
+const geradoPath = path.join(os.tmpdir(), `importar_soldado_2009_fcc_${process.pid}.sql`);
+let geradorOk = false;
+let geradorDetalhe = '';
+try {
+  execFileSync(process.execPath, [path.join(root, 'scripts/gerar-importacao-soldado-2009.mjs'), geradoPath], {
+    cwd: root,
+    stdio: 'pipe',
+  });
+  const geradoSql = normalizarSql(await fs.readFile(geradoPath, 'utf8'));
+  geradorOk = geradoSql === importSql;
+  geradorDetalhe = geradorOk ? '' : 'SQL gerado difere do arquivo versionado';
+} catch (e) {
+  geradorDetalhe = msgErro(e);
+} finally {
+  await fs.unlink(geradoPath).catch(() => {});
+}
+check('gerador da importação reproduz o SQL versionado', geradorOk, geradorDetalhe);
+
+const antesImport = (
+  await db.query(`
+    select (select count(*)::int from public.questoes) as questoes,
+           (select count(*)::int from public.alternativas) as alternativas,
+           (select count(*)::int from public.questoes where status = 'publicado') as publicadas,
+           (select count(*)::int from public.questoes where status = 'rascunho') as rascunho
+  `)
+).rows[0];
+for (let rodada = 1; rodada <= 2; rodada += 1) {
+  try {
+    await db.exec(importSql);
+    check(`importação FCC 2009: execução ${rodada} sem erro`, true);
+  } catch (e) {
+    check(`importação FCC 2009: execução ${rodada} sem erro`, false, msgErro(e));
+  }
+
+  if (rodada === 1) {
+    const impFiltroRodada = "banca = 'FCC' and ano = 2009 and numero between 1 and 60 and is_teste = false";
+    const aposPrimeira = (
+      await db.query(`
+        select count(*) filter (where status = 'rascunho')::int as rascunho,
+               count(*) filter (where status = 'publicado')::int as publicados,
+               count(*) filter (where status = 'rascunho' and observacao_importacao is null)::int as sem_obs_rascunho
+          from public.questoes
+         where ${impFiltroRodada}
+      `)
+    ).rows[0];
+    check(
+      'importação: 59 em rascunho, incluindo as 48 sem observacao_importacao',
+      aposPrimeira.rascunho === 59 && aposPrimeira.publicados === 0 && aposPrimeira.sem_obs_rascunho === 48,
+      JSON.stringify(aposPrimeira),
+    );
+
+    // Reproduz o incidente: se alguma importação/execução antiga deixou as 48
+    // questões sem observação publicadas, a reexecução precisa normalizar tudo.
+    await db.query(`update public.questoes set status = 'publicado' where ${impFiltroRodada}`);
+    const simuladasPublicadas = (
+      await db.query(`
+        select count(*) filter (where status = 'publicado')::int as publicados,
+               count(*) filter (where status = 'publicado' and observacao_importacao is null)::int as sem_obs_publicadas
+          from public.questoes
+         where ${impFiltroRodada}
+      `)
+    ).rows[0];
+    check(
+      'cenário de regressão: 59 importadas marcadas como publicadas (48 sem observação)',
+      simuladasPublicadas.publicados === 59 && simuladasPublicadas.sem_obs_publicadas === 48,
+      JSON.stringify(simuladasPublicadas),
+    );
+  }
+}
+
+const impFiltro = "banca = 'FCC' and ano = 2009 and numero between 1 and 60 and is_teste = false";
+const imp = (
+  await db.query(`
+    select count(*)::int as total,
+           count(*) filter (where status = 'rascunho')::int as rascunho,
+           count(*) filter (where status = 'publicado')::int as publicados,
+           count(*) filter (where observacao_importacao is not null)::int as com_obs,
+           count(*) filter (where observacao_importacao is null and status = 'rascunho')::int as sem_obs_rascunho,
+           count(*) filter (where numero = 25)::int as q25
+      from public.questoes
+     where ${impFiltro}
+  `)
+).rows[0];
+check(
+  'importação: 59 questões FCC 2009, todas em rascunho (2 execuções idempotentes)',
+  imp.total === 59 && imp.rascunho === 59 && imp.publicados === 0,
+  JSON.stringify(imp),
+);
+check(
+  'importação: as 48 questões sem observacao_importacao ficam em rascunho',
+  imp.sem_obs_rascunho === 48,
+  `sem_obs_rascunho=${imp.sem_obs_rascunho}`,
+);
+check('importação: Q25 (alternativas em figura) fica fora do script', imp.q25 === 0, `Q25=${imp.q25}`);
+check('importação: 11 questões com observacao_importacao', imp.com_obs === 11, `com_obs=${imp.com_obs}`);
+
+const impAlts = (
+  await db.query(`
+    select count(*)::int as n
+      from public.alternativas a
+      join public.questoes q on q.id = a.questao_id
+     where q.banca = 'FCC' and q.ano = 2009 and q.numero between 1 and 60 and q.is_teste = false
+  `)
+).rows[0].n;
+check('importação: 295 alternativas vinculadas às 59 questões', impAlts === 295, `alternativas=${impAlts}`);
+
+const impLinks = (
+  await db.query(`
+    select count(*)::int as n
+      from public.questao_concursos qc
+      join public.questoes q on q.id = qc.questao_id
+      join public.concursos c on c.id = qc.concurso_id
+     where q.banca = 'FCC' and q.ano = 2009 and q.numero between 1 and 60
+       and q.is_teste = false and c.slug = 'pm-ba'
+  `)
+).rows[0].n;
+check('importação: 59 questões vinculadas ao concurso PM-BA', impLinks === 59, `vínculos=${impLinks}`);
+
+const impStatus = (
+  await db.query(`
+    select
+      (select count(*)::int from public.questoes) as total_questoes,
+      (select count(*)::int from public.alternativas) as total_alternativas,
+      (select count(*)::int from public.questoes where status = 'publicado') as publicadas_total,
+      (select count(*)::int from public.questoes where status = 'rascunho') as rascunho_total
+  `)
+).rows[0];
+check(
+  'importação não publica nada e só acrescenta as 59 questões/295 alternativas',
+  impStatus.publicadas_total === antesImport.publicadas &&
+    impStatus.total_questoes === antesImport.questoes + 59 &&
+    impStatus.total_alternativas === antesImport.alternativas + 295 &&
+    impStatus.rascunho_total === antesImport.rascunho + 59,
+  JSON.stringify({ antes: antesImport, depois: impStatus }),
+);
+
+const q35 = (await db.query("select enunciado from public.questoes where banca = 'FCC' and ano = 2009 and numero = 35")).rows[0];
+const q52e = (
+  await db.query(`
+    select a.texto from public.alternativas a
+      join public.questoes q on q.id = a.questao_id
+     where q.banca = 'FCC' and q.ano = 2009 and q.numero = 52 and a.letra = 'E'
+  `)
+).rows[0];
+check(
+  'importação: Q35 termina em "governo." (não "governo:")',
+  Boolean(q35 && /governo\.$/.test(q35.enunciado)),
+  q35?.enunciado.slice(-30),
+);
+check(
+  'importação: Q52 alternativa E termina em "residência." (sem cabeçalho da seção seguinte)',
+  Boolean(q52e && /residência\.$/.test(q52e.texto)),
+  q52e?.texto.slice(-40),
+);
+
+const M = '11111111-1111-4111-8111-000000000013';
+await criarUsuario(M, 'marcos@teste.local', 'Marcos');
+const simImp = await rpc(M, 'iniciar_simulado');
+const importadasNoSimulado = simImp.questoes.filter(
+  (q) => q.is_teste === false && REAL_PUB.includes(q.questao_id) === false,
+);
+check(
+  'importação: questões em rascunho não entram no simulado',
+  simImp.questoes.length === 10 && importadasNoSimulado.length === 0,
+  `questões=${simImp.questoes.length}, importadas=${importadasNoSimulado.length}`,
+);
+const listaRascAdm = await rpc(L, 'admin_listar_questoes', ['rascunho']);
+check(
+  'importação: admin vê 60 questões em rascunho (1 real + 59 importadas)',
+  Array.isArray(listaRascAdm) && listaRascAdm.length === 60,
+  Array.isArray(listaRascAdm) ? listaRascAdm.length : typeof listaRascAdm,
+);
 
 // ---------------------------------------------------------------------------
 // Resumo

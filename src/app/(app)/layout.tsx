@@ -2,14 +2,14 @@ import type { ReactNode } from "react";
 import { redirect } from "next/navigation";
 import { Logo } from "@/components/logo";
 import { NavInferior } from "@/components/nav-inferior";
-import { getResumo, getUsuario } from "@/lib/queries";
+import { getPapel, getResumo, getUsuario } from "@/lib/queries";
 
 /** Casca das telas autenticadas: cabeçalho, conteúdo e navegação inferior. */
 export default async function AppLayout({ children }: { children: ReactNode }) {
   const user = await getUsuario();
   if (!user) redirect("/login");
 
-  const resumo = await getResumo();
+  const [resumo, papel] = await Promise.all([getResumo(), getPapel()]);
   const concursoCurto = resumo.concurso.nome.match(/\(([^)]+)\)/)?.[1] ?? resumo.concurso.uf ?? "Brasil";
 
   return (
@@ -23,7 +23,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
         </div>
       </header>
       <main className="flex-1 px-5 pb-28 pt-5">{children}</main>
-      <NavInferior />
+      <NavInferior isAdmin={papel === "admin"} />
     </div>
   );
 }

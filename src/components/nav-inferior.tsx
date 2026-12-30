@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { IconeGrafico, IconeSol, IconeUsuario } from "./icons";
+import { IconeAdmin, IconeGrafico, IconeSol, IconeUsuario } from "./icons";
 
 const ITENS = [
   { href: "/hoje", rotulo: "Hoje", Icone: IconeSol },
@@ -10,9 +10,12 @@ const ITENS = [
   { href: "/perfil", rotulo: "Perfil", Icone: IconeUsuario },
 ] as const;
 
-/** Navegação inferior fixa: Hoje · Desempenho · Perfil. */
-export function NavInferior() {
+/** Navegação inferior fixa: Hoje · Desempenho · Perfil (+ Administração para admin). */
+export function NavInferior({ isAdmin = false }: { isAdmin?: boolean }) {
   const pathname = usePathname();
+  const itens = isAdmin
+    ? [...ITENS, { href: "/admin", rotulo: "Admin", Icone: IconeAdmin } as const]
+    : ITENS;
 
   return (
     <nav
@@ -20,7 +23,7 @@ export function NavInferior() {
       className="pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 backdrop-blur"
     >
       <ul className="mx-auto flex w-full max-w-[480px] items-stretch justify-around px-2">
-        {ITENS.map(({ href, rotulo, Icone }) => {
+        {itens.map(({ href, rotulo, Icone }) => {
           const ativo = pathname === href || pathname.startsWith(`${href}/`);
           return (
             <li key={href} className="flex-1">

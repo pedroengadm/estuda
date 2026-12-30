@@ -135,6 +135,15 @@ export function IconeRelogio(props: IconProps) {
   );
 }
 
+export function IconeAdmin(props: IconProps) {
+  return (
+    <Icone {...props}>
+      <path d="M12 3 4 6v5c0 5 3.4 8.3 8 10 4.6-1.7 8-5 8-10V6l-8-3Z" />
+      <path d="m9 12 2 2 4-4" />
+    </Icone>
+  );
+}
+
 export function IconeSpinner({ className = "h-5 w-5", ...props }: IconProps) {
   return (
     <Icone className={`animate-spin ${className}`} {...props}>
