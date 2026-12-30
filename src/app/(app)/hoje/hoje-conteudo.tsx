@@ -13,10 +13,11 @@ import {
   IconeProva,
   IconeRaio,
   IconeSetaDireita,
-  IconeSino,
   IconeTreino,
   IconeUsuario,
 } from "@/components/icons";
+import { SinoNotificacoes } from "@/components/sino-notificacoes";
+import { montarAvisos } from "@/lib/avisos";
 import { primeiroNome } from "@/lib/format";
 import type { AnaliseDesempenho, DesempenhoMateriaDetalhe, ResumoUsuario } from "@/lib/types";
 
@@ -165,6 +166,7 @@ export function HojeConteudo({
   const aproveitamento = totais.percentual;
   const recomendacao = analise.recomendacoes[0] ?? null;
   const materiasDestaque = analise.materias.slice(0, 4);
+  const avisos = montarAvisos(resumo);
 
   const acaoPrincipal: {
     eyebrow: string;
@@ -287,13 +289,7 @@ export function HojeConteudo({
             <IconeEstrela className="h-3.5 w-3.5 text-[#ffd21f]" />
             {resumo.pontos_totais}
           </span>
-          <span
-            aria-hidden="true"
-            className="relative grid h-11 w-11 place-items-center rounded-full border border-white/10 bg-[#0d192b] text-white/90"
-          >
-            <IconeSino className="h-5 w-5" />
-            <span className="absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-[#ffd21f]" />
-          </span>
+          <SinoNotificacoes avisos={avisos} tamanho="lg" />
         </div>
       </header>
 

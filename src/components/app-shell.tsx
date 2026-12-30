@@ -3,11 +3,21 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
-import { IconeEstrela, IconeSino } from "@/components/icons";
+import { IconeEstrela } from "@/components/icons";
 import { NavInferior } from "@/components/nav-inferior";
+import { SinoNotificacoes } from "@/components/sino-notificacoes";
+import type { Aviso } from "@/lib/avisos";
 
 /** Casca responsiva de todas as telas autenticadas, no tema escuro com amarelo. */
-export function AppShell({ children, pontos }: { children: ReactNode; pontos: number }) {
+export function AppShell({
+  children,
+  pontos,
+  avisos,
+}: {
+  children: ReactNode;
+  pontos: number;
+  avisos: Aviso[];
+}) {
   const pathname = usePathname();
   const ocultarHeaderMobile = pathname === "/hoje";
   const larguraLarga =
@@ -48,13 +58,7 @@ export function AppShell({ children, pontos }: { children: ReactNode; pontos: nu
               <IconeEstrela className="h-4 w-4 text-[#ffd21f]" />
               {pontos} pts
             </span>
-            <span
-              aria-hidden="true"
-              className="relative grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-[#0b1628] text-white/90 lg:h-11 lg:w-11"
-            >
-              <IconeSino className="h-5 w-5" />
-              <span className="absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-[#ffd21f]" />
-            </span>
+            <SinoNotificacoes avisos={avisos} />
           </div>
         </div>
       </header>
