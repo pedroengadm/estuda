@@ -183,7 +183,7 @@ export function AuthForm(props: Props) {
           <>
             Ainda não tem conta?{" "}
             <Link href="/cadastro" className="font-semibold text-[#e4b94f] hover:text-[#f0cf7a]">
-              Cadastre-se grátis
+              Criar conta
             </Link>
           </>
         ) : (

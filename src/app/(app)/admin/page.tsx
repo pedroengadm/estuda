@@ -44,7 +44,7 @@ export default async function AdminPage() {
             <p className="mt-1 text-lg font-extrabold tabular-nums text-slate-900">
               {formatarBytes(usoStorage.bytes)}{" "}
               <span className="text-sm font-semibold text-slate-600">
-                usados de {formatarBytes(usoStorage.limiteBytes)} do plano gratuito
+                usados de {formatarBytes(usoStorage.limiteBytes)} do limite do Storage
               </span>
             </p>
             <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-100">

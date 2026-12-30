@@ -742,7 +742,7 @@ export function AdminMateriais({
             <p className="mt-1 text-lg font-extrabold tabular-nums text-slate-900">
               {formatarBytes(usoStorage.bytes)}{" "}
               <span className="text-sm font-semibold text-slate-600">
-                usados de {formatarBytes(usoStorage.limiteBytes)} do plano gratuito
+                usados de {formatarBytes(usoStorage.limiteBytes)} do limite do Storage
               </span>
             </p>
             <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-100">
@@ -767,7 +767,7 @@ export function AdminMateriais({
         <h2 className="text-base font-bold text-slate-900">Planos</h2>
         <p className="text-xs leading-relaxed text-slate-600">
           Os nomes podem mudar; os códigos recruta, soldado e comando ficam fixos. O Recruta é
-          gratuito e sempre ativo.
+          o plano inicial e sempre ativo.
         </p>
         <div className="space-y-3">
           {planos.map((plano) => (

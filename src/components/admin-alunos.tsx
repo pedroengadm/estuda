@@ -48,7 +48,7 @@ function AlunoCard({ aluno, planos }: { aluno: AlunoAdmin; planos: Plano[] }) {
         </div>
         <span className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${corSituacao}`}>
           {aluno.situacao === "gratuito"
-            ? "Gratuito"
+            ? "Padrão"
             : aluno.situacao === "vencido"
               ? "Vencido"
               : "Ativo"}
