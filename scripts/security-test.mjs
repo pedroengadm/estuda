@@ -11,7 +11,12 @@
 //   * executa o fluxo real pelas RPCs (iniciar, responder, finalizar, resultado,
 //     resumo, desempenho) e confere que o gabarito nunca chega antes da resposta;
 //   * verifica isolamento entre os usuários A e B e bloqueio do anônimo;
-//   * confere que finalizar é idempotente e que pontos = acertos × 10.
+//   * confere que finalizar é idempotente e que pontos = acertos × 10;
+//   * cobre a migração 004: escritas diretas negadas nas tabelas novas, funções
+//     internas bloqueadas, definir_meta_diaria só no próprio perfil e valor a
+//     partir do dia seguinte, ausência de gabarito em iniciar_sprint e
+//     caderno_listar, isolamento entre A e B nas tabelas/RPCs novas e chamadas
+//     anônimas bloqueadas.
 //
 // Observação: o script NÃO lê nem imprime segredos. O .env.local é carregado
 // silenciosamente por process.loadEnvFile. As duas contas de teste ficam no
@@ -383,13 +388,612 @@ check(
 );
 
 // ---------------------------------------------------------------------------
-// 6. Resumo e desempenho
+// 6. Fase 2 (migração 004): meta diária, ofensiva, sprint e caderno de erros
+// ---------------------------------------------------------------------------
+const diaHoje = simA.simulado.dia;
+
+// 6.1 Perfil e meta diária
+const perfilMetaA = await devePassar("A lê a própria meta diária", () =>
+  a.from("profiles").select("meta_diaria").eq("id", idA).maybeSingle(),
+);
+check("meta diária padrão de A é 15", perfilMetaA?.meta_diaria === 15, resumir(perfilMetaA));
+await deveFalhar(
+  "A NÃO altera profiles.meta_diaria direto",
+  () => a.from("profiles").update({ meta_diaria: 99 }).eq("id", idA).select("id"),
+  PERM,
+);
+
+// 6.2 Ofensiva criada pelo trigger para usuário novo (B)
+const ofB = await devePassar("B lê a própria ofensiva", () =>
+  b.from("ofensiva").select("user_id, dias_atual, recorde, congelamentos").eq("user_id", idB),
+);
+check(
+  "trigger criou ofensiva de B com 1 congelamento inicial",
+  Array.isArray(ofB) &&
+    ofB.length === 1 &&
+    ofB[0].user_id === idB &&
+    ofB[0].congelamentos === 1 &&
+    ofB[0].dias_atual === 0 &&
+    ofB[0].recorde === 0,
+  resumir(ofB),
+);
+const evInicialB = await devePassar("B lê os próprios eventos de ofensiva", () =>
+  b.from("ofensiva_eventos").select("user_id, tipo, quantidade, dia"),
+);
+check(
+  "B nasceu com exatamente 1 evento inicial de ofensiva",
+  Array.isArray(evInicialB) &&
+    evInicialB.length === 1 &&
+    evInicialB[0].tipo === "inicial" &&
+    evInicialB[0].quantidade === 1 &&
+    evInicialB[0].dia === diaHoje &&
+    evInicialB[0].user_id === idB,
+  resumir(evInicialB),
+);
+
+// B passa pelo resumo antes das checagens de meta/isolamento (cria o retrato da meta dele)
+const resumoB0 = await b.rpc("resumo_usuario");
+check(
+  "resumo inicial de B: meta 15, sem pontos, sem ofensiva ativa, sem sprint/caderno",
+  !resumoB0.error &&
+    resumoB0.data?.meta_diaria === 15 &&
+    resumoB0.data?.meta_hoje?.meta === 15 &&
+    resumoB0.data?.meta_hoje?.respondidas === 0 &&
+    resumoB0.data?.meta_hoje?.batida === false &&
+    resumoB0.data?.meta_hoje?.pontos_bonus === 20 &&
+    resumoB0.data?.ofensiva?.atual === 0 &&
+    resumoB0.data?.ofensiva?.congelamentos === 1 &&
+    resumoB0.data?.sequencia === 0 &&
+    resumoB0.data?.sprint_hoje === null &&
+    resumoB0.data?.caderno?.total === 0 &&
+    resumoB0.data?.pontos_totais === 0,
+  resumoB0.error?.message ?? resumir(resumoB0.data),
+);
+
+// 6.3 Funções internas da 004 não podem ser executadas pelo cliente
+await deveFalhar(
+  "A NÃO executa verificar_meta",
+  () => a.rpc("verificar_meta", { p_uid: idA, p_dia: diaHoje }),
+  PERM_OU_NAO_EXPOSTA,
+);
+await deveFalhar(
+  "A NÃO executa atualizar_ofensiva",
+  () => a.rpc("atualizar_ofensiva", { p_uid: idA }),
+  PERM_OU_NAO_EXPOSTA,
+);
+await deveFalhar(
+  "A NÃO executa adicionar_erro_caderno",
+  () => a.rpc("adicionar_erro_caderno", { p_uid: idA, p_questao_id: primeira.questao_id }),
+  PERM_OU_NAO_EXPOSTA,
+);
+await deveFalhar(
+  "A NÃO executa escolher_materia_fraca",
+  () => a.rpc("escolher_materia_fraca", { p_uid: idA, p_concurso_id: CONCURSO, p_dia: diaHoje }),
+  PERM_OU_NAO_EXPOSTA,
+);
+await deveFalhar(
+  "A NÃO executa garantir_meta_do_dia",
+  () => a.rpc("garantir_meta_do_dia", { p_uid: idA, p_dia: diaHoje }),
+  PERM_OU_NAO_EXPOSTA,
+);
+await deveFalhar(
+  "A NÃO executa contar_respondidas_dia",
+  () => a.rpc("contar_respondidas_dia", { p_uid: idA, p_dia: diaHoje }),
+  PERM_OU_NAO_EXPOSTA,
+);
+await deveFalhar(
+  "A NÃO executa questao_elegivel",
+  () => a.rpc("questao_elegivel", { p_questao_id: primeira.questao_id, p_concurso_id: CONCURSO }),
+  PERM_OU_NAO_EXPOSTA,
+);
+await deveFalhar(
+  "A NÃO executa questao_respondida_no_dia",
+  () => a.rpc("questao_respondida_no_dia", { p_uid: idA, p_questao_id: primeira.questao_id, p_dia: diaHoje }),
+  PERM_OU_NAO_EXPOSTA,
+);
+await deveFalhar("A NÃO executa criar_ofensiva", () => a.rpc("criar_ofensiva"), PERM_OU_NAO_EXPOSTA);
+
+// 6.4 definir_meta_diaria: só afeta o próprio perfil, rejeita valor inválido e vale a partir do dia seguinte
+const metaA20 = await a.rpc("definir_meta_diaria", { p_meta: 20 });
+check(
+  "definir_meta_diaria(20) de A muda a configuração e mantém a meta de hoje (15)",
+  !metaA20.error &&
+    metaA20.data?.meta_diaria === 20 &&
+    metaA20.data?.meta_hoje === 15 &&
+    typeof metaA20.data?.aplica_em === "string",
+  metaA20.error?.message ?? resumir(metaA20.data),
+);
+const perfilAMeta20 = await a.from("profiles").select("meta_diaria").eq("id", idA).maybeSingle();
+const perfilBMeta15 = await b.from("profiles").select("meta_diaria").eq("id", idB).maybeSingle();
+check(
+  "meta 20 de A fica só no perfil de A (B continua com 15)",
+  perfilAMeta20.data?.meta_diaria === 20 && perfilBMeta15.data?.meta_diaria === 15,
+  `A=${resumir(perfilAMeta20.data)} B=${resumir(perfilBMeta15.data)}`,
+);
+const resumoAMeta20 = await a.rpc("resumo_usuario");
+check(
+  "resumo de A informa meta configurada 20, meta de hoje 15 e troca para amanhã",
+  !resumoAMeta20.error &&
+    resumoAMeta20.data?.meta_diaria === 20 &&
+    resumoAMeta20.data?.meta_hoje?.meta === 15 &&
+    resumoAMeta20.data?.meta_hoje?.mudou_para_amanha === true,
+  resumoAMeta20.error?.message ?? resumir(resumoAMeta20.data?.meta_hoje),
+);
+await deveFalhar(
+  "definir_meta_diaria rejeita valor abaixo de 5",
+  () => a.rpc("definir_meta_diaria", { p_meta: 4 }),
+  /entre 5 e 100/i,
+);
+await deveFalhar(
+  "definir_meta_diaria rejeita valor acima de 100",
+  () => a.rpc("definir_meta_diaria", { p_meta: 101 }),
+  /entre 5 e 100/i,
+);
+const perfilAMetaAposInvalido = await a.from("profiles").select("meta_diaria").eq("id", idA).maybeSingle();
+check(
+  "valores inválidos não alteram a meta de A (continua 20)",
+  perfilAMetaAposInvalido.data?.meta_diaria === 20,
+  resumir(perfilAMetaAposInvalido.data),
+);
+const metaB30 = await b.rpc("definir_meta_diaria", { p_meta: 30 });
+const perfilAMetaAposB = await a.from("profiles").select("meta_diaria").eq("id", idA).maybeSingle();
+const perfilBMeta30 = await b.from("profiles").select("meta_diaria").eq("id", idB).maybeSingle();
+check(
+  "definir_meta_diaria(30) de B afeta só o perfil de B e mantém a meta de hoje de B (15)",
+  !metaB30.error &&
+    metaB30.data?.meta_diaria === 30 &&
+    metaB30.data?.meta_hoje === 15 &&
+    perfilBMeta30.data?.meta_diaria === 30 &&
+    perfilAMetaAposB.data?.meta_diaria === 20,
+  metaB30.error?.message ?? `A=${resumir(perfilAMetaAposB.data)} B=${resumir(perfilBMeta30.data)}`,
+);
+const metaA15 = await a.rpc("definir_meta_diaria", { p_meta: 15 });
+const metaB15 = await b.rpc("definir_meta_diaria", { p_meta: 15 });
+check(
+  "voltar as metas para 15 mantém a meta de hoje (15) dos dois",
+  !metaA15.error &&
+    metaA15.data?.meta_diaria === 15 &&
+    metaA15.data?.meta_hoje === 15 &&
+    !metaB15.error &&
+    metaB15.data?.meta_diaria === 15 &&
+    metaB15.data?.meta_hoje === 15,
+  `${metaA15.error?.message ?? resumir(metaA15.data)} | ${metaB15.error?.message ?? resumir(metaB15.data)}`,
+);
+
+// 6.5 Sprint de A: 10 questões do simulado já respondidas hoje -> modo variado e sem repetir questão do dia
+const spA = await a.rpc("iniciar_sprint");
+const sp = spA.data;
+check(
+  "A inicia o sprint de hoje via RPC (5 questões, modo variado sem histórico de matéria fraca)",
+  !spA.error &&
+    !!sp?.sprint?.id &&
+    sp.sprint.status === "em_andamento" &&
+    sp.sprint.modo === "variado" &&
+    sp.sprint.materia_id === null &&
+    sp.sprint.total === 5 &&
+    sp.sprint.dia === diaHoje &&
+    Array.isArray(sp.questoes) &&
+    sp.questoes.length === 5,
+  spA.error?.message ?? resumir(sp?.sprint),
+);
+if (spA.error || !sp?.sprint?.id || !Array.isArray(sp.questoes) || sp.questoes.length === 0) {
+  console.log("");
+  console.log("Não foi possível seguir com os testes da 004: a migração 004_meta_ofensiva_sprint_caderno.sql foi aplicada no Supabase?");
+  console.log(`RESULTADO: ${total - falhas}/${total} verificações passaram, ${falhas} falha(s).`);
+  process.exit(1);
+}
+const sqSprint = sp.questoes;
+check(
+  "sprint de hoje tem 5 questões distintas, em ordem",
+  new Set(sqSprint.map((q) => q.questao_id)).size === 5 && sqSprint.every((q, i) => q.ordem === i + 1),
+  resumir(sqSprint.map((q) => q.ordem)),
+);
+check(
+  "sprint não repete questão já respondida hoje no simulado",
+  sqSprint.every((q) => !simA.questoes.some((s) => s.questao_id === q.questao_id)),
+  resumir(sqSprint.map((q) => q.questao_id)),
+);
+check(
+  "iniciar_sprint não vaza gabarito antes da resposta",
+  sqSprint.every(
+    (q) =>
+      q.gabarito === null &&
+      q.correta === null &&
+      q.resposta === null &&
+      Array.isArray(q.alternativas) &&
+      q.alternativas.length >= 2,
+  ),
+  resumir(sqSprint.map((q) => ({ g: q.gabarito, c: q.correta, r: q.resposta }))),
+);
+const spA2 = await a.rpc("iniciar_sprint");
+check(
+  "retomar o sprint no mesmo dia devolve o mesmo sprint e as mesmas questões",
+  !spA2.error &&
+    spA2.data?.sprint?.id === sp.sprint.id &&
+    JSON.stringify(spA2.data?.questoes?.map((q) => [q.id, q.questao_id])) ===
+      JSON.stringify(sqSprint.map((q) => [q.id, q.questao_id])),
+  spA2.error?.message,
+);
+await deveFalhar(
+  "sprint: alternativa inexistente é recusada",
+  () => a.rpc("responder_sprint", { p_sprint_questao_id: sqSprint[0].id, p_resposta: "Z" }),
+  /alternativa inválida/i,
+);
+await deveFalhar(
+  "sprint: finalizar com questões em branco é recusado",
+  () => a.rpc("finalizar_sprint", { p_sprint_id: sp.sprint.id }),
+  /sem resposta/i,
+);
+
+const respostasSprint = [];
+for (let i = 0; i < sqSprint.length; i += 1) {
+  const q = sqSprint[i];
+  // As duas primeiras usam a última alternativa (sempre errada no seed de teste);
+  // as demais usam a primeira. A coerência é conferida pelo resultado da RPC.
+  const letra = i < 2 ? q.alternativas[q.alternativas.length - 1].letra : q.alternativas[0].letra;
+  const r = await a.rpc("responder_sprint", { p_sprint_questao_id: q.id, p_resposta: letra });
+  if (
+    r.error ||
+    !r.data ||
+    typeof r.data.correta !== "boolean" ||
+    typeof r.data.gabarito !== "string" ||
+    r.data.resposta !== letra
+  ) {
+    check(
+      `sprint: responder questão ${i + 1} devolve correção e gabarito`,
+      false,
+      r.error?.message ?? resumir(r.data),
+    );
+  }
+  respostasSprint.push({ ...q, ...(r.data ?? {}) });
+}
+const erradasSprint = respostasSprint.filter((q) => q.correta === false);
+const acertosSprint = respostasSprint.filter((q) => q.correta === true).length;
+check(
+  "sprint: respostas erradas detectadas e correção coerente com o gabarito",
+  erradasSprint.length >= 1 &&
+    respostasSprint.every((q) => typeof q.correta === "boolean" && q.correta === (q.resposta === q.gabarito)),
+  resumir(respostasSprint.map((q) => ({ r: q.resposta, g: q.gabarito, c: q.correta }))),
+);
+await deveFalhar(
+  "sprint: não dá para responder a mesma questão duas vezes",
+  () => a.rpc("responder_sprint", { p_sprint_questao_id: sqSprint[0].id, p_resposta: "A" }),
+  /já foi respondida/i,
+);
+
+// Erros do simulado e do sprint entram no caderno (sem duplicar)
+const cadernoErrosA = await devePassar("A lê as próprias linhas de caderno_erros", () =>
+  a.from("caderno_erros").select("questao_id, total_erros").eq("user_id", idA),
+);
+const errosSimulado = simA.questoes
+  .filter((q) => resA?.questoes?.find((r) => r.ordem === q.ordem)?.correta === false)
+  .map((q) => q.questao_id);
+const errosSprint = erradasSprint.map((q) => q.questao_id);
+check(
+  "erros do simulado e do sprint entram no caderno de A (sem duplicar)",
+  Array.isArray(cadernoErrosA) &&
+    cadernoErrosA.length === new Set([...errosSimulado, ...errosSprint]).size &&
+    errosSimulado.every((qid) => cadernoErrosA.some((c) => c.questao_id === qid)) &&
+    errosSprint.every((qid) => cadernoErrosA.some((c) => c.questao_id === qid)),
+  resumir({ errosSimulado: errosSimulado.length, errosSprint: errosSprint.length, caderno: cadernoErrosA?.length }),
+);
+
+const finSprint = await a.rpc("finalizar_sprint", { p_sprint_id: sp.sprint.id });
+const resSprint = finSprint.data;
+check(
+  "finalizar sprint devolve acertos × 10 pontos e as 5 questões com resposta e gabarito",
+  !finSprint.error &&
+    resSprint?.sprint?.status === "finalizado" &&
+    resSprint?.pontuacao?.total === 5 &&
+    resSprint?.pontuacao?.acertos === acertosSprint &&
+    resSprint?.pontuacao?.pontos === acertosSprint * 10 &&
+    Array.isArray(resSprint?.questoes) &&
+    resSprint.questoes.length === 5 &&
+    resSprint.questoes.every(
+      (q) => typeof q.resposta === "string" && typeof q.gabarito === "string" && typeof q.correta === "boolean",
+    ),
+  finSprint.error?.message ?? resumir(resSprint?.pontuacao),
+);
+const finSprint2 = await a.rpc("finalizar_sprint", { p_sprint_id: sp.sprint.id });
+check(
+  "finalizar sprint de novo é idempotente",
+  !finSprint2.error &&
+    finSprint2.data?.pontuacao?.pontos === resSprint?.pontuacao?.pontos &&
+    finSprint2.data?.pontuacao?.acertos === resSprint?.pontuacao?.acertos,
+  finSprint2.error?.message,
+);
+await deveFalhar(
+  "sprint: não dá para responder depois de finalizar",
+  () => a.rpc("responder_sprint", { p_sprint_questao_id: sqSprint[0].id, p_resposta: "A" }),
+  /já foi finalizado/i,
+);
+
+const eventosA = await devePassar("A lê os próprios pontos_eventos", () =>
+  a.from("pontos_eventos").select("tipo, pontos, referencia, dia").eq("user_id", idA),
+);
+const eventoMetaA = (eventosA ?? []).filter((e) => e.tipo === "meta");
+const eventoSprintA = (eventosA ?? []).filter((e) => e.tipo === "sprint");
+check(
+  "pontos_eventos de A: 1 bônus de meta (+20) e 1 sprint (acertos × 10), sem duplicar",
+  eventoMetaA.length === 1 &&
+    eventoMetaA[0].pontos === 20 &&
+    eventoMetaA[0].referencia === diaHoje &&
+    eventoMetaA[0].dia === diaHoje &&
+    eventoSprintA.length === 1 &&
+    eventoSprintA[0].pontos === acertosSprint * 10 &&
+    eventoSprintA[0].referencia === sp.sprint.id &&
+    eventoSprintA[0].dia === diaHoje,
+  resumir(eventosA),
+);
+
+const resumoMeta = await a.rpc("resumo_usuario");
+check(
+  "meta de A batida (10 do simulado + 5 do sprint): bônus +20, ofensiva 1 e pontos = simulado + 20 + sprint",
+  !resumoMeta.error &&
+    resumoMeta.data?.meta_diaria === 15 &&
+    resumoMeta.data?.meta_hoje?.respondidas === 15 &&
+    resumoMeta.data?.meta_hoje?.meta === 15 &&
+    resumoMeta.data?.meta_hoje?.batida === true &&
+    resumoMeta.data?.meta_hoje?.pontos_bonus === 20 &&
+    resumoMeta.data?.meta_hoje?.mudou_para_amanha === false &&
+    resumoMeta.data?.ofensiva?.atual === 1 &&
+    resumoMeta.data?.ofensiva?.recorde === 1 &&
+    resumoMeta.data?.ofensiva?.congelamentos === 1 &&
+    resumoMeta.data?.ofensiva?.congelou_ultimo_dia === false &&
+    resumoMeta.data?.sequencia === 1 &&
+    resumoMeta.data?.sprint_hoje?.status === "finalizado" &&
+    resumoMeta.data?.sprint_hoje?.pontos === acertosSprint * 10 &&
+    resumoMeta.data?.sprint_hoje?.acertos === acertosSprint &&
+    resumoMeta.data?.pontos_totais === resA?.pontuacao?.pontos + 20 + acertosSprint * 10,
+  resumoMeta.error?.message ??
+    resumir({ meta: resumoMeta.data?.meta_hoje, of: resumoMeta.data?.ofensiva, pts: resumoMeta.data?.pontos_totais }),
+);
+
+// 6.6 Caderno: lista sem gabarito, 1 tentativa por dia, 0 ponto e sem duplicar meta/pontos
+const cadernoA = await devePassar("A lista o próprio caderno de erros", () => a.rpc("caderno_listar"));
+const itensCadernoA = Array.isArray(cadernoA) ? cadernoA : [];
+check(
+  "caderno_listar de A traz os erros registrados, sem gabarito nem correção antes da tentativa",
+  itensCadernoA.length === cadernoErrosA?.length &&
+    itensCadernoA.length > 0 &&
+    itensCadernoA.every(
+      (i) =>
+        i.refeita_hoje === false &&
+        i.tentativa_hoje === null &&
+        !("gabarito" in i) &&
+        !("correta" in i) &&
+        Array.isArray(i.alternativas) &&
+        i.alternativas.length >= 2,
+    ) &&
+    !JSON.stringify(itensCadernoA).includes('"gabarito"') &&
+    !JSON.stringify(itensCadernoA).includes('"correta"'),
+  resumir({ n: itensCadernoA.length, esperado: cadernoErrosA?.length }),
+);
+const cadernoB = await devePassar("B lista o próprio caderno de erros", () => b.rpc("caderno_listar"));
+check(
+  "caderno_listar de B vem vazio (não vê erros de A)",
+  Array.isArray(cadernoB) && cadernoB.length === 0,
+  resumir(cadernoB),
+);
+
+const itemCaderno = itensCadernoA[0];
+if (!itemCaderno) {
+  console.log("");
+  console.log("Não foi possível testar a prática do caderno: A não tem nenhum erro registrado.");
+  console.log(`RESULTADO: ${total - falhas}/${total} verificações passaram, ${falhas} falha(s).`);
+  process.exit(1);
+}
+const letraCaderno = itemCaderno.alternativas[0].letra;
+const respCaderno = await a.rpc("caderno_responder", {
+  p_questao_id: itemCaderno.questao_id,
+  p_resposta: letraCaderno,
+});
+const rCad = respCaderno.data;
+check(
+  "caderno_responder devolve correção e gabarito só depois da resposta, com 0 ponto na Fase 2",
+  !respCaderno.error &&
+    rCad?.resposta === letraCaderno &&
+    typeof rCad?.correta === "boolean" &&
+    typeof rCad?.gabarito === "string" &&
+    rCad?.correta === (rCad?.resposta === rCad?.gabarito) &&
+    rCad?.pontos === 0,
+  respCaderno.error?.message ?? resumir(rCad),
+);
+await deveFalhar(
+  "caderno: segunda tentativa da mesma questão no mesmo dia é recusada",
+  () =>
+    a.rpc("caderno_responder", {
+      p_questao_id: itemCaderno.questao_id,
+      p_resposta: itemCaderno.alternativas[0].letra,
+    }),
+  /já foi refeita hoje/i,
+);
+const cadernoA2 = await a.rpc("caderno_listar");
+const itensCadernoA2 = Array.isArray(cadernoA2.data) ? cadernoA2.data : [];
+const itemDepois = itensCadernoA2.find((i) => i.questao_id === itemCaderno.questao_id);
+check(
+  "caderno_listar após a tentativa mostra refeita_hoje e a correção só da questão respondida",
+  !cadernoA2.error &&
+    itemDepois?.refeita_hoje === true &&
+    itemDepois?.tentativa_hoje?.resposta === rCad?.resposta &&
+    itemDepois?.tentativa_hoje?.correta === rCad?.correta &&
+    itemDepois?.tentativa_hoje?.gabarito === rCad?.gabarito &&
+    itensCadernoA2
+      .filter((i) => i.questao_id !== itemCaderno.questao_id)
+      .every(
+        (i) =>
+          i.refeita_hoje === false &&
+          i.tentativa_hoje === null &&
+          !("gabarito" in i) &&
+          !("correta" in i),
+      ),
+  cadernoA2.error?.message ?? resumir(itemDepois),
+);
+const resumoPosCaderno = await a.rpc("resumo_usuario");
+const eventosPosCaderno = await a.from("pontos_eventos").select("tipo, pontos").eq("user_id", idA);
+check(
+  "refazer questão do caderno não gera pontos, não duplica bônus/sprint/meta e não infla a meta",
+  !resumoPosCaderno.error &&
+    resumoPosCaderno.data?.pontos_totais === resumoMeta.data?.pontos_totais &&
+    resumoPosCaderno.data?.meta_hoje?.respondidas === 15 &&
+    resumoPosCaderno.data?.caderno?.total === itensCadernoA.length &&
+    resumoPosCaderno.data?.caderno?.refeitas_hoje === 1 &&
+    Array.isArray(eventosPosCaderno.data) &&
+    eventosPosCaderno.data.length === 2 &&
+    eventosPosCaderno.data.reduce((s, e) => s + e.pontos, 0) === 20 + acertosSprint * 10,
+  resumoPosCaderno.error?.message ?? resumir({ caderno: resumoPosCaderno.data?.caderno, eventos: eventosPosCaderno.data }),
+);
+
+// 6.7 Escritas diretas nas tabelas novas: todas negadas para authenticated
+const escritasNovas = [
+  {
+    tabela: "metas_dias",
+    inserir: { user_id: idA, dia: diaHoje, meta: 15 },
+    alterar: { meta: 20 },
+    filtro: ["user_id", idA],
+  },
+  {
+    tabela: "sprints",
+    inserir: { user_id: idA, concurso_id: CONCURSO, dia: diaHoje, modo: "variado", total: 5 },
+    alterar: { total: 99 },
+    filtro: ["id", sp.sprint.id],
+  },
+  {
+    tabela: "sprint_questoes",
+    inserir: { sprint_id: sp.sprint.id, questao_id: sqSprint[0].questao_id, ordem: 99 },
+    alterar: { resposta: "A", correta: true, respondida_em: new Date().toISOString() },
+    filtro: ["sprint_id", sp.sprint.id],
+  },
+  {
+    tabela: "caderno_erros",
+    inserir: { user_id: idA, questao_id: itemCaderno.questao_id, total_erros: 1 },
+    alterar: { total_erros: 99 },
+    filtro: ["user_id", idA],
+  },
+  {
+    tabela: "caderno_tentativas",
+    inserir: { user_id: idA, questao_id: itemCaderno.questao_id, dia: diaHoje, resposta: "A", correta: false },
+    alterar: { correta: true },
+    filtro: ["user_id", idA],
+  },
+  {
+    tabela: "pontos_eventos",
+    inserir: { user_id: idA, dia: diaHoje, tipo: "meta", pontos: 20, referencia: diaHoje },
+    alterar: { pontos: 999 },
+    filtro: ["user_id", idA],
+  },
+  {
+    tabela: "ofensiva",
+    inserir: { user_id: randomUUID(), processado_ate: diaHoje },
+    alterar: { congelamentos: 2, dias_atual: 99 },
+    filtro: ["user_id", idA],
+  },
+  {
+    tabela: "ofensiva_eventos",
+    inserir: { user_id: idA, dia: diaHoje, tipo: "ganho", quantidade: 1 },
+    alterar: { quantidade: 99 },
+    filtro: ["user_id", idA],
+  },
+];
+for (const t of escritasNovas) {
+  await deveFalhar(`A NÃO insere ${t.tabela} direto`, () => a.from(t.tabela).insert(t.inserir), PERM);
+  await deveFalhar(
+    `A NÃO altera ${t.tabela} direto`,
+    () => a.from(t.tabela).update(t.alterar).eq(t.filtro[0], t.filtro[1]).select(t.filtro[0]),
+    PERM,
+  );
+  await deveFalhar(
+    `A NÃO apaga ${t.tabela} direto`,
+    () => a.from(t.tabela).delete().eq(t.filtro[0], t.filtro[1]).select(t.filtro[0]),
+    PERM,
+  );
+}
+
+// 6.8 Leitura cruzada: B não vê nenhum registro novo de A (RLS) e não age no sprint/caderno de A
+const metasB = await b.from("metas_dias").select("user_id, dia, meta");
+check(
+  "B vê só os próprios retratos de meta (RLS)",
+  !metasB.error && Array.isArray(metasB.data) && metasB.data.length >= 1 && metasB.data.every((r) => r.user_id === idB),
+  metasB.error?.message ?? resumir(metasB.data),
+);
+const sprintsVistosPorB = await b.from("sprints").select("id, user_id");
+check(
+  "B não vê o sprint de A (RLS)",
+  !sprintsVistosPorB.error && Array.isArray(sprintsVistosPorB.data) && sprintsVistosPorB.data.length === 0,
+  sprintsVistosPorB.error?.message ?? resumir(sprintsVistosPorB.data),
+);
+const sqSprintVistosPorB = await b.from("sprint_questoes").select("sprint_id");
+check(
+  "B não vê as questões do sprint de A (RLS)",
+  !sqSprintVistosPorB.error && Array.isArray(sqSprintVistosPorB.data) && sqSprintVistosPorB.data.length === 0,
+  sqSprintVistosPorB.error?.message ?? resumir(sqSprintVistosPorB.data),
+);
+const cadernoVistoPorB = await b.from("caderno_erros").select("questao_id, user_id");
+check(
+  "B não vê os erros do caderno de A (RLS)",
+  !cadernoVistoPorB.error && Array.isArray(cadernoVistoPorB.data) && cadernoVistoPorB.data.length === 0,
+  cadernoVistoPorB.error?.message ?? resumir(cadernoVistoPorB.data),
+);
+const tentativasVistasPorB = await b.from("caderno_tentativas").select("questao_id, user_id");
+check(
+  "B não vê as tentativas de caderno de A (RLS)",
+  !tentativasVistasPorB.error && Array.isArray(tentativasVistasPorB.data) && tentativasVistasPorB.data.length === 0,
+  tentativasVistasPorB.error?.message ?? resumir(tentativasVistasPorB.data),
+);
+const pontosVistosPorB = await b.from("pontos_eventos").select("tipo, pontos, user_id");
+check(
+  "B não vê os pontos_eventos de A (RLS)",
+  !pontosVistosPorB.error && Array.isArray(pontosVistosPorB.data) && pontosVistosPorB.data.length === 0,
+  pontosVistosPorB.error?.message ?? resumir(pontosVistosPorB.data),
+);
+const ofVistaPorB = await b.from("ofensiva").select("user_id, dias_atual, recorde, congelamentos");
+check(
+  "B vê só a própria ofensiva (RLS)",
+  !ofVistaPorB.error && Array.isArray(ofVistaPorB.data) && ofVistaPorB.data.length === 1 && ofVistaPorB.data[0].user_id === idB,
+  ofVistaPorB.error?.message ?? resumir(ofVistaPorB.data),
+);
+const evVistosPorB = await b.from("ofensiva_eventos").select("user_id, tipo, dia");
+check(
+  "B vê só os próprios eventos de ofensiva (RLS)",
+  !evVistosPorB.error && Array.isArray(evVistosPorB.data) && evVistosPorB.data.length >= 1 && evVistosPorB.data.every((r) => r.user_id === idB),
+  evVistosPorB.error?.message ?? resumir(evVistosPorB.data),
+);
+
+const sprintsDeA = await a.from("sprints").select("id, status").eq("user_id", idA);
+const sqSprintDeA = await a.from("sprint_questoes").select("id").eq("sprint_id", sp.sprint.id);
+const ofDeA = await a.from("ofensiva").select("user_id, recorde, congelamentos").eq("user_id", idA);
+check(
+  "A continua vendo os próprios registros novos (sprint, questões, ofensiva)",
+  Array.isArray(sprintsDeA.data) && sprintsDeA.data.length === 1 && sprintsDeA.data[0].id === sp.sprint.id &&
+    Array.isArray(sqSprintDeA.data) && sqSprintDeA.data.length === 5 &&
+    Array.isArray(ofDeA.data) && ofDeA.data.length === 1 && ofDeA.data[0].user_id === idA && ofDeA.data[0].recorde === 1,
+  resumir({ sprints: sprintsDeA.data, sq: sqSprintDeA.data?.length, of: ofDeA.data }),
+);
+
+await deveFalhar(
+  "B NÃO responde questão do sprint de A",
+  () => b.rpc("responder_sprint", { p_sprint_questao_id: sqSprint[0].id, p_resposta: "A" }),
+  NAO_ENCONTRADO,
+);
+await deveFalhar(
+  "B NÃO finaliza o sprint de A",
+  () => b.rpc("finalizar_sprint", { p_sprint_id: sp.sprint.id }),
+  NAO_ENCONTRADO,
+);
+await deveFalhar(
+  "B NÃO refaz questão do caderno de A",
+  () => b.rpc("caderno_responder", { p_questao_id: itemCaderno.questao_id, p_resposta: itemCaderno.alternativas[0].letra }),
+  NAO_ENCONTRADO,
+);
+
+// ---------------------------------------------------------------------------
+// 7. Resumo e desempenho
 // ---------------------------------------------------------------------------
 const resumo = await a.rpc("resumo_usuario");
 check(
   "resumo: pontos, sequência e simulado de hoje",
   !resumo.error &&
-    resumo.data?.pontos_totais === resA?.pontuacao?.pontos &&
+    resumo.data?.pontos_totais === resA?.pontuacao?.pontos + 20 + resSprint?.pontuacao?.pontos &&
     resumo.data?.sequencia >= 1 &&
     resumo.data?.hoje?.status === "finalizado" &&
     resumo.data?.hoje?.pontos === resA?.pontuacao?.pontos &&
@@ -411,10 +1015,19 @@ check(
 );
 
 const resumoB = await b.rpc("resumo_usuario");
-check("resumo de B é independente de A", !resumoB.error && resumoB.data?.pontos_totais === 0 && resumoB.data?.simulados_finalizados === 0, resumoB.error?.message ?? resumir(resumoB.data));
+check(
+  "resumo de B é independente de A",
+  !resumoB.error &&
+    resumoB.data?.pontos_totais === 0 &&
+    resumoB.data?.simulados_finalizados === 0 &&
+    resumoB.data?.sprint_hoje === null &&
+    resumoB.data?.caderno?.total === 0 &&
+    resumoB.data?.ofensiva?.atual === 0,
+  resumoB.error?.message ?? resumir(resumoB.data),
+);
 
 // ---------------------------------------------------------------------------
-// 7. Anônimo
+// 8. Anônimo
 // ---------------------------------------------------------------------------
 const catAnon = await devePassar("anônimo lê o catálogo (necessário no cadastro)", () => anon.from("concursos").select("slug"));
 check("catálogo público tem pm-ba", Array.isArray(catAnon) && catAnon.some((c) => c.slug === "pm-ba"));
@@ -425,6 +1038,39 @@ await deveFalhar("anônimo NÃO executa iniciar_simulado", () => anon.rpc("inici
 await deveFalhar("anônimo NÃO executa resumo_usuario", () => anon.rpc("resumo_usuario"), PERM);
 await deveFalhar("anônimo NÃO executa desempenho_por_materia", () => anon.rpc("desempenho_por_materia"), PERM);
 await deveFalhar("anônimo NÃO executa finalizar_simulado", () => anon.rpc("finalizar_simulado", { p_simulado_id: simA.simulado.id }), PERM);
+
+// Tabelas e RPCs novas da 004 também bloqueadas para o anônimo
+for (const tabela of [
+  "metas_dias",
+  "sprints",
+  "sprint_questoes",
+  "caderno_erros",
+  "caderno_tentativas",
+  "pontos_eventos",
+  "ofensiva",
+  "ofensiva_eventos",
+]) {
+  await deveFalhar(`anônimo NÃO lê ${tabela}`, () => anon.from(tabela).select("*").limit(1), PERM);
+}
+await deveFalhar("anônimo NÃO executa definir_meta_diaria", () => anon.rpc("definir_meta_diaria", { p_meta: 15 }), PERM);
+await deveFalhar("anônimo NÃO executa iniciar_sprint", () => anon.rpc("iniciar_sprint"), PERM);
+await deveFalhar(
+  "anônimo NÃO executa responder_sprint",
+  () => anon.rpc("responder_sprint", { p_sprint_questao_id: sqSprint[0].id, p_resposta: "A" }),
+  PERM,
+);
+await deveFalhar("anônimo NÃO executa finalizar_sprint", () => anon.rpc("finalizar_sprint", { p_sprint_id: sp.sprint.id }), PERM);
+await deveFalhar("anônimo NÃO executa caderno_listar", () => anon.rpc("caderno_listar"), PERM);
+await deveFalhar(
+  "anônimo NÃO executa caderno_responder",
+  () => anon.rpc("caderno_responder", { p_questao_id: itemCaderno.questao_id, p_resposta: "A" }),
+  PERM,
+);
+await deveFalhar(
+  "anônimo NÃO executa responder_questao",
+  () => anon.rpc("responder_questao", { p_simulado_questao_id: sqIds[0], p_resposta: "A" }),
+  PERM,
+);
 
 // ---------------------------------------------------------------------------
 // Resumo
