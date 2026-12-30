@@ -190,7 +190,7 @@ export function RefazerClient({ questaoInicial }: { questaoInicial: string | nul
         </span>
         <h1 className="mt-3 text-base font-bold text-slate-900">Nenhum erro no caderno</h1>
         <p className="mt-1 text-sm leading-relaxed text-slate-600">
-          Erre uma questão no simulado ou no sprint para ela aparecer aqui.
+          Erre uma questão no simulado ou no desafio rápido para ela aparecer aqui.
         </p>
         <div className="mt-5 grid gap-2.5">
           <Link href="/hoje" className={BOTAO_PRIMARIO}>

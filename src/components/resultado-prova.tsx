@@ -2,7 +2,7 @@ import { IconeCheck, IconeX } from "@/components/icons";
 import { formatarDia } from "@/lib/format";
 
 type ResumoProvaProps = {
-  tipo: "Simulado" | "Sprint" | "Desforra" | "Treino livre";
+  tipo: "Simulado" | "Desafio rápido" | "Desforra" | "Treino livre";
   dia: string;
   pontos?: number | null;
   acertos: number;

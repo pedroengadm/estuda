@@ -61,7 +61,7 @@ export function CadernoLista({ itens, refeitasHoje }: { itens: CadernoItem[]; re
         </span>
         <h2 className="mt-3 text-base font-bold text-slate-900">Nenhum erro no caderno</h2>
         <p className="mt-1 text-sm leading-relaxed text-slate-600">
-          As questões que você errar no simulado ou no sprint aparecem aqui.
+          As questões que você errar no simulado ou no desafio rápido aparecem aqui.
         </p>
         <Link href="/hoje" className={`mt-5 ${BOTAO_PRIMARIO}`}>
           Ir para Hoje

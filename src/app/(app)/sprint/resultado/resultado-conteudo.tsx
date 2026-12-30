@@ -18,7 +18,7 @@ export function ResultadoSprintConteudo({ resultado }: { resultado: ResultadoSpr
   return (
     <div className="animate-fade-up space-y-6">
       <ResumoProva
-        tipo="Sprint"
+        tipo="Desafio rápido"
         dia={sprint.dia}
         pontos={pontos}
         acertos={acertos}

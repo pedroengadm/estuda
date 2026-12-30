@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     template: "%s · Estuda",
   },
   description:
-    "Simulado diário de 10 questões, meta diária, ofensiva com congelamento, sprint de 5 na matéria fraca, caderno de erros e desempenho por matéria.",
+    "Simulado diário de 10 questões, meta diária, ofensiva com congelamento, desafio rápido de 5 questões na matéria fraca, caderno de erros e desempenho por matéria.",
 };
 
 export const viewport: Viewport = {

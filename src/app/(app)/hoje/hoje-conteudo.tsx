@@ -124,21 +124,21 @@ export function HojeConteudo({
     }
     if (sprintAndamento) {
       return {
-        eyebrow: "Sprint de hoje",
+        eyebrow: "Desafio rápido de hoje",
         numero: String(sprintAndamento.respondidas),
         sufixo: `de ${sprintAndamento.total} questões`,
-        detalhe: "Continue o sprint rápido.",
-        cta: "Continuar sprint",
+        detalhe: "Continue o desafio rápido.",
+        cta: "Continuar desafio rápido",
         href: "/sprint",
       };
     }
     if (!sprintFinalizado) {
       return {
-        eyebrow: "Sprint de hoje",
+        eyebrow: "Desafio rápido de hoje",
         numero: "5",
         sufixo: "questões",
-        detalhe: "Rápido, para o intervalo.",
-        cta: "Fazer sprint",
+        detalhe: "Para o intervalo.",
+        cta: "Fazer desafio rápido",
         href: "/sprint",
       };
     }
@@ -311,13 +311,13 @@ export function HojeConteudo({
         )}
 
         <LinhaAcao
-          titulo="Sprint de 5"
+          titulo="Desafio rápido"
           texto={
             sprintFinalizado
               ? `Concluído · +${sprintFinalizado.pontos ?? 0} pontos`
               : sprintAndamento
                 ? `${sprintAndamento.respondidas} de ${sprintAndamento.total} respondidas`
-                : "Rápido, para o intervalo"
+                : "5 questões para o intervalo"
           }
           href={sprintFinalizado ? `/sprint/resultado?sprint=${sprintFinalizado.id}` : "/sprint"}
           icone={<IconeRaio className="h-5 w-5" strokeWidth={1.7} />}

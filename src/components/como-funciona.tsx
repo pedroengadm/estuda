@@ -7,7 +7,7 @@ const REGRAS: { titulo: string; texto: (pontosBonus: number) => string }[] = [
   {
     titulo: "Meta diária",
     texto: () =>
-      "Contam questões distintas respondidas no simulado, no sprint e no caderno. Cada questão conta uma vez por dia.",
+      "Contam questões distintas respondidas no simulado, no desafio rápido e no caderno. Cada questão conta uma vez por dia.",
   },
   {
     titulo: "Bônus da meta",
@@ -25,14 +25,14 @@ const REGRAS: { titulo: string; texto: (pontosBonus: number) => string }[] = [
       "Um por dia, com 10 questões sorteadas do seu concurso, correção na hora e 10 pontos por acerto. Pode pausar e continuar de onde parou, sem repetir questões.",
   },
   {
-    titulo: "Sprint",
+    titulo: "Desafio rápido",
     texto: () =>
       "Um por dia, com 5 questões da sua matéria mais fraca, correção na hora e 10 pontos por acerto. Sem histórico suficiente, o sorteio mistura matérias.",
   },
   {
     titulo: "Caderno de erros",
     texto: () =>
-      "As questões que você errar nos simulados e sprints aparecem aqui para refazer. Cada questão pode ser refeita 1 vez por dia e conta para a meta, sem pontos no caderno comum. Se você refizer primeiro no Caderno, a questão não entra na Desforra de hoje e não vale pontos na Desforra.",
+      "As questões que você errar nos simulados e desafios rápidos aparecem aqui para refazer. Cada questão pode ser refeita 1 vez por dia e conta para a meta, sem pontos no caderno comum. Se você refizer primeiro no Caderno, a questão não entra na Desforra de hoje e não vale pontos na Desforra.",
   },
   {
     titulo: "Desforra",

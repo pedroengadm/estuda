@@ -13,7 +13,7 @@ import {
 const ITENS = [
   { href: "/hoje", rotulo: "Hoje", Icone: IconeCasa },
   { href: "/caderno", rotulo: "Caderno", Icone: IconeLivro },
-  { href: "/sprint", rotulo: "Sprint", Icone: IconeRaio },
+  { href: "/sprint", rotulo: "Desafio", Icone: IconeRaio },
   { href: "/materiais", rotulo: "Materiais", Icone: IconeArquivo },
   { href: "/mais", rotulo: "Mais", Icone: IconeMenu },
 ] as const;

@@ -5,7 +5,7 @@ import { finalizarEObterResultadoSprint } from "@/lib/queries";
 import type { ResultadoSprint } from "@/lib/types";
 import { ResultadoSprintConteudo } from "./resultado-conteudo";
 
-export const metadata: Metadata = { title: "Resultado do sprint" };
+export const metadata: Metadata = { title: "Resultado do desafio rápido" };
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -50,9 +50,9 @@ export default async function ResultadoSprintPage({
   if (!sprintId) {
     return (
       <Aviso
-        titulo="Nenhum sprint informado"
-        texto="Abra o resultado a partir do sprint de hoje ou faça um novo sprint."
-        primario={{ href: "/sprint", rotulo: "Ir para o sprint" }}
+        titulo="Nenhum desafio rápido informado"
+        texto="Abra o resultado a partir do desafio rápido de hoje ou faça um novo desafio rápido."
+        primario={{ href: "/sprint", rotulo: "Ir para o desafio rápido" }}
         secundario={{ href: "/hoje", rotulo: "Voltar para Hoje" }}
       />
     );
@@ -70,9 +70,9 @@ export default async function ResultadoSprintPage({
     const emAndamento = !!erro && /sem resposta/i.test(erro);
     return emAndamento ? (
       <Aviso
-        titulo="Sprint em andamento"
+        titulo="Desafio rápido em andamento"
         texto="Responda todas as questões para ver o resultado."
-        primario={{ href: "/sprint", rotulo: "Continuar sprint" }}
+        primario={{ href: "/sprint", rotulo: "Continuar desafio rápido" }}
         secundario={{ href: "/hoje", rotulo: "Voltar para Hoje" }}
       />
     ) : (

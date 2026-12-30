@@ -19,11 +19,11 @@ async function buscarSprint(): Promise<ResultadoCarga> {
   const supabase = createClient();
   const { data, error } = await supabase.rpc("iniciar_sprint");
 
-  if (error) return { ok: false, erro: mensagemDeErro(error, "Não foi possível carregar o sprint.") };
+  if (error) return { ok: false, erro: mensagemDeErro(error, "Não foi possível carregar o desafio rápido.") };
 
   const p = data as unknown as SprintPayload | null;
   if (!p?.sprint?.id || !Array.isArray(p.questoes) || p.questoes.length === 0) {
-    return { ok: false, erro: "Não foi possível carregar o sprint." };
+    return { ok: false, erro: "Não foi possível carregar o desafio rápido." };
   }
   return { ok: true, payload: p };
 }
@@ -150,7 +150,7 @@ export function SprintClient() {
 
     if (error) {
       setFinalizando(false);
-      setErroFinalizar(mensagemDeErro(error, "Não foi possível finalizar o sprint."));
+      setErroFinalizar(mensagemDeErro(error, "Não foi possível finalizar o desafio rápido."));
       return;
     }
 
@@ -163,8 +163,8 @@ export function SprintClient() {
     return (
       <div className="flex min-h-[50dvh] flex-col items-center justify-center gap-3 text-center">
         <IconeSpinner className="h-8 w-8 text-blue-700" />
-        <p className="text-base font-semibold text-slate-900">Montando seu sprint...</p>
-        <p className="text-sm text-slate-600">5 questões do seu concurso.</p>
+        <p className="text-base font-semibold text-slate-900">Montando seu desafio rápido...</p>
+        <p className="text-sm text-slate-600">5 questões para o intervalo.</p>
       </div>
     );
   }
@@ -176,7 +176,7 @@ export function SprintClient() {
         <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-rose-50 text-rose-700">
           <IconeX className="h-6 w-6" />
         </span>
-        <h1 className="mt-3 text-lg font-bold text-slate-900">Não foi possível carregar o sprint</h1>
+        <h1 className="mt-3 text-lg font-bold text-slate-900">Não foi possível carregar o desafio rápido</h1>
         <p className="mt-2 text-sm text-slate-600">{erroCarga || "Algo deu errado. Tente novamente."}</p>
         <div className="mt-5 grid gap-2.5">
           <button type="button" onClick={tentarNovamente} className={BOTAO_PRIMARIO}>
@@ -206,7 +206,7 @@ export function SprintClient() {
   return (
     <div className="animate-fade-up space-y-5">
       <ProgressoQuestao
-        etiqueta="Sprint"
+        etiqueta="Desafio rápido"
         atual={indice + 1}
         total={total}
         respondidas={respondidas}
