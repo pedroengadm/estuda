@@ -93,5 +93,11 @@ export default async function ResultadoPage({
   }
 
   const resumo = await getResumo();
-  return <ResultadoSimuladoConteudo resultado={resultado} meta={resumo.meta_hoje} />;
+  return (
+    <ResultadoSimuladoConteudo
+      resultado={resultado}
+      meta={resumo.meta_hoje}
+      desforra={resumo.desforra_hoje}
+    />
+  );
 }

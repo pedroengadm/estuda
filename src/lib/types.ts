@@ -153,6 +153,7 @@ export type ResumoUsuario = {
   ofensiva: OfensivaResumo;
   sprint_hoje: SprintHoje | null;
   caderno: CadernoResumo;
+  desforra_hoje: DesforraHoje;
 };
 
 // Sprint: mesma questão do simulado (inclui `ordem`), com o mesmo contrato de gabarito.
@@ -208,7 +209,70 @@ export type CadernoItem = {
   adicionada_em: string;
   ultimo_erro_em: string;
   refeita_hoje: boolean;
+  bloqueada_desforra: boolean;
   tentativa_hoje: TentativaCaderno | null;
+};
+
+export type StatusDesforra = "em_andamento" | "finalizado";
+
+export type DesforraHoje = {
+  id: string | null;
+  status: StatusDesforra | null;
+  total: number;
+  respondidas: number;
+  acertos: number;
+  pontos: number | null;
+  tempo_por_questao_seg: number | null;
+  segundos_totais: number | null;
+  expira_em: string | null;
+  finalizado_em: string | null;
+  encerrada_por_tempo: boolean;
+  disponivel: boolean;
+  elegiveis: number;
+};
+
+export type DesforraResumo = {
+  id: string;
+  dia: string;
+  status: StatusDesforra;
+  total: number;
+  tempo_por_questao_seg: number;
+  segundos_totais: number;
+  iniciado_em: string;
+  expira_em: string;
+  finalizado_em: string | null;
+  encerrada_por_tempo: boolean;
+  respondidas?: number;
+};
+
+export type QuestaoDesforra = QuestaoSimulado;
+
+export type DesforraPayload = {
+  desforra: DesforraResumo;
+  agora: string;
+  questoes: QuestaoDesforra[];
+};
+
+export type ResultadoDesforra = {
+  desforra: Omit<DesforraResumo, "respondidas">;
+  pontuacao: {
+    pontos: number;
+    acertos: number;
+    total: number;
+    criado_em: string | null;
+  };
+  questoes: {
+    ordem: number;
+    materia: string;
+    assunto: string;
+    banca: string;
+    ano: number;
+    is_teste: boolean;
+    gabarito_tipo: "preliminar" | "definitivo";
+    resposta: string | null;
+    gabarito: string | null;
+    correta: boolean | null;
+  }[];
 };
 
 export type RespostaCaderno = CorrecaoResposta & {

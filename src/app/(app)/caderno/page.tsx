@@ -17,6 +17,16 @@ export default async function CadernoPage() {
         </p>
       </section>
 
+      <p
+        role="note"
+        className="rounded-2xl bg-amber-50 px-4 py-3 text-xs leading-relaxed text-amber-900"
+      >
+        <strong>Atenção:</strong> se você refizer uma questão primeiro aqui no Caderno, ela{" "}
+        <strong>não entra na Desforra de hoje</strong> e <strong>não vale pontos na Desforra</strong>.
+        Questões que estão em uma Desforra em andamento ficam bloqueadas aqui até a Desforra
+        terminar.
+      </p>
+
       <CadernoLista itens={itens} refeitasHoje={resumo.caderno.refeitas_hoje} />
     </div>
   );

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { IconeCheck, IconeLivro, IconeSetaDireita, IconeX } from "@/components/icons";
+import { IconeCheck, IconeLivro, IconeRelogio, IconeSetaDireita, IconeX } from "@/components/icons";
 import { BOTAO_PRIMARIO, BOTAO_SUAVE } from "@/components/ui";
 import type { CadernoItem } from "@/lib/types";
 
@@ -50,7 +50,8 @@ export function CadernoLista({ itens, refeitasHoje }: { itens: CadernoItem[]; re
     });
   }, [itens, materia, busca]);
 
-  const pendentes = itens.filter((i) => !i.refeita_hoje);
+  const pendentes = itens.filter((i) => !i.refeita_hoje && !i.bloqueada_desforra);
+  const bloqueadas = itens.filter((i) => !i.refeita_hoje && i.bloqueada_desforra);
 
   if (itens.length === 0) {
     return (
@@ -102,6 +103,25 @@ export function CadernoLista({ itens, refeitasHoje }: { itens: CadernoItem[]; re
               Refazer pendentes ({pendentes.length})
               <IconeSetaDireita className="h-5 w-5" />
             </Link>
+          </div>
+        </section>
+      ) : bloqueadas.length > 0 ? (
+        <section className="rounded-[28px] bg-amber-50 p-5">
+          <div className="flex items-start gap-3">
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-amber-100 text-amber-800">
+              <IconeRelogio className="h-5 w-5" />
+            </span>
+            <div className="min-w-0">
+              <h2 className="text-lg font-bold text-slate-900">
+                {bloqueadas.length === 1
+                  ? "1 questão bloqueada pela Desforra"
+                  : `${bloqueadas.length} questões bloqueadas pela Desforra`}
+              </h2>
+              <p className="mt-1 text-sm leading-relaxed text-slate-700">
+                Elas estão em uma Desforra em andamento. Termine ou aguarde o prazo para refazer no
+                Caderno.
+              </p>
+            </div>
           </div>
         </section>
       ) : (
@@ -191,6 +211,11 @@ export function CadernoLista({ itens, refeitasHoje }: { itens: CadernoItem[]; re
                       Teste
                     </span>
                   )}
+                  {item.bloqueada_desforra && (
+                    <span className="rounded-full bg-amber-50 px-2.5 py-1 font-semibold text-amber-800">
+                      Na Desforra em andamento
+                    </span>
+                  )}
                   <span className="ml-auto rounded-full bg-rose-50 px-2.5 py-1 font-semibold text-rose-700">
                     {item.total_erros} {item.total_erros === 1 ? "erro" : "erros"}
                   </span>
@@ -231,6 +256,13 @@ export function CadernoLista({ itens, refeitasHoje }: { itens: CadernoItem[]; re
                     <p className="mt-1.5 text-xs text-slate-800">
                       Sua resposta: <strong>{tentativa.resposta}</strong> · Gabarito:{" "}
                       <strong>{tentativa.gabarito}</strong>
+                    </p>
+                  </div>
+                ) : item.bloqueada_desforra ? (
+                  <div className="mt-3 rounded-2xl bg-amber-50 p-3.5 text-xs leading-relaxed text-amber-900">
+                    <p className="font-bold">Bloqueada pela Desforra em andamento</p>
+                    <p className="mt-0.5">
+                      Termine ou aguarde o prazo da Desforra para refazer esta questão aqui.
                     </p>
                   </div>
                 ) : (

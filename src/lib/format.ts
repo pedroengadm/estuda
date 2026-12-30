@@ -1,4 +1,13 @@
 export const PONTOS_POR_ACERTO = 10;
+export const PONTOS_DESFORRA_POR_ACERTO = 6;
+
+/** Segundos -> "m:ss" para contagens regressivas. */
+export function formatarTempo(segundos: number): string {
+  const total = Math.max(0, Math.floor(segundos));
+  const minutos = Math.floor(total / 60);
+  const resto = total % 60;
+  return `${minutos}:${String(resto).padStart(2, "0")}`;
+}
 
 export function primeiroNome(nome: string): string {
   return nome.trim().split(/\s+/)[0] ?? nome;

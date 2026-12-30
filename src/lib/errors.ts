@@ -10,6 +10,13 @@ export function mensagemDeErro(
   const mapa: [RegExp, string][] = [
     [/não autenticado/i, "Sua sessão expirou. Entre novamente."],
     [/perfil não encontrado/i, "Perfil não encontrado. Saia e entre novamente."],
+    [/desforra já foi finalizada/i, "Esta Desforra já foi finalizada."],
+    [/tempo da desforra esgotou/i, "O tempo da Desforra esgotou."],
+    [/desforra em andamento/i, "Esta questão está em uma Desforra em andamento e não pode ser refeita no Caderno agora."],
+    [/desforra ainda está em andamento/i, "A Desforra ainda está em andamento."],
+    [/finalize o simulado/i, "Finalize o simulado de hoje antes de iniciar a Desforra."],
+    [/não há questões erradas do simulado/i, "Não há questões erradas do simulado de hoje disponíveis para a Desforra."],
+    [/tempo da prova não configurado/i, "O tempo da prova ainda não foi configurado para este concurso."],
     [/sprint já foi finalizado/i, "Este sprint já foi finalizado."],
     [/já foi finalizado/i, "Este simulado já foi finalizado."],
     [/sprint não está mais disponível/i, "Este sprint não está mais disponível."],

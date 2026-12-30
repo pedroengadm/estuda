@@ -2022,6 +2022,366 @@ await esperaErro('authenticated sem sessão NÃO executa definir_meta_diaria', (
 await db.exec('reset role');
 
 // ---------------------------------------------------------------------------
+// 12. Migração 005: Desforra, tempo por concurso e bloqueio com o Caderno
+// ---------------------------------------------------------------------------
+const migracao005Sql = await fs.readFile(
+  path.join(root, 'supabase/migrations/005_desforra_tempo_concurso.sql'),
+  'utf8',
+);
+try {
+  await db.exec(migracao005Sql);
+  check('005 aplica depois de 001–004 sem erros', true);
+} catch (e) {
+  check('005 aplica depois de 001–004 sem erros', false, msgErro(e));
+  process.exit(1);
+}
+
+const rls005 = (
+  await db.query(`
+    select count(*) filter (where c.relrowsecurity)::int as com_rls,
+           count(*)::int as total
+      from pg_class c
+      join pg_namespace n on n.oid = c.relnamespace
+     where n.nspname = 'public'
+       and c.relname in ('concurso_tempos_prova', 'desforras', 'desforra_questoes')
+  `)
+).rows[0];
+check('005 cria as 3 tabelas novas todas com RLS', rls005.total === 3 && rls005.com_rls === 3, JSON.stringify(rls005));
+
+const tipoEventoCheck = (
+  await db.query(`
+    select pg_get_constraintdef(c.oid) as def
+      from pg_constraint c
+     where c.conrelid = 'public.pontos_eventos'::regclass
+       and c.conname = 'pontos_eventos_tipo_check'
+  `)
+).rows[0]?.def ?? '';
+check('005 amplia pontos_eventos para aceitar tipo desforra', /desforra/i.test(tipoEventoCheck), tipoEventoCheck);
+
+const cfgPmBa = (
+  await db.query(`
+    select t.duracao_total_min, t.questoes_objetivas, t.reserva_redacao_min,
+           t.tempo_por_questao_seg, t.fonte_edital
+      from public.concurso_tempos_prova t
+      join public.concursos c on c.id = t.concurso_id
+     where c.slug = 'pm-ba'
+  `)
+).rows[0];
+check(
+  '005 configura PM-BA com 270 min, 80 objetivas, reserva 70 min e 150 s/questão',
+  cfgPmBa?.duracao_total_min === 270 && cfgPmBa?.questoes_objetivas === 80 &&
+    cfgPmBa?.reserva_redacao_min === 70 && cfgPmBa?.tempo_por_questao_seg === 150 &&
+    /4h30|7\.1|9\.2/i.test(cfgPmBa?.fonte_edital ?? ''),
+  JSON.stringify(cfgPmBa),
+);
+
+const X = '11111111-1111-4111-8111-000000000030';
+const Y = '11111111-1111-4111-8111-000000000031';
+const Z = '11111111-1111-4111-8111-000000000032';
+const AA = '11111111-1111-4111-8111-000000000033';
+await criarUsuario(X, 'xavier@teste.local', 'Xavier');
+await criarUsuario(Y, 'yara@teste.local', 'Yara');
+await criarUsuario(Z, 'ze@teste.local', 'Ze');
+await criarUsuario(AA, 'alice@teste.local', 'Alice');
+
+// Antes do simulado finalizado não existe Desforra.
+await esperaErro('Desforra não inicia sem simulado finalizado', () => rpc(X, 'iniciar_desforra'), 'finalize o simulado');
+const resumoXAntes = await rpc(X, 'resumo_usuario');
+check(
+  'resumo informa Desforra indisponível antes do simulado e tempo configurado (150 s)',
+  resumoXAntes.desforra_hoje?.id === null && resumoXAntes.desforra_hoje?.disponivel === false &&
+    resumoXAntes.desforra_hoje?.elegiveis === 0 && resumoXAntes.desforra_hoje?.tempo_por_questao_seg === 150,
+  JSON.stringify(resumoXAntes.desforra_hoje),
+);
+
+// Leitura/escrita direta e isolamento das tabelas novas.
+await como(X, async () => {
+  const cfg = (await db.query('select count(*)::int as n from public.concurso_tempos_prova')).rows[0].n;
+  check('X lê a configuração pública de tempo por concurso', cfg === 1, cfg);
+  await esperaErro(
+    'X NÃO altera concurso_tempos_prova direto',
+    () => db.query('update public.concurso_tempos_prova set tempo_por_questao_seg = 1'),
+    'permission denied',
+  );
+  await esperaErro(
+    'X NÃO insere Desforra direto',
+    () => db.query("insert into public.desforras (user_id, concurso_id, simulado_id, dia, total, tempo_por_questao_seg, segundos_totais, expira_em) values ($1,$2,gen_random_uuid(),public.dia_atual(),1,150,150,now() + interval '1 minute')", [X, CONCURSO]),
+    'permission denied',
+  );
+  await esperaErro(
+    'X NÃO insere questão de Desforra direto',
+    () => db.query('insert into public.desforra_questoes (desforra_id, questao_id, ordem) values (gen_random_uuid(), $1, 1)', [REAL_PUB[0]]),
+    'permission denied',
+  );
+  await esperaErro('X NÃO executa fechar_desforra', () => db.query('select public.fechar_desforra($1,$2,true)', [X, X]), 'permission denied');
+  await esperaErro('X NÃO executa fechar_desforras_expiradas', () => db.query('select public.fechar_desforras_expiradas($1)', [X]), 'permission denied');
+  await esperaErro('X NÃO executa questao_em_desforra_andamento', () => db.query("select public.questao_em_desforra_andamento($1,$2,public.dia_atual())", [X, REAL_PUB[0]]), 'permission denied');
+  await esperaErro('X NÃO executa admin_definir_tempo_prova (não admin)', () => db.query("select public.admin_definir_tempo_prova($1, 270, 80, 70, 'teste')", [CONCURSO]), 'acesso restrito');
+});
+
+await como(null, async () => {
+  for (const tabela of ['concurso_tempos_prova', 'desforras', 'desforra_questoes']) {
+    await esperaErro(`anônimo NÃO lê ${tabela}`, () => db.query(`select * from public.${tabela}`), 'permission denied');
+  }
+  await esperaErro('anônimo NÃO executa iniciar_desforra', () => db.query('select public.iniciar_desforra()'), 'permission denied');
+  await esperaErro('anônimo NÃO executa responder_desforra', () => db.query("select public.responder_desforra($1,'A')", [X]), 'permission denied');
+  await esperaErro('anônimo NÃO executa finalizar_desforra', () => db.query('select public.finalizar_desforra($1)', [X]), 'permission denied');
+  await esperaErro('anônimo NÃO executa resultado_desforra', () => db.query('select public.resultado_desforra($1)', [X]), 'permission denied');
+  await esperaErro('anônimo NÃO executa admin_definir_tempo_prova', () => db.query("select public.admin_definir_tempo_prova($1,270,80,70,'x')", [CONCURSO]), 'permission denied');
+});
+await db.exec('reset role; set role authenticated');
+await db.query("select set_config('request.jwt.claims', '', false)");
+await esperaErro('authenticated sem sessão NÃO executa iniciar_desforra', () => db.query('select public.iniciar_desforra()'), 'não autenticado');
+await esperaErro('authenticated sem sessão NÃO executa resultado_desforra', () => db.query('select public.resultado_desforra($1)', [X]), 'não autenticado');
+await db.exec('reset role');
+
+// X: oficial all-wrong simulado; refaz a 1ª questão no Caderno ANTES da Desforra.
+const simX = await rpc(X, 'iniciar_simulado');
+const sqXIds = simX.questoes.map((q) => q.id);
+for (const sqId of sqXIds) {
+  const corr = await corretaDe(sqId);
+  const letras = await letrasDe(sqId);
+  const errada = letras.find((l) => l !== corr);
+  const r = await rpc(X, 'responder_questao', [sqId, errada]);
+  if (r?.correta !== false) check('X erra questão do simulado para montar cenário', false, JSON.stringify(r));
+}
+await rpc(X, 'finalizar_simulado', [simX.simulado.id]);
+const primeiraErradaX = simX.questoes[0].questao_id;
+const corrPrimeiraX = (await db.query('select correta from public.questoes where id = $1', [primeiraErradaX])).rows[0].correta;
+const resumoXSim = await rpc(X, 'resumo_usuario');
+check(
+  'após simulado com erros, Desforra fica disponível com 5 elegíveis',
+  resumoXSim.desforra_hoje?.disponivel === true && resumoXSim.desforra_hoje?.elegiveis === 5 &&
+    resumoXSim.desforra_hoje?.id === null,
+  JSON.stringify(resumoXSim.desforra_hoje),
+);
+const cadXAntes = await rpc(X, 'caderno_listar');
+check('Caderno de X tem as 10 erradas do simulado', cadXAntes.length === 10, cadXAntes.length);
+const rCadXPrimeira = await rpc(X, 'caderno_responder', [primeiraErradaX, corrPrimeiraX]);
+check('X refaz a 1ª errada no Caderno antes da Desforra (0 ponto)', rCadXPrimeira.correta === true && rCadXPrimeira.pontos === 0);
+
+const desX = await rpc(X, 'iniciar_desforra');
+const qDesX = desX.questoes.map((q) => q.questao_id);
+check(
+  'BLOQUEIO 1: questão já refeita hoje no Caderno não entra na Desforra',
+  desX?.desforra?.total === 5 && desX.questoes.length === 5 && !qDesX.includes(primeiraErradaX) &&
+    JSON.stringify(qDesX) === JSON.stringify(simX.questoes.slice(1, 6).map((q) => q.questao_id)),
+  JSON.stringify(qDesX),
+);
+check(
+  'Desforra de X: 5 questões de 150 s = 750 s, uma tentativa, sem gabarito antes de responder',
+  desX.desforra.tempo_por_questao_seg === 150 && desX.desforra.segundos_totais === 750 &&
+    desX.questoes.every((q) => q.resposta === null && q.correta === null && q.gabarito === null && q.alternativas.length >= 2),
+  JSON.stringify(desX.desforra),
+);
+const desX2 = await rpc(X, 'iniciar_desforra');
+check('reta do mesmo dia devolve a mesma Desforra (não cria segunda)', desX2.desforra.id === desX.desforra.id && desX2.questoes.length === 5);
+
+// Snapshot do tempo: admin muda o concurso depois de X começar; X mantém 150.
+const adminTempo = await rpc(L, 'admin_definir_tempo_prova', [CONCURSO, 300, 100, 60, 'Novo edital de teste']);
+check(
+  'admin altera o tempo do concurso: (300-60)*60/100 = 144 s',
+  adminTempo?.duracao_total_min === 300 && adminTempo?.questoes_objetivas === 100 &&
+    adminTempo?.reserva_redacao_min === 60 && adminTempo?.tempo_por_questao_seg === 144,
+  JSON.stringify(adminTempo),
+);
+const desXDepoisCfg = (await db.query('select tempo_por_questao_seg, segundos_totais from public.desforras where id = $1', [desX.desforra.id])).rows[0];
+check('tentativa em andamento mantém o retrato de 150 s após mudança no concurso', desXDepoisCfg.tempo_por_questao_seg === 150 && desXDepoisCfg.segundos_totais === 750, JSON.stringify(desXDepoisCfg));
+const cfgRestaurada = await rpc(L, 'admin_definir_tempo_prova', [CONCURSO, 270, 80, 70, 'Edital Soldado PM-BA 2023 (FCC), itens 7.1, 7.3, 7.4 e 9.2']);
+check('admin restaura o tempo aprovado de 150 s', cfgRestaurada?.tempo_por_questao_seg === 150, JSON.stringify(cfgRestaurada));
+await esperaErro(
+  'admin rejeita reserva maior ou igual à duração total',
+  () => rpc(L, 'admin_definir_tempo_prova', [CONCURSO, 100, 50, 100, 'inválido']),
+  'tempo de prova inválido',
+);
+
+// X responde as 5 da Desforra corretamente -> 30 pontos (teto diário).
+for (const q of desX.questoes) {
+  const corr = (await db.query('select correta from public.questoes where id = $1', [q.questao_id])).rows[0].correta;
+  const r = await rpc(X, 'responder_desforra', [q.id, corr]);
+  if (r?.correta !== true || r?.gabarito !== corr) check('X acerta questão da Desforra', false, JSON.stringify(r));
+}
+const metaXAntes = (await rpc(X, 'resumo_usuario')).meta_hoje;
+const resDesX = await rpc(X, 'finalizar_desforra', [desX.desforra.id]);
+check(
+  'Desforra de X: 5 acertos x 6 = 30 pontos (máximo diário), 5 questões com gabarito',
+  resDesX?.desforra?.status === 'finalizado' && resDesX.pontuacao?.acertos === 5 &&
+    resDesX.pontuacao?.total === 5 && resDesX.pontuacao?.pontos === 30 &&
+    resDesX.questoes.length === 5 && resDesX.questoes.every((q) => q.resposta && q.gabarito && q.correta === true),
+  JSON.stringify(resDesX?.pontuacao),
+);
+const resDesX2 = await rpc(X, 'finalizar_desforra', [desX.desforra.id]);
+const evDesX = (await db.query("select count(*)::int as n, sum(pontos)::int as pontos from public.pontos_eventos where user_id = $1 and tipo = 'desforra'", [X])).rows[0];
+check('finalizar de novo não duplica pontos (uma linha de 30)', resDesX2.pontuacao?.pontos === 30 && evDesX.n === 1 && evDesX.pontos === 30, JSON.stringify(evDesX));
+const resumoXDepois = await rpc(X, 'resumo_usuario');
+check(
+  'Desforra não altera meta nem gera bônus extra (continua 10 distintas, sem bônus)',
+  metaXAntes.respondidas === 10 && resumoXDepois.meta_hoje.respondidas === 10 && resumoXDepois.meta_hoje.batida === false &&
+    (await db.query("select count(*)::int as n from public.pontos_eventos where user_id = $1 and tipo = 'meta'", [X])).rows[0].n === 0 &&
+    resumoXDepois.caderno.refeitas_hoje === 6 && resumoXDepois.desforra_hoje?.status === 'finalizado' &&
+    resumoXDepois.desforra_hoje?.pontos === 30,
+  JSON.stringify({ meta: resumoXDepois.meta_hoje, caderno: resumoXDepois.caderno, desforra: resumoXDepois.desforra_hoje }),
+);
+const desXFinal = await rpc(X, 'iniciar_desforra');
+check('BLOQUEIO 2 (contraparte): depois de finalizada, mesma Desforra é retomada e não cria outra', desXFinal.desforra.id === desX.desforra.id && desXFinal.desforra.status === 'finalizado');
+await esperaErro('Desforra finalizada não aceita nova resposta', () => rpc(X, 'responder_desforra', [desX.questoes[0].id, 'A']), 'já foi finalizada');
+await esperaErro(
+  'não é possível criar segunda Desforra no mesmo dia (unique user_id, dia)',
+  () => db.query(
+    "insert into public.desforras (user_id, concurso_id, simulado_id, dia, total, tempo_por_questao_seg, segundos_totais, expira_em) values ($1,$2,$3,public.dia_atual(),1,150,150,now() + interval '5 minutes')",
+    [X, CONCURSO, simX.simulado.id],
+  ),
+  'duplicate key|unique',
+);
+
+// Y: simulado all-wrong; Desforra começa primeiro e bloqueia o Caderno.
+const simY = await rpc(Y, 'iniciar_simulado');
+const sqYIds = simY.questoes.map((q) => q.id);
+for (const sqId of sqYIds) {
+  const corr = await corretaDe(sqId);
+  const letras = await letrasDe(sqId);
+  const errada = letras.find((l) => l !== corr);
+  await rpc(Y, 'responder_questao', [sqId, errada]);
+}
+await rpc(Y, 'finalizar_simulado', [simY.simulado.id]);
+const desY = await rpc(Y, 'iniciar_desforra');
+const qDesY = desY.questoes.map((q) => q.questao_id);
+const alvoBloqueadoY = qDesY[0];
+const alvoForaY = simY.questoes.slice(5).map((q) => q.questao_id).find((qid) => !qDesY.includes(qid));
+const cadYAtivo = await rpc(Y, 'caderno_listar');
+const itemBloqueadoY = cadYAtivo.find((i) => i.questao_id === alvoBloqueadoY);
+const itemLivreY = cadYAtivo.find((i) => i.questao_id === alvoForaY);
+check(
+  'BLOQUEIO 2: questão em Desforra em andamento aparece bloqueada no Caderno',
+  desY.questoes.length === 5 && itemBloqueadoY?.bloqueada_desforra === true &&
+    itemLivreY?.bloqueada_desforra === false && itemBloqueadoY?.refeita_hoje === false,
+  JSON.stringify({ bloqueado: itemBloqueadoY?.bloqueada_desforra, livre: itemLivreY?.bloqueada_desforra }),
+);
+const corrBloqueadaY = (await db.query('select correta from public.questoes where id = $1', [alvoBloqueadoY])).rows[0].correta;
+await esperaErro(
+  'BLOQUEIO 2: caderno_responder recusa questão de Desforra em andamento',
+  () => rpc(Y, 'caderno_responder', [alvoBloqueadoY, corrBloqueadaY]),
+  'desforra em andamento',
+);
+const metaYAntes = (await rpc(Y, 'resumo_usuario')).meta_hoje;
+const resDesY1 = await rpc(Y, 'responder_desforra', [desY.questoes[0].id, corrBloqueadaY]);
+check('Y acerta 1ª questão da Desforra e o Caderno registra recuperação do dia', resDesY1.correta === true && resDesY1.gabarito === corrBloqueadaY, JSON.stringify(resDesY1));
+const cadYRecuperada = await rpc(Y, 'caderno_listar');
+const itemRecuperadoY = cadYRecuperada.find((i) => i.questao_id === alvoBloqueadoY);
+const resumoYRecuperada = await rpc(Y, 'resumo_usuario');
+check(
+  'acerto na Desforra vira tentativa correta no Caderno, sem contar de novo na meta',
+  itemRecuperadoY?.refeita_hoje === true && itemRecuperadoY?.tentativa_hoje?.correta === true &&
+    itemRecuperadoY?.tentativa_hoje?.resposta === corrBloqueadaY &&
+    resumoYRecuperada.caderno.refeitas_hoje === 1 &&
+    metaYAntes.respondidas === resumoYRecuperada.meta_hoje.respondidas &&
+    resumoYRecuperada.meta_hoje.respondidas === 10 && resumoYRecuperada.meta_hoje.batida === false,
+  JSON.stringify({ item: itemRecuperadoY?.tentativa_hoje, meta: resumoYRecuperada.meta_hoje }),
+);
+// Y erra a 2ª e acerta as 3 restantes -> 4 acertos = 24 pontos, sem desconto pelo erro.
+const respostasY = [];
+for (let i = 1; i < 5; i += 1) {
+  const q = desY.questoes[i];
+  const corr = (await db.query('select correta from public.questoes where id = $1', [q.questao_id])).rows[0].correta;
+  const letras = (await db.query('select letra from public.alternativas where questao_id = $1 order by ordem', [q.questao_id])).rows.map((x) => x.letra);
+  const escolha = i === 1 ? letras.find((l) => l !== corr) : corr;
+  const r = await rpc(Y, 'responder_desforra', [q.id, escolha]);
+  respostasY.push({ i, correta: r.correta, gabarito: r.gabarito, escolha, corr });
+}
+const resDesY = await rpc(Y, 'finalizar_desforra', [desY.desforra.id]);
+check(
+  'Desforra de Y: 4 acertos e 1 erro = 24 pontos, sem penalidade; erro não vira tentativa no Caderno',
+  resDesY.pontuacao?.acertos === 4 && resDesY.pontuacao?.total === 5 && resDesY.pontuacao?.pontos === 24 &&
+    respostasY[0].correta === false && respostasY.slice(1).every((r) => r.correta === true),
+  JSON.stringify(resDesY?.pontuacao),
+);
+const cadYDepois = await rpc(Y, 'caderno_listar');
+const itemDepoisBloqueio = cadYDepois.find((i) => i.questao_id === alvoBloqueadoY);
+const itemErradoY = cadYDepois.find((i) => i.questao_id === qDesY[1]);
+const resumoYDepois = await rpc(Y, 'resumo_usuario');
+check(
+  'após finalizar, bloqueio sai; 4 acertos contam no Caderno e a errada segue pendente',
+  itemDepoisBloqueio?.bloqueada_desforra === false && resumoYDepois.caderno.refeitas_hoje === 4 &&
+    itemErradoY?.refeita_hoje === false,
+  JSON.stringify({ bloqueio: itemDepoisBloqueio?.bloqueada_desforra, refeitas: resumoYDepois.caderno.refeitas_hoje, erroPendente: itemErradoY?.refeita_hoje }),
+);
+
+// Isolamento entre usuários nas tabelas/RPCs da Desforra.
+await como(Y, async () => {
+  const ds = (await db.query('select user_id from public.desforras')).rows;
+  const dq = (await db.query('select desforra_id from public.desforra_questoes')).rows;
+  check('RLS: Y vê só a própria Desforra e questões dela', ds.length === 1 && ds[0].user_id === Y && dq.every((r) => r.desforra_id === desY.desforra.id), JSON.stringify({ ds: ds.length, dq: dq.length }));
+});
+await esperaErro('Y NÃO responde questão da Desforra de X', () => rpc(Y, 'responder_desforra', [desX.questoes[0].id, 'A']), 'não encontrada');
+await esperaErro('Y NÃO finaliza Desforra de X', () => rpc(Y, 'finalizar_desforra', [desX.desforra.id]), 'não encontrada');
+await esperaErro('Y NÃO consulta resultado da Desforra de X', () => rpc(Y, 'resultado_desforra', [desX.desforra.id]), 'não encontrada');
+
+// Z: acerto antes de expirar mantém pontos; estouro de tempo não tira pontos nem ofensiva.
+const simZ = await rpc(Z, 'iniciar_simulado');
+const sqZIds = simZ.questoes.map((q) => q.id);
+for (let i = 0; i < sqZIds.length; i += 1) {
+  const corr = await corretaDe(sqZIds[i]);
+  const letras = await letrasDe(sqZIds[i]);
+  const resposta = i < 8 ? corr : letras.find((l) => l !== corr);
+  await rpc(Z, 'responder_questao', [sqZIds[i], resposta]);
+}
+await rpc(Z, 'finalizar_simulado', [simZ.simulado.id]);
+const desZ = await rpc(Z, 'iniciar_desforra');
+check('Desforra de Z tem 2 questões erradas do simulado', desZ.questoes.length === 2 && desZ.desforra.segundos_totais === 300, JSON.stringify(desZ.desforra));
+const corrZ1 = (await db.query('select correta from public.questoes where id = $1', [desZ.questoes[0].questao_id])).rows[0].correta;
+const respZ1 = await rpc(Z, 'responder_desforra', [desZ.questoes[0].id, corrZ1]);
+check('Z acerta a 1ª antes do prazo', respZ1.correta === true);
+const ofZAntes = (await rpc(Z, 'resumo_usuario')).ofensiva;
+await db.query("update public.desforras set iniciado_em = now() - interval '10 minutes', expira_em = now() - interval '1 second' where id = $1", [desZ.desforra.id]);
+await esperaErro(
+  'resposta após o prazo é rejeitada',
+  () => rpc(Z, 'responder_desforra', [desZ.questoes[1].id, 'A']),
+  'tempo da desforra esgotou',
+);
+const resDesZ = await rpc(Z, 'resultado_desforra', [desZ.desforra.id]);
+check(
+  'tempo esgotado: encerra, mantém 6 pontos do acerto anterior, não zera nem penaliza',
+  resDesZ?.desforra?.status === 'finalizado' && resDesZ.desforra.encerrada_por_tempo === true &&
+    resDesZ.pontuacao?.acertos === 1 && resDesZ.pontuacao?.total === 2 && resDesZ.pontuacao?.pontos === 6 &&
+    resDesZ.questoes[0].gabarito !== null && resDesZ.questoes[1].resposta === null && resDesZ.questoes[1].gabarito === null,
+  JSON.stringify({ des: resDesZ?.desforra, pont: resDesZ?.pontuacao, q2: resDesZ?.questoes?.[1] }),
+);
+const resDesZ2 = await rpc(Z, 'finalizar_desforra', [desZ.desforra.id]);
+const evZ = (await db.query("select count(*)::int as n, sum(pontos)::int as pontos from public.pontos_eventos where user_id = $1 and tipo = 'desforra'", [Z])).rows[0];
+const resumoZ = await rpc(Z, 'resumo_usuario');
+check(
+  'resultado/finalizar idempotentes e ofensiva inalterada após estourar o tempo',
+  resDesZ2.pontuacao?.pontos === 6 && evZ.n === 1 && evZ.pontos === 6 &&
+    resumoZ.ofensiva.atual === ofZAntes.atual && resumoZ.ofensiva.recorde === ofZAntes.recorde &&
+    resumoZ.ofensiva.congelamentos === ofZAntes.congelamentos &&
+    resumoZ.pontos_totais === (await db.query(
+      'select coalesce((select sum(pontos) from public.pontuacoes where user_id=$1),0) + coalesce((select sum(pontos) from public.pontos_eventos where user_id=$1),0) as s',
+      [Z],
+    )).rows[0].s,
+  JSON.stringify({ evZ, of: resumoZ.ofensiva, pontos: resumoZ.pontos_totais }),
+);
+
+// AA: configuração alterada pelo novo edital vale para tentativas futuras; depois restaura.
+const cfgNovaAA = await rpc(L, 'admin_definir_tempo_prova', [CONCURSO, 300, 100, 60, 'Novo edital de teste']);
+check('admin configura novo tempo para tentativas futuras (144 s)', cfgNovaAA?.tempo_por_questao_seg === 144);
+const simAA = await rpc(AA, 'iniciar_simulado');
+const sqAAIds = simAA.questoes.map((q) => q.id);
+for (let i = 0; i < sqAAIds.length; i += 1) {
+  const corr = await corretaDe(sqAAIds[i]);
+  const letras = await letrasDe(sqAAIds[i]);
+  const resposta = i === 0 ? corr : letras.find((l) => l !== corr);
+  await rpc(AA, 'responder_questao', [sqAAIds[i], resposta]);
+}
+await rpc(AA, 'finalizar_simulado', [simAA.simulado.id]);
+const desAA = await rpc(AA, 'iniciar_desforra');
+check(
+  'nova tentativa usa o tempo novo do concurso (144 s x 5 = 720 s)',
+  desAA.desforra.tempo_por_questao_seg === 144 && desAA.desforra.segundos_totais === desAA.desforra.total * 144,
+  JSON.stringify(desAA.desforra),
+);
+await rpc(L, 'admin_definir_tempo_prova', [CONCURSO, 270, 80, 70, 'Edital Soldado PM-BA 2023 (FCC), itens 7.1, 7.3, 7.4 e 9.2']);
+
+// ---------------------------------------------------------------------------
 // Resumo
 // ---------------------------------------------------------------------------
 await db.close();

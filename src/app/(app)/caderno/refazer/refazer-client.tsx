@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import {
   IconeLivro,
+  IconeRelogio,
   IconeSetaEsquerda,
   IconeSetaDireita,
   IconeSpinner,
@@ -42,10 +43,12 @@ export function RefazerClient({ questaoInicial }: { questaoInicial: string | nul
     (lista: CadernoItem[]) => {
       if (questaoInicial) {
         const pedida = lista.find((i) => i.questao_id === questaoInicial);
-        if (pedida) return pedida.questao_id;
+        if (pedida && !pedida.bloqueada_desforra) return pedida.questao_id;
       }
-      const pendente = lista.find((i) => !i.refeita_hoje);
-      return pendente?.questao_id ?? lista[0]?.questao_id ?? null;
+      const pendente = lista.find((i) => !i.refeita_hoje && !i.bloqueada_desforra);
+      if (pendente) return pendente.questao_id;
+      const livre = lista.find((i) => !i.bloqueada_desforra);
+      return livre?.questao_id ?? lista[0]?.questao_id ?? null;
     },
     [questaoInicial],
   );
@@ -86,7 +89,9 @@ export function RefazerClient({ questaoInicial }: { questaoInicial: string | nul
   const atual = itens.find((i) => i.questao_id === atualId) ?? null;
   const tentativa = resultado ?? atual?.tentativa_hoje ?? null;
   const respondida = tentativa !== null;
-  const pendentesRestantes = itens.filter((i) => !i.refeita_hoje).length;
+  const pendentesRestantes = itens.filter(
+    (i) => !i.refeita_hoje && !i.bloqueada_desforra,
+  ).length;
 
   function irPara(id: string) {
     setAtualId(id);
@@ -97,12 +102,14 @@ export function RefazerClient({ questaoInicial }: { questaoInicial: string | nul
   }
 
   function proximaPendente() {
-    const proxima = itens.find((i) => !i.refeita_hoje && i.questao_id !== atualId);
+    const proxima = itens.find(
+      (i) => !i.refeita_hoje && !i.bloqueada_desforra && i.questao_id !== atualId,
+    );
     if (proxima) irPara(proxima.questao_id);
   }
 
   async function responder(letra: string) {
-    if (!atual || enviando || respondida) return;
+    if (!atual || enviando || respondida || atual.bloqueada_desforra) return;
 
     setLetraEnviando(letra);
     setErroResposta("");
@@ -208,6 +215,42 @@ export function RefazerClient({ questaoInicial }: { questaoInicial: string | nul
     );
   }
 
+  if (atual.bloqueada_desforra) {
+    return (
+      <div className="animate-fade-up space-y-5">
+        <div className="flex items-center justify-between gap-3">
+          <Link
+            href="/caderno"
+            className="-ml-2 inline-flex min-h-11 items-center gap-1.5 rounded-xl px-2 text-sm font-semibold text-blue-700 transition hover:text-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          >
+            <IconeSetaEsquerda className="h-4 w-4" />
+            Caderno
+          </Link>
+        </div>
+        <div className="rounded-3xl bg-white p-6 text-center shadow-sm shadow-slate-200/70">
+          <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-amber-50 text-amber-800">
+            <IconeRelogio className="h-6 w-6" />
+          </span>
+          <h1 className="mt-3 text-base font-bold text-slate-900">
+            Questão bloqueada pela Desforra em andamento
+          </h1>
+          <p className="mt-2 text-sm leading-relaxed text-slate-600">
+            Esta questão está em uma Desforra em andamento e não pode ser aberta no Caderno até a
+            Desforra terminar ou o prazo acabar.
+          </p>
+          <div className="mt-5 grid gap-2.5">
+            <Link href="/desforra" className={BOTAO_PRIMARIO}>
+              Ir para a Desforra
+            </Link>
+            <Link href="/caderno" className={BOTAO_SECUNDARIO}>
+              Voltar ao caderno
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   const feedbackDetalhe = tentativa
     ? tentativa.correta
       ? `Você marcou ${tentativa.resposta}.`
@@ -233,6 +276,14 @@ export function RefazerClient({ questaoInicial }: { questaoInicial: string | nul
           {pendentesRestantes === 1 ? "1 pendente hoje" : `${pendentesRestantes} pendentes hoje`}
         </span>
       </div>
+
+      <p
+        role="note"
+        className="rounded-2xl bg-amber-50 px-4 py-3 text-xs leading-relaxed text-amber-900"
+      >
+        <strong>Lembrete:</strong> se você refizer esta questão primeiro no Caderno, ela{" "}
+        <strong>não vale pontos na Desforra de hoje</strong> e não entra na Desforra.
+      </p>
 
       <QuestaoLeitura
         key={atual.questao_id}

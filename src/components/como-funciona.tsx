@@ -32,7 +32,12 @@ const REGRAS: { titulo: string; texto: (pontosBonus: number) => string }[] = [
   {
     titulo: "Caderno de erros",
     texto: () =>
-      "As questões que você errar nos simulados e sprints aparecem aqui para refazer. Cada questão pode ser refeita 1 vez por dia e conta para a meta.",
+      "As questões que você errar nos simulados e sprints aparecem aqui para refazer. Cada questão pode ser refeita 1 vez por dia e conta para a meta, sem pontos no caderno comum. Se você refizer primeiro no Caderno, a questão não entra na Desforra de hoje e não vale pontos na Desforra.",
+  },
+  {
+    titulo: "Desforra",
+    texto: () =>
+      "Opcional, depois do simulado de hoje: até 5 questões erradas que ainda não foram refeitas no Caderno. Prazo único calculado pelo tempo médio da prova real do seu concurso por questão, 6 pontos por acerto (máximo 30 por dia). Erro ou tempo esgotado não tiram pontos nem ofensiva. O acerto conta como recuperação no Caderno, sem contar de novo na meta. Questões em uma Desforra em andamento ficam bloqueadas no Caderno.",
   },
 ];
 

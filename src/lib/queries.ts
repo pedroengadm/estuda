@@ -6,6 +6,7 @@ import { mensagemDeErro } from "./errors";
 import type {
   CadernoItem,
   DesempenhoMateria,
+  ResultadoDesforra,
   ResultadoSimulado,
   ResultadoSprint,
   ResumoUsuario,
@@ -75,4 +76,12 @@ export async function finalizarEObterResultadoSprint(sprintId: string): Promise<
   const { data, error } = await supabase.rpc("finalizar_sprint", { p_sprint_id: sprintId });
   if (error) throw new Error(mensagemDeErro(error));
   return data as unknown as ResultadoSprint;
+}
+
+/** Resultado de uma Desforra do próprio usuário (fecha por tempo se necessário). */
+export async function obterResultadoDesforra(desforraId: string): Promise<ResultadoDesforra> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("resultado_desforra", { p_desforra_id: desforraId });
+  if (error) throw new Error(mensagemDeErro(error));
+  return data as unknown as ResultadoDesforra;
 }

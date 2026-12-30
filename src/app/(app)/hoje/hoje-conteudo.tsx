@@ -9,9 +9,10 @@ import {
   IconeFogo,
   IconeLivro,
   IconeRaio,
+  IconeRelogio,
   IconeSetaDireita,
 } from "@/components/icons";
-import { primeiroNome } from "@/lib/format";
+import { PONTOS_DESFORRA_POR_ACERTO, primeiroNome } from "@/lib/format";
 import type { ResumoUsuario } from "@/lib/types";
 
 const ANEL_RAIO = 50;
@@ -125,6 +126,7 @@ export function HojeConteudo({ resumo }: { resumo: ResumoUsuario }) {
   const ofensiva = resumo.ofensiva;
   const sprint = resumo.sprint_hoje;
   const caderno = resumo.caderno;
+  const desforra = resumo.desforra_hoje;
 
   const faltamMeta = Math.max(0, meta.meta - meta.respondidas);
   const percentualMeta = Math.min(100, Math.max(0, meta.percentual));
@@ -481,6 +483,38 @@ export function HojeConteudo({ resumo }: { resumo: ResumoUsuario }) {
             href={`/sprint/resultado?sprint=${sprintFinalizado.id}`}
             rotuloLink="Ver resultado"
             icone={<IconeRaio className="h-5 w-5" />}
+          />
+        )}
+
+        {desforra.id && desforra.status === "em_andamento" && (
+          <CartaoAtividade
+            icone={<IconeRelogio className="h-5 w-5" />}
+            titulo="Desforra em andamento"
+            detalhe={`${desforra.respondidas} de ${desforra.total} questões respondidas · o prazo continua correndo.`}
+            href="/desforra"
+            rotulo="Continuar Desforra"
+          />
+        )}
+
+        {desforra.id && desforra.status === "finalizado" && (
+          <CartaoConcluido
+            titulo="Desforra concluída"
+            detalhe={`${desforra.acertos} de ${desforra.total} acertos · +${desforra.pontos ?? 0} pontos`}
+            href={`/desforra/resultado?desforra=${desforra.id}`}
+            rotuloLink="Ver resultado"
+            icone={<IconeRelogio className="h-5 w-5" />}
+          />
+        )}
+
+        {!desforra.id && desforra.disponivel && (
+          <CartaoAtividade
+            icone={<IconeRelogio className="h-5 w-5" />}
+            titulo="Desforra opcional"
+            detalhe={`Até ${Math.min(5, desforra.elegiveis)} erradas do simulado de hoje · ${
+              desforra.tempo_por_questao_seg ?? "tempo não informado"
+            }${desforra.tempo_por_questao_seg ? " s por questão" : ""} · ${PONTOS_DESFORRA_POR_ACERTO} pontos por acerto.`}
+            href="/desforra"
+            rotulo="Fazer Desforra"
           />
         )}
 
