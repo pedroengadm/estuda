@@ -89,6 +89,30 @@ function msgErro(e) {
   return String(e?.message ?? e).replace(/\s+/g, " ").trim();
 }
 
+// Diagnóstico seguro: imprime apenas etapa, código, status, mensagem, detalhes
+// e dica, sempre redigindo qualquer coisa com formato de chave/JWT/Bearer.
+function redigirSegredo(valor) {
+  return String(valor ?? "")
+    .replace(/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/g, "[REDIGIDO]")
+    .replace(/sb_(?:secret|publishable)_[A-Za-z0-9._-]+/gi, "[REDIGIDO]")
+    .replace(/Bearer\s+[A-Za-z0-9._~+/-]+=*/gi, "Bearer [REDIGIDO]")
+    .replace(/apikey["']?\s*[:=]\s*["']?[^"'\s,}]+/gi, "apikey=[REDIGIDO]");
+}
+
+function imprimirErroSeguro(etapa, erro) {
+  const campos = {
+    etapa,
+    codigo: erro?.code ?? null,
+    status: erro?.statusCode ?? erro?.status ?? null,
+    mensagem: redigirSegredo(erro?.message ?? erro ?? "sem mensagem"),
+    detalhes: erro?.details == null ? null : redigirSegredo(erro.details),
+    dica: erro?.hint == null ? null : redigirSegredo(erro.hint),
+  };
+  console.log(
+    `ERRO DETALHADO [${campos.etapa}] codigo=${campos.codigo ?? "null"} status=${campos.status ?? "null"} mensagem=${JSON.stringify(campos.mensagem)} detalhes=${JSON.stringify(campos.detalhes)} dica=${JSON.stringify(campos.dica)}`,
+  );
+}
+
 async function deveFalhar(nome, executar, padrao) {
   try {
     const { data, error } = await executar();
@@ -1684,7 +1708,7 @@ const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 check(
   "006: SUPABASE_SERVICE_ROLE_KEY disponível para criar/limpar fixtures",
   Boolean(serviceRoleKey),
-  "defina SUPABASE_SERVICE_ROLE_KEY no .env.local (somente servidor)",
+  serviceRoleKey ? "" : "defina SUPABASE_SERVICE_ROLE_KEY no .env.local (somente servidor)",
 );
 if (!serviceRoleKey) {
   console.log("");
@@ -1701,6 +1725,16 @@ const planos006 = Array.isArray(planos006Resp.data) ? planos006Resp.data : [];
 const planoRecruta = planos006.find((p) => p.codigo === "recruta");
 const planoSoldado = planos006.find((p) => p.codigo === "soldado");
 const planoComando = planos006.find((p) => p.codigo === "comando");
+const etapaPlanos006 = "service_role: select id, codigo em public.planos order by ordem";
+if (planos006Resp.error) {
+  imprimirErroSeguro(etapaPlanos006, planos006Resp.error);
+} else if (!planoRecruta?.id || !planoSoldado?.id || !planoComando?.id) {
+  imprimirErroSeguro(etapaPlanos006, {
+    code: null,
+    message: "Retorno sem os três planos esperados (sem erro PostgREST).",
+    details: `linhas=${planos006.length}; codigos=${planos006.map((p) => p.codigo).join(",") || "(vazio)"}; status=${planos006Resp.status ?? "n/a"}`,
+  });
+}
 check(
   "006: service_role lê os planos Recruta/Soldado/Comando",
   !planos006Resp.error && !!planoRecruta?.id && !!planoSoldado?.id && !!planoComando?.id,
@@ -1763,16 +1797,18 @@ async function inserirMaterial006({ titulo, status, planoId, arquivoPath, arquiv
     publicado_em: status === "publicado" ? agora : null,
   };
   const { data, error } = await service.from("materiais").insert(payload).select("id").single();
-  if (error || !data?.id) return { id: null, error: error?.message ?? "sem id" };
+  if (error || !data?.id) {
+    return { id: null, error: error?.message ?? "sem id", erroBruto: error };
+  }
   const vinculo = await service
     .from("material_planos")
     .insert({ material_id: data.id, plano_id: planoId });
   if (vinculo.error) {
     await service.from("materiais").delete().eq("id", data.id);
-    return { id: null, error: vinculo.error.message };
+    return { id: null, error: vinculo.error.message, erroBruto: vinculo.error };
   }
   materialIds006.push(data.id);
-  return { id: data.id, error: null };
+  return { id: data.id, error: null, erroBruto: null };
 }
 
 // Fixtures: material publicado bloqueado para A (Recruta) e material despublicado.
@@ -1794,6 +1830,12 @@ const matDespublicado006Resp = await inserirMaterial006({
 });
 const matBloqueado006 = matBloqueado006Resp.id;
 const matDespublicado006 = matDespublicado006Resp.id;
+if (matBloqueado006Resp.erroBruto) {
+  imprimirErroSeguro("service_role: insert em public.materiais (material bloqueado)", matBloqueado006Resp.erroBruto);
+}
+if (matDespublicado006Resp.erroBruto) {
+  imprimirErroSeguro("service_role: insert em public.materiais (material despublicado)", matDespublicado006Resp.erroBruto);
+}
 check(
   "006: fixtures de material criados (publicado bloqueado + despublicado)",
   !!matBloqueado006 && !!matDespublicado006,
@@ -1815,6 +1857,9 @@ const upload006 = await service.storage
     contentType: "application/pdf",
     upsert: false,
   });
+if (upload006.error) {
+  imprimirErroSeguro("service_role: upload de objeto de teste em storage.materiais", upload006.error);
+}
 check("006: service_role envia objeto de teste ao bucket materiais", !upload006.error, upload006.error?.message);
 
 // 9.1 Aluno não altera o próprio plano nem grava direto nas tabelas novas.
@@ -2055,6 +2100,9 @@ check(
 );
 
 const acessoVencido006 = await definirAcessoA006(planoSoldado.id, validadeOntem006);
+if (acessoVencido006.error) {
+  imprimirErroSeguro("service_role: upsert em public.acessos_alunos (plano vencido)", acessoVencido006.error);
+}
 check(
   "006: fixture de plano Soldado vencido aplicado em A",
   !acessoVencido006.error,
@@ -2068,6 +2116,9 @@ check(
 );
 
 const acessoAtivo006 = await definirAcessoA006(planoSoldado.id, validadeHoje006);
+if (acessoAtivo006.error) {
+  imprimirErroSeguro("service_role: upsert em public.acessos_alunos (plano ativo)", acessoAtivo006.error);
+}
 const planoAtivo006 = await a.rpc("meu_plano");
 check(
   "006: fixture de plano Soldado ativo (vence no fim do dia) aplicado em A",
@@ -2088,9 +2139,15 @@ check(
 //    where bucket_id = 'materiais' and name like 'teste-seguranca-%';
 //   -- e restaure o acesso do usuário A criado pelo teste para o plano Recruta.
 const limpezaMateriais006 = await service.from("materiais").delete().in("id", materialIds006);
+if (limpezaMateriais006.error) {
+  imprimirErroSeguro("service_role: delete de fixtures em public.materiais", limpezaMateriais006.error);
+}
 const limpezaObjeto006 = upload006.error
   ? { error: null }
   : await service.storage.from("materiais").remove([storagePath006]);
+if (limpezaObjeto006.error) {
+  imprimirErroSeguro("service_role: remove de objeto de teste em storage.materiais", limpezaObjeto006.error);
+}
 const limpezaAcesso006 = await service.from("acessos_alunos").upsert(
   {
     user_id: idA,
@@ -2102,6 +2159,9 @@ const limpezaAcesso006 = await service.from("acessos_alunos").upsert(
   },
   { onConflict: "user_id" },
 );
+if (limpezaAcesso006.error) {
+  imprimirErroSeguro("service_role: upsert de restauração em public.acessos_alunos", limpezaAcesso006.error);
+}
 check(
   "006: fixtures removidos do banco/bucket e acesso de A restaurado ao Recruta",
   !limpezaMateriais006.error && !limpezaObjeto006.error && !limpezaAcesso006.error,
