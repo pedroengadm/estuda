@@ -192,6 +192,33 @@ export function IconeProva(props: IconProps) {
   );
 }
 
+export function IconePlay(props: IconProps) {
+  return (
+    <Icone {...props}>
+      <path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor" stroke="none" />
+    </Icone>
+  );
+}
+
+export function IconeSino(props: IconProps) {
+  return (
+    <Icone {...props}>
+      <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+      <path d="M10 21h4" />
+    </Icone>
+  );
+}
+
+export function IconeCalendario(props: IconProps) {
+  return (
+    <Icone {...props}>
+      <rect x="3" y="5" width="18" height="16" rx="3" />
+      <path d="M8 3v4M16 3v4M3 10h18" />
+      <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01" />
+    </Icone>
+  );
+}
+
 export function IconePlaylist(props: IconProps) {
   return (
     <Icone {...props}>

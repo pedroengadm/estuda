@@ -11,6 +11,9 @@ import type {
   DesempenhoRecomendacao,
 } from "@/lib/types";
 
+const CARTAO =
+  "rounded-3xl border border-white/10 bg-[#0b1628] p-5 shadow-[0_14px_35px_rgba(0,0,0,0.18)]";
+
 export function BlocoEvolucao({
   semanal,
   mensal,
@@ -19,17 +22,14 @@ export function BlocoEvolucao({
   mensal: DesempenhoPeriodo[];
 }) {
   return (
-    <section
-      aria-labelledby="titulo-evolucao-desempenho"
-      className="rounded-3xl bg-white p-5 shadow-sm shadow-slate-200/70"
-    >
+    <section aria-labelledby="titulo-evolucao-desempenho" className={CARTAO}>
       <h2
         id="titulo-evolucao-desempenho"
-        className="text-base font-extrabold tracking-tight text-slate-900"
+        className="text-base font-extrabold tracking-tight text-white"
       >
         Evolução do aproveitamento
       </h2>
-      <p className="mt-1 text-xs leading-relaxed text-slate-600">
+      <p className="mt-1 text-xs leading-relaxed text-[#9fb0c8]">
         Percentual de acertos por semana ou por mês, considerando suas respostas em simulados e
         treinos.
       </p>
@@ -53,22 +53,22 @@ function CartaoComparativo({
   const semAtual = atual.total === 0 || atual.percentual === null;
   const corVariacao =
     variacao === null || variacao === 0
-      ? "bg-slate-100 text-slate-700"
+      ? "bg-white/10 text-[#cbd5e1]"
       : variacao > 0
-        ? "bg-emerald-50 text-emerald-700"
-        : "bg-rose-50 text-rose-700";
+        ? "bg-emerald-400/10 text-emerald-300"
+        : "bg-rose-400/10 text-rose-200";
 
   return (
-    <article className="rounded-2xl border border-[#e6ddcb] bg-[#fffdf8] p-4">
-      <p className="text-sm font-extrabold text-slate-900">{titulo}</p>
-      <p className="mt-0.5 text-[11px] leading-snug text-slate-600">{subtitulo}</p>
+    <article className="rounded-2xl border border-white/10 bg-[#0d1b30] p-4">
+      <p className="text-sm font-extrabold text-white">{titulo}</p>
+      <p className="mt-0.5 text-[11px] leading-snug text-[#9fb0c8]">{subtitulo}</p>
 
       {semAtual ? (
-        <p className="mt-3 text-sm font-semibold text-slate-800">Sem respostas no período</p>
+        <p className="mt-3 text-sm font-semibold text-white">Sem respostas no período</p>
       ) : (
         <>
           <div className="mt-3 flex flex-wrap items-end justify-between gap-2">
-            <p className="text-3xl font-extrabold leading-none tabular-nums tracking-[-0.03em] text-slate-900">
+            <p className="text-3xl font-extrabold leading-none tabular-nums tracking-[-0.03em] text-white">
               {atual.percentual}%
             </p>
             {variacao !== null && (
@@ -84,17 +84,17 @@ function CartaoComparativo({
               </span>
             )}
           </div>
-          <p className="mt-1.5 text-xs text-slate-600">
+          <p className="mt-1.5 text-xs text-[#9fb0c8]">
             {atual.acertos} de {atual.total} acertos no período atual
           </p>
         </>
       )}
 
-      <div className="mt-3 border-t border-slate-100 pt-2.5 text-xs leading-relaxed text-slate-600">
+      <div className="mt-3 border-t border-white/10 pt-2.5 text-xs leading-relaxed text-[#9fb0c8]">
         {anterior.total > 0 && anterior.percentual !== null ? (
           <>
             Período anterior:{" "}
-            <strong className="font-bold text-slate-800">{anterior.percentual}%</strong> (
+            <strong className="font-bold text-white">{anterior.percentual}%</strong> (
             {anterior.acertos} de {anterior.total})
           </>
         ) : (
@@ -116,11 +116,11 @@ export function BlocoComparativos({
     <section aria-labelledby="titulo-comparativos">
       <h2
         id="titulo-comparativos"
-        className="text-base font-extrabold tracking-tight text-slate-900"
+        className="text-base font-extrabold tracking-tight text-white"
       >
         Comparativo de desempenho
       </h2>
-      <p className="mt-1 text-xs leading-relaxed text-slate-600">
+      <p className="mt-1 text-xs leading-relaxed text-[#9fb0c8]">
         Janelas móveis: cada período é comparado aos mesmos dias imediatamente anteriores.
       </p>
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -151,33 +151,36 @@ export function ListaMaterias({
   const id = titulo.toLocaleLowerCase("pt-BR").replace(/[^a-z0-9]+/g, "-");
   return (
     <section aria-labelledby={`titulo-${id}`}>
-      <h2 id={`titulo-${id}`} className="text-base font-extrabold tracking-tight text-slate-900">
+      <h2
+        id={`titulo-${id}`}
+        className="text-base font-extrabold tracking-tight text-white"
+      >
         {titulo}
       </h2>
-      {descricao && <p className="mt-1 text-xs leading-relaxed text-slate-600">{descricao}</p>}
+      {descricao && <p className="mt-1 text-xs leading-relaxed text-[#9fb0c8]">{descricao}</p>}
 
       {materias.length === 0 ? (
-        <div className="mt-3 rounded-3xl bg-white p-6 text-center shadow-sm shadow-slate-200/70">
-          <p className="text-sm font-semibold text-slate-900">Ainda não há dados por matéria</p>
-          <p className="mt-1 text-sm text-slate-600">
+        <div className={`mt-3 text-center ${CARTAO}`}>
+          <p className="text-sm font-semibold text-white">Ainda não há dados por matéria</p>
+          <p className="mt-1 text-sm leading-relaxed text-[#9fb0c8]">
             Faça o simulado de hoje ou um Treino livre para começar a acompanhar seu desempenho.
           </p>
         </div>
       ) : (
-        <div className="mt-3 space-y-5 rounded-3xl bg-white p-5 shadow-sm shadow-slate-200/70">
+        <div className={`mt-3 space-y-5 ${CARTAO}`}>
           {materias.map((m) => (
             <div key={m.materia_id ?? m.materia}>
               <div className="flex items-baseline justify-between gap-3">
-                <p className="text-sm font-semibold text-slate-800">{m.materia}</p>
-                <p className="shrink-0 text-xs tabular-nums text-slate-600">
-                  <span className="font-bold text-slate-900">
+                <p className="text-sm font-semibold text-white">{m.materia}</p>
+                <p className="shrink-0 text-xs tabular-nums text-[#9fb0c8]">
+                  <span className="font-bold text-white">
                     {m.acertos}/{m.total}
                   </span>{" "}
                   · {m.percentual}%
                 </p>
               </div>
               <div
-                className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-slate-100"
+                className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-[#1b2b43]"
                 role="progressbar"
                 aria-label={`${m.materia}: ${m.percentual}% de acertos`}
                 aria-valuemin={0}
@@ -189,7 +192,7 @@ export function ListaMaterias({
                   style={{ width: `${m.percentual}%` }}
                 />
               </div>
-              <p className="mt-1 text-[11px] text-slate-600">
+              <p className="mt-1 text-[11px] text-[#9fb0c8]">
                 {m.erros} {m.erros === 1 ? "erro" : "erros"} em {m.total}{" "}
                 {m.total === 1 ? "questão" : "questões"}
                 {m.abaixo_da_media ? " · abaixo da sua média geral" : ""}
@@ -209,23 +212,20 @@ export function BlocoMateriasDificeis({
 }) {
   const destaques = materias.slice(0, 3);
   return (
-    <section
-      aria-labelledby="titulo-materias-dificeis"
-      className="rounded-3xl bg-white p-5 shadow-sm shadow-slate-200/70"
-    >
+    <section aria-labelledby="titulo-materias-dificeis" className={CARTAO}>
       <h2
         id="titulo-materias-dificeis"
-        className="text-base font-extrabold tracking-tight text-slate-900"
+        className="text-base font-extrabold tracking-tight text-white"
       >
         Matérias com maior dificuldade
       </h2>
-      <p className="mt-1 text-xs leading-relaxed text-slate-600">
+      <p className="mt-1 text-xs leading-relaxed text-[#9fb0c8]">
         Identificadas automaticamente pelo menor aproveitamento. Priorize as que também estão
         abaixo da sua média geral.
       </p>
 
       {destaques.length === 0 ? (
-        <p className="mt-4 rounded-2xl bg-slate-50 px-4 py-4 text-sm leading-relaxed text-slate-600">
+        <p className="mt-4 rounded-2xl bg-[#081322] px-4 py-4 text-sm leading-relaxed text-[#9fb0c8]">
           Ainda não há respostas suficientes para apontar dificuldades por matéria.
         </p>
       ) : (
@@ -233,29 +233,29 @@ export function BlocoMateriasDificeis({
           {destaques.map((m, indice) => (
             <li key={m.materia_id ?? m.materia}>
               <div className="flex items-start gap-3">
-                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-slate-100 text-xs font-extrabold text-slate-700">
+                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#17263f] text-xs font-extrabold text-[#ffd21f]">
                   {indice + 1}
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                    <p className="text-sm font-bold text-slate-900">{m.materia}</p>
-                    <p className="shrink-0 text-sm font-extrabold tabular-nums text-slate-900">
+                    <p className="text-sm font-bold text-white">{m.materia}</p>
+                    <p className="shrink-0 text-sm font-extrabold tabular-nums text-white">
                       {m.percentual}%
                     </p>
                   </div>
                   <div className="mt-1 flex flex-wrap items-center gap-2">
                     {m.abaixo_da_media && (
-                      <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-900">
+                      <span className="rounded-full bg-[#ffd21f]/15 px-2 py-0.5 text-[11px] font-semibold text-[#ffe58a]">
                         Abaixo da sua média
                       </span>
                     )}
-                    <span className="text-xs text-slate-600">
+                    <span className="text-xs text-[#9fb0c8]">
                       {m.erros} {m.erros === 1 ? "erro" : "erros"} em {m.total}{" "}
                       {m.total === 1 ? "questão" : "questões"}
                     </span>
                   </div>
                   <div
-                    className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-100"
+                    className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#1b2b43]"
                     role="progressbar"
                     aria-label={`${m.materia}: ${m.percentual}% de acertos`}
                     aria-valuemin={0}
@@ -288,20 +288,17 @@ export function BlocoAssuntosDificeis({
 }) {
   const id = titulo.toLocaleLowerCase("pt-BR").replace(/[^a-z0-9]+/g, "-");
   return (
-    <section
-      aria-labelledby={`titulo-${id}`}
-      className="rounded-3xl bg-white p-5 shadow-sm shadow-slate-200/70"
-    >
+    <section aria-labelledby={`titulo-${id}`} className={CARTAO}>
       <h2
         id={`titulo-${id}`}
-        className="text-base font-extrabold tracking-tight text-slate-900"
+        className="text-base font-extrabold tracking-tight text-white"
       >
         {titulo}
       </h2>
-      <p className="mt-1 text-xs leading-relaxed text-slate-600">{descricao}</p>
+      <p className="mt-1 text-xs leading-relaxed text-[#9fb0c8]">{descricao}</p>
 
       {assuntos.length === 0 ? (
-        <p className="mt-4 rounded-2xl bg-slate-50 px-4 py-4 text-sm leading-relaxed text-slate-600">
+        <p className="mt-4 rounded-2xl bg-[#081322] px-4 py-4 text-sm leading-relaxed text-[#9fb0c8]">
           Nenhum assunto com erros registrados no seu histórico até agora.
         </p>
       ) : (
@@ -309,22 +306,22 @@ export function BlocoAssuntosDificeis({
           {assuntos.map((a) => (
             <li
               key={`${a.materia_id}-${a.assunto}`}
-              className="rounded-2xl border border-[#f0dfdc] bg-[#fff9f8] p-3.5"
+              className="rounded-2xl border border-rose-400/15 bg-rose-400/[0.06] p-3.5"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-sm font-bold leading-snug text-slate-900">{a.assunto}</p>
-                  <p className="mt-0.5 text-xs text-slate-600">{a.materia}</p>
+                  <p className="text-sm font-bold leading-snug text-white">{a.assunto}</p>
+                  <p className="mt-0.5 text-xs text-[#9fb0c8]">{a.materia}</p>
                 </div>
-                <span className="shrink-0 rounded-full bg-rose-50 px-2.5 py-1 text-[11px] font-bold text-rose-700">
+                <span className="shrink-0 rounded-full bg-rose-400/15 px-2.5 py-1 text-[11px] font-bold text-rose-200">
                   {a.erros} {a.erros === 1 ? "erro" : "erros"}
                 </span>
               </div>
-              <p className="mt-2 text-xs text-slate-700">
+              <p className="mt-2 text-xs text-[#cbd5e1]">
                 {a.acertos} de {a.total} acertos · {a.percentual}% de aproveitamento
               </p>
               <div
-                className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-100"
+                className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#1b2b43]"
                 role="progressbar"
                 aria-label={`${a.assunto}: ${a.percentual}% de acertos`}
                 aria-valuemin={0}
@@ -346,22 +343,19 @@ export function BlocoAssuntosDificeis({
 
 export function BlocoAssuntosDominados({ assuntos }: { assuntos: DesempenhoAssunto[] }) {
   return (
-    <section
-      aria-labelledby="titulo-assuntos-dominados"
-      className="rounded-3xl bg-white p-5 shadow-sm shadow-slate-200/70"
-    >
+    <section aria-labelledby="titulo-assuntos-dominados" className={CARTAO}>
       <h2
         id="titulo-assuntos-dominados"
-        className="text-base font-extrabold tracking-tight text-slate-900"
+        className="text-base font-extrabold tracking-tight text-white"
       >
         Assuntos dominados
       </h2>
-      <p className="mt-1 text-xs leading-relaxed text-slate-600">
+      <p className="mt-1 text-xs leading-relaxed text-[#9fb0c8]">
         Assuntos com 80% ou mais de acerto e pelo menos 2 questões respondidas.
       </p>
 
       {assuntos.length === 0 ? (
-        <p className="mt-4 rounded-2xl bg-slate-50 px-4 py-4 text-sm leading-relaxed text-slate-600">
+        <p className="mt-4 rounded-2xl bg-[#081322] px-4 py-4 text-sm leading-relaxed text-[#9fb0c8]">
           Nenhum assunto atingiu 80% de acerto com pelo menos 2 questões ainda. Continue treinando
           para construir essa lista.
         </p>
@@ -370,15 +364,15 @@ export function BlocoAssuntosDominados({ assuntos }: { assuntos: DesempenhoAssun
           {assuntos.map((a) => (
             <li
               key={`${a.materia_id}-${a.assunto}`}
-              className="flex items-start gap-3 rounded-2xl border border-emerald-200/70 bg-emerald-50/70 p-3.5"
+              className="flex items-start gap-3 rounded-2xl border border-emerald-400/20 bg-emerald-400/[0.06] p-3.5"
             >
-              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-emerald-600 text-white">
+              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-emerald-400 text-[#08101f]">
                 <IconeCheck className="h-4 w-4" />
               </span>
               <div className="min-w-0">
-                <p className="text-sm font-bold leading-snug text-slate-900">{a.assunto}</p>
-                <p className="mt-0.5 text-xs text-slate-600">{a.materia}</p>
-                <p className="mt-1 text-xs font-semibold text-emerald-800">
+                <p className="text-sm font-bold leading-snug text-white">{a.assunto}</p>
+                <p className="mt-0.5 text-xs text-[#9fb0c8]">{a.materia}</p>
+                <p className="mt-1 text-xs font-semibold text-emerald-300">
                   {a.percentual}% · {a.acertos} de {a.total} acertos
                 </p>
               </div>
@@ -399,21 +393,21 @@ export function BlocoRecomendacoes({
     <section aria-labelledby="titulo-recomendacoes">
       <h2
         id="titulo-recomendacoes"
-        className="text-base font-extrabold tracking-tight text-slate-900"
+        className="text-base font-extrabold tracking-tight text-white"
       >
         O que estudar agora
       </h2>
-      <p className="mt-1 text-xs leading-relaxed text-slate-600">
+      <p className="mt-1 text-xs leading-relaxed text-[#9fb0c8]">
         Recomendações automáticas geradas a partir dos seus erros e do aproveitamento por
         disciplina.
       </p>
 
       {recomendacoes.length === 0 ? (
-        <div className="mt-3 rounded-3xl bg-white p-5 shadow-sm shadow-slate-200/70">
-          <p className="text-sm font-semibold text-slate-900">
+        <div className={`mt-3 ${CARTAO}`}>
+          <p className="text-sm font-semibold text-white">
             Ainda não há recomendações personalizadas
           </p>
-          <p className="mt-1 text-sm leading-relaxed text-slate-600">
+          <p className="mt-1 text-sm leading-relaxed text-[#9fb0c8]">
             Responda mais questões nos simulados e no Treino livre. Assim que houver dados
             suficientes, os pontos de atenção aparecerão aqui.
           </p>
@@ -421,23 +415,20 @@ export function BlocoRecomendacoes({
       ) : (
         <ol className="mt-3 space-y-3">
           {recomendacoes.map((rec, indice) => (
-            <li
-              key={`${rec.materia_id}-${indice}`}
-              className="rounded-3xl border border-[#e6ddcb] bg-white p-4 shadow-sm shadow-slate-200/60"
-            >
+            <li key={`${rec.materia_id}-${indice}`} className={CARTAO}>
               <div className="flex items-start gap-3">
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-blue-50 text-sm font-extrabold text-blue-700">
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#17263f] text-sm font-extrabold text-[#ffd21f]">
                   {indice + 1}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm leading-relaxed text-slate-800">
+                  <p className="text-sm leading-relaxed text-[#e2e8f0]">
                     {mensagemRecomendacao(rec)}
                   </p>
                   {rec.assunto &&
                     rec.assunto_total !== null &&
                     rec.assunto_erros !== null &&
                     rec.assunto_percentual !== null && (
-                      <p className="mt-2 text-xs leading-relaxed text-slate-600">
+                      <p className="mt-2 text-xs leading-relaxed text-[#9fb0c8]">
                         Nesse assunto: {rec.assunto_erros}{" "}
                         {rec.assunto_erros === 1 ? "erro" : "erros"} em {rec.assunto_total}{" "}
                         {rec.assunto_total === 1 ? "questão" : "questões"} (
@@ -446,7 +437,7 @@ export function BlocoRecomendacoes({
                     )}
                   <Link
                     href="/treino-livre"
-                    className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[#f3ead6] px-4 text-sm font-bold text-[#7d5c12] transition hover:bg-[#eadfc6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a77b18]"
+                    className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[#ffd21f] px-4 text-sm font-extrabold text-[#08101f] transition hover:bg-[#ffe062] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd21f]"
                   >
                     Reforçar no Treino livre
                     <IconeSetaDireita className="h-4 w-4" />

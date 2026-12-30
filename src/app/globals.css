@@ -19,6 +19,14 @@
   --ink: #0b1220;
   --muted: #667085;
   --hairline: rgba(11, 18, 32, 0.11);
+  --shell: #050b15;
+  --panel: #0b1628;
+  --panel-2: #101f35;
+  --line: rgba(255, 255, 255, 0.1);
+  --accent: #ffd21f;
+  --accent-strong: #ffe062;
+  --text-light: #f7f9fc;
+  --text-muted-dark: #9fb0c8;
 }
 
 html {
@@ -26,11 +34,16 @@ html {
 }
 
 body {
-  background-color: #e9e3d7;
-  color: var(--ink);
+  background-color: var(--shell);
+  color: var(--text-light);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--accent);
+  color: #08101f;
 }
 
 /* Paleta premium aplicada também às classes legadas das telas internas. */

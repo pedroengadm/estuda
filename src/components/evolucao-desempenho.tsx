@@ -29,14 +29,14 @@ function PontoGrafico({
   return (
     <g>
       {destaque && (
-        <circle cx={x} cy={y} r={7} fill="#e4b94f" opacity={0.28} />
+        <circle cx={x} cy={y} r={7.5} fill="#ffd21f" opacity={0.22} />
       )}
       <circle
         cx={x}
         cy={y}
         r={destaque ? 4.2 : 3.4}
-        fill={destaque ? "#08101f" : "#fffdf8"}
-        stroke={destaque ? "#08101f" : "#a77b18"}
+        fill={destaque ? "#ffd21f" : "#0b1628"}
+        stroke="#ffd21f"
         strokeWidth={2}
       />
       <title>{`${percentual}% de acertos`}</title>
@@ -92,7 +92,7 @@ export function EvolucaoDesempenho({
       <div
         role="group"
         aria-label="Período do gráfico"
-        className="inline-flex rounded-full bg-slate-100 p-1"
+        className="inline-flex rounded-full bg-[#101f35] p-1"
       >
         {(
           [
@@ -107,8 +107,8 @@ export function EvolucaoDesempenho({
               type="button"
               aria-pressed={ativo}
               onClick={() => setTipo(valor)}
-              className={`min-h-9 rounded-full px-3.5 text-xs font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${
-                ativo ? "bg-blue-700 text-white shadow-sm shadow-blue-700/20" : "text-slate-600 hover:text-slate-900"
+              className={`min-h-9 rounded-full px-3.5 text-xs font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd21f] ${
+                ativo ? "bg-[#ffd21f] text-[#08101f]" : "text-[#9fb0c8] hover:text-white"
               }`}
             >
               {rotulo}
@@ -118,13 +118,13 @@ export function EvolucaoDesempenho({
       </div>
 
       {comDados.length === 0 ? (
-        <p className="mt-3 rounded-2xl bg-slate-50 px-4 py-5 text-center text-sm leading-relaxed text-slate-600">
+        <p className="mt-3 rounded-2xl bg-[#081322] px-4 py-5 text-center text-sm leading-relaxed text-[#9fb0c8]">
           Ainda não há respostas {tipo === "semanal" ? "nas últimas 8 semanas" : "nos últimos 6 meses"}.
           Seus resultados aparecerão aqui conforme você fizer simulados e treinos.
         </p>
       ) : (
         <>
-          <div className="mt-3 rounded-2xl bg-slate-50 px-2 pb-1 pt-2">
+          <div className="mx-auto mt-3 max-w-[560px] rounded-2xl bg-[#081322] px-2 pb-1 pt-2">
             <svg
               viewBox={`0 0 ${LARGURA} ${ALTURA}`}
               className="h-auto w-full overflow-visible"
@@ -141,7 +141,7 @@ export function EvolucaoDesempenho({
                     x2={LARGURA - DIREITA}
                     y1={yDe(valor)}
                     y2={yDe(valor)}
-                    stroke="#e6ddcb"
+                    stroke="#223552"
                     strokeWidth={1}
                     strokeDasharray={valor === 0 ? undefined : "3 4"}
                   />
@@ -151,7 +151,7 @@ export function EvolucaoDesempenho({
                     textAnchor="end"
                     fontSize="10"
                     fontWeight="600"
-                    fill="#667085"
+                    fill="#8fa1ba"
                   >
                     {valor}%
                   </text>
@@ -162,7 +162,7 @@ export function EvolucaoDesempenho({
                 <polyline
                   points={linha}
                   fill="none"
-                  stroke="#a77b18"
+                  stroke="#ffd21f"
                   strokeWidth={2.5}
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -187,7 +187,7 @@ export function EvolucaoDesempenho({
                   textAnchor="middle"
                   fontSize="9.5"
                   fontWeight="600"
-                  fill="#667085"
+                  fill="#8fa1ba"
                 >
                   {rotuloPeriodoCurto(periodo.inicio, tipo)}
                 </text>
@@ -195,29 +195,29 @@ export function EvolucaoDesempenho({
             </svg>
           </div>
 
-          <dl className="mt-3 grid grid-cols-2 gap-2">
+          <dl className="mx-auto mt-3 grid max-w-[560px] grid-cols-2 gap-2">
             {ultimo && (
-              <div className="rounded-2xl border border-[#e6ddcb] bg-white px-3 py-2.5">
-                <dt className="text-[11px] font-semibold leading-snug text-slate-600">
+              <div className="rounded-2xl border border-white/10 bg-[#0d1b30] px-3 py-2.5">
+                <dt className="text-[11px] font-semibold leading-snug text-[#9fb0c8]">
                   Último período com respostas
                 </dt>
-                <dd className="mt-1 text-lg font-extrabold tabular-nums text-slate-900">
+                <dd className="mt-1 text-lg font-extrabold tabular-nums text-white">
                   {ultimo.percentual}%
                 </dd>
-                <dd className="text-[11px] leading-snug text-slate-600">
+                <dd className="text-[11px] leading-snug text-[#9fb0c8]">
                   {descreverPeriodo(ultimo, tipo)} · {ultimo.acertos} de {ultimo.total} acertos
                 </dd>
               </div>
             )}
             {melhor && (
-              <div className="rounded-2xl border border-[#e6ddcb] bg-white px-3 py-2.5">
-                <dt className="text-[11px] font-semibold leading-snug text-slate-600">
+              <div className="rounded-2xl border border-white/10 bg-[#0d1b30] px-3 py-2.5">
+                <dt className="text-[11px] font-semibold leading-snug text-[#9fb0c8]">
                   Melhor período
                 </dt>
-                <dd className="mt-1 text-lg font-extrabold tabular-nums text-slate-900">
+                <dd className="mt-1 text-lg font-extrabold tabular-nums text-white">
                   {melhor.percentual}%
                 </dd>
-                <dd className="text-[11px] leading-snug text-slate-600">
+                <dd className="text-[11px] leading-snug text-[#9fb0c8]">
                   {descreverPeriodo(melhor, tipo)} · {melhor.acertos} de {melhor.total} acertos
                 </dd>
               </div>

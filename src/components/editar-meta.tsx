@@ -64,7 +64,7 @@ export function EditarMeta({ metaDiaria, metaHoje }: { metaDiaria: number; metaH
         <button
           type="button"
           onClick={abrir}
-          className="inline-flex h-9 shrink-0 items-center justify-center rounded-full border border-white/15 px-3 text-sm font-semibold text-[#d7deea] transition hover:border-[#e4b94f]/60 hover:text-[#e4b94f] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f0cf7a]"
+          className="inline-flex h-9 shrink-0 items-center justify-center rounded-full border border-white/15 px-3 text-sm font-semibold text-[#d7deea] transition hover:border-[#ffd21f]/60 hover:text-[#ffd21f] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f0cf7a]"
         >
           Editar
         </button>
@@ -85,8 +85,8 @@ export function EditarMeta({ metaDiaria, metaHoje }: { metaDiaria: number; metaH
                   disabled={enviando}
                   className={`h-11 min-w-12 rounded-xl border px-3 text-sm font-semibold tabular-nums transition ${
                     ativo
-                      ? "border-[#e4b94f] bg-[#e4b94f] text-[#0b1220]"
-                      : "border-white/10 bg-white/5 text-[#d7deea] hover:text-[#e4b94f]"
+                      ? "border-[#ffd21f] bg-[#ffd21f] text-[#0b1220]"
+                      : "border-white/10 bg-white/5 text-[#d7deea] hover:text-[#ffd21f]"
                   }`}
                 >
                   {p}
@@ -107,13 +107,13 @@ export function EditarMeta({ metaDiaria, metaHoje }: { metaDiaria: number; metaH
                 value={valor}
                 onChange={(e) => setValor(e.target.value)}
                 disabled={enviando}
-                className="mt-1 h-10 w-full rounded-xl border border-white/15 bg-white/10 px-3 text-base tabular-nums text-[#fbf8f2] outline-none focus:border-[#e4b94f]"
+                className="mt-1 h-10 w-full rounded-xl border border-white/15 bg-white/10 px-3 text-base tabular-nums text-[#fbf8f2] outline-none focus:border-[#ffd21f]"
               />
             </label>
             <button
               type="submit"
               disabled={enviando}
-              className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-[#e4b94f] px-4 text-sm font-bold text-[#0b1220] transition hover:bg-[#edc45f] disabled:opacity-70"
+              className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-[#ffd21f] px-4 text-sm font-bold text-[#0b1220] transition hover:bg-[#ffe062] disabled:opacity-70"
             >
               {enviando ? <IconeSpinner className="h-4 w-4" /> : null}
               {enviando ? "Salvando..." : "Salvar"}

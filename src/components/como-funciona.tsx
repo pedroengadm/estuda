@@ -59,7 +59,7 @@ export function ComoFunciona({ pontosBonus }: { pontosBonus: number }) {
         type="button"
         onClick={abrir}
         aria-haspopup="dialog"
-        className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-blue-700 shadow-sm shadow-slate-200/70 transition hover:bg-blue-50 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+        className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 text-sm font-semibold text-[#d7deea] transition hover:border-[#ffd21f]/50 hover:text-[#ffd21f] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd21f]"
       >
         <IconeAjuda className="h-4 w-4" />
         Como funciona
@@ -71,13 +71,13 @@ export function ComoFunciona({ pontosBonus }: { pontosBonus: number }) {
         onClick={(evento) => {
           if (evento.target === evento.currentTarget) fechar();
         }}
-        className="m-auto w-[calc(100%-2rem)] max-w-[400px] rounded-3xl bg-white p-0 text-slate-900 shadow-2xl backdrop:bg-slate-900/50 backdrop:backdrop-blur-sm"
+        className="m-auto w-[calc(100%-2rem)] max-w-[400px] rounded-3xl border border-white/10 bg-[#0b1628] p-0 text-[#f7f9fc] shadow-2xl backdrop:bg-black/70 backdrop:backdrop-blur-sm"
       >
         <div className="max-h-[85dvh] overscroll-contain overflow-y-auto p-5">
           <div className="flex items-start justify-between gap-3">
             <h2
               id="titulo-como-funciona"
-              className="text-lg font-extrabold tracking-tight text-slate-900"
+              className="text-lg font-extrabold tracking-tight text-white"
             >
               Como funciona
             </h2>
@@ -85,7 +85,7 @@ export function ComoFunciona({ pontosBonus }: { pontosBonus: number }) {
               type="button"
               onClick={fechar}
               aria-label="Fechar"
-              className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-slate-100 text-slate-600 transition hover:bg-slate-200 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+              className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/10 text-[#cbd5e1] transition hover:bg-white/15 hover:text-white active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd21f]"
             >
               <IconeX className="h-4 w-4" />
             </button>
@@ -94,8 +94,8 @@ export function ComoFunciona({ pontosBonus }: { pontosBonus: number }) {
           <div className="mt-4 space-y-4">
             {REGRAS.map((regra) => (
               <section key={regra.titulo}>
-                <h3 className="text-sm font-bold text-slate-900">{regra.titulo}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-slate-600">
+                <h3 className="text-sm font-bold text-white">{regra.titulo}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-[#aebcd0]">
                   {regra.texto(pontosBonus)}
                 </p>
               </section>
