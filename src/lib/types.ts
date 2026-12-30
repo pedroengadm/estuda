@@ -322,6 +322,85 @@ export type MateriaOpcao = {
   nome: string;
 };
 
+export type ModoGabaritoEstudo = "a_cada" | "no_final";
+
+export type SimuladoEstudoAberto = {
+  id: string;
+  respondidas: number;
+  total: number;
+  modo_gabarito: ModoGabaritoEstudo;
+};
+
+export type SimuladoMistoAberto = SimuladoEstudoAberto & {
+  tamanho_solicitado: number;
+};
+
+export type ProvaEstudo = {
+  banca: string;
+  ano: number;
+  total_app: number;
+  total_original: number;
+  incompleta: boolean;
+  aberto: SimuladoEstudoAberto | null;
+};
+
+export type SimuladoEstudoLista = {
+  provas: ProvaEstudo[];
+  total_disponiveis: number;
+  mistos_abertos: SimuladoMistoAberto[];
+};
+
+export type SimuladoEstudoResumo = {
+  id: string;
+  tipo: "prova" | "misto";
+  banca: string | null;
+  ano: number | null;
+  modo_gabarito: ModoGabaritoEstudo;
+  tamanho_solicitado: number | null;
+  total: number;
+  total_original: number | null;
+  incompleta: boolean;
+  status: "em_andamento" | "finalizado";
+  dia: string;
+  iniciado_em: string;
+  finalizado_em: string | null;
+  respondidas?: number;
+};
+
+export type SimuladoEstudoPayload = {
+  simulado: SimuladoEstudoResumo;
+  questoes: QuestaoSimulado[];
+};
+
+export type RespostaSimuladoEstudo = {
+  questao: string;
+  resposta: string;
+  correta: boolean | null;
+  gabarito: string | null;
+};
+
+export type ResultadoSimuladoEstudo = {
+  simulado: Omit<SimuladoEstudoResumo, "respondidas">;
+  resultado: {
+    acertos: number;
+    erros: number;
+    total: number;
+    percentual: number;
+  };
+  questoes: {
+    ordem: number;
+    materia: string;
+    assunto: string;
+    banca: string;
+    ano: number;
+    is_teste: boolean;
+    gabarito_tipo: "preliminar" | "definitivo";
+    resposta: string | null;
+    gabarito: string | null;
+    correta: boolean | null;
+  }[];
+};
+
 export type RespostaCaderno = CorrecaoResposta & {
   pontos: number;
 };

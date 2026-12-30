@@ -28,6 +28,7 @@ type Props = {
   erroResposta?: string;
   erroFinalizar?: string;
   chipsExtras?: ReactNode;
+  revelarResultado?: boolean;
   feedbackTitulo?: string;
   feedbackDetalhe?: string | null;
   feedbackNota?: string | null;
@@ -54,12 +55,19 @@ function classesAlternativa(
   letra: string,
   enviando: boolean,
   escolhida: string | null,
+  revelarResultado: boolean,
 ): string {
   const base =
     "flex min-h-14 w-full items-start gap-3 rounded-2xl border p-4 text-left text-base leading-snug transition active:scale-[0.995] disabled:cursor-default focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a77b18]";
   const respondida = questao.resposta !== null;
 
   if (respondida) {
+    if (!revelarResultado) {
+      if (letra === questao.resposta) {
+        return `${base} border-[#c79a2e] bg-[#f6ecd4] text-[#0b1220]`;
+      }
+      return `${base} border-transparent bg-[#f4eee2] text-[#7e8798]`;
+    }
     if (letra === questao.gabarito) return `${base} border-emerald-300 bg-emerald-50 text-emerald-950`;
     if (letra === questao.resposta && questao.correta === false) {
       return `${base} border-rose-300 bg-rose-50 text-rose-950`;
@@ -77,11 +85,16 @@ function classesLetra(
   letra: string,
   enviando: boolean,
   escolhida: string | null,
+  revelarResultado: boolean,
 ): string {
   const base = "grid h-9 w-9 shrink-0 place-items-center rounded-full text-sm font-bold";
   const respondida = questao.resposta !== null;
 
   if (respondida) {
+    if (!revelarResultado) {
+      if (letra === questao.resposta) return `${base} bg-[#08101f] text-[#e4b94f]`;
+      return `${base} bg-[#e6ddcb] text-[#667085]`;
+    }
     if (letra === questao.gabarito) return `${base} bg-emerald-700 text-white`;
     if (letra === questao.resposta && questao.correta === false) return `${base} bg-rose-600 text-white`;
     return `${base} bg-[#e6ddcb] text-[#667085]`;
@@ -99,6 +112,7 @@ export function QuestaoLeitura({
   erroResposta,
   erroFinalizar,
   chipsExtras,
+  revelarResultado = true,
   feedbackTitulo,
   feedbackDetalhe,
   feedbackNota,
@@ -157,9 +171,13 @@ export function QuestaoLeitura({
 
       <div className="mt-4 space-y-3" role="group" aria-label="Alternativas">
         {questao.alternativas.map((alt) => {
-          const mostrarCheck = respondida && alt.letra === questao.gabarito;
+          const mostrarCheck =
+            revelarResultado && respondida && alt.letra === questao.gabarito;
           const mostrarX =
-            respondida && alt.letra === questao.resposta && questao.correta === false;
+            revelarResultado &&
+            respondida &&
+            alt.letra === questao.resposta &&
+            questao.correta === false;
           return (
             <button
               key={alt.letra}
@@ -167,9 +185,23 @@ export function QuestaoLeitura({
               disabled={enviando || respondida}
               aria-pressed={respondida ? alt.letra === questao.resposta : undefined}
               onClick={() => onResponder(alt.letra)}
-              className={classesAlternativa(questao, alt.letra, enviando, letraEnviando)}
+              className={classesAlternativa(
+                questao,
+                alt.letra,
+                enviando,
+                letraEnviando,
+                revelarResultado,
+              )}
             >
-              <span className={classesLetra(questao, alt.letra, enviando, letraEnviando)}>
+              <span
+                className={classesLetra(
+                  questao,
+                  alt.letra,
+                  enviando,
+                  letraEnviando,
+                  revelarResultado,
+                )}
+              >
                 {mostrarCheck ? (
                   <IconeCheck className="h-5 w-5" />
                 ) : mostrarX ? (
@@ -201,33 +233,49 @@ export function QuestaoLeitura({
         </p>
       )}
 
-      {respondida && (
-        <div
-          role="status"
-          className={`mt-4 rounded-2xl p-4 ${acertou ? "bg-emerald-50" : "bg-rose-50"}`}
-        >
-          <p
-            className={`flex items-center gap-2 text-sm font-bold ${
-              acertou ? "text-emerald-800" : "text-rose-800"
-            }`}
+      {respondida &&
+        (revelarResultado ? (
+          <div
+            role="status"
+            className={`mt-4 rounded-2xl p-4 ${acertou ? "bg-emerald-50" : "bg-rose-50"}`}
           >
-            <span
-              className={`grid h-6 w-6 shrink-0 place-items-center rounded-full text-white ${
-                acertou ? "bg-emerald-700" : "bg-rose-600"
+            <p
+              className={`flex items-center gap-2 text-sm font-bold ${
+                acertou ? "text-emerald-800" : "text-rose-800"
               }`}
             >
-              {acertou ? <IconeCheck className="h-4 w-4" /> : <IconeX className="h-4 w-4" />}
-            </span>
-            {feedbackTitulo ?? (acertou ? "Resposta correta!" : "Resposta incorreta")}
-          </p>
-          {feedbackDetalhe && (
-            <p className="mt-2 text-sm leading-relaxed text-[#263247]">{feedbackDetalhe}</p>
-          )}
-          {feedbackNota && (
-            <p className="mt-1.5 text-xs leading-relaxed text-[#5a6578]">{feedbackNota}</p>
-          )}
-        </div>
-      )}
+              <span
+                className={`grid h-6 w-6 shrink-0 place-items-center rounded-full text-white ${
+                  acertou ? "bg-emerald-700" : "bg-rose-600"
+                }`}
+              >
+                {acertou ? <IconeCheck className="h-4 w-4" /> : <IconeX className="h-4 w-4" />}
+              </span>
+              {feedbackTitulo ?? (acertou ? "Resposta correta!" : "Resposta incorreta")}
+            </p>
+            {feedbackDetalhe && (
+              <p className="mt-2 text-sm leading-relaxed text-[#263247]">{feedbackDetalhe}</p>
+            )}
+            {feedbackNota && (
+              <p className="mt-1.5 text-xs leading-relaxed text-[#5a6578]">{feedbackNota}</p>
+            )}
+          </div>
+        ) : (
+          <div role="status" className="mt-4 rounded-2xl bg-[#f4eee2] p-4">
+            <p className="flex items-center gap-2 text-sm font-bold text-[#0b1220]">
+              <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#08101f] text-[#e4b94f]">
+                <IconeCheck className="h-4 w-4" />
+              </span>
+              {feedbackTitulo ?? "Resposta salva"}
+            </p>
+            {feedbackDetalhe && (
+              <p className="mt-2 text-sm leading-relaxed text-[#263247]">{feedbackDetalhe}</p>
+            )}
+            {feedbackNota && (
+              <p className="mt-1.5 text-xs leading-relaxed text-[#5a6578]">{feedbackNota}</p>
+            )}
+          </div>
+        ))}
 
       {erroFinalizar && (
         <p

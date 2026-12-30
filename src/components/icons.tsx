@@ -182,6 +182,16 @@ export function IconeTreino(props: IconProps) {
   );
 }
 
+export function IconeProva(props: IconProps) {
+  return (
+    <Icone {...props}>
+      <path d="M6 3h9l4 4v14H6z" />
+      <path d="M15 3v4h4" />
+      <path d="M9 12h6M9 16h6M9 8h2" />
+    </Icone>
+  );
+}
+
 export function IconeCasa(props: IconProps) {
   return (
     <Icone {...props}>

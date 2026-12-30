@@ -3928,6 +3928,503 @@ const servicoRodadas010 = await comoService(async () => {
 check('010: service_role lê rodadas de treino com o grant explícito', servicoRodadas010 === 6, servicoRodadas010);
 
 // ---------------------------------------------------------------------------
+// 18. Migração 011: área Simulados (estudo com calma)
+// ---------------------------------------------------------------------------
+const migracao011Sql = await fs.readFile(
+  path.join(root, 'supabase/migrations/011_simulados_estudo.sql'),
+  'utf8',
+);
+try {
+  await db.exec(migracao011Sql);
+  check('011 aplica depois de 001–010 sem erros', true);
+} catch (e) {
+  check('011 aplica depois de 001–010 sem erros', false, msgErro(e));
+  process.exit(1);
+}
+
+const rls011 = (
+  await db.query(`
+    select count(*) filter (where c.relrowsecurity)::int as com_rls,
+           count(*)::int as total
+      from pg_class c
+      join pg_namespace n on n.oid = c.relnamespace
+     where n.nspname = 'public'
+       and c.relname in ('simulados_estudo', 'simulados_estudo_questoes')
+  `)
+).rows[0];
+check(
+  '011 cria as tabelas de simulados de estudo com RLS habilitado',
+  rls011.total === 2 && rls011.com_rls === 2,
+  JSON.stringify(rls011),
+);
+
+const privilegios011 = (
+  await db.query(`
+    select
+      has_table_privilege('service_role', 'public.simulados_estudo', 'SELECT') as sv_s_sel,
+      has_table_privilege('service_role', 'public.simulados_estudo', 'INSERT') as sv_s_ins,
+      has_table_privilege('service_role', 'public.simulados_estudo', 'UPDATE') as sv_s_upd,
+      has_table_privilege('service_role', 'public.simulados_estudo', 'DELETE') as sv_s_del,
+      has_table_privilege('service_role', 'public.simulados_estudo_questoes', 'SELECT') as sv_q_sel,
+      has_table_privilege('service_role', 'public.simulados_estudo_questoes', 'INSERT') as sv_q_ins,
+      has_table_privilege('service_role', 'public.simulados_estudo_questoes', 'UPDATE') as sv_q_upd,
+      has_table_privilege('service_role', 'public.simulados_estudo_questoes', 'DELETE') as sv_q_del,
+      has_table_privilege('authenticated', 'public.simulados_estudo', 'SELECT') as auth_s_sel,
+      has_table_privilege('authenticated', 'public.simulados_estudo', 'INSERT') as auth_s_ins,
+      has_table_privilege('authenticated', 'public.simulados_estudo', 'UPDATE') as auth_s_upd,
+      has_table_privilege('authenticated', 'public.simulados_estudo', 'DELETE') as auth_s_del,
+      has_table_privilege('authenticated', 'public.simulados_estudo_questoes', 'SELECT') as auth_q_sel,
+      has_table_privilege('authenticated', 'public.simulados_estudo_questoes', 'INSERT') as auth_q_ins,
+      has_table_privilege('authenticated', 'public.simulados_estudo_questoes', 'UPDATE') as auth_q_upd,
+      has_table_privilege('authenticated', 'public.simulados_estudo_questoes', 'DELETE') as auth_q_del,
+      has_table_privilege('anon', 'public.simulados_estudo', 'SELECT') as anon_s_sel,
+      has_table_privilege('anon', 'public.simulados_estudo_questoes', 'SELECT') as anon_q_sel,
+      has_function_privilege('authenticated', 'public.simulados_estudo_listar()', 'EXECUTE') as auth_listar,
+      has_function_privilege('authenticated', 'public.iniciar_simulado_prova(text,integer,text)', 'EXECUTE') as auth_prova,
+      has_function_privilege('authenticated', 'public.iniciar_simulado_misto(integer,text)', 'EXECUTE') as auth_misto,
+      has_function_privilege('authenticated', 'public.obter_simulado_estudo(uuid)', 'EXECUTE') as auth_obter,
+      has_function_privilege('authenticated', 'public.responder_simulado_estudo(uuid,text)', 'EXECUTE') as auth_responder,
+      has_function_privilege('authenticated', 'public.finalizar_simulado_estudo(uuid)', 'EXECUTE') as auth_finalizar,
+      has_function_privilege('anon', 'public.simulados_estudo_listar()', 'EXECUTE') as anon_listar,
+      has_function_privilege('anon', 'public.iniciar_simulado_misto(integer,text)', 'EXECUTE') as anon_misto,
+      has_function_privilege('authenticated', 'public.simulado_estudo_payload(uuid)', 'EXECUTE') as auth_payload,
+      has_function_privilege('authenticated', 'public.ultimas_tentativas_usuario(uuid)', 'EXECUTE') as auth_hist
+  `)
+).rows[0];
+check(
+  '011 dá grants explícitos: sem acesso direto do cliente, DML ao service_role e RPCs seguras',
+  privilegios011.sv_s_sel && privilegios011.sv_s_ins && privilegios011.sv_s_upd && privilegios011.sv_s_del &&
+    privilegios011.sv_q_sel && privilegios011.sv_q_ins && privilegios011.sv_q_upd && privilegios011.sv_q_del &&
+    !privilegios011.auth_s_sel && !privilegios011.auth_s_ins && !privilegios011.auth_s_upd && !privilegios011.auth_s_del &&
+    !privilegios011.auth_q_sel && !privilegios011.auth_q_ins && !privilegios011.auth_q_upd && !privilegios011.auth_q_del &&
+    !privilegios011.anon_s_sel && !privilegios011.anon_q_sel &&
+    privilegios011.auth_listar && privilegios011.auth_prova && privilegios011.auth_misto &&
+    privilegios011.auth_obter && privilegios011.auth_responder && privilegios011.auth_finalizar &&
+    !privilegios011.anon_listar && !privilegios011.anon_misto &&
+    !privilegios011.auth_payload && !privilegios011.auth_hist,
+  JSON.stringify(privilegios011),
+);
+
+const CONCURSO011 = 'c0110000-0000-4000-8000-000000000011';
+const CARGO011 = 'ca011000-0000-4000-8000-000000000011';
+await db.query(
+  "insert into public.concursos (id, slug, nome, uf) values ($1, 'simulados-estudo-011', 'Concurso simulados 011', 'BA')",
+  [CONCURSO011],
+);
+await db.query(
+  "insert into public.cargos (id, concurso_id, slug, nome) values ($1, $2, 'soldado', 'Soldado')",
+  [CARGO011, CONCURSO011],
+);
+
+async function criarQuestao011({
+  id,
+  numero,
+  banca = 'FCC',
+  ano,
+  isTeste = false,
+  status = 'publicado',
+  ativo = true,
+  anulada = false,
+}) {
+  await db.exec('begin');
+  try {
+    await db.query(
+      `insert into public.questoes
+         (id, materia_id, assunto, banca, ano, numero, enunciado, origem_url,
+          gabarito_tipo, correta, anulada, is_teste, ativo, status)
+       values ($1,$2,'Simulados 011',$3,$4,$5,$6,'https://exemplo.test/prova-011.pdf',
+               'definitivo',$7,$8,$9,$10,$11)`,
+      [
+        id,
+        MAT,
+        banca,
+        ano,
+        numero,
+        `Questão 011 ${banca} ${ano} ${numero}`,
+        anulada ? null : 'A',
+        anulada,
+        isTeste,
+        ativo,
+        status,
+      ],
+    );
+    for (let i = 0; i < 5; i += 1) {
+      const letra = String.fromCharCode(65 + i);
+      await db.query(
+        'insert into public.alternativas (questao_id, ordem, letra, texto) values ($1,$2,$3,$4)',
+        [id, i + 1, letra, `Alternativa ${letra} da questão ${numero}`],
+      );
+    }
+    await db.query(
+      'insert into public.questao_concursos (questao_id, concurso_id) values ($1,$2)',
+      [id, CONCURSO011],
+    );
+    await db.exec('commit');
+  } catch (e) {
+    try { await db.exec('rollback'); } catch { /* já encerrada */ }
+    throw e;
+  }
+}
+
+const q011Id = (n) => `f0110000-0000-4000-8000-${String(n).padStart(12, '0')}`;
+const Q011_P2011 = [q011Id(1), q011Id(2), q011Id(3), q011Id(4)];
+const Q011_P2011_RASC = q011Id(5);
+const Q011_P2011_TESTE = q011Id(6);
+const Q011_P2012 = Array.from({ length: 20 }, (_, i) => q011Id(10 + i));
+const Q011_P2010_RASC = q011Id(40);
+for (const [i, num] of [1, 2, 4, 5].entries()) {
+  await criarQuestao011({ id: Q011_P2011[i], numero: num, ano: 2011 });
+}
+await criarQuestao011({ id: Q011_P2011_RASC, numero: 3, ano: 2011, status: 'rascunho' });
+await criarQuestao011({ id: Q011_P2011_TESTE, numero: 6, ano: 2011, isTeste: true });
+for (let i = 0; i < Q011_P2012.length; i += 1) {
+  await criarQuestao011({ id: Q011_P2012[i], numero: i + 1, ano: 2012 });
+}
+await criarQuestao011({ id: Q011_P2010_RASC, numero: 1, ano: 2010, status: 'rascunho' });
+
+const U011A = '11111111-1111-4111-8111-000000000071';
+const U011B = '11111111-1111-4111-8111-000000000072';
+const U011C = '11111111-1111-4111-8111-000000000073';
+const U011D = '11111111-1111-4111-8111-000000000074';
+const U011E = '11111111-1111-4111-8111-000000000075';
+for (const [id, email, nome] of [
+  [U011A, 'u011a@teste.local', 'Usuario 011 A'],
+  [U011B, 'u011b@teste.local', 'Usuario 011 B'],
+  [U011C, 'u011c@teste.local', 'Usuario 011 C'],
+  [U011D, 'u011d@teste.local', 'Usuario 011 D'],
+  [U011E, 'u011e@teste.local', 'Usuario 011 E'],
+]) {
+  await criarUsuario(id, email, nome);
+  await db.query('update public.profiles set concurso_id = $1, cargo_id = $2 where id = $3', [
+    CONCURSO011,
+    CARGO011,
+    id,
+  ]);
+}
+
+await como(U011A, async () => {
+  await esperaErro('011: aluno NÃO lê simulados_estudo direto', () => db.query('select * from public.simulados_estudo'), 'permission denied');
+  await esperaErro('011: aluno NÃO lê simulados_estudo_questoes direto', () => db.query('select * from public.simulados_estudo_questoes'), 'permission denied');
+  await esperaErro(
+    '011: aluno NÃO insere simulado de estudo direto',
+    () => db.query(
+      "insert into public.simulados_estudo (user_id, concurso_id, tipo, banca, ano, modo_gabarito, total, total_original) values ($1,$2,'prova','FCC',2012,'a_cada',1,1)",
+      [U011A, CONCURSO011],
+    ),
+    'permission denied',
+  );
+  await esperaErro(
+    '011: aluno NÃO executa simulado_estudo_payload',
+    () => db.query('select public.simulado_estudo_payload(gen_random_uuid())'),
+    'permission denied',
+  );
+});
+await como(null, async () => {
+  await esperaErro('011: anônimo NÃO lê simulados_estudo', () => db.query('select * from public.simulados_estudo'), 'permission denied');
+  await esperaErro('011: anônimo NÃO lê simulados_estudo_questoes', () => db.query('select * from public.simulados_estudo_questoes'), 'permission denied');
+  await esperaErro('011: anônimo NÃO executa simulados_estudo_listar', () => db.query('select public.simulados_estudo_listar()'), 'permission denied');
+  await esperaErro('011: anônimo NÃO executa iniciar_simulado_misto', () => db.query("select public.iniciar_simulado_misto(20,'a_cada')"), 'permission denied');
+});
+await db.exec('reset role; set role authenticated');
+await db.query("select set_config('request.jwt.claims', '', false)");
+await esperaErro('011: authenticated sem sessão NÃO lista simulados de estudo', () => db.query('select public.simulados_estudo_listar()'), 'não autenticado');
+await db.exec('reset role');
+
+const lista011A = await rpc(U011A, 'simulados_estudo_listar');
+const provas011A = lista011A?.provas ?? [];
+check(
+  '011 lista provas por ano, com contagem no app e aviso de incompleta',
+  provas011A.length === 2 &&
+    provas011A[0].ano === 2012 &&
+    provas011A[0].banca === 'FCC' &&
+    provas011A[0].total_app === 20 &&
+    provas011A[0].total_original === 20 &&
+    provas011A[0].incompleta === false &&
+    provas011A[0].aberto === null &&
+    provas011A[1].ano === 2011 &&
+    provas011A[1].total_app === 4 &&
+    provas011A[1].total_original === 5 &&
+    provas011A[1].incompleta === true &&
+    provas011A[1].aberto === null &&
+    lista011A.total_disponiveis === 24 &&
+    Array.isArray(lista011A.mistos_abertos) &&
+    lista011A.mistos_abertos.length === 0,
+  JSON.stringify(lista011A),
+);
+
+await esperaErro('011: modo de gabarito inválido é rejeitado', () => rpc(U011A, 'iniciar_simulado_prova', ['FCC', 2012, 'invalido']), 'modo de gabarito inválido');
+await esperaErro('011: prova sem questões publicadas é rejeitada', () => rpc(U011A, 'iniciar_simulado_prova', ['FCC', 1999, 'a_cada']), 'não há questões publicadas desta prova');
+await esperaErro('011: tamanho misto inválido é rejeitado', () => rpc(U011A, 'iniciar_simulado_misto', [15, 'a_cada']), 'tamanho do simulado misto inválido');
+await esperaErro('011: modo misto inválido é rejeitado', () => rpc(U011A, 'iniciar_simulado_misto', [20, 'x']), 'modo de gabarito inválido');
+
+const provaA = await rpc(U011A, 'iniciar_simulado_prova', ['FCC', 2012, 'a_cada']);
+const qProvaA = provaA?.questoes ?? [];
+check(
+  '011 inicia prova completa em ordem original e sem gabarito inicial',
+  provaA?.simulado?.tipo === 'prova' &&
+    provaA?.simulado?.banca === 'FCC' &&
+    provaA?.simulado?.ano === 2012 &&
+    provaA?.simulado?.modo_gabarito === 'a_cada' &&
+    provaA?.simulado?.total === 20 &&
+    provaA?.simulado?.total_original === 20 &&
+    provaA?.simulado?.incompleta === false &&
+    provaA?.simulado?.status === 'em_andamento' &&
+    qProvaA.length === 20 &&
+    JSON.stringify(qProvaA.map((q) => q.questao_id)) === JSON.stringify(Q011_P2012) &&
+    JSON.stringify(qProvaA.map((q) => q.numero)) === JSON.stringify(Array.from({ length: 20 }, (_, i) => i + 1)) &&
+    qProvaA.every((q) => q.is_teste === false && q.resposta === null && q.correta === null && q.gabarito === null),
+  JSON.stringify(provaA?.simulado),
+);
+const provaA2 = await rpc(U011A, 'iniciar_simulado_prova', ['FCC', 2012, 'no_final']);
+check(
+  '011 retoma a mesma prova em aberto sem mudar o modo escolhido',
+  provaA2?.simulado?.id === provaA.simulado.id &&
+    provaA2?.simulado?.modo_gabarito === 'a_cada' &&
+    JSON.stringify((provaA2?.questoes ?? []).map((q) => q.id)) === JSON.stringify(qProvaA.map((q) => q.id)),
+  JSON.stringify(provaA2?.simulado),
+);
+const lista011A2 = await rpc(U011A, 'simulados_estudo_listar');
+const prova2012Lista = (lista011A2?.provas ?? []).find((p) => p.ano === 2012);
+check(
+  '011 listagem mostra a prova aberta com id, progresso e modo',
+  prova2012Lista?.aberto?.id === provaA.simulado.id &&
+    prova2012Lista?.aberto?.respondidas === 0 &&
+    prova2012Lista?.aberto?.total === 20 &&
+    prova2012Lista?.aberto?.modo_gabarito === 'a_cada',
+  JSON.stringify(prova2012Lista?.aberto),
+);
+
+const visivelOutro011 = await rpc(U011D, 'obter_simulado_estudo', [provaA.simulado.id]).catch((e) => ({ erro: msgErro(e) }));
+check(
+  '011: outro aluno NÃO obtém simulado alheio',
+  /não encontrado/i.test(visivelOutro011?.erro ?? ''),
+  JSON.stringify(visivelOutro011),
+);
+await esperaErro(
+  '011: outro aluno NÃO responde questão alheia',
+  () => rpc(U011D, 'responder_simulado_estudo', [qProvaA[0].id, 'A']),
+  'não encontrada',
+);
+await esperaErro(
+  '011: outro aluno NÃO finaliza simulado alheio',
+  () => rpc(U011D, 'finalizar_simulado_estudo', [provaA.simulado.id]),
+  'não encontrado',
+);
+await esperaErro('011: alternativa inválida é rejeitada', () => rpc(U011A, 'responder_simulado_estudo', [qProvaA[0].id, 'Z']), 'alternativa inválida');
+const resp011A1 = await rpc(U011A, 'responder_simulado_estudo', [qProvaA[0].id, 'B']);
+check(
+  '011 no modo a_cada revela correta e gabarito ao responder e alimenta o caderno',
+  resp011A1?.resposta === 'B' &&
+    resp011A1?.correta === false &&
+    resp011A1?.gabarito === 'A' &&
+    (await db.query('select total_erros from public.caderno_erros where user_id = $1 and questao_id = $2', [U011A, qProvaA[0].questao_id])).rows[0]?.total_erros === 1,
+  JSON.stringify(resp011A1),
+);
+await esperaErro('011: mesma questão não é respondida duas vezes', () => rpc(U011A, 'responder_simulado_estudo', [qProvaA[0].id, 'A']), 'já foi respondida');
+await esperaErro('011: finalizar com questões pendentes é rejeitado', () => rpc(U011A, 'finalizar_simulado_estudo', [provaA.simulado.id]), 'sem resposta');
+const aberto011A = await rpc(U011A, 'obter_simulado_estudo', [provaA.simulado.id]);
+const q0Aberta011A = (aberto011A?.questoes ?? []).find((q) => q.id === qProvaA[0].id);
+check(
+  '011 no modo a_cada só a questão respondida mostra correção; pendentes ficam sem gabarito',
+  aberto011A?.simulado?.id === provaA.simulado.id &&
+    q0Aberta011A?.resposta === 'B' &&
+    q0Aberta011A?.correta === false &&
+    q0Aberta011A?.gabarito === 'A' &&
+    (aberto011A?.questoes ?? []).filter((q) => q.id !== qProvaA[0].id).every((q) => q.resposta === null && q.correta === null && q.gabarito === null),
+  JSON.stringify(aberto011A?.simulado),
+);
+
+const mixA = await rpc(U011A, 'iniciar_simulado_misto', [20, 'a_cada']);
+const idsMixA = (mixA?.questoes ?? []).map((q) => q.questao_id);
+check(
+  '011 histórico desta área conta como visto na prioridade do simulado misto',
+  mixA?.simulado?.tipo === 'misto' &&
+    mixA?.simulado?.total === 20 &&
+    mixA?.questoes?.length === 20 &&
+    !idsMixA.includes(qProvaA[0].questao_id) &&
+    idsMixA.every((id) => [...Q011_P2011, ...Q011_P2012].includes(id)),
+  JSON.stringify({ total: mixA?.simulado?.total, temVisto: idsMixA.includes(qProvaA[0].questao_id) }),
+);
+
+const mixD40 = await rpc(U011D, 'iniciar_simulado_misto', [40, 'no_final']);
+const mixD60 = await rpc(U011D, 'iniciar_simulado_misto', [60, 'a_cada']);
+const qMixD40 = mixD40?.questoes ?? [];
+const qMixD60 = mixD60?.questoes ?? [];
+check(
+  '011 misto usa as disponíveis quando há menos que 20/40/60 e mantém abertos por tamanho',
+  mixD40?.simulado?.id &&
+    mixD40?.simulado?.id !== mixD60?.simulado?.id &&
+    mixD40?.simulado?.total === 24 &&
+    mixD60?.simulado?.total === 24 &&
+    mixD40?.simulado?.tamanho_solicitado === 40 &&
+    mixD60?.simulado?.tamanho_solicitado === 60 &&
+    mixD40?.simulado?.total_original === null &&
+    mixD60?.simulado?.incompleta === false &&
+    qMixD40.length === 24 &&
+    qMixD60.length === 24 &&
+    qMixD40.every((q) => q.is_teste === false && q.resposta === null && q.correta === null && q.gabarito === null) &&
+    qMixD60.every((q) => q.is_teste === false && q.resposta === null && q.correta === null && q.gabarito === null),
+  JSON.stringify({ d40: mixD40?.simulado, d60: mixD60?.simulado }),
+);
+const mixD40b = await rpc(U011D, 'iniciar_simulado_misto', [40, 'a_cada']);
+check(
+  '011 retoma o mesmo misto em aberto sem trocar o modo',
+  mixD40b?.simulado?.id === mixD40.simulado.id &&
+    mixD40b?.simulado?.modo_gabarito === 'no_final',
+  JSON.stringify(mixD40b?.simulado),
+);
+const lista011D = await rpc(U011D, 'simulados_estudo_listar');
+const abertos011D = [...(lista011D?.mistos_abertos ?? [])].sort((a, b) => a.tamanho_solicitado - b.tamanho_solicitado);
+check(
+  '011 listagem mostra os mistos abertos de 40 e 60',
+  abertos011D.length === 2 &&
+    abertos011D[0].tamanho_solicitado === 40 &&
+    abertos011D[1].tamanho_solicitado === 60 &&
+    abertos011D[0].total === 24 &&
+    abertos011D[1].total === 24,
+  JSON.stringify(abertos011D),
+);
+
+// U011C: prova incompleta no modo "só no final".
+const provaC = await rpc(U011C, 'iniciar_simulado_prova', ['FCC', 2011, 'no_final']);
+const qProvaC = provaC?.questoes ?? [];
+check(
+  '011 inicia prova incompleta em ordem original, sem rascunho/teste, e avisa total original',
+  provaC?.simulado?.total === 4 &&
+    provaC?.simulado?.total_original === 5 &&
+    provaC?.simulado?.incompleta === true &&
+    provaC?.simulado?.modo_gabarito === 'no_final' &&
+    qProvaC.length === 4 &&
+    JSON.stringify(qProvaC.map((q) => q.questao_id)) === JSON.stringify(Q011_P2011) &&
+    JSON.stringify(qProvaC.map((q) => q.numero)) === JSON.stringify([1, 2, 4, 5]) &&
+    !qProvaC.some((q) => q.questao_id === Q011_P2011_RASC || q.questao_id === Q011_P2011_TESTE),
+  JSON.stringify(provaC?.simulado),
+);
+const resp011C1 = await rpc(U011C, 'responder_simulado_estudo', [qProvaC[0].id, 'B']);
+check(
+  '011 no modo no_final salva a resposta sem revelar correta nem gabarito',
+  resp011C1?.resposta === 'B' &&
+    resp011C1?.correta === null &&
+    resp011C1?.gabarito === null &&
+    (await db.query('select total_erros from public.caderno_erros where user_id = $1 and questao_id = $2', [U011C, qProvaC[0].questao_id])).rows[0]?.total_erros === 1,
+  JSON.stringify(resp011C1),
+);
+const aberto011C = await rpc(U011C, 'obter_simulado_estudo', [provaC.simulado.id]);
+const q0C = (aberto011C?.questoes ?? []).find((q) => q.id === qProvaC[0].id);
+check(
+  '011 no modo no_final mascara correta/gabarito mesmo após responder',
+  q0C?.resposta === 'B' &&
+    q0C?.correta === null &&
+    q0C?.gabarito === null &&
+    (aberto011C?.questoes ?? []).filter((q) => q.id !== qProvaC[0].id).every((q) => q.resposta === null && q.correta === null && q.gabarito === null),
+  JSON.stringify(aberto011C?.simulado),
+);
+await esperaErro('011: no_final não finaliza com pendências', () => rpc(U011C, 'finalizar_simulado_estudo', [provaC.simulado.id]), 'sem resposta');
+for (let i = 1; i < qProvaC.length; i += 1) {
+  await rpc(U011C, 'responder_simulado_estudo', [qProvaC[i].id, 'A']);
+}
+const fim011C = await rpc(U011C, 'finalizar_simulado_estudo', [provaC.simulado.id]);
+check(
+  '011 no_final revela acertos, erros e gabarito somente ao finalizar',
+  fim011C?.simulado?.status === 'finalizado' &&
+    fim011C?.simulado?.modo_gabarito === 'no_final' &&
+    fim011C?.simulado?.incompleta === true &&
+    fim011C?.resultado?.acertos === 3 &&
+    fim011C?.resultado?.erros === 1 &&
+    fim011C?.resultado?.total === 4 &&
+    fim011C?.resultado?.percentual === 75 &&
+    fim011C?.questoes?.length === 4 &&
+    fim011C.questoes.every((q) => typeof q.resposta === 'string' && typeof q.gabarito === 'string' && typeof q.correta === 'boolean'),
+  JSON.stringify({ simulado: fim011C?.simulado, resultado: fim011C?.resultado }),
+);
+const fim011Cb = await rpc(U011C, 'finalizar_simulado_estudo', [provaC.simulado.id]);
+const abertoFinal011C = await rpc(U011C, 'obter_simulado_estudo', [provaC.simulado.id]);
+check(
+  '011 finalizar de novo é idempotente e, finalizado, o payload revela o gabarito',
+  JSON.stringify(fim011Cb?.resultado) === JSON.stringify(fim011C?.resultado) &&
+    abertoFinal011C?.simulado?.status === 'finalizado' &&
+    (abertoFinal011C?.questoes ?? []).every((q) => typeof q.gabarito === 'string' && typeof q.correta === 'boolean'),
+  JSON.stringify(fim011Cb?.resultado),
+);
+
+// U011B: prioridade do misto igual à 008, considerando o histórico unificado.
+const hist011B = [
+  [0, false, 20],
+  [1, false, 15],
+  [2, false, 10],
+  [3, false, 8],
+  [4, true, 25],
+  [5, true, 16],
+  [6, true, 12],
+  [7, true, 9],
+];
+for (let i = 0; i < hist011B.length; i += 1) {
+  const [qi, correta, dias] = hist011B[i];
+  await db.query(
+    `insert into public.caderno_tentativas
+       (user_id, questao_id, dia, resposta, correta, respondida_em)
+     values ($1,$2, public.dia_atual() - 45 - $3::int, $4, $5, now() - ($6::int || ' days')::interval)`,
+    [U011B, Q011_P2012[qi], i, correta ? 'A' : 'B', correta, dias],
+  );
+}
+const mixB = await rpc(U011B, 'iniciar_simulado_misto', [20, 'a_cada']);
+const ids011B = (mixB?.questoes ?? []).map((q) => q.questao_id);
+const unseen011B = new Set([...Q011_P2011, ...Q011_P2012.slice(8)]);
+check(
+  '011 misto prioriza inéditas, depois erradas mais antigas antes das certas e completa 20',
+  mixB?.questoes?.length === 20 &&
+    ids011B.slice(0, 16).every((id) => unseen011B.has(id)) &&
+    new Set(ids011B.slice(0, 16)).size === 16 &&
+    JSON.stringify(ids011B.slice(16)) === JSON.stringify(Q011_P2012.slice(0, 4)) &&
+    Q011_P2012.slice(4, 8).every((id) => !ids011B.includes(id)),
+  JSON.stringify(ids011B),
+);
+
+// U011E: respostas contam desempenho, mas não meta/pontos/bônus.
+const mixE = await rpc(U011E, 'iniciar_simulado_misto', [20, 'no_final']);
+const qMixE = mixE?.questoes ?? [];
+let errosRespostas011E = 0;
+for (let i = 0; i < qMixE.length; i += 1) {
+  const r = await rpc(U011E, 'responder_simulado_estudo', [qMixE[i].id, i < 2 ? 'B' : 'A']);
+  if (!r || r.correta !== null || r.gabarito !== null) errosRespostas011E += 1;
+}
+const res011E = await rpc(U011E, 'finalizar_simulado_estudo', [mixE.simulado.id]);
+const resumo011E = await rpc(U011E, 'resumo_usuario');
+const eventos011E = await db.query(`
+  select (select count(*)::int from public.pontos_eventos where user_id = $1) as eventos,
+         (select count(*)::int from public.pontuacoes where user_id = $1) as pontuacoes,
+         (select count(*)::int from public.caderno_erros where user_id = $1) as caderno
+`, [U011E]);
+const des011E = await como(U011E, async () => (await db.query('select * from public.desempenho_por_materia()')).rows);
+check(
+  '011 respostas contam no desempenho, erros vão ao caderno e não há meta, pontos ou bônus',
+  qMixE.length === 20 &&
+    errosRespostas011E === 0 &&
+    res011E?.resultado?.acertos === 18 &&
+    res011E?.resultado?.erros === 2 &&
+    res011E?.resultado?.total === 20 &&
+    res011E?.resultado?.percentual === 90 &&
+    resumo011E?.meta_hoje?.respondidas === 0 &&
+    resumo011E?.meta_hoje?.batida === false &&
+    resumo011E?.pontos_totais === 0 &&
+    resumo011E?.questoes_respondidas === 20 &&
+    resumo011E?.acertos === 18 &&
+    eventos011E.rows[0].eventos === 0 &&
+    eventos011E.rows[0].pontuacoes === 0 &&
+    eventos011E.rows[0].caderno === 2 &&
+    des011E.length === 1 &&
+    des011E[0].total === 20 &&
+    des011E[0].acertos === 18 &&
+    des011E[0].percentual === 90,
+  JSON.stringify({ resultado: res011E?.resultado, meta: resumo011E?.meta_hoje, pontos: resumo011E?.pontos_totais, eventos011E: eventos011E.rows[0], des011E }),
+);
+
+const servicoSim011 = await comoService(async () => (
+  await db.query('select count(*)::int as n from public.simulados_estudo')
+).rows[0].n);
+check('011: service_role lê simulados de estudo com o grant explícito', servicoSim011 === 7, servicoSim011);
+
+// ---------------------------------------------------------------------------
 // Resumo
 // ---------------------------------------------------------------------------
 await db.close();

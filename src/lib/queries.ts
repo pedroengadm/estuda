@@ -14,9 +14,12 @@ import type {
   Plano,
   ResultadoDesforra,
   ResultadoSimulado,
+  ResultadoSimuladoEstudo,
   ResultadoSprint,
   ResultadoTreinoLivre,
   ResumoUsuario,
+  SimuladoEstudoLista,
+  SimuladoEstudoPayload,
   SugestaoAdmin,
 } from "./types";
 
@@ -75,6 +78,35 @@ export async function finalizarEObterResultadoTreinoLivre(
   });
   if (error) throw new Error(mensagemDeErro(error));
   return data as unknown as ResultadoTreinoLivre;
+}
+
+export const getSimuladosEstudoLista = cache(async (): Promise<SimuladoEstudoLista> => {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("simulados_estudo_listar");
+  if (error) throw new Error(mensagemDeErro(error));
+  return data as unknown as SimuladoEstudoLista;
+});
+
+export const getSimuladoEstudo = cache(
+  async (simuladoId: string): Promise<SimuladoEstudoPayload> => {
+    const supabase = await createClient();
+    const { data, error } = await supabase.rpc("obter_simulado_estudo", {
+      p_simulado_id: simuladoId,
+    });
+    if (error) throw new Error(mensagemDeErro(error));
+    return data as unknown as SimuladoEstudoPayload;
+  },
+);
+
+export async function finalizarEObterResultadoSimuladoEstudo(
+  simuladoId: string,
+): Promise<ResultadoSimuladoEstudo> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("finalizar_simulado_estudo", {
+    p_simulado_id: simuladoId,
+  });
+  if (error) throw new Error(mensagemDeErro(error));
+  return data as unknown as ResultadoSimuladoEstudo;
 }
 
 /**

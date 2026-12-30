@@ -40,7 +40,12 @@
 //     com questões reais, início/retomada/resposta/finalização/resultado/
 //     encerramento por RPCs com gabarito só após responder, isolamento entre A
 //     e B, rodada única em aberto e novas rodadas no mesmo dia, sem pontuação
-//     própria, e service_role com grants explícitos.
+//     própria, e service_role com grants explícitos;
+//   * cobre a migração 011 (Simulados de estudo): sem acesso direto às tabelas,
+//     funções internas e anônimo bloqueados, listagem por ano, prova/misto por
+//     RPC com questões reais, gabarito mascarado no modo só no final e revelado
+//     ao finalizar, isolamento entre A e B, respostas contam desempenho mas não
+//     meta/pontos/bônus, e service_role com grants explícitos.
 //
 // Para a seção 006 são necessários:
 //   * SUPABASE_SERVICE_ROLE_KEY no .env.local (usada só para criar/limpar os
@@ -2697,6 +2702,455 @@ check(
     a: limpeza010A.error?.message ?? "ok",
     b: limpeza010B.error?.message ?? "ok",
   }),
+);
+
+// ---------------------------------------------------------------------------
+// 12. Migração 011: área Simulados (estudo com calma)
+// ---------------------------------------------------------------------------
+const escritas011 = [
+  {
+    tabela: "simulados_estudo",
+    inserir: {
+      user_id: idA,
+      concurso_id: CONCURSO,
+      tipo: "prova",
+      banca: "FCC",
+      ano: 2023,
+      modo_gabarito: "a_cada",
+      total: 1,
+      total_original: 1,
+    },
+    alterar: { modo_gabarito: "no_final" },
+    filtro: ["user_id", idA],
+  },
+  {
+    tabela: "simulados_estudo_questoes",
+    inserir: { simulado_id: randomUUID(), questao_id: randomUUID(), ordem: 1 },
+    alterar: { resposta: "A", correta: true, respondida_em: new Date().toISOString() },
+    filtro: ["ordem", 1],
+  },
+];
+for (const t of escritas011) {
+  const tabela = t.tabela;
+  await deveFalhar(
+    `011: aluno A NÃO lê ${tabela} direto`,
+    () => a.from(tabela).select("id").limit(1),
+    PERM,
+  );
+  await deveFalhar(
+    `011: aluno A NÃO insere ${tabela} direto`,
+    () => a.from(tabela).insert(t.inserir),
+    PERM,
+  );
+  await deveFalhar(
+    `011: aluno A NÃO altera ${tabela} direto`,
+    () => a.from(tabela).update(t.alterar).eq(t.filtro[0], t.filtro[1]).select(t.filtro[0]),
+    PERM,
+  );
+  await deveFalhar(
+    `011: aluno A NÃO apaga ${tabela} direto`,
+    () => a.from(tabela).delete().eq(t.filtro[0], t.filtro[1]).select(t.filtro[0]),
+    PERM,
+  );
+  await deveFalhar(
+    `011: aluno B NÃO lê ${tabela} direto`,
+    () => b.from(tabela).select("id").limit(1),
+    PERM,
+  );
+  await deveFalhar(
+    `011: anônimo NÃO lê ${tabela}`,
+    () => anon.from(tabela).select("id").limit(1),
+    PERM,
+  );
+}
+
+await deveFalhar(
+  "011: aluno NÃO executa simulado_estudo_payload",
+  () => a.rpc("simulado_estudo_payload", { p_simulado_id: randomUUID() }),
+  PERM,
+);
+await deveFalhar(
+  "011: aluno NÃO executa ultimas_tentativas_usuario",
+  () => a.rpc("ultimas_tentativas_usuario", { p_uid: idA }),
+  PERM,
+);
+
+const rpcs011Anon = [
+  ["simulados_estudo_listar", null],
+  ["iniciar_simulado_prova", { p_banca: "FCC", p_ano: 2023, p_modo_gabarito: "a_cada" }],
+  ["iniciar_simulado_misto", { p_tamanho: 20, p_modo_gabarito: "a_cada" }],
+  ["obter_simulado_estudo", { p_simulado_id: randomUUID() }],
+  ["responder_simulado_estudo", { p_simulado_questao_id: randomUUID(), p_resposta: "A" }],
+  ["finalizar_simulado_estudo", { p_simulado_id: randomUUID() }],
+];
+for (const [nome, params] of rpcs011Anon) {
+  await deveFalhar(
+    `011: anônimo NÃO executa ${nome}`,
+    () => (params ? anon.rpc(nome, params) : anon.rpc(nome)),
+    PERM,
+  );
+}
+
+await deveFalhar(
+  "011: modo de gabarito inválido é rejeitado",
+  () => a.rpc("iniciar_simulado_prova", { p_banca: "FCC", p_ano: 2023, p_modo_gabarito: "x" }),
+  /modo de gabarito inválido/i,
+);
+await deveFalhar(
+  "011: prova inexistente é rejeitada",
+  () => a.rpc("iniciar_simulado_prova", { p_banca: "Inexistente", p_ano: 1999, p_modo_gabarito: "a_cada" }),
+  /não há questões publicadas desta prova/i,
+);
+await deveFalhar(
+  "011: tamanho misto inválido é rejeitado",
+  () => a.rpc("iniciar_simulado_misto", { p_tamanho: 15, p_modo_gabarito: "a_cada" }),
+  /tamanho do simulado misto inválido/i,
+);
+
+const listaResp011 = await a.rpc("simulados_estudo_listar");
+const lista011 = listaResp011.data;
+check(
+  "011: aluno lista provas por ano e total disponível",
+  !listaResp011.error &&
+    Array.isArray(lista011?.provas) &&
+    typeof lista011?.total_disponiveis === "number" &&
+    lista011.total_disponiveis >= 0 &&
+    Array.isArray(lista011?.mistos_abertos),
+  listaResp011.error?.message ?? resumir(lista011),
+);
+
+const totalDisponivel011 = typeof lista011?.total_disponiveis === "number"
+  ? lista011.total_disponiveis
+  : 0;
+const provas011 = Array.isArray(lista011?.provas) ? lista011.provas : [];
+
+if (provas011.length > 0 && totalDisponivel011 > 0) {
+  const resumoAntes011 = await a.rpc("resumo_usuario");
+  const eventosAntes011 = await service
+    .from("pontos_eventos")
+    .select("id", { count: "exact", head: true })
+    .eq("user_id", idA);
+  const pontuacoesAntes011 = await service
+    .from("pontuacoes")
+    .select("id", { count: "exact", head: true })
+    .eq("user_id", idA);
+
+  const prova011 = provas011[0];
+  const inicioProva011 = await a.rpc("iniciar_simulado_prova", {
+    p_banca: prova011.banca,
+    p_ano: prova011.ano,
+    p_modo_gabarito: "no_final",
+  });
+  const simProva011 = inicioProva011.data;
+  const qProva011 = Array.isArray(simProva011?.questoes) ? simProva011.questoes : [];
+  const idProva011 = simProva011?.simulado?.id ?? null;
+  check(
+    "011: prova inicia só com questões reais, mostrando total no app/original",
+    !inicioProva011.error &&
+      !!idProva011 &&
+      simProva011?.simulado?.tipo === "prova" &&
+      simProva011?.simulado?.banca === prova011.banca &&
+      simProva011?.simulado?.ano === prova011.ano &&
+      simProva011?.simulado?.modo_gabarito === "no_final" &&
+      simProva011?.simulado?.total === prova011.total_app &&
+      simProva011?.simulado?.total_original === prova011.total_original &&
+      simProva011?.simulado?.incompleta === prova011.incompleta &&
+      simProva011?.simulado?.status === "em_andamento" &&
+      qProva011.length === prova011.total_app &&
+      qProva011.every(
+        (q) =>
+          q.is_teste === false &&
+          q.resposta === null &&
+          q.correta === null &&
+          q.gabarito === null &&
+          Array.isArray(q.alternativas) &&
+          q.alternativas.length >= 2,
+      ),
+    inicioProva011.error?.message ??
+      resumir({ simulado: simProva011?.simulado, n: qProva011.length }),
+  );
+
+  if (idProva011 && qProva011.length > 0) {
+    const inicioProva011b = await a.rpc("iniciar_simulado_prova", {
+      p_banca: prova011.banca,
+      p_ano: prova011.ano,
+      p_modo_gabarito: "a_cada",
+    });
+    check(
+      "011: retomar a mesma prova em aberto mantém id e modo",
+      !inicioProva011b.error &&
+        inicioProva011b.data?.simulado?.id === idProva011 &&
+        inicioProva011b.data?.simulado?.modo_gabarito === "no_final",
+      inicioProva011b.error?.message ?? resumir(inicioProva011b.data?.simulado),
+    );
+
+    const listaB011 = await b.rpc("simulados_estudo_listar");
+    const provaB011 = (Array.isArray(listaB011.data?.provas) ? listaB011.data.provas : []).find(
+      (p) => p.banca === prova011.banca && p.ano === prova011.ano,
+    );
+    check(
+      "011: simulado aberto de A não aparece como aberto para B",
+      !listaB011.error && provaB011 && provaB011.aberto === null,
+      listaB011.error?.message ?? resumir(provaB011?.aberto),
+    );
+
+    await deveFalhar(
+      "011: aluno B NÃO obtém simulado de A",
+      () => b.rpc("obter_simulado_estudo", { p_simulado_id: idProva011 }),
+      /não encontrado/i,
+    );
+    await deveFalhar(
+      "011: aluno B NÃO responde questão do simulado de A",
+      () =>
+        b.rpc("responder_simulado_estudo", {
+          p_simulado_questao_id: qProva011[0].id,
+          p_resposta: qProva011[0].alternativas[0].letra,
+        }),
+      /não encontrada/i,
+    );
+    await deveFalhar(
+      "011: aluno B NÃO finaliza simulado de A",
+      () => b.rpc("finalizar_simulado_estudo", { p_simulado_id: idProva011 }),
+      /não encontrado/i,
+    );
+
+    await deveFalhar(
+      "011: alternativa inválida é rejeitada",
+      () =>
+        a.rpc("responder_simulado_estudo", {
+          p_simulado_questao_id: qProva011[0].id,
+          p_resposta: "Z",
+        }),
+      /alternativa inválida/i,
+    );
+    const letra011 = qProva011[0].alternativas[0].letra;
+    const respNoFinal011 = await a.rpc("responder_simulado_estudo", {
+      p_simulado_questao_id: qProva011[0].id,
+      p_resposta: letra011,
+    });
+    check(
+      "011: no modo só no final a resposta é salva sem revelar correta/gabarito",
+      !respNoFinal011.error &&
+        respNoFinal011.data?.resposta === letra011 &&
+        respNoFinal011.data?.correta === null &&
+        respNoFinal011.data?.gabarito === null,
+      respNoFinal011.error?.message ?? resumir(respNoFinal011.data),
+    );
+    await deveFalhar(
+      "011: questão já respondida é recusada",
+      () =>
+        a.rpc("responder_simulado_estudo", {
+          p_simulado_questao_id: qProva011[0].id,
+          p_resposta: letra011,
+        }),
+      /já foi respondida/i,
+    );
+
+    const abertoNoFinal011 = await a.rpc("obter_simulado_estudo", { p_simulado_id: idProva011 });
+    const qAberta011 = (Array.isArray(abertoNoFinal011.data?.questoes) ? abertoNoFinal011.data.questoes : []).find(
+      (q) => q.id === qProva011[0].id,
+    );
+    check(
+      "011: payload no modo só no final mascara correta/gabarito mesmo após responder",
+      !abertoNoFinal011.error &&
+        abertoNoFinal011.data?.simulado?.id === idProva011 &&
+        qAberta011?.resposta === letra011 &&
+        qAberta011?.correta === null &&
+        qAberta011?.gabarito === null,
+      abertoNoFinal011.error?.message ?? resumir(qAberta011),
+    );
+
+    if (qProva011.length > 1) {
+      await deveFalhar(
+        "011: finalizar com questões pendentes é recusado",
+        () => a.rpc("finalizar_simulado_estudo", { p_simulado_id: idProva011 }),
+        /sem resposta/i,
+      );
+    }
+
+    const errosRespostas011 = [];
+    for (let i = 1; i < qProva011.length; i += 1) {
+      const r = await a.rpc("responder_simulado_estudo", {
+        p_simulado_questao_id: qProva011[i].id,
+        p_resposta: qProva011[i].alternativas[0].letra,
+      });
+      if (r.error) errosRespostas011.push(r.error.message);
+    }
+    check("011: aluno responde todas as questões da prova", errosRespostas011.length === 0, resumir(errosRespostas011));
+
+    const fimProva011 = await a.rpc("finalizar_simulado_estudo", { p_simulado_id: idProva011 });
+    const resProva011 = fimProva011.data;
+    check(
+      "011: finalizar revela acertos, erros e gabarito de todas as questões",
+      !fimProva011.error &&
+        resProva011?.simulado?.status === "finalizado" &&
+        resProva011?.resultado?.total === qProva011.length &&
+        resProva011?.resultado?.acertos + resProva011?.resultado?.erros === qProva011.length &&
+        Array.isArray(resProva011?.questoes) &&
+        resProva011.questoes.length === qProva011.length &&
+        resProva011.questoes.every(
+          (q) =>
+            typeof q.resposta === "string" &&
+            typeof q.gabarito === "string" &&
+            typeof q.correta === "boolean",
+        ),
+      fimProva011.error?.message ?? resumir(resProva011?.resultado),
+    );
+    const fimProva011b = await a.rpc("finalizar_simulado_estudo", { p_simulado_id: idProva011 });
+    check(
+      "011: finalizar de novo é idempotente",
+      !fimProva011b.error &&
+        JSON.stringify(fimProva011b.data?.resultado) === JSON.stringify(resProva011?.resultado),
+      fimProva011b.error?.message ?? resumir(fimProva011b.data?.resultado),
+    );
+    const abertoFinal011 = await a.rpc("obter_simulado_estudo", { p_simulado_id: idProva011 });
+    check(
+      "011: depois de finalizado o payload revela o gabarito",
+      !abertoFinal011.error &&
+        abertoFinal011.data?.simulado?.status === "finalizado" &&
+        (Array.isArray(abertoFinal011.data?.questoes) ? abertoFinal011.data.questoes : []).every(
+          (q) => typeof q.gabarito === "string" && typeof q.correta === "boolean",
+        ),
+      abertoFinal011.error?.message,
+    );
+
+    const lidaServico011 = await service
+      .from("simulados_estudo")
+      .select("id")
+      .eq("id", idProva011)
+      .maybeSingle();
+    check(
+      "011: service_role lê simulado de estudo com grant explícito",
+      !lidaServico011.error && lidaServico011.data?.id === idProva011,
+      lidaServico011.error?.message ?? resumir(lidaServico011.data),
+    );
+
+    const novaProva011 = await a.rpc("iniciar_simulado_prova", {
+      p_banca: prova011.banca,
+      p_ano: prova011.ano,
+      p_modo_gabarito: "a_cada",
+    });
+    const qNova011 = Array.isArray(novaProva011.data?.questoes) ? novaProva011.data.questoes : [];
+    check(
+      "011: após finalizar permite nova tentativa e no modo a_cada revela ao responder",
+      !novaProva011.error &&
+        !!novaProva011.data?.simulado?.id &&
+        novaProva011.data.simulado.id !== idProva011 &&
+        novaProva011.data.simulado.modo_gabarito === "a_cada" &&
+        qNova011.length > 0,
+      novaProva011.error?.message ?? resumir(novaProva011.data?.simulado),
+    );
+    if (qNova011.length > 0) {
+      const respACada011 = await a.rpc("responder_simulado_estudo", {
+        p_simulado_questao_id: qNova011[0].id,
+        p_resposta: qNova011[0].alternativas[0].letra,
+      });
+      check(
+        "011: no modo a_cada correta/gabarito são revelados após responder",
+        !respACada011.error &&
+          typeof respACada011.data?.correta === "boolean" &&
+          typeof respACada011.data?.gabarito === "string",
+        respACada011.error?.message ?? resumir(respACada011.data),
+      );
+    }
+
+    const resumoDepois011 = await a.rpc("resumo_usuario");
+    const eventosDepois011 = await service
+      .from("pontos_eventos")
+      .select("id", { count: "exact", head: true })
+      .eq("user_id", idA);
+    const pontuacoesDepois011 = await service
+      .from("pontuacoes")
+      .select("id", { count: "exact", head: true })
+      .eq("user_id", idA);
+    check(
+      "011: respostas desta área não aumentam meta nem criam pontos/bônus",
+      !resumoAntes011.error &&
+        !resumoDepois011.error &&
+        resumoDepois011.data?.meta_hoje?.respondidas ===
+          resumoAntes011.data?.meta_hoje?.respondidas &&
+        !eventosAntes011.error &&
+        !eventosDepois011.error &&
+        eventosAntes011.count === eventosDepois011.count &&
+        !pontuacoesAntes011.error &&
+        !pontuacoesDepois011.error &&
+        pontuacoesAntes011.count === pontuacoesDepois011.count,
+      resumir({
+        metaAntes: resumoAntes011.data?.meta_hoje?.respondidas,
+        metaDepois: resumoDepois011.data?.meta_hoje?.respondidas,
+        eventos: [eventosAntes011.count, eventosDepois011.count],
+        pontuacoes: [pontuacoesAntes011.count, pontuacoesDepois011.count],
+      }),
+    );
+  }
+
+  const inicioMisto011 = await a.rpc("iniciar_simulado_misto", {
+    p_tamanho: 20,
+    p_modo_gabarito: "no_final",
+  });
+  const qMisto011 = Array.isArray(inicioMisto011.data?.questoes)
+    ? inicioMisto011.data.questoes
+    : [];
+  const totalEsperadoMisto011 = Math.min(20, totalDisponivel011);
+  check(
+    "011: simulado misto usa questões reais e limita ao disponível",
+    !inicioMisto011.error &&
+      inicioMisto011.data?.simulado?.tipo === "misto" &&
+      inicioMisto011.data?.simulado?.modo_gabarito === "no_final" &&
+      inicioMisto011.data?.simulado?.total === totalEsperadoMisto011 &&
+      qMisto011.length === totalEsperadoMisto011 &&
+      qMisto011.every(
+        (q) =>
+          q.is_teste === false &&
+          q.resposta === null &&
+          q.correta === null &&
+          q.gabarito === null,
+      ),
+    inicioMisto011.error?.message ??
+      resumir({ simulado: inicioMisto011.data?.simulado, n: qMisto011.length, esperado: totalEsperadoMisto011 }),
+  );
+  if (qMisto011.length > 0 && inicioMisto011.data?.simulado?.id) {
+    const errosMisto011 = [];
+    for (let i = 0; i < qMisto011.length; i += 1) {
+      const r = await a.rpc("responder_simulado_estudo", {
+        p_simulado_questao_id: qMisto011[i].id,
+        p_resposta: qMisto011[i].alternativas[0].letra,
+      });
+      if (r.error) errosMisto011.push(r.error.message);
+    }
+    const fimMisto011 = await a.rpc("finalizar_simulado_estudo", {
+      p_simulado_id: inicioMisto011.data.simulado.id,
+    });
+    check(
+      "011: simulado misto salva respostas e finaliza com resultado",
+      errosMisto011.length === 0 &&
+        !fimMisto011.error &&
+        fimMisto011.data?.resultado?.total === qMisto011.length &&
+        fimMisto011.data?.questoes?.length === qMisto011.length,
+      resumir({
+        respostas: errosMisto011,
+        erro: fimMisto011.error?.message,
+        resultado: fimMisto011.data?.resultado,
+      }),
+    );
+  }
+} else {
+  check("011: não há questões reais publicadas para o fluxo", true, "disponiveis=0");
+  await deveFalhar(
+    "011: sem questões reais, simulado misto é recusado",
+    () => a.rpc("iniciar_simulado_misto", { p_tamanho: 20, p_modo_gabarito: "a_cada" }),
+    /não há questões reais publicadas suficientes/i,
+  );
+}
+
+const limpeza011 = await service
+  .from("simulados_estudo")
+  .delete()
+  .in("user_id", [idA, idB]);
+check(
+  "011: simulados de estudo dos testes removidos via service_role",
+  !limpeza011.error,
+  limpeza011.error?.message ?? "ok",
 );
 
 // ---------------------------------------------------------------------------

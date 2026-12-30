@@ -4,6 +4,7 @@ import {
   IconeAdmin,
   IconeAjuda,
   IconeGrafico,
+  IconeProva,
   IconeSetaDireita,
   IconeUsuario,
 } from "@/components/icons";
@@ -12,6 +13,12 @@ import { getPapel } from "@/lib/queries";
 export const metadata: Metadata = { title: "Mais" };
 
 const ITENS_BASE = [
+  {
+    href: "/mais/simulados",
+    rotulo: "Simulados",
+    descricao: "Provas por ano e simulado misto para estudar com calma.",
+    Icone: IconeProva,
+  },
   {
     href: "/mais/sugestoes",
     rotulo: "Como podemos melhorar?",
