@@ -4425,6 +4425,103 @@ const servicoSim011 = await comoService(async () => (
 check('011: service_role lê simulados de estudo com o grant explícito', servicoSim011 === 7, servicoSim011);
 
 // ---------------------------------------------------------------------------
+// 19. Migração 012: grants pontuais para service_role nos testes
+// ---------------------------------------------------------------------------
+const privilegiosAnonAuth012 = async () => (
+  await db.query(`
+    select
+      has_table_privilege('anon', 'public.profiles', 'SELECT') as anon_profiles_sel,
+      has_table_privilege('anon', 'public.profiles', 'INSERT') as anon_profiles_ins,
+      has_table_privilege('anon', 'public.profiles', 'UPDATE') as anon_profiles_upd,
+      has_table_privilege('anon', 'public.profiles', 'DELETE') as anon_profiles_del,
+      has_column_privilege('anon', 'public.profiles', 'papel', 'UPDATE') as anon_profiles_papel_upd,
+      has_column_privilege('anon', 'public.profiles', 'nome', 'UPDATE') as anon_profiles_nome_upd,
+      has_table_privilege('anon', 'public.pontuacoes', 'SELECT') as anon_pontuacoes_sel,
+      has_table_privilege('anon', 'public.pontuacoes', 'INSERT') as anon_pontuacoes_ins,
+      has_table_privilege('anon', 'public.pontuacoes', 'UPDATE') as anon_pontuacoes_upd,
+      has_table_privilege('anon', 'public.pontuacoes', 'DELETE') as anon_pontuacoes_del,
+      has_table_privilege('anon', 'public.pontos_eventos', 'SELECT') as anon_eventos_sel,
+      has_table_privilege('anon', 'public.pontos_eventos', 'INSERT') as anon_eventos_ins,
+      has_table_privilege('anon', 'public.pontos_eventos', 'UPDATE') as anon_eventos_upd,
+      has_table_privilege('anon', 'public.pontos_eventos', 'DELETE') as anon_eventos_del,
+      has_table_privilege('authenticated', 'public.profiles', 'SELECT') as auth_profiles_sel,
+      has_table_privilege('authenticated', 'public.profiles', 'INSERT') as auth_profiles_ins,
+      has_table_privilege('authenticated', 'public.profiles', 'UPDATE') as auth_profiles_upd,
+      has_table_privilege('authenticated', 'public.profiles', 'DELETE') as auth_profiles_del,
+      has_column_privilege('authenticated', 'public.profiles', 'papel', 'UPDATE') as auth_profiles_papel_upd,
+      has_column_privilege('authenticated', 'public.profiles', 'nome', 'UPDATE') as auth_profiles_nome_upd,
+      has_table_privilege('authenticated', 'public.pontuacoes', 'SELECT') as auth_pontuacoes_sel,
+      has_table_privilege('authenticated', 'public.pontuacoes', 'INSERT') as auth_pontuacoes_ins,
+      has_table_privilege('authenticated', 'public.pontuacoes', 'UPDATE') as auth_pontuacoes_upd,
+      has_table_privilege('authenticated', 'public.pontuacoes', 'DELETE') as auth_pontuacoes_del,
+      has_table_privilege('authenticated', 'public.pontos_eventos', 'SELECT') as auth_eventos_sel,
+      has_table_privilege('authenticated', 'public.pontos_eventos', 'INSERT') as auth_eventos_ins,
+      has_table_privilege('authenticated', 'public.pontos_eventos', 'UPDATE') as auth_eventos_upd,
+      has_table_privilege('authenticated', 'public.pontos_eventos', 'DELETE') as auth_eventos_del
+  `)
+).rows[0];
+
+const antes012 = await privilegiosAnonAuth012();
+const migracao012Sql = await fs.readFile(
+  path.join(root, 'supabase/migrations/012_grants_service_role_testes.sql'),
+  'utf8',
+);
+try {
+  await db.exec(migracao012Sql);
+  check('012 aplica depois de 001–011 sem erros', true);
+} catch (e) {
+  check('012 aplica depois de 001–011 sem erros', false, msgErro(e));
+  process.exit(1);
+}
+const depois012 = await privilegiosAnonAuth012();
+check(
+  '012: anon e authenticated não ganharam nenhum privilégio novo',
+  JSON.stringify(antes012) === JSON.stringify(depois012) &&
+    !depois012.anon_profiles_sel && !depois012.anon_profiles_ins && !depois012.anon_profiles_upd &&
+    !depois012.anon_profiles_del && !depois012.anon_profiles_papel_upd && !depois012.anon_profiles_nome_upd &&
+    !depois012.anon_pontuacoes_sel && !depois012.anon_pontuacoes_ins && !depois012.anon_pontuacoes_upd &&
+    !depois012.anon_pontuacoes_del && !depois012.anon_eventos_sel && !depois012.anon_eventos_ins &&
+    !depois012.anon_eventos_upd && !depois012.anon_eventos_del &&
+    depois012.auth_profiles_sel && !depois012.auth_profiles_ins && !depois012.auth_profiles_upd &&
+    !depois012.auth_profiles_del && !depois012.auth_profiles_papel_upd && depois012.auth_profiles_nome_upd &&
+    depois012.auth_pontuacoes_sel && !depois012.auth_pontuacoes_ins && !depois012.auth_pontuacoes_upd &&
+    !depois012.auth_pontuacoes_del && depois012.auth_eventos_sel && !depois012.auth_eventos_ins &&
+    !depois012.auth_eventos_upd && !depois012.auth_eventos_del,
+  JSON.stringify({ antes012, depois012 }),
+);
+
+const privilegiosService012 = (
+  await db.query(`
+    select
+      has_table_privilege('service_role', 'public.profiles', 'SELECT') as profiles_sel,
+      has_table_privilege('service_role', 'public.profiles', 'INSERT') as profiles_ins,
+      has_table_privilege('service_role', 'public.profiles', 'UPDATE') as profiles_upd,
+      has_table_privilege('service_role', 'public.profiles', 'DELETE') as profiles_del,
+      has_column_privilege('service_role', 'public.profiles', 'papel', 'UPDATE') as profiles_papel_upd,
+      has_column_privilege('service_role', 'public.profiles', 'nome', 'UPDATE') as profiles_nome_upd,
+      has_table_privilege('service_role', 'public.pontuacoes', 'SELECT') as pontuacoes_sel,
+      has_table_privilege('service_role', 'public.pontuacoes', 'INSERT') as pontuacoes_ins,
+      has_table_privilege('service_role', 'public.pontuacoes', 'UPDATE') as pontuacoes_upd,
+      has_table_privilege('service_role', 'public.pontuacoes', 'DELETE') as pontuacoes_del,
+      has_table_privilege('service_role', 'public.pontos_eventos', 'SELECT') as eventos_sel,
+      has_table_privilege('service_role', 'public.pontos_eventos', 'INSERT') as eventos_ins,
+      has_table_privilege('service_role', 'public.pontos_eventos', 'UPDATE') as eventos_upd,
+      has_table_privilege('service_role', 'public.pontos_eventos', 'DELETE') as eventos_del
+  `)
+).rows[0];
+check(
+  '012: service_role lê profiles/pontuacoes/pontos_eventos e altera apenas profiles.papel',
+  privilegiosService012.profiles_sel && !privilegiosService012.profiles_ins &&
+    !privilegiosService012.profiles_upd && !privilegiosService012.profiles_del &&
+    privilegiosService012.profiles_papel_upd && !privilegiosService012.profiles_nome_upd &&
+    privilegiosService012.pontuacoes_sel && !privilegiosService012.pontuacoes_ins &&
+    !privilegiosService012.pontuacoes_upd && !privilegiosService012.pontuacoes_del &&
+    privilegiosService012.eventos_sel && !privilegiosService012.eventos_ins &&
+    !privilegiosService012.eventos_upd && !privilegiosService012.eventos_del,
+  JSON.stringify(privilegiosService012),
+);
+
+// ---------------------------------------------------------------------------
 // Resumo
 // ---------------------------------------------------------------------------
 await db.close();
