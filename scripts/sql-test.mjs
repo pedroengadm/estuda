@@ -4568,6 +4568,279 @@ for (const [arquivo, ano, banca, esperado] of importacoesExtras) {
 }
 
 // ---------------------------------------------------------------------------
+// 21. Migração 013: Desempenho analítico e Raio-X PMBA
+// ---------------------------------------------------------------------------
+const migracao013Sql = await fs.readFile(
+  path.join(root, 'supabase/migrations/013_desempenho_raio_x.sql'),
+  'utf8',
+);
+try {
+  await db.exec(migracao013Sql);
+  check('013 aplica depois de 001–012 e importações sem erros', true);
+} catch (e) {
+  check('013 aplica depois de 001–012 e importações sem erros', false, msgErro(e));
+  process.exit(1);
+}
+
+const privilegios013 = (
+  await db.query(`
+    select has_function_privilege('authenticated', 'public.desempenho_analise()', 'EXECUTE') as auth_exec,
+           has_function_privilege('anon', 'public.desempenho_analise()', 'EXECUTE') as anon_exec,
+           has_function_privilege('public', 'public.desempenho_analise()', 'EXECUTE') as public_exec
+  `)
+).rows[0];
+check(
+  '013: somente authenticated executa desempenho_analise',
+  privilegios013.auth_exec && !privilegios013.anon_exec && !privilegios013.public_exec,
+  JSON.stringify(privilegios013),
+);
+
+await como(null, async () => {
+  await esperaErro(
+    '013: anônimo NÃO executa desempenho_analise',
+    () => db.query('select public.desempenho_analise()'),
+    'permission denied',
+  );
+});
+
+await db.exec('reset role; set role authenticated');
+await db.query("select set_config('request.jwt.claims', '', false)");
+const semSessao013 = (await db.query('select public.desempenho_analise() as r')).rows[0].r;
+await db.exec('reset role');
+await db.query("select set_config('request.jwt.claims', '', false)");
+check(
+  '013: authenticated sem sessão recebe análise vazia, sem vazar dados',
+  semSessao013?.totais?.total === 0 &&
+    semSessao013?.totais?.acertos === 0 &&
+    semSessao013?.totais?.erros === 0 &&
+    semSessao013?.indice_preparacao === null &&
+    Array.isArray(semSessao013?.recomendacoes) &&
+    semSessao013.recomendacoes.length === 0,
+  JSON.stringify(semSessao013?.totais),
+);
+
+const U013A = '11111111-1111-4111-8111-000000000081';
+const U013B = '11111111-1111-4111-8111-000000000082';
+await criarUsuario(U013A, 'u013a@teste.local', 'Usuario 013 A');
+await criarUsuario(U013B, 'u013b@teste.local', 'Usuario 013 B');
+
+let seq013 = 0;
+const id013 = () => `f0130000-0000-4000-8000-${String(seq013++).padStart(12, '0')}`;
+async function tentativa013(userId, questaoId, correta, diasAtras) {
+  const simuladoId = id013();
+  const qId = id013();
+  await db.query(
+    `insert into public.simulados_estudo
+       (id, user_id, concurso_id, tipo, modo_gabarito, tamanho_solicitado, total,
+        status, iniciado_em, finalizado_em)
+     values ($1, $2, $3, 'misto', 'no_final', 20, 1, 'finalizado',
+             ((public.dia_atual() - $4::int)::timestamp + interval '15 hours') at time zone 'America/Bahia',
+             ((public.dia_atual() - $4::int)::timestamp + interval '16 hours') at time zone 'America/Bahia')`,
+    [simuladoId, userId, CONCURSO011, diasAtras],
+  );
+  await db.query(
+    `insert into public.simulados_estudo_questoes
+       (id, simulado_id, questao_id, ordem, resposta, correta, respondida_em)
+     values ($1, $2, $3, 1, 'A', $4,
+             ((public.dia_atual() - $5::int)::timestamp + interval '15 hours') at time zone 'America/Bahia')`,
+    [qId, simuladoId, questaoId, correta, diasAtras],
+  );
+}
+
+const Q013 = {
+  admPrincipios: 'a0000000-0000-4000-8000-000000000012',
+  admAtos: 'a0000000-0000-4000-8000-000000000013',
+  constitucional: 'a0000000-0000-4000-8000-000000000009',
+  portugues: 'a0000000-0000-4000-8000-000000000001',
+};
+const meta013 = new Map(
+  (
+    await db.query(
+      `select q.id, q.assunto, q.materia_id, m.nome as materia, m.ordem
+         from public.questoes q
+         join public.materias m on m.id = q.materia_id
+        where q.id = any($1::uuid[])`,
+      [Object.values(Q013)],
+    )
+  ).rows.map((r) => [r.id, r]),
+);
+const assuntos013 = Object.fromEntries(
+  Object.entries(Q013).map(([rotulo, id]) => [rotulo, meta013.get(id).assunto]),
+);
+
+// U013A: 10 respostas em 5 dias distintos (hoje, -3, -8, -15, -20 e -35).
+// Administrativo 2/5 (40%), Constitucional 2/3 (67%), Português 2/2 (100%).
+const tentativasA013 = [
+  [Q013.admPrincipios, false, 0],
+  [Q013.constitucional, true, 0],
+  [Q013.portugues, true, 3],
+  [Q013.admPrincipios, false, 8],
+  [Q013.constitucional, false, 8],
+  [Q013.admAtos, false, 15],
+  [Q013.portugues, true, 15],
+  [Q013.admAtos, true, 20],
+  [Q013.constitucional, true, 20],
+  [Q013.admAtos, true, 35],
+];
+for (const [questaoId, correta, diasAtras] of tentativasA013) {
+  await tentativa013(U013A, questaoId, correta, diasAtras);
+}
+
+const analiseA013 = await rpc(U013A, 'desempenho_analise');
+const resumoA013 = await rpc(U013A, 'resumo_usuario');
+check(
+  '013: totais gerais batem com resumo_usuario e com o histórico unificado',
+  analiseA013?.totais?.total === 10 &&
+    analiseA013?.totais?.acertos === 6 &&
+    analiseA013?.totais?.erros === 4 &&
+    analiseA013?.totais?.percentual === 60 &&
+    resumoA013?.questoes_respondidas === 10 &&
+    resumoA013?.acertos === 6,
+  JSON.stringify({ totais: analiseA013?.totais, resumo: [resumoA013?.questoes_respondidas, resumoA013?.acertos] }),
+);
+
+const totalSemanal013 = (analiseA013?.semanal ?? []).reduce((s, p) => s + p.total, 0);
+const acertosSemanal013 = (analiseA013?.semanal ?? []).reduce((s, p) => s + p.acertos, 0);
+const totalMensal013 = (analiseA013?.mensal ?? []).reduce((s, p) => s + p.total, 0);
+const acertosMensal013 = (analiseA013?.mensal ?? []).reduce((s, p) => s + p.acertos, 0);
+const hoje013 = (await db.query('select public.dia_atual()::text as hoje')).rows[0].hoje;
+const ultimaSemana013 = analiseA013?.semanal?.[analiseA013.semanal.length - 1];
+const ultimoMes013 = analiseA013?.mensal?.[analiseA013.mensal.length - 1];
+check(
+  '013: histórico semanal tem 8 semanas, preserva períodos vazios e soma os totais',
+  analiseA013?.semanal?.length === 8 &&
+    totalSemanal013 === 10 &&
+    acertosSemanal013 === 6 &&
+    ultimaSemana013?.inicio <= hoje013 &&
+    ultimaSemana013?.fim >= hoje013 &&
+    analiseA013.semanal.every(
+      (p) =>
+        p.erros === p.total - p.acertos &&
+        (p.total === 0 ? p.percentual === null : p.percentual === Math.round((100 * p.acertos) / p.total)),
+    ),
+  JSON.stringify(analiseA013?.semanal),
+);
+check(
+  '013: histórico mensal tem 6 meses, preserva períodos vazios e soma os totais',
+  analiseA013?.mensal?.length === 6 &&
+    totalMensal013 === 10 &&
+    acertosMensal013 === 6 &&
+    ultimoMes013?.inicio <= hoje013 &&
+    ultimoMes013?.fim >= hoje013 &&
+    analiseA013.mensal.every(
+      (p) =>
+        p.erros === p.total - p.acertos &&
+        (p.total === 0 ? p.percentual === null : p.percentual === Math.round((100 * p.acertos) / p.total)),
+    ),
+  JSON.stringify(analiseA013?.mensal),
+);
+check(
+  '013: comparativo de 7 dias usa janela móvel contra os 7 dias anteriores',
+  analiseA013?.comparativo_7d?.atual?.total === 3 &&
+    analiseA013?.comparativo_7d?.atual?.acertos === 2 &&
+    analiseA013?.comparativo_7d?.atual?.percentual === 67 &&
+    analiseA013?.comparativo_7d?.anterior?.total === 2 &&
+    analiseA013?.comparativo_7d?.anterior?.acertos === 0 &&
+    analiseA013?.comparativo_7d?.anterior?.percentual === 0 &&
+    analiseA013?.comparativo_7d?.variacao_pp === 67,
+  JSON.stringify(analiseA013?.comparativo_7d),
+);
+check(
+  '013: comparativo de 30 dias usa janela móvel contra os 30 dias anteriores',
+  analiseA013?.comparativo_30d?.atual?.total === 9 &&
+    analiseA013?.comparativo_30d?.atual?.acertos === 5 &&
+    analiseA013?.comparativo_30d?.atual?.percentual === 56 &&
+    analiseA013?.comparativo_30d?.anterior?.total === 1 &&
+    analiseA013?.comparativo_30d?.anterior?.acertos === 1 &&
+    analiseA013?.comparativo_30d?.anterior?.percentual === 100 &&
+    analiseA013?.comparativo_30d?.variacao_pp === -44,
+  JSON.stringify(analiseA013?.comparativo_30d),
+);
+
+const materia013 = (nome) => (analiseA013?.materias ?? []).find((m) => m.materia === nome);
+const adm013 = materia013('Direito Administrativo');
+const const013 = materia013('Direito Constitucional');
+const port013 = materia013('Língua Portuguesa');
+check(
+  '013: percentual individual por disciplina e abaixo_da_media',
+  adm013?.total === 5 && adm013?.acertos === 2 && adm013?.erros === 3 && adm013?.percentual === 40 && adm013?.abaixo_da_media === true &&
+    const013?.total === 3 && const013?.acertos === 2 && const013?.percentual === 67 && const013?.abaixo_da_media === false &&
+    port013?.total === 2 && port013?.acertos === 2 && port013?.percentual === 100 && port013?.abaixo_da_media === false,
+  JSON.stringify({ adm013, const013, port013 }),
+);
+check(
+  '013: matérias com maior dificuldade ficam ordenadas pelo menor aproveitamento',
+  JSON.stringify((analiseA013?.materias_dificeis ?? []).map((m) => m.materia)) ===
+    JSON.stringify([adm013?.materia, const013?.materia]),
+  JSON.stringify((analiseA013?.materias_dificeis ?? []).map((m) => [m.materia, m.percentual])),
+);
+check(
+  '013: assuntos com mais erros priorizam menor percentual e maior número de erros',
+  (analiseA013?.assuntos_dificeis ?? []).length === 3 &&
+    analiseA013.assuntos_dificeis[0].assunto === assuntos013.admPrincipios &&
+    analiseA013.assuntos_dificeis[0].total === 2 &&
+    analiseA013.assuntos_dificeis[0].erros === 2 &&
+    analiseA013.assuntos_dificeis[0].percentual === 0 &&
+    analiseA013.assuntos_dificeis[1].assunto === assuntos013.admAtos &&
+    analiseA013.assuntos_dificeis[1].erros === 1 &&
+    analiseA013.assuntos_dificeis[2].assunto === assuntos013.constitucional &&
+    analiseA013.assuntos_dificeis[2].erros === 1,
+  JSON.stringify(analiseA013?.assuntos_dificeis),
+);
+check(
+  '013: assuntos dominados exigem 80%+ e pelo menos 2 tentativas',
+  (analiseA013?.assuntos_dominados ?? []).length === 1 &&
+    analiseA013.assuntos_dominados[0].assunto === assuntos013.portugues &&
+    analiseA013.assuntos_dominados[0].percentual === 100 &&
+    analiseA013.assuntos_dominados[0].total === 2,
+  JSON.stringify(analiseA013?.assuntos_dominados),
+);
+check(
+  '013: recomendações apontam a matéria abaixo da média e o assunto mais fraco',
+  (analiseA013?.recomendacoes ?? []).length === 2 &&
+    analiseA013.recomendacoes[0].materia === adm013?.materia &&
+    analiseA013.recomendacoes[0].percentual === 40 &&
+    analiseA013.recomendacoes[0].media_geral === 60 &&
+    analiseA013.recomendacoes[0].abaixo_da_media === true &&
+    analiseA013.recomendacoes[0].assunto === assuntos013.admPrincipios &&
+    analiseA013.recomendacoes[0].assunto_erros === 2 &&
+    analiseA013.recomendacoes[1].materia === const013?.materia &&
+    analiseA013.recomendacoes[1].abaixo_da_media === false &&
+    analiseA013.recomendacoes[1].assunto === assuntos013.constitucional,
+  JSON.stringify(analiseA013?.recomendacoes),
+);
+check(
+  '013: indicador de preparação fica nulo com menos de 20 questões',
+  analiseA013?.indice_preparacao === null && analiseA013?.minimo_questoes_indicador === 20,
+  JSON.stringify(analiseA013?.indice_preparacao),
+);
+
+// U013B: 20 respostas, 15 acertos -> 75% e índice 59 (75% aproveitamento + 25% volume).
+const idsSeed013 = Array.from(
+  { length: 20 },
+  (_, i) => `a0000000-0000-4000-8000-${String(i + 1).padStart(12, '0')}`,
+);
+for (let i = 0; i < idsSeed013.length; i += 1) {
+  await tentativa013(U013B, idsSeed013[i], i < 15, 0);
+}
+const analiseB013 = await rpc(U013B, 'desempenho_analise');
+check(
+  '013: indicador de preparação combina aproveitamento (75%) e volume (até 200)',
+  analiseB013?.totais?.total === 20 &&
+    analiseB013?.totais?.acertos === 15 &&
+    analiseB013?.totais?.erros === 5 &&
+    analiseB013?.totais?.percentual === 75 &&
+    analiseB013?.indice_preparacao === 59,
+  JSON.stringify({ totais: analiseB013?.totais, indice: analiseB013?.indice_preparacao }),
+);
+const analiseA013DepoisB = await rpc(U013A, 'desempenho_analise');
+check(
+  '013: análise é isolada por usuário (B não altera os números de A)',
+  analiseA013DepoisB?.totais?.total === 10 && analiseA013DepoisB?.totais?.acertos === 6,
+  JSON.stringify(analiseA013DepoisB?.totais),
+);
+
+// ---------------------------------------------------------------------------
 // Resumo
 // ---------------------------------------------------------------------------
 await db.close();

@@ -61,6 +61,75 @@ export type DesempenhoMateria = {
   percentual: number;
 };
 
+export type DesempenhoPeriodo = {
+  inicio: string;
+  fim: string;
+  total: number;
+  acertos: number;
+  erros: number;
+  percentual: number | null;
+};
+
+export type DesempenhoJanela = {
+  total: number;
+  acertos: number;
+  erros: number;
+  percentual: number | null;
+};
+
+export type DesempenhoComparativo = {
+  atual: DesempenhoJanela;
+  anterior: DesempenhoJanela;
+  variacao_pp: number | null;
+};
+
+export type DesempenhoMateriaDetalhe = DesempenhoMateria & {
+  materia_id: string;
+  erros: number;
+  abaixo_da_media: boolean;
+};
+
+export type DesempenhoAssunto = {
+  materia_id: string;
+  materia: string;
+  assunto: string;
+  total: number;
+  acertos: number;
+  erros: number;
+  percentual: number;
+};
+
+export type DesempenhoRecomendacao = {
+  materia_id: string;
+  materia: string;
+  percentual: number;
+  media_geral: number;
+  abaixo_da_media: boolean;
+  total: number;
+  acertos: number;
+  erros: number;
+  assunto: string | null;
+  assunto_percentual: number | null;
+  assunto_total: number | null;
+  assunto_erros: number | null;
+};
+
+export type AnaliseDesempenho = {
+  gerado_em: string;
+  totais: DesempenhoJanela;
+  indice_preparacao: number | null;
+  minimo_questoes_indicador: number;
+  semanal: DesempenhoPeriodo[];
+  mensal: DesempenhoPeriodo[];
+  comparativo_7d: DesempenhoComparativo;
+  comparativo_30d: DesempenhoComparativo;
+  materias: DesempenhoMateriaDetalhe[];
+  materias_dificeis: DesempenhoMateriaDetalhe[];
+  assuntos_dificeis: DesempenhoAssunto[];
+  assuntos_dominados: DesempenhoAssunto[];
+  recomendacoes: DesempenhoRecomendacao[];
+};
+
 export type ResultadoSimulado = {
   simulado: SimuladoResumo;
   pontuacao: PontuacaoSimulado | null;

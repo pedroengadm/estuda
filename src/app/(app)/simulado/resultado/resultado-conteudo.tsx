@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { IconeRelogio, IconeSetaDireita } from "@/components/icons";
+import { RelatorioSimulado } from "@/components/relatorio-simulado";
 import { ListaGabarito, ResumoProva } from "@/components/resultado-prova";
 import { BOTAO_PRIMARIO, BOTAO_SECUNDARIO } from "@/components/ui";
 import { formatarTempo, PONTOS_DESFORRA_POR_ACERTO } from "@/lib/format";
@@ -195,6 +196,8 @@ export function ResultadoSimuladoConteudo({
           </div>
         </section>
       )}
+
+      <RelatorioSimulado questoes={questoes} />
 
       <ListaGabarito itens={questoes} />
 

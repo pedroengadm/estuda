@@ -1,5 +1,13 @@
 import Link from "next/link";
 import {
+  BlocoAssuntosDificeis,
+  BlocoComparativos,
+  BlocoEvolucao,
+  BlocoMateriasDificeis,
+  BlocoRecomendacoes,
+  ListaMaterias,
+} from "@/components/analise-desempenho";
+import {
   IconeAlvo,
   IconeCheck,
   IconeEstrela,
@@ -8,19 +16,20 @@ import {
   IconeSetaDireita,
 } from "@/components/icons";
 import { BOTAO_PRIMARIO } from "@/components/ui";
-import type { DesempenhoMateria, ResumoUsuario } from "@/lib/types";
+import type { AnaliseDesempenho, ResumoUsuario } from "@/lib/types";
 
 export function DesempenhoConteudo({
   resumo,
-  materias,
+  analise,
 }: {
   resumo: ResumoUsuario;
-  materias: DesempenhoMateria[];
+  analise: AnaliseDesempenho;
 }) {
-  const aproveitamento =
-    resumo.questoes_respondidas > 0
-      ? Math.round((100 * resumo.acertos) / resumo.questoes_respondidas)
-      : null;
+  const { totais } = analise;
+  const respondidas = totais.total;
+  const acertos = totais.acertos;
+  const erros = totais.erros;
+  const aproveitamento = totais.percentual;
   const meta = resumo.meta_hoje;
   const faltamMeta = Math.max(0, meta.meta - meta.respondidas);
   const percentualMeta = Math.min(100, Math.max(0, meta.percentual));
@@ -30,7 +39,7 @@ export function DesempenhoConteudo({
     <div className="animate-fade-up space-y-6">
       <section>
         <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">Desempenho</h1>
-        <p className="mt-1 text-sm text-slate-600">Seu progresso nos simulados.</p>
+        <p className="mt-1 text-sm text-slate-600">Seu progresso nos simulados e treinos.</p>
       </section>
 
       <section className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-blue-800 to-blue-700 p-5 text-white shadow-lg shadow-blue-800/20">
@@ -47,7 +56,7 @@ export function DesempenhoConteudo({
               {aproveitamento === null ? "—" : `${aproveitamento}%`}
             </p>
             <p className="pb-1 text-sm text-blue-50">
-              {resumo.acertos} de {resumo.questoes_respondidas} questões
+              {acertos} de {respondidas} questões respondidas
             </p>
           </div>
           <div
@@ -63,6 +72,21 @@ export function DesempenhoConteudo({
               style={{ width: `${aproveitamento ?? 0}%` }}
             />
           </div>
+
+          <dl className="mt-4 grid grid-cols-3 gap-2 rounded-2xl bg-white/10 p-3 text-center">
+            <div>
+              <dd className="text-xl font-extrabold leading-none tabular-nums">{respondidas}</dd>
+              <dt className="mt-1 text-[11px] font-semibold text-blue-50">respondidas</dt>
+            </div>
+            <div>
+              <dd className="text-xl font-extrabold leading-none tabular-nums">{acertos}</dd>
+              <dt className="mt-1 text-[11px] font-semibold text-blue-50">acertos</dt>
+            </div>
+            <div>
+              <dd className="text-xl font-extrabold leading-none tabular-nums">{erros}</dd>
+              <dt className="mt-1 text-[11px] font-semibold text-blue-50">erros</dt>
+            </div>
+          </dl>
         </div>
       </section>
 
@@ -157,49 +181,51 @@ export function DesempenhoConteudo({
         <IconeSetaDireita className="h-5 w-5 shrink-0 text-slate-500" />
       </Link>
 
-      <section aria-labelledby="titulo-materias">
-        <h2 id="titulo-materias" className="text-base font-bold text-slate-900">
-          Acertos por matéria
-        </h2>
+      {respondidas === 0 ? (
+        <section className="rounded-3xl bg-white p-5 shadow-sm shadow-slate-200/70">
+          <h2 className="text-base font-extrabold tracking-tight text-slate-900">
+            Seu histórico começa agora
+          </h2>
+          <p className="mt-1 text-sm leading-relaxed text-slate-600">
+            Responda questões no simulado de hoje, no Treino livre ou nos Simulados de estudo para
+            liberar gráficos de evolução, comparativos, matérias com dificuldade e recomendações
+            personalizadas.
+          </p>
+        </section>
+      ) : (
+        <>
+          <BlocoEvolucao semanal={analise.semanal} mensal={analise.mensal} />
 
-        {materias.length === 0 ? (
-          <div className="mt-3 rounded-3xl bg-white p-6 text-center shadow-sm shadow-slate-200/70">
-            <p className="text-sm font-semibold text-slate-900">Ainda não há dados por matéria</p>
-            <p className="mt-1 text-sm text-slate-600">
-              Faça o simulado de hoje para começar a acompanhar seu desempenho.
-            </p>
-          </div>
-        ) : (
-          <div className="mt-3 space-y-5 rounded-3xl bg-white p-5 shadow-sm shadow-slate-200/70">
-            {materias.map((m) => (
-              <div key={m.materia}>
-                <div className="flex items-baseline justify-between gap-3">
-                  <p className="text-sm font-semibold text-slate-800">{m.materia}</p>
-                  <p className="shrink-0 text-xs tabular-nums text-slate-600">
-                    <span className="font-bold text-slate-900">
-                      {m.acertos}/{m.total}
-                    </span>{" "}
-                    · {m.percentual}%
-                  </p>
-                </div>
-                <div
-                  className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-slate-100"
-                  role="progressbar"
-                  aria-label={`${m.materia}: ${m.percentual}% de acertos`}
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                  aria-valuenow={m.percentual}
-                >
-                  <div
-                    className="h-full rounded-full bg-blue-600"
-                    style={{ width: `${m.percentual}%` }}
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-      </section>
+          <BlocoComparativos
+            comparativo7d={analise.comparativo_7d}
+            comparativo30d={analise.comparativo_30d}
+          />
+
+          <Link
+            href="/mais/raio-x"
+            className="flex items-center gap-4 rounded-2xl bg-white p-4 shadow-sm shadow-slate-200/70 transition hover:bg-blue-50/50 active:scale-[0.995] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          >
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-blue-50 text-blue-700">
+              <IconeAlvo className="h-5 w-5" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="text-sm font-bold text-slate-900">Raio-X PMBA</p>
+              <p className="mt-0.5 text-xs leading-relaxed text-slate-600">
+                Veja seu nível estimado de preparação, assuntos dominados e o que priorizar.
+              </p>
+            </div>
+            <IconeSetaDireita className="h-5 w-5 shrink-0 text-slate-500" />
+          </Link>
+
+          <BlocoMateriasDificeis materias={analise.materias_dificeis} />
+
+          <BlocoAssuntosDificeis assuntos={analise.assuntos_dificeis} />
+
+          <BlocoRecomendacoes recomendacoes={analise.recomendacoes} />
+
+          <ListaMaterias materias={analise.materias} />
+        </>
+      )}
 
       <Link href={simuladoPendente ? "/simulado" : "/hoje"} className={BOTAO_PRIMARIO}>
         {simuladoPendente ? "Fazer simulado de hoje" : "Ver atividades de hoje"}

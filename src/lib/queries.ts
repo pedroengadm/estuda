@@ -5,6 +5,7 @@ import { createClient } from "./supabase/server";
 import { mensagemDeErro } from "./errors";
 import type {
   AlunoAdmin,
+  AnaliseDesempenho,
   CadernoItem,
   DesempenhoMateria,
   MaterialAdmin,
@@ -56,6 +57,13 @@ export const getDesempenho = cache(async (): Promise<DesempenhoMateria[]> => {
   const { data, error } = await supabase.rpc("desempenho_por_materia");
   if (error) throw new Error(mensagemDeErro(error));
   return (data ?? []) as unknown as DesempenhoMateria[];
+});
+
+export const getAnaliseDesempenho = cache(async (): Promise<AnaliseDesempenho> => {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("desempenho_analise");
+  if (error) throw new Error(mensagemDeErro(error));
+  return data as unknown as AnaliseDesempenho;
 });
 
 export const getMateriasCatalogo = cache(async (): Promise<MateriaOpcao[]> => {

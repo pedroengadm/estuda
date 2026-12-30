@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { RelatorioSimulado } from "@/components/relatorio-simulado";
 import { ListaGabarito, ResumoProva } from "@/components/resultado-prova";
 import { BOTAO_PRIMARIO, BOTAO_SECUNDARIO } from "@/components/ui";
 import type { ResultadoSimuladoEstudo } from "@/lib/types";
@@ -41,6 +42,8 @@ export function ResultadoSimuladoEstudoConteudo({
           {simulado.total_original} questões da prova original.
         </p>
       )}
+
+      <RelatorioSimulado questoes={questoes} />
 
       <ListaGabarito itens={questoes} />
 

@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import {
   IconeAdmin,
   IconeAjuda,
+  IconeAlvo,
   IconeGrafico,
   IconePlaylist,
   IconeProva,
@@ -39,6 +40,12 @@ const ITENS_BASE: ItemMais[] = [
     rotulo: "Desempenho",
     descricao: "Aproveitamento, ofensiva e estatísticas de estudo.",
     Icone: IconeGrafico,
+  },
+  {
+    href: "/mais/raio-x",
+    rotulo: "Raio-X PMBA",
+    descricao: "Nível estimado de preparação e prioridades de estudo.",
+    Icone: IconeAlvo,
   },
   {
     href: "/perfil",
