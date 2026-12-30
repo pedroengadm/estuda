@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { AuthForm } from "@/components/auth-form";
 import { AuthShell } from "@/components/auth-shell";
 import { Logo } from "@/components/logo";
@@ -16,15 +17,9 @@ type ConcursoInfo = {
   cargoNome: string;
 };
 
-/**
- * Busca o concurso/cargo ativos no catálogo (leitura pública) para mostrar na
- * tela e enviar os IDs nos metadados do cadastro. Se o banco ainda não estiver
- * configurado, usa os nomes padrão e deixa o trigger do banco aplicar o padrão.
- */
 async function carregarConcurso(): Promise<ConcursoInfo> {
   try {
     const supabase = await createClient();
-    // Limite de tempo para a tela de cadastro nunca ficar presa se o Supabase estiver fora do ar.
     const limite = () => AbortSignal.timeout(3000);
 
     const { data: concurso, error: erroConcurso } = await supabase
@@ -68,17 +63,41 @@ export default async function CadastroPage() {
 
   return (
     <AuthShell>
-      <div className="mb-6 flex flex-col items-start gap-4">
-        <Logo tamanho="lg" />
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Crie sua conta</h1>
-          <p className="mt-1 text-sm text-slate-600">
-            Um simulado por dia, com correção na hora e acompanhamento do seu progresso.
-          </p>
-        </div>
+      <div className="mb-3 flex items-center justify-between gap-3">
+        <Logo tamanho="sm" tom="escuro" />
+        <Link
+          href="/login"
+          className="text-xs font-bold text-[#e4b94f] transition hover:text-[#f0cf7a]"
+        >
+          Entrar
+        </Link>
       </div>
-      <AuthForm modo="cadastro" concurso={concurso} />
-      <p className="mt-4 text-center text-xs leading-relaxed text-slate-500">
+
+      <div className="-mx-3 overflow-hidden">
+        {/* eslint-disable-next-line @next/next/no-img-element -- ilustração fixa da marca */}
+        <img
+          src="/militar-continencia.png"
+          alt="Policial militar prestando continência"
+          className="mx-auto block w-[92%] max-w-none mix-blend-screen brightness-[1.3] contrast-[1.08] [mask-image:linear-gradient(to_bottom,#000_78%,transparent_100%)]"
+        />
+      </div>
+
+      <div>
+        <p className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-[#e4b94f]">
+          PM Bahia · Soldado
+        </p>
+        <h1 className="mt-2 text-[32px] font-extrabold leading-none tracking-[-0.04em] text-[#fbf8f2]">
+          Crie sua conta
+        </h1>
+        <p className="mt-3 text-[13px] leading-relaxed text-[#9ea7b8]">
+          Um simulado por dia, com correção na hora e acompanhamento do seu progresso.
+        </p>
+      </div>
+
+      <div className="mt-5">
+        <AuthForm modo="cadastro" concurso={concurso} />
+      </div>
+      <p className="mt-4 text-center text-[11px] leading-relaxed text-[#7e8aa0]">
         Versão de demonstração: as questões são fictícias e servem para testar o app.
       </p>
     </AuthShell>

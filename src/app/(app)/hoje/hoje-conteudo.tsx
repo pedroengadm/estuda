@@ -1,597 +1,372 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
 import { ComoFunciona } from "@/components/como-funciona";
 import { EditarMeta } from "@/components/editar-meta";
-import {
-  IconeAlvo,
-  IconeCheck,
-  IconeEstrela,
-  IconeFogo,
-  IconeLivro,
-  IconeRaio,
-  IconeRelogio,
-  IconeSetaDireita,
-} from "@/components/icons";
-import { PONTOS_DESFORRA_POR_ACERTO, primeiroNome } from "@/lib/format";
+import { IconeCheck, IconeEstrela, IconeFogo } from "@/components/icons";
+import { primeiroNome } from "@/lib/format";
 import type { ResumoUsuario } from "@/lib/types";
 
-const ANEL_RAIO = 50;
-const ANEL_CIRCUNFERENCIA = 2 * Math.PI * ANEL_RAIO;
-
-function dataDeHoje(): string {
-  const data = new Intl.DateTimeFormat("pt-BR", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    timeZone: "America/Bahia",
-  }).format(new Date());
-  // Só a primeira letra fica maiúscula: "Quarta-feira, 30 de dezembro".
-  return data.charAt(0).toUpperCase() + data.slice(1);
-}
-
-function textoDias(n: number): string {
+function textoTempo(n: number): string {
   return `${n} ${n === 1 ? "dia" : "dias"}`;
 }
 
-function textoCongelamentos(n: number): string {
-  if (n === 0) return "Sem congelamentos disponíveis";
-  if (n === 1) return "1 congelamento disponível";
-  return `${n} congelamentos disponíveis`;
-}
-
-function mensagemOfensiva(metaBatida: boolean, dias: number): string {
-  if (metaBatida) return "Chama garantida por hoje.";
-  if (dias === 0) return "Bata a meta de hoje para acender a chama.";
-  return "Bata a meta de hoje para manter a chama acesa.";
-}
-
-type CartaoConcluidoProps = {
-  titulo: string;
-  detalhe: string;
-  href: string;
-  rotuloLink: string;
-  icone?: ReactNode;
-};
-
-function CartaoConcluido({ titulo, detalhe, href, rotuloLink, icone }: CartaoConcluidoProps) {
-  return (
-    <article className="rounded-2xl bg-emerald-50 p-4">
-      <div className="flex items-start gap-3">
-        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-emerald-100 text-emerald-700">
-          {icone ?? <IconeCheck className="h-5 w-5" />}
-        </span>
-        <div className="min-w-0 flex-1">
-          <h3 className="text-sm font-bold text-slate-900">{titulo}</h3>
-          <p className="mt-0.5 text-xs leading-relaxed text-slate-600">{detalhe}</p>
-          <Link
-            href={href}
-            className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-emerald-700 underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
-          >
-            {rotuloLink}
-            <IconeSetaDireita className="h-4 w-4" />
-          </Link>
-        </div>
-      </div>
-    </article>
-  );
-}
-
-type CartaoAtividadeProps = {
-  icone: ReactNode;
-  titulo: string;
-  detalhe: string;
-  href: string;
-  rotulo: string;
-  tom?: "azul" | "neutro";
-};
-
-function CartaoAtividade({
-  icone,
+function LinhaAcao({
   titulo,
-  detalhe,
+  texto,
   href,
-  rotulo,
-  tom = "azul",
-}: CartaoAtividadeProps) {
-  const azul = tom === "azul";
+}: {
+  titulo: string;
+  texto: string;
+  href: string;
+}) {
   return (
-    <article className="rounded-2xl bg-white p-4 shadow-sm shadow-slate-200/70">
-      <div className="flex items-start gap-3">
-        <span
-          className={`grid h-10 w-10 shrink-0 place-items-center rounded-full ${
-            azul ? "bg-blue-50 text-blue-700" : "bg-slate-100 text-slate-600"
-          }`}
-        >
-          {icone}
+    <Link
+      href={href}
+      className="flex min-h-[66px] items-center justify-between gap-4 border-b border-[#0b1220]/10 py-3 transition hover:text-[#a77b18] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a77b18]"
+    >
+      <span className="min-w-0">
+        <span className="block text-[13px] font-extrabold tracking-[-0.01em] text-[#0b1220]">
+          {titulo}
         </span>
-        <div className="min-w-0 flex-1">
-          <h3 className="text-sm font-bold text-slate-900">{titulo}</h3>
-          <p className="mt-0.5 text-xs leading-relaxed text-slate-600">{detalhe}</p>
-          <Link
-            href={href}
-            className="mt-3 inline-flex h-11 items-center justify-center gap-1.5 rounded-xl bg-blue-50 px-4 text-sm font-semibold text-blue-700 transition hover:bg-blue-100 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-          >
-            {rotulo}
-            <IconeSetaDireita className="h-4 w-4" />
-          </Link>
-        </div>
-      </div>
-    </article>
+        <span className="mt-1 block text-[11px] leading-snug text-[#667085]">{texto}</span>
+      </span>
+      <span aria-hidden="true" className="shrink-0 text-xl font-light leading-none text-[#434e61]">
+        ›
+      </span>
+    </Link>
   );
 }
 
 export function HojeConteudo({ resumo }: { resumo: ResumoUsuario }) {
-  const hoje = resumo.hoje;
-  const meta = resumo.meta_hoje;
-  const ofensiva = resumo.ofensiva;
-  const sprint = resumo.sprint_hoje;
-  const caderno = resumo.caderno;
-  const desforra = resumo.desforra_hoje;
+  const { hoje, meta_hoje: meta, ofensiva, sprint_hoje: sprint, caderno, desforra_hoje: desforra } =
+    resumo;
 
+  const simIniciado = hoje?.status === "em_andamento" ? hoje : null;
+  const simFinalizado = hoje?.status === "finalizado" ? hoje : null;
+  const sprintAndamento = sprint?.status === "em_andamento" ? sprint : null;
+  const sprintFinalizado = sprint?.status === "finalizado" ? sprint : null;
+  const desforraAndamento =
+    desforra.id && desforra.status === "em_andamento" ? desforra : null;
+  const desforraFinalizada =
+    desforra.id && desforra.status === "finalizado" ? desforra : null;
+
+  const refeitas = Math.min(caderno.total, caderno.refeitas_hoje);
+  const restantesCaderno = Math.max(0, caderno.total - refeitas);
+  const cadernoPendente = caderno.total > 0 && restantesCaderno > 0;
   const faltamMeta = Math.max(0, meta.meta - meta.respondidas);
   const percentualMeta = Math.min(100, Math.max(0, meta.percentual));
-  const anelOffset = ANEL_CIRCUNFERENCIA * (1 - percentualMeta / 100);
   const aproveitamento =
     resumo.questoes_respondidas > 0
       ? Math.round((100 * resumo.acertos) / resumo.questoes_respondidas)
       : null;
 
-  const simuladoEmAndamento = hoje?.status === "em_andamento" ? hoje : null;
-  const simuladoFinalizado = hoje?.status === "finalizado" ? hoje : null;
-  const sprintEmAndamento = sprint?.status === "em_andamento" ? sprint : null;
-  const sprintFinalizado = sprint?.status === "finalizado" ? sprint : null;
-  const cadernoPendente = caderno.total > 0 && caderno.refeitas_hoje < caderno.total;
-  const restantesCaderno = Math.max(
-    0,
-    caderno.total - Math.min(caderno.total, caderno.refeitas_hoje),
-  );
-
-  const tipoAcao: "simulado" | "sprint" | "caderno" | "concluido" = !simuladoFinalizado
-    ? "simulado"
-    : !sprintFinalizado
-      ? "sprint"
-      : cadernoPendente
-        ? "caderno"
-        : "concluido";
-  const heroConcluido = tipoAcao === "concluido";
-
-  const hero = (() => {
-    if (tipoAcao === "simulado") {
-      if (simuladoEmAndamento) {
-        return {
-          eyebrow: "Simulado de hoje",
-          titulo: "Seu simulado está em pausa",
-          descricao: `${simuladoEmAndamento.respondidas} de ${simuladoEmAndamento.total} questões respondidas. Continue de onde parou.`,
-          cta: "Continuar simulado",
-          href: "/simulado",
-          icone: <IconeAlvo className="h-6 w-6" />,
-          progresso: {
-            atual: simuladoEmAndamento.respondidas,
-            total: simuladoEmAndamento.total,
-          },
-        };
-      }
+  const hero: {
+    eyebrow: string;
+    numero: string;
+    sufixo: string;
+    detalhe: string;
+    cta: string;
+    href: string;
+    progresso: { atual: number; total: number } | null;
+  } = (() => {
+    if (simIniciado) {
       return {
         eyebrow: "Simulado de hoje",
-        titulo: "Comece pelo simulado",
-        descricao: "10 questões do seu concurso para esquentar o dia.",
-        cta: "Fazer simulado",
+        numero: String(simIniciado.respondidas),
+        sufixo: `de ${simIniciado.total} questões`,
+        detalhe: "Continue de onde parou.",
+        cta: "Continuar simulado",
         href: "/simulado",
-        icone: <IconeAlvo className="h-6 w-6" />,
-        progresso: null,
+        progresso: { atual: simIniciado.respondidas, total: simIniciado.total },
       };
     }
-
-    if (tipoAcao === "sprint") {
-      if (sprintEmAndamento) {
-        return {
-          eyebrow: "Sprint de hoje",
-          titulo: "Seu sprint está em pausa",
-          descricao: `${sprintEmAndamento.respondidas} de ${sprintEmAndamento.total} questões respondidas. Continue de onde parou.`,
-          cta: "Continuar sprint",
-          href: "/sprint",
-          icone: <IconeRaio className="h-6 w-6" />,
-          progresso: {
-            atual: sprintEmAndamento.respondidas,
-            total: sprintEmAndamento.total,
-          },
-        };
-      }
+    if (!simFinalizado) {
+      return {
+        eyebrow: "Simulado de hoje",
+        numero: "10",
+        sufixo: "questões",
+        detalhe: "Seu treino diário começa aqui.",
+        cta: "Começar simulado",
+        href: "/simulado",
+        progresso: { atual: 0, total: 10 },
+      };
+    }
+    if (sprintAndamento) {
       return {
         eyebrow: "Sprint de hoje",
-        titulo: "Acelere com um sprint",
-        descricao: "5 questões rápidas para ganhar ritmo hoje.",
+        numero: String(sprintAndamento.respondidas),
+        sufixo: `de ${sprintAndamento.total} questões`,
+        detalhe: "Continue o sprint rápido.",
+        cta: "Continuar sprint",
+        href: "/sprint",
+        progresso: { atual: sprintAndamento.respondidas, total: sprintAndamento.total },
+      };
+    }
+    if (!sprintFinalizado) {
+      return {
+        eyebrow: "Sprint de hoje",
+        numero: "5",
+        sufixo: "questões",
+        detalhe: "Rápido, para o intervalo.",
         cta: "Fazer sprint",
         href: "/sprint",
-        icone: <IconeRaio className="h-6 w-6" />,
-        progresso: null,
+        progresso: { atual: 0, total: 5 },
       };
     }
-
-    if (tipoAcao === "caderno") {
+    if (desforraAndamento) {
+      return {
+        eyebrow: "Desforra em andamento",
+        numero: String(desforraAndamento.respondidas),
+        sufixo: `de ${desforraAndamento.total} questões`,
+        detalhe: "O prazo continua correndo.",
+        cta: "Continuar Desforra",
+        href: "/desforra",
+        progresso: { atual: desforraAndamento.respondidas, total: desforraAndamento.total },
+      };
+    }
+    if (cadernoPendente) {
       return {
         eyebrow: "Caderno de erros",
-        titulo: "Hora de revisar",
-        descricao: `${restantesCaderno} ${
-          restantesCaderno === 1 ? "questão esperando" : "questões esperando"
-        } revisão hoje.`,
+        numero: String(restantesCaderno),
+        sufixo: restantesCaderno === 1 ? "questão para revisar" : "questões para revisar",
+        detalhe: "Revise o que errou hoje.",
         cta: "Revisar o caderno",
         href: "/caderno",
-        icone: <IconeLivro className="h-6 w-6" />,
-        progresso: null,
+        progresso: { atual: refeitas, total: caderno.total },
       };
     }
-
     return {
       eyebrow: "Dia concluído",
-      titulo: "Tudo feito por hoje",
-      descricao: "Você concluiu tudo o que tinha para hoje. Aproveite o descanso.",
+      numero: String(ofensiva.atual),
+      sufixo: ofensiva.atual === 1 ? "dia de ofensiva" : "dias de ofensiva",
+      detalhe: "Você concluiu o treino de hoje.",
       cta: "Ver meu desempenho",
       href: "/desempenho",
-      icone: <IconeCheck className="h-6 w-6" />,
-      progresso: null,
+      progresso: { atual: 100, total: 100 },
     };
   })();
 
-  const rotuloSecao = heroConcluido
-    ? "Resumo de hoje"
-    : tipoAcao === "caderno"
-      ? "Concluídos hoje"
-      : "Também hoje";
+  const streakLabel =
+    ofensiva.atual > 0
+      ? `${textoTempo(ofensiva.atual)} ${ofensiva.atual === 1 ? "seguido" : "seguidos"}`
+      : "comece hoje";
 
   return (
     <div className="animate-fade-up space-y-6">
-      <header>
-        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-          <div className="min-w-0 flex-1 basis-48">
-            <p className="text-sm font-medium text-slate-600">{dataDeHoje()}</p>
-            <h1 className="mt-0.5 break-words text-2xl font-extrabold tracking-tight text-slate-900">
-              Olá, {primeiroNome(resumo.nome)}
-            </h1>
-          </div>
-          <span
-            aria-label={`${resumo.pontos_totais} pontos`}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1.5 text-xs font-bold tabular-nums text-blue-700"
-          >
-            <IconeEstrela className="h-3.5 w-3.5" />
-            {resumo.pontos_totais} pts
-          </span>
+      <header className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <h1 className="text-[31px] font-extrabold leading-none tracking-[-0.05em] text-[#0b1220]">
+            Seu treino de hoje
+          </h1>
+          <p className="mt-2 text-xs text-[#667085]">
+            Olá, {primeiroNome(resumo.nome)} · foco no que importa.
+          </p>
         </div>
-        <p className="mt-1 text-sm leading-snug text-slate-600">
-          {resumo.concurso.nome} · {resumo.cargo.nome}
-        </p>
+        <span
+          aria-label={`${resumo.pontos_totais} pontos`}
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#0b1220]/10 bg-[#fffdf8] px-3 py-1.5 text-xs font-bold tabular-nums text-[#0b1220]"
+        >
+          <IconeEstrela className="h-3.5 w-3.5 text-[#e4b94f]" />
+          {resumo.pontos_totais} pts
+        </span>
       </header>
 
       <section
         aria-labelledby="titulo-acao-principal"
-        className={`relative overflow-hidden rounded-[28px] p-5 text-white shadow-lg ${
-          heroConcluido
-            ? "bg-gradient-to-br from-emerald-800 to-emerald-700 shadow-emerald-800/20"
-            : "bg-gradient-to-br from-blue-800 to-blue-700 shadow-blue-800/25"
-        }`}
+        className="rounded-[28px] bg-[#08101f] p-5 text-white shadow-[0_14px_30px_rgba(8,16,31,0.18)]"
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-10 -top-12 h-40 w-40 rounded-full bg-white/10"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-16 -left-10 h-36 w-36 rounded-full bg-white/5"
-        />
-        <div className="relative">
-          <div className="flex items-start justify-between gap-3">
-            <p
-              className={`text-xs font-bold uppercase tracking-[0.14em] ${
-                heroConcluido ? "text-emerald-50" : "text-blue-50"
-              }`}
-            >
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#e4b94f]">
               {hero.eyebrow}
             </p>
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white/15 text-white">
-              {hero.icone}
-            </span>
-          </div>
-          <h2
-            id="titulo-acao-principal"
-            className="mt-2 text-2xl font-extrabold leading-tight tracking-tight"
-          >
-            {hero.titulo}
-          </h2>
-          <p
-            className={`mt-1.5 text-sm leading-relaxed ${
-              heroConcluido ? "text-emerald-50" : "text-blue-50"
-            }`}
-          >
-            {hero.descricao}
-          </p>
-          {hero.progresso && (
-            <div
-              className="mt-4"
-              role="progressbar"
-              aria-label={hero.cta === "Continuar simulado" ? "Progresso do simulado de hoje" : "Progresso do sprint de hoje"}
-              aria-valuemin={0}
-              aria-valuemax={hero.progresso.total}
-              aria-valuenow={hero.progresso.atual}
-            >
-              <div className="h-2 w-full overflow-hidden rounded-full bg-white/20">
-                <div
-                  className="h-full rounded-full bg-white transition-all"
-                  style={{
-                    width: `${Math.min(100, (hero.progresso.atual / hero.progresso.total) * 100)}%`,
-                  }}
-                />
-              </div>
+            <h2 id="titulo-acao-principal" className="sr-only">
+              {hero.cta}
+            </h2>
+            <div className="mt-4 flex items-baseline gap-2.5">
+              <span className="text-[54px] font-extrabold leading-[0.85] tracking-[-0.05em] tabular-nums text-[#fbf8f2]">
+                {hero.numero}
+              </span>
+              <span className="text-xs text-[#b6bfce]">{hero.sufixo}</span>
             </div>
-          )}
-          <Link
-            href={hero.href}
-            className={`mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-white px-5 text-base font-bold shadow-sm transition active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
-              heroConcluido ? "text-emerald-700 hover:bg-emerald-50" : "text-blue-700 hover:bg-blue-50"
-            }`}
-          >
-            {hero.cta}
-            <IconeSetaDireita className="h-5 w-5" />
-          </Link>
+          </div>
+          <span className="shrink-0 rounded-full bg-[#e4b94f]/10 px-3 py-1.5 text-[10.5px] font-bold text-[#e4b94f]">
+            {streakLabel}
+          </span>
         </div>
+
+        {hero.progresso && (
+          <div
+            className="mt-5 h-1 w-full overflow-hidden rounded-full bg-[#223552]"
+            role="progressbar"
+            aria-label="Progresso da atividade principal"
+            aria-valuemin={0}
+            aria-valuemax={hero.progresso.total}
+            aria-valuenow={hero.progresso.atual}
+          >
+            <div
+              className="h-full rounded-full bg-[#e4b94f] transition-all"
+              style={{
+                width: `${Math.min(100, (hero.progresso.atual / Math.max(1, hero.progresso.total)) * 100)}%`,
+              }}
+            />
+          </div>
+        )}
+
+        <p className="mt-4 text-xs leading-relaxed text-[#b6bfce]">{hero.detalhe}</p>
+
+        <Link
+          href={hero.href}
+          className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[#e4b94f] px-5 text-sm font-extrabold text-[#0b1220] transition hover:bg-[#edc45f] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f0cf7a]"
+        >
+          {hero.cta}
+        </Link>
+      </section>
+
+      <section aria-label="Atividades de hoje">
+        {simFinalizado && (
+          <LinhaAcao
+            titulo="Simulado concluído"
+            texto={`${simFinalizado.acertos ?? 0} de ${simFinalizado.total} acertos · +${simFinalizado.pontos ?? 0} pontos`}
+            href={`/simulado/resultado?simulado=${simFinalizado.simulado_id}`}
+          />
+        )}
+
+        <LinhaAcao
+          titulo="Sprint de 5"
+          texto={
+            sprintFinalizado
+              ? `Concluído · +${sprintFinalizado.pontos ?? 0} pontos`
+              : sprintAndamento
+                ? `${sprintAndamento.respondidas} de ${sprintAndamento.total} respondidas`
+                : "Rápido, para o intervalo"
+          }
+          href={sprintFinalizado ? `/sprint/resultado?sprint=${sprintFinalizado.id}` : "/sprint"}
+        />
+
+        <LinhaAcao
+          titulo="Desforra"
+          texto={
+            desforraFinalizada
+              ? `Concluída · +${desforraFinalizada.pontos ?? 0} pontos`
+              : desforraAndamento
+                ? `${desforraAndamento.respondidas} de ${desforraAndamento.total} respondidas`
+                : "Refaça o que errou, vale 1,5x"
+          }
+          href={desforraFinalizada ? `/desforra/resultado?desforra=${desforraFinalizada.id}` : "/desforra"}
+        />
+
+        <LinhaAcao
+          titulo="Caderno de erros"
+          texto={
+            caderno.total === 0
+              ? "Nenhum erro para revisar por enquanto"
+              : `${refeitas} de ${caderno.total} refeitas hoje`
+          }
+          href="/caderno"
+        />
+
+        <LinhaAcao
+          titulo="Seu ponto de atenção"
+          texto={
+            aproveitamento !== null
+              ? `Aproveitamento geral de ${aproveitamento}%`
+              : "Acompanhe seu aproveitamento e pontos de atenção"
+          }
+          href="/desempenho"
+        />
+
+        <LinhaAcao
+          titulo="Materiais"
+          texto="PDFs das provas e módulos de estudo do seu plano"
+          href="/materiais"
+        />
       </section>
 
       <section
         aria-labelledby="titulo-meta"
-        className="rounded-3xl bg-white p-5 shadow-sm shadow-slate-200/70"
+        className="rounded-[28px] bg-[#fffdf8] p-5 shadow-sm shadow-slate-200/60"
       >
-        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <h2
             id="titulo-meta"
-            className="text-xs font-bold uppercase tracking-[0.14em] text-slate-600"
+            className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#667085]"
           >
             Meta e ofensiva
           </h2>
           <EditarMeta metaDiaria={resumo.meta_diaria} metaHoje={meta.meta} />
         </div>
 
-        <div className="mt-4 flex items-center gap-4">
+        <div className="mt-4">
+          <div className="flex items-baseline justify-between gap-3">
+            <p className="text-3xl font-extrabold leading-none tabular-nums tracking-tight text-[#0b1220]">
+              {meta.respondidas}
+              <span className="text-sm font-bold text-[#667085]">/{meta.meta}</span>
+            </p>
+            <p className="text-xs font-bold tabular-nums text-[#a77b18]">{percentualMeta}%</p>
+          </div>
           <div
-            className="relative h-[104px] w-[104px] shrink-0"
+            className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[#efe7d7]"
             role="progressbar"
             aria-label="Progresso da meta de hoje"
             aria-valuemin={0}
             aria-valuemax={meta.meta}
             aria-valuenow={Math.min(meta.respondidas, meta.meta)}
-            aria-valuetext={`${meta.respondidas} de ${meta.meta} questões (${meta.percentual}%)`}
           >
-            <svg viewBox="0 0 120 120" className="h-full w-full" aria-hidden="true">
-              <circle
-                cx="60"
-                cy="60"
-                r={ANEL_RAIO}
-                className="fill-none stroke-slate-100"
-                strokeWidth="10"
-              />
-              <circle
-                cx="60"
-                cy="60"
-                r={ANEL_RAIO}
-                className={`fill-none motion-reduce:transition-none transition-[stroke-dashoffset] duration-700 ${
-                  meta.batida ? "stroke-emerald-500" : "stroke-blue-600"
-                }`}
-                strokeWidth="10"
-                strokeLinecap="round"
-                strokeDasharray={ANEL_CIRCUNFERENCIA}
-                strokeDashoffset={anelOffset}
-                transform="rotate(-90 60 60)"
-              />
-            </svg>
-            <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <p className="text-2xl font-extrabold leading-none tabular-nums tracking-tight text-slate-900">
-                {meta.respondidas}
-                <span className="text-sm font-bold text-slate-600">/{meta.meta}</span>
-              </p>
-              <p className="mt-1 text-[11px] font-bold uppercase tracking-wide text-slate-600">
-                {meta.percentual}%
-              </p>
-            </div>
+            <div
+              className={`h-full rounded-full transition-all ${meta.batida ? "bg-emerald-600" : "bg-[#e4b94f]"}`}
+              style={{ width: `${percentualMeta}%` }}
+            />
           </div>
-
-          <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-2.5">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-orange-100 text-orange-700">
-                <IconeFogo className="h-5 w-5" />
-              </span>
-              <div className="min-w-0">
-                <p className="text-2xl font-extrabold leading-none tabular-nums text-slate-900">
-                  {ofensiva.atual}{" "}
-                  <span className="text-sm font-bold text-orange-700">
-                    {ofensiva.atual === 1 ? "dia" : "dias"}
-                  </span>
-                </p>
-                <p className="mt-0.5 text-xs font-semibold text-orange-700">de ofensiva</p>
-              </div>
-            </div>
-            <p className="mt-2 text-sm font-medium leading-snug text-slate-700">
-              {mensagemOfensiva(meta.batida, ofensiva.atual)}
-            </p>
-            <p className="mt-1.5 text-xs text-slate-600">
-              Recorde: {textoDias(ofensiva.recorde)}
-            </p>
-            <p className="text-xs text-slate-600">{textoCongelamentos(ofensiva.congelamentos)}</p>
-          </div>
+          <p
+            className={`mt-3 rounded-xl px-3.5 py-2.5 text-xs font-semibold ${
+              meta.batida ? "bg-emerald-50 text-emerald-800" : "bg-[#f3ead6] text-[#7d5c12]"
+            }`}
+          >
+            {meta.batida
+              ? `Meta batida! +${meta.pontos_bonus} pontos creditados hoje.`
+              : `Faltam ${faltamMeta} ${faltamMeta === 1 ? "questão" : "questões"} para bater a meta.`}
+          </p>
         </div>
 
-        <p
-          className={`mt-4 rounded-xl px-3.5 py-2.5 text-sm font-semibold ${
-            meta.batida ? "bg-emerald-50 text-emerald-700" : "bg-blue-50 text-blue-700"
-          }`}
-        >
-          {meta.batida
-            ? `Meta batida! +${meta.pontos_bonus} pontos creditados hoje.`
-            : `Faltam ${faltamMeta} ${faltamMeta === 1 ? "questão" : "questões"} para bater a meta.`}
-        </p>
+        <div className="mt-4 flex items-center gap-3 rounded-2xl bg-[#08101f] p-4 text-[#fbf8f2]">
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#e4b94f]/15 text-[#e4b94f]">
+            <IconeFogo className="h-5 w-5" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="text-xl font-extrabold leading-none tabular-nums">
+              {ofensiva.atual}{" "}
+              <span className="text-xs font-semibold text-[#e4b94f]">
+                {ofensiva.atual === 1 ? "dia" : "dias"} de ofensiva
+              </span>
+            </p>
+            <p className="mt-1 text-[11px] text-[#b6bfce]">
+              Recorde: {textoTempo(ofensiva.recorde)} ·{" "}
+              {ofensiva.congelamentos === 0
+                ? "sem congelamentos"
+                : `${ofensiva.congelamentos} ${ofensiva.congelamentos === 1 ? "congelamento" : "congelamentos"}`}
+            </p>
+          </div>
+          {meta.batida && <IconeCheck className="h-5 w-5 shrink-0 text-[#e4b94f]" />}
+        </div>
 
         {ofensiva.congelou_ultimo_dia && (
-          <p className="mt-3 rounded-xl bg-blue-50 px-3.5 py-2.5 text-xs leading-relaxed text-blue-800">
+          <p className="mt-3 rounded-xl bg-[#f3ead6] px-3.5 py-2.5 text-xs leading-relaxed text-[#7d5c12]">
             Um congelamento foi usado ontem e manteve sua ofensiva.
           </p>
         )}
-
         {meta.mudou_para_amanha && (
-          <p className="mt-3 rounded-xl bg-blue-50 px-3.5 py-2.5 text-xs leading-relaxed text-blue-800">
+          <p className="mt-3 rounded-xl bg-[#f3ead6] px-3.5 py-2.5 text-xs leading-relaxed text-[#7d5c12]">
             Nova meta de <strong>{resumo.meta_diaria}</strong> salva. Ela passa a valer a partir de
             amanhã; hoje continua valendo <strong>{meta.meta}</strong>.
           </p>
         )}
       </section>
 
-      <section aria-labelledby="titulo-outras" className="space-y-3">
-        <h2 id="titulo-outras" className="text-sm font-bold text-slate-900">
-          {rotuloSecao}
-        </h2>
-
-        {tipoAcao !== "simulado" && simuladoFinalizado && (
-          <CartaoConcluido
-            titulo="Simulado concluído"
-            detalhe={`${simuladoFinalizado.acertos ?? 0} de ${simuladoFinalizado.total} acertos · +${simuladoFinalizado.pontos ?? 0} pontos`}
-            href={`/simulado/resultado?simulado=${simuladoFinalizado.simulado_id}`}
-            rotuloLink="Ver resultado"
-            icone={<IconeAlvo className="h-5 w-5" />}
-          />
-        )}
-
-        {tipoAcao !== "sprint" && sprintEmAndamento && (
-          <CartaoAtividade
-            icone={<IconeRaio className="h-5 w-5" />}
-            titulo="Sprint em andamento"
-            detalhe={`${sprintEmAndamento.respondidas} de ${sprintEmAndamento.total} questões respondidas.`}
-            href="/sprint"
-            rotulo="Continuar sprint"
-          />
-        )}
-
-        {tipoAcao !== "sprint" && sprint === null && (
-          <CartaoAtividade
-            icone={<IconeRaio className="h-5 w-5" />}
-            titulo="Sprint de 5 questões"
-            detalhe="Disponível hoje · leva poucos minutos."
-            href="/sprint"
-            rotulo="Fazer sprint"
-          />
-        )}
-
-        {tipoAcao !== "sprint" && sprintFinalizado && (
-          <CartaoConcluido
-            titulo="Sprint concluído"
-            detalhe={`${sprintFinalizado.acertos} de ${sprintFinalizado.total} acertos · +${sprintFinalizado.pontos ?? 0} pontos`}
-            href={`/sprint/resultado?sprint=${sprintFinalizado.id}`}
-            rotuloLink="Ver resultado"
-            icone={<IconeRaio className="h-5 w-5" />}
-          />
-        )}
-
-        {desforra.id && desforra.status === "em_andamento" && (
-          <CartaoAtividade
-            icone={<IconeRelogio className="h-5 w-5" />}
-            titulo="Desforra em andamento"
-            detalhe={`${desforra.respondidas} de ${desforra.total} questões respondidas · o prazo continua correndo.`}
-            href="/desforra"
-            rotulo="Continuar Desforra"
-          />
-        )}
-
-        {desforra.id && desforra.status === "finalizado" && (
-          <CartaoConcluido
-            titulo="Desforra concluída"
-            detalhe={`${desforra.acertos} de ${desforra.total} acertos · +${desforra.pontos ?? 0} pontos`}
-            href={`/desforra/resultado?desforra=${desforra.id}`}
-            rotuloLink="Ver resultado"
-            icone={<IconeRelogio className="h-5 w-5" />}
-          />
-        )}
-
-        {!desforra.id && desforra.disponivel && (
-          <CartaoAtividade
-            icone={<IconeRelogio className="h-5 w-5" />}
-            titulo="Desforra opcional"
-            detalhe={`Até ${Math.min(5, desforra.elegiveis)} erradas do simulado de hoje · ${
-              desforra.tempo_por_questao_seg ?? "tempo não informado"
-            }${desforra.tempo_por_questao_seg ? " s por questão" : ""} · ${PONTOS_DESFORRA_POR_ACERTO} pontos por acerto.`}
-            href="/desforra"
-            rotulo="Fazer Desforra"
-          />
-        )}
-
-        {tipoAcao !== "caderno" && caderno.total === 0 && (
-          <CartaoAtividade
-            icone={<IconeLivro className="h-5 w-5" />}
-            titulo="Caderno de erros"
-            detalhe="Nenhum erro para revisar por enquanto."
-            href="/caderno"
-            rotulo="Abrir caderno"
-            tom="neutro"
-          />
-        )}
-
-        {tipoAcao !== "caderno" && caderno.total > 0 && cadernoPendente && (
-          <CartaoAtividade
-            icone={<IconeLivro className="h-5 w-5" />}
-            titulo="Caderno de erros"
-            detalhe={`${restantesCaderno} ${
-              restantesCaderno === 1 ? "questão para revisar" : "questões para revisar"
-            }`}
-            href="/caderno"
-            rotulo="Revisar"
-          />
-        )}
-
-        {tipoAcao !== "caderno" && caderno.total > 0 && !cadernoPendente && (
-          <CartaoConcluido
-            titulo="Caderno revisado hoje"
-            detalhe={`${Math.min(caderno.refeitas_hoje, caderno.total)} de ${caderno.total} ${
-              caderno.total === 1 ? "questão refeita" : "questões refeitas"
-            }`}
-            href="/caderno"
-            rotuloLink="Abrir caderno"
-            icone={<IconeLivro className="h-5 w-5" />}
-          />
-        )}
-      </section>
-
-      {aproveitamento !== null && (
-        <Link
-          href="/desempenho"
-          className="flex items-center gap-4 rounded-3xl bg-white p-5 shadow-sm shadow-slate-200/70 transition hover:bg-blue-50/40 active:scale-[0.995] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-        >
-          <div className="min-w-0 flex-1">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-600">
-              Aproveitamento geral
-            </p>
-            <p className="mt-1.5 text-2xl font-extrabold leading-none tabular-nums text-slate-900">
-              {aproveitamento}%
-            </p>
-            <p className="mt-1 text-xs text-slate-600">
-              {resumo.acertos} de {resumo.questoes_respondidas} questões respondidas
-            </p>
-            <div
-              className="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-100"
-              role="progressbar"
-              aria-label="Aproveitamento geral"
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={aproveitamento}
-            >
-              <div
-                className="h-full rounded-full bg-blue-600"
-                style={{ width: `${aproveitamento}%` }}
-              />
-            </div>
-          </div>
-          <IconeSetaDireita className="h-5 w-5 shrink-0 text-slate-500" />
-        </Link>
-      )}
-
       <div className="flex justify-center pt-1">
         <ComoFunciona pontosBonus={meta.pontos_bonus} />
       </div>
 
-      <p className="text-center text-xs leading-relaxed text-slate-600">
+      <p className="pb-2 text-center text-[11px] leading-relaxed text-[#7e8798]">
         Versão de demonstração: as questões atuais são fictícias (banca Teste).
       </p>
     </div>

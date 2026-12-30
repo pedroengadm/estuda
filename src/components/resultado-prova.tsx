@@ -11,7 +11,7 @@ type ResumoProvaProps = {
   subtitulo?: string | null;
 };
 
-/** Cartão principal dos resultados: mesma linguagem azul do Hoje, com números claros. */
+/** Cartão principal dos resultados: azul-marinho, dourado e tipografia editorial. */
 export function ResumoProva({
   tipo,
   dia,
@@ -22,35 +22,31 @@ export function ResumoProva({
   subtitulo,
 }: ResumoProvaProps) {
   return (
-    <section className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-blue-800 to-blue-700 p-5 text-white shadow-lg shadow-blue-800/20">
+    <section className="relative overflow-hidden rounded-[28px] bg-[#08101f] p-5 text-[#fbf8f2] shadow-[0_14px_30px_rgba(8,16,31,0.18)]">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-10 -top-12 h-40 w-40 rounded-full bg-white/10"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-16 -left-10 h-36 w-36 rounded-full bg-white/5"
+        className="pointer-events-none absolute -right-10 -top-12 h-40 w-40 rounded-full bg-[#e4b94f]/10"
       />
       <div className="relative">
-        <p className="text-xs font-bold uppercase tracking-[0.14em] text-blue-50">
+        <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#e4b94f]">
           {tipo} · {formatarDia(dia)}
         </p>
-        {subtitulo && <p className="mt-1 text-sm font-medium text-blue-50">{subtitulo}</p>}
-        <p className="mt-3 text-4xl font-extrabold leading-none tabular-nums">
-          {pontos} <span className="text-lg font-semibold text-blue-50">pontos</span>
+        {subtitulo && <p className="mt-1 text-xs font-medium text-[#b6bfce]">{subtitulo}</p>}
+        <p className="mt-4 text-[42px] font-extrabold leading-none tabular-nums tracking-[-0.04em]">
+          {pontos} <span className="text-base font-semibold text-[#b6bfce]">pontos</span>
         </p>
-        <div className="mt-4 grid grid-cols-3 gap-2 rounded-2xl bg-blue-900/30 p-3 text-center">
+        <div className="mt-5 grid grid-cols-3 gap-2 rounded-2xl bg-[#162744] p-3 text-center">
           <div>
             <p className="text-xl font-bold tabular-nums">{acertos}</p>
-            <p className="mt-0.5 text-[11px] font-medium text-blue-50">acertos</p>
+            <p className="mt-0.5 text-[10px] font-medium text-[#b6bfce]">acertos</p>
           </div>
           <div>
             <p className="text-xl font-bold tabular-nums">{total - acertos}</p>
-            <p className="mt-0.5 text-[11px] font-medium text-blue-50">erros</p>
+            <p className="mt-0.5 text-[10px] font-medium text-[#b6bfce]">erros</p>
           </div>
           <div>
-            <p className="text-xl font-bold tabular-nums">{percentual}%</p>
-            <p className="mt-0.5 text-[11px] font-medium text-blue-50">aproveitamento</p>
+            <p className="text-xl font-bold tabular-nums text-[#e4b94f]">{percentual}%</p>
+            <p className="mt-0.5 text-[10px] font-medium text-[#b6bfce]">aproveitamento</p>
           </div>
         </div>
       </div>
@@ -70,13 +66,19 @@ export type ItemGabarito = {
 };
 
 /** Lista do gabarito questão a questão, com acerto/erro por cor e ícone. */
-export function ListaGabarito({ itens, marcarNoCaderno = true }: { itens: ItemGabarito[]; marcarNoCaderno?: boolean }) {
+export function ListaGabarito({
+  itens,
+  marcarNoCaderno = true,
+}: {
+  itens: ItemGabarito[];
+  marcarNoCaderno?: boolean;
+}) {
   return (
     <section aria-labelledby="titulo-gabarito">
-      <h2 id="titulo-gabarito" className="text-base font-bold text-slate-900">
+      <h2 id="titulo-gabarito" className="text-base font-extrabold tracking-tight text-[#0b1220]">
         Gabarito
       </h2>
-      <ul className="mt-3 divide-y divide-slate-100 rounded-3xl bg-white px-4 shadow-sm shadow-slate-200/70">
+      <ul className="mt-3 divide-y divide-[#ece4d5] rounded-[28px] bg-[#fffdf8] px-4 shadow-sm shadow-slate-200/60">
         {itens.map((q) => (
           <li key={q.ordem} className="flex items-start gap-3 py-4">
             <span
@@ -88,33 +90,33 @@ export function ListaGabarito({ itens, marcarNoCaderno = true }: { itens: ItemGa
             </span>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                <p className="text-sm font-bold text-slate-900">
+                <p className="text-sm font-bold text-[#0b1220]">
                   {q.ordem}. {q.materia}
                 </p>
                 {marcarNoCaderno && q.correta === false && (
-                  <span className="rounded-full bg-rose-50 px-2 py-0.5 text-[11px] font-semibold text-rose-700">
+                  <span className="rounded-full bg-rose-50 px-2 py-0.5 text-[10px] font-semibold text-rose-700">
                     No caderno
                   </span>
                 )}
                 {q.is_teste && (
-                  <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-700">
+                  <span className="rounded-full bg-[#efe7d7] px-2 py-0.5 text-[10px] font-semibold text-[#384357]">
                     Teste
                   </span>
                 )}
                 {q.gabarito_tipo === "preliminar" && (
                   <span
-                    className="rounded-full bg-blue-50 px-2 py-0.5 text-[11px] font-semibold text-blue-700"
+                    className="rounded-full bg-[#f3ead6] px-2 py-0.5 text-[10px] font-semibold text-[#7d5c12]"
                     title="Gabarito ainda sujeito a alteração (preliminar)"
                   >
                     Preliminar
                   </span>
                 )}
               </div>
-              <p className="mt-0.5 text-xs text-slate-600">{q.assunto}</p>
-              <p className="mt-1 text-xs tabular-nums text-slate-700">
-                Sua resposta: <span className="font-bold text-slate-900">{q.resposta ?? "—"}</span>
-                <span className="mx-1.5 text-slate-500">·</span>
-                Gabarito: <span className="font-bold text-slate-900">{q.gabarito ?? "—"}</span>
+              <p className="mt-0.5 text-xs text-[#667085]">{q.assunto}</p>
+              <p className="mt-1 text-xs tabular-nums text-[#384357]">
+                Sua resposta: <span className="font-bold text-[#0b1220]">{q.resposta ?? "—"}</span>
+                <span className="mx-1.5 text-[#9aa2b2]">·</span>
+                Gabarito: <span className="font-bold text-[#0b1220]">{q.gabarito ?? "—"}</span>
               </p>
             </div>
           </li>

@@ -34,7 +34,6 @@ type Props = {
   children?: ReactNode;
 };
 
-/** Divide o texto de apoio em parágrafos legíveis, aceitando linhas em branco ou quebras simples. */
 export function paragrafosDoTexto(texto: string | null): string[] {
   if (!texto) return [];
   const normalizado = texto.replace(/\r\n/g, "\n").trim();
@@ -57,7 +56,7 @@ function classesAlternativa(
   escolhida: string | null,
 ): string {
   const base =
-    "flex min-h-14 w-full items-start gap-3 rounded-2xl border p-4 text-left text-base leading-snug transition active:scale-[0.995] disabled:cursor-default focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600";
+    "flex min-h-14 w-full items-start gap-3 rounded-2xl border p-4 text-left text-base leading-snug transition active:scale-[0.995] disabled:cursor-default focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a77b18]";
   const respondida = questao.resposta !== null;
 
   if (respondida) {
@@ -65,12 +64,12 @@ function classesAlternativa(
     if (letra === questao.resposta && questao.correta === false) {
       return `${base} border-rose-300 bg-rose-50 text-rose-950`;
     }
-    return `${base} border-transparent bg-slate-50 text-slate-500`;
+    return `${base} border-transparent bg-[#f4eee2] text-[#7e8798]`;
   }
   if (enviando && escolhida === letra) {
-    return `${base} border-blue-600 bg-blue-50 text-slate-900`;
+    return `${base} border-[#c79a2e] bg-[#f6ecd4] text-[#0b1220]`;
   }
-  return `${base} border-slate-200 bg-white text-slate-800 hover:border-blue-300 hover:bg-blue-50/40`;
+  return `${base} border-[#e7dfd0] bg-[#fffdf8] text-[#0b1220] hover:border-[#d8b251] hover:bg-[#fbf5e6]`;
 }
 
 function classesLetra(
@@ -85,17 +84,13 @@ function classesLetra(
   if (respondida) {
     if (letra === questao.gabarito) return `${base} bg-emerald-700 text-white`;
     if (letra === questao.resposta && questao.correta === false) return `${base} bg-rose-600 text-white`;
-    return `${base} bg-slate-200 text-slate-600`;
+    return `${base} bg-[#e6ddcb] text-[#667085]`;
   }
-  if (enviando && escolhida === letra) return `${base} bg-blue-700 text-white`;
-  return `${base} bg-slate-100 text-slate-700`;
+  if (enviando && escolhida === letra) return `${base} bg-[#e4b94f] text-[#0b1220]`;
+  return `${base} bg-[#f0e7d6] text-[#0b1220]`;
 }
 
-/**
- * Cartão de leitura da questão, compartilhado por simulado, sprint e caderno.
- * O texto de apoio vira parágrafos, as alternativas têm alvo grande e a correção
- * combina cor (verde/vermelho) com ícone de check/X.
- */
+/** Cartão de leitura da questão, compartilhado por simulado, sprint, desforra e caderno. */
 export function QuestaoLeitura({
   questao,
   enviando,
@@ -114,17 +109,17 @@ export function QuestaoLeitura({
   const paragrafos = paragrafosDoTexto(questao.texto_apoio);
 
   return (
-    <article className="animate-fade-up rounded-3xl bg-white p-5 shadow-sm shadow-slate-200/70">
+    <article className="animate-fade-up rounded-[28px] bg-[#fffdf8] p-5 shadow-sm shadow-slate-200/60">
       <div className="flex flex-wrap items-center gap-2 text-xs">
-        <span className="rounded-full bg-blue-50 px-2.5 py-1 font-semibold text-blue-700">
+        <span className="rounded-full bg-[#08101f] px-2.5 py-1 font-semibold text-[#e4b94f]">
           {questao.materia}
         </span>
-        <span className="rounded-full bg-slate-100 px-2.5 py-1 font-medium text-slate-700">
+        <span className="rounded-full bg-[#efe7d7] px-2.5 py-1 font-medium text-[#384357]">
           {questao.banca} · {questao.ano}
         </span>
         {questao.is_teste && (
           <span
-            className="rounded-full bg-slate-100 px-2.5 py-1 font-semibold text-slate-700"
+            className="rounded-full bg-[#efe7d7] px-2.5 py-1 font-semibold text-[#384357]"
             title="Questão fictícia, usada só para testar o app"
           >
             Teste
@@ -132,16 +127,16 @@ export function QuestaoLeitura({
         )}
         {chipsExtras}
       </div>
-      <p className="mt-2 text-xs font-medium text-slate-600">{questao.assunto}</p>
+      <p className="mt-2 text-xs font-medium text-[#667085]">{questao.assunto}</p>
 
       {paragrafos.length > 0 && (
-        <section aria-label="Texto de apoio" className="mt-4 rounded-2xl bg-slate-50 p-4">
-          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-600">
+        <section aria-label="Texto de apoio" className="mt-4 rounded-2xl bg-[#f4eee2] p-4">
+          <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#7e8798]">
             Texto de apoio
           </p>
           <div className="mt-2 space-y-3">
             {paragrafos.map((paragrafo, indice) => (
-              <p key={indice} className="text-[15px] leading-7 text-slate-800">
+              <p key={indice} className="text-[15px] leading-7 text-[#263247]">
                 {paragrafo}
               </p>
             ))}
@@ -154,11 +149,11 @@ export function QuestaoLeitura({
         <img
           src={questao.imagem_url}
           alt="Figura da questão"
-          className="mt-4 w-full rounded-2xl bg-slate-50"
+          className="mt-4 w-full rounded-2xl bg-[#f4eee2]"
         />
       )}
 
-      <h1 className="mt-4 text-lg font-bold leading-relaxed text-slate-900">{questao.enunciado}</h1>
+      <h1 className="mt-4 text-lg font-bold leading-relaxed text-[#0b1220]">{questao.enunciado}</h1>
 
       <div className="mt-4 space-y-3" role="group" aria-label="Alternativas">
         {questao.alternativas.map((alt) => {
@@ -190,7 +185,7 @@ export function QuestaoLeitura({
       </div>
 
       {enviando && (
-        <p className="mt-3 flex items-center gap-2 text-sm text-slate-600" role="status">
+        <p className="mt-3 flex items-center gap-2 text-sm text-[#667085]" role="status">
           <IconeSpinner className="h-4 w-4" />
           Corrigindo...
         </p>
@@ -226,10 +221,10 @@ export function QuestaoLeitura({
             {feedbackTitulo ?? (acertou ? "Resposta correta!" : "Resposta incorreta")}
           </p>
           {feedbackDetalhe && (
-            <p className="mt-2 text-sm leading-relaxed text-slate-800">{feedbackDetalhe}</p>
+            <p className="mt-2 text-sm leading-relaxed text-[#263247]">{feedbackDetalhe}</p>
           )}
           {feedbackNota && (
-            <p className="mt-1.5 text-xs leading-relaxed text-slate-700">{feedbackNota}</p>
+            <p className="mt-1.5 text-xs leading-relaxed text-[#5a6578]">{feedbackNota}</p>
           )}
         </div>
       )}
@@ -257,7 +252,7 @@ type ProgressoQuestaoProps = {
   descricao?: string | null;
 };
 
-/** Cabeçalho de progresso dos treinos de questão (simulado e sprint). */
+/** Cabeçalho de progresso dos treinos de questão. */
 export function ProgressoQuestao({
   etiqueta,
   atual,
@@ -267,21 +262,23 @@ export function ProgressoQuestao({
 }: ProgressoQuestaoProps) {
   const percentual = total > 0 ? Math.min(100, (respondidas / total) * 100) : 0;
   return (
-    <section className="rounded-3xl bg-white p-4 shadow-sm shadow-slate-200/70">
+    <section className="rounded-[28px] bg-[#fffdf8] p-4 shadow-sm shadow-slate-200/60">
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-blue-700">{etiqueta}</p>
-          <p className="mt-1 text-sm font-semibold tabular-nums text-slate-900">
-            Questão {atual} <span className="font-medium text-slate-600">de {total}</span>
+          <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#a77b18]">
+            {etiqueta}
+          </p>
+          <p className="mt-1 text-sm font-bold tabular-nums text-[#0b1220]">
+            Questão {atual} <span className="font-medium text-[#667085]">de {total}</span>
           </p>
         </div>
-        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1.5 text-xs font-bold tabular-nums text-blue-700">
+        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#08101f] px-3 py-1.5 text-xs font-bold tabular-nums text-[#e4b94f]">
           <IconeRelogio className="h-4 w-4" />
           {respondidas}/{total}
         </span>
       </div>
       <div
-        className="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-100"
+        className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#efe7d7]"
         role="progressbar"
         aria-label={`Progresso do ${etiqueta.toLocaleLowerCase("pt-BR")}`}
         aria-valuemin={0}
@@ -289,11 +286,11 @@ export function ProgressoQuestao({
         aria-valuenow={respondidas}
       >
         <div
-          className="h-full rounded-full bg-blue-600 transition-all duration-300"
+          className="h-full rounded-full bg-[#e4b94f] transition-all duration-300"
           style={{ width: `${percentual}%` }}
         />
       </div>
-      {descricao && <p className="mt-2 text-xs font-medium text-slate-600">{descricao}</p>}
+      {descricao && <p className="mt-2 text-xs font-medium text-[#667085]">{descricao}</p>}
     </section>
   );
 }

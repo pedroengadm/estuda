@@ -1,18 +1,18 @@
 import type { ReactNode } from "react";
 
-/** Moldura das telas de login e cadastro: coluna única, centralizada, com fundo suave. */
+/** Moldura das telas de login e cadastro: azul-marinho profundo, coluna única. */
 export function AuthShell({ children }: { children: ReactNode }) {
   return (
-    <div className="relative mx-auto flex min-h-dvh w-full max-w-[480px] flex-col justify-center overflow-hidden px-5 py-10">
+    <div className="relative mx-auto flex min-h-dvh w-full max-w-[480px] flex-col overflow-hidden bg-[#08101f] px-5 pb-8 pt-7 text-[#f8f4ec]">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-blue-200/50 blur-3xl"
+        className="pointer-events-none absolute -right-24 -top-20 h-72 w-72 rounded-full bg-[#e4b94f]/10 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-sky-100/70 blur-3xl"
+        className="pointer-events-none absolute -bottom-28 -left-24 h-72 w-72 rounded-full bg-[#162744]/70 blur-3xl"
       />
-      <div className="relative">{children}</div>
+      <div className="relative flex flex-1 flex-col">{children}</div>
     </div>
   );
 }

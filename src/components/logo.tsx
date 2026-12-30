@@ -1,9 +1,7 @@
-import { IconeLivro } from "./icons";
-
 const TAMANHOS = {
-  sm: { caixa: "h-8 w-8 rounded-xl", icone: "h-4 w-4", texto: "text-lg" },
-  md: { caixa: "h-10 w-10 rounded-2xl", icone: "h-5 w-5", texto: "text-xl" },
-  lg: { caixa: "h-12 w-12 rounded-2xl", icone: "h-6 w-6", texto: "text-2xl" },
+  sm: "text-[13px] tracking-[0.32em]",
+  md: "text-sm tracking-[0.34em]",
+  lg: "text-[17px] tracking-[0.36em]",
 } as const;
 
 export function Logo({
@@ -11,25 +9,16 @@ export function Logo({
   tom = "claro",
 }: {
   tamanho?: keyof typeof TAMANHOS;
-  /** "escuro" é para a barra superior azul: ícone e texto brancos. */
+  /** "escuro" é para fundos azul-marinho: texto marfim. */
   tom?: "claro" | "escuro";
 }) {
-  const t = TAMANHOS[tamanho];
-  const escuro = tom === "escuro";
   return (
-    <span className="inline-flex items-center gap-2.5">
-      <span
-        className={`grid shrink-0 place-items-center ${
-          escuro ? "bg-white/15 text-white" : "bg-blue-700 text-white shadow-sm shadow-blue-700/30"
-        } ${t.caixa}`}
-      >
-        <IconeLivro className={t.icone} />
-      </span>
-      <span
-        className={`font-extrabold tracking-tight ${escuro ? "text-white" : "text-slate-900"} ${t.texto}`}
-      >
-        Estuda
-      </span>
+    <span
+      className={`inline-flex items-center font-extrabold uppercase leading-none ${
+        tom === "escuro" ? "text-[#f8f4ec]" : "text-[#0b1220]"
+      } ${TAMANHOS[tamanho]}`}
+    >
+      Estuda
     </span>
   );
 }

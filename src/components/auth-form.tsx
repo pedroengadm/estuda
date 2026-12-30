@@ -6,10 +6,10 @@ import { cadastrar, entrar } from "@/app/actions/auth";
 import { IconeCheck, IconeSpinner } from "./icons";
 
 const CAMPO =
-  "w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 disabled:bg-slate-50";
+  "w-full rounded-xl border border-white/15 bg-white/[0.06] px-4 py-3 text-base text-[#f8f4ec] placeholder:text-[#7e8aa0] outline-none transition focus:border-[#e4b94f] focus:ring-2 focus:ring-[#e4b94f]/25 disabled:opacity-60";
 
 const BOTAO =
-  "mt-1 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-blue-700 px-5 text-base font-semibold text-white shadow-sm shadow-blue-700/20 transition hover:bg-blue-800 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-70";
+  "mt-1 inline-flex h-13 min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-[#e4b94f] px-5 text-base font-extrabold text-[#0b1220] shadow-sm shadow-amber-950/20 transition hover:bg-[#edc45f] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f0cf7a] disabled:cursor-not-allowed disabled:opacity-70";
 
 type ConcursoInfo = {
   concursoId?: string;
@@ -27,7 +27,7 @@ function MostrarSenhaBtn({ visivel, onClick }: { visivel: boolean; onClick: () =
     <button
       type="button"
       onClick={onClick}
-      className="absolute inset-y-0 right-0 px-4 text-xs font-semibold text-blue-700 hover:text-blue-800"
+      className="absolute inset-y-0 right-0 px-4 text-xs font-semibold text-[#e4b94f] hover:text-[#f0cf7a]"
       aria-label={visivel ? "Ocultar senha" : "Mostrar senha"}
     >
       {visivel ? "Ocultar" : "Mostrar"}
@@ -45,18 +45,19 @@ export function AuthForm(props: Props) {
     <form
       action={formAction}
       noValidate
-      className="rounded-3xl border border-slate-200 bg-white/90 p-5 shadow-sm shadow-slate-200/60 backdrop-blur"
+      className="rounded-[28px] border border-white/10 bg-white/[0.045] p-5 shadow-[0_24px_60px_rgba(0,0,0,.22)] backdrop-blur"
     >
       {modo === "cadastro" && props.concurso && (
-        <div className="mb-4 flex items-center justify-between gap-3 rounded-2xl border border-blue-100 bg-blue-50/70 px-4 py-3">
+        <div className="mb-4 flex items-center justify-between gap-3 rounded-2xl border border-[#e4b94f]/20 bg-[#e4b94f]/10 px-4 py-3">
           <div className="min-w-0">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-blue-700">Seu concurso</p>
-            <p className="mt-0.5 truncate text-sm font-semibold text-slate-900">{props.concurso.concursoNome}</p>
-            <p className="text-xs text-slate-600">Cargo: {props.concurso.cargoNome}</p>
+            <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#e4b94f]">
+              Seu concurso
+            </p>
+            <p className="mt-0.5 truncate text-sm font-semibold text-[#f8f4ec]">
+              {props.concurso.concursoNome}
+            </p>
+            <p className="text-xs text-[#9ea7b8]">Cargo: {props.concurso.cargoNome}</p>
           </div>
-          <span className="shrink-0 rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-blue-700 ring-1 ring-blue-200">
-            v1
-          </span>
         </div>
       )}
 
@@ -70,7 +71,7 @@ export function AuthForm(props: Props) {
       <div className="space-y-4">
         {modo === "cadastro" && (
           <div>
-            <label htmlFor="nome" className="mb-1.5 block text-sm font-medium text-slate-800">
+            <label htmlFor="nome" className="mb-1.5 block text-xs font-semibold text-[#d7deea]">
               Nome
             </label>
             <input
@@ -88,7 +89,7 @@ export function AuthForm(props: Props) {
         )}
 
         <div>
-          <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-slate-800">
+          <label htmlFor="email" className="mb-1.5 block text-xs font-semibold text-[#d7deea]">
             E-mail
           </label>
           <input
@@ -107,7 +108,7 @@ export function AuthForm(props: Props) {
         </div>
 
         <div>
-          <label htmlFor="senha" className="mb-1.5 block text-sm font-medium text-slate-800">
+          <label htmlFor="senha" className="mb-1.5 block text-xs font-semibold text-[#d7deea]">
             Senha
           </label>
           <div className="relative">
@@ -128,7 +129,7 @@ export function AuthForm(props: Props) {
 
         {modo === "cadastro" && (
           <div>
-            <label htmlFor="confirmacao" className="mb-1.5 block text-sm font-medium text-slate-800">
+            <label htmlFor="confirmacao" className="mb-1.5 block text-xs font-semibold text-[#d7deea]">
               Confirmar senha
             </label>
             <input
@@ -149,7 +150,7 @@ export function AuthForm(props: Props) {
       {estado?.error && (
         <p
           role="alert"
-          className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700"
+          className="mt-4 rounded-xl border border-rose-400/25 bg-rose-400/10 px-4 py-3 text-sm text-rose-200"
         >
           {estado.error}
         </p>
@@ -157,7 +158,7 @@ export function AuthForm(props: Props) {
       {estado?.message && (
         <p
           role="status"
-          className="mt-4 flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"
+          className="mt-4 flex items-start gap-2 rounded-xl border border-emerald-400/25 bg-emerald-400/10 px-4 py-3 text-sm text-emerald-200"
         >
           <IconeCheck className="mt-0.5 h-4 w-4 shrink-0" />
           <span>{estado.message}</span>
@@ -177,18 +178,18 @@ export function AuthForm(props: Props) {
         )}
       </button>
 
-      <p className="mt-4 text-center text-sm text-slate-600">
+      <p className="mt-4 text-center text-xs text-[#9ea7b8]">
         {modo === "login" ? (
           <>
             Ainda não tem conta?{" "}
-            <Link href="/cadastro" className="font-semibold text-blue-700 hover:text-blue-800">
+            <Link href="/cadastro" className="font-semibold text-[#e4b94f] hover:text-[#f0cf7a]">
               Cadastre-se grátis
             </Link>
           </>
         ) : (
           <>
             Já tem conta?{" "}
-            <Link href="/login" className="font-semibold text-blue-700 hover:text-blue-800">
+            <Link href="/login" className="font-semibold text-[#e4b94f] hover:text-[#f0cf7a]">
               Entrar
             </Link>
           </>
