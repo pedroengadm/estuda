@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useMemo, useState } from "react";
-import { editarQuestao, mudarStatusQuestao } from "@/app/actions/admin";
+import { despublicarQuestoesTeste, editarQuestao, mudarStatusQuestao } from "@/app/actions/admin";
 import { classeStatus, rotuloStatus } from "@/lib/admin";
 import type { QuestaoAdmin, StatusQuestao } from "@/lib/types";
 import { BotaoPendente } from "./botao-pendente";
@@ -321,6 +321,12 @@ function QuestaoAdminCard({ questao }: { questao: QuestaoAdmin }) {
 export function AdminQuestoes({ questoes }: { questoes: QuestaoAdmin[] }) {
   const [filtro, setFiltro] = useState<Filtro>("rascunho");
   const [busca, setBusca] = useState("");
+  const [estadoLote, acaoLote, pendenteLote] = useActionState(despublicarQuestoesTeste, null);
+  const publicadasTeste = questoes.filter(
+    (questao) =>
+      questao.status === "publicado" &&
+      questao.banca.trim().toLocaleLowerCase("pt-BR") === "teste",
+  ).length;
 
   const contagens = useMemo(() => {
     const base: Record<Filtro, number> = {
@@ -360,6 +366,52 @@ export function AdminQuestoes({ questoes }: { questoes: QuestaoAdmin[] }) {
         Revise cada questão e publique <strong>uma por vez</strong>. Questões publicadas entram no sorteio dos simulados;
         as demais ficam fora.
       </div>
+
+      {publicadasTeste > 0 && (
+        <form
+          action={acaoLote}
+          onSubmit={(evento) => {
+            if (
+              !window.confirm(
+                `Despublicar ${publicadasTeste} ${publicadasTeste === 1 ? "questão" : "questões"} da banca "Teste"? Elas deixarão de aparecer nos simulados.`,
+              )
+            ) {
+              evento.preventDefault();
+            }
+          }}
+          className="rounded-2xl border border-amber-200 bg-amber-50 p-3.5"
+        >
+          <p className="text-xs leading-relaxed text-amber-900">
+            Há <strong>{publicadasTeste}</strong>{" "}
+            {publicadasTeste === 1 ? "questão publicada" : "questões publicadas"} da banca{" "}
+            <strong>Teste</strong>.
+          </p>
+          <BotaoPendente
+            pendente="Despublicando..."
+            disabled={pendenteLote}
+            className="mt-2 h-10 rounded-xl bg-amber-800 px-3.5 text-sm font-semibold text-white transition hover:bg-amber-900"
+          >
+            Despublicar questões da banca &quot;Teste&quot; ({publicadasTeste})
+          </BotaoPendente>
+        </form>
+      )}
+      {estadoLote?.error && (
+        <p
+          role="alert"
+          className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700"
+        >
+          {estadoLote.error}
+        </p>
+      )}
+      {estadoLote?.message && (
+        <p
+          role="status"
+          className="flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800"
+        >
+          <IconeCheck className="mt-0.5 h-4 w-4 shrink-0" />
+          <span>{estadoLote.message}</span>
+        </p>
+      )}
 
       <div>
         <label htmlFor="busca-admin" className="sr-only">

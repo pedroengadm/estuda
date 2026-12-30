@@ -5,7 +5,7 @@ import { STATUS_QUESTAO } from "@/lib/admin";
 import { mensagemDeErro } from "@/lib/errors";
 import { getSupabaseEnv } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
-import type { AuthState, StatusQuestao } from "@/lib/types";
+import type { AuthState, QuestaoAdmin, StatusQuestao } from "@/lib/types";
 
 function texto(formData: FormData, campo: string): string {
   const valor = formData.get(campo);
@@ -106,4 +106,38 @@ export async function mudarStatusQuestao(_prev: AuthState, formData: FormData): 
     possivelmente_desatualizada: "Questão marcada como possivelmente desatualizada.",
   };
   return { message: mensagens[status] };
+}
+
+export async function despublicarQuestoesTeste(_prev: AuthState): Promise<AuthState> {
+  void _prev;
+  const ctx = await clienteAdmin();
+  if ("error" in ctx) return { error: ctx.error };
+  const { supabase } = ctx;
+
+  const { data, error } = await supabase.rpc("admin_listar_questoes", { p_status: "publicado" });
+  if (error) return { error: mensagemDeErro(error) };
+
+  const questoes = (data ?? []) as unknown as QuestaoAdmin[];
+  const alvos = questoes.filter(
+    (questao) => questao.banca.trim().toLocaleLowerCase("pt-BR") === "teste",
+  );
+  if (alvos.length === 0) {
+    return { message: "Nenhuma questão publicada da banca Teste para despublicar." };
+  }
+
+  for (const questao of alvos) {
+    const { error: erroStatus } = await supabase.rpc("admin_mudar_status", {
+      p_id: questao.id,
+      p_status: "rascunho",
+    });
+    if (erroStatus) return { error: mensagemDeErro(erroStatus) };
+  }
+
+  revalidatePath("/admin");
+  return {
+    message:
+      alvos.length === 1
+        ? "1 questão da banca Teste foi despublicada."
+        : `${alvos.length} questões da banca Teste foram despublicadas.`,
+  };
 }

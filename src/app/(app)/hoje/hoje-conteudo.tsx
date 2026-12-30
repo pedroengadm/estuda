@@ -73,8 +73,10 @@ export function HojeConteudo({
   const desforraFinalizada =
     desforra.id && desforra.status === "finalizado" ? desforra : null;
 
-  const refeitas = Math.min(caderno.total, caderno.refeitas_hoje);
-  const restantesCaderno = Math.max(0, caderno.total - refeitas);
+  const restantesCaderno = Math.max(
+    0,
+    caderno.total - Math.min(caderno.total, caderno.refeitas_hoje),
+  );
   const cadernoPendente = caderno.total > 0 && restantesCaderno > 0;
   const percentualMeta = Math.min(100, Math.max(0, meta.percentual));
 
@@ -300,7 +302,9 @@ export function HojeConteudo({
           texto={
             caderno.total === 0
               ? "Nenhum erro para revisar por enquanto"
-              : `${refeitas} de ${caderno.total} refeitas hoje`
+              : restantesCaderno === 0
+                ? "Tudo revisado hoje"
+                : `${restantesCaderno} para revisar`
           }
           href="/caderno"
           icone={<IconeLivro className="h-5 w-5" strokeWidth={1.7} />}
