@@ -275,6 +275,53 @@ export type ResultadoDesforra = {
   }[];
 };
 
+export type StatusTreinoLivre = "em_andamento" | "finalizada" | "encerrada";
+
+export type TreinoLivreRodada = {
+  id: string;
+  dia: string;
+  materia_id: string | null;
+  materia: string | null;
+  tamanho_solicitado: number;
+  total: number;
+  status: StatusTreinoLivre;
+  iniciado_em: string;
+  terminada_em: string | null;
+  respondidas?: number;
+};
+
+export type TreinoLivrePayload = {
+  rodada: TreinoLivreRodada;
+  questoes: QuestaoSimulado[];
+};
+
+export type ResultadoTreinoLivre = {
+  rodada: Omit<TreinoLivreRodada, "respondidas">;
+  resultado: {
+    acertos: number;
+    erros: number;
+    total: number;
+    percentual: number;
+  };
+  questoes: {
+    ordem: number;
+    materia: string;
+    assunto: string;
+    banca: string;
+    ano: number;
+    is_teste: boolean;
+    gabarito_tipo: "preliminar" | "definitivo";
+    resposta: string | null;
+    gabarito: string | null;
+    correta: boolean | null;
+  }[];
+};
+
+export type MateriaOpcao = {
+  id: string;
+  nome: string;
+};
+
 export type RespostaCaderno = CorrecaoResposta & {
   pontos: number;
 };

@@ -10,6 +10,7 @@ import {
   IconeLivro,
   IconeRaio,
   IconeRepetir,
+  IconeTreino,
 } from "@/components/icons";
 import { primeiroNome } from "@/lib/format";
 import type { DesempenhoMateria, ResumoUsuario } from "@/lib/types";
@@ -321,6 +322,14 @@ export function HojeConteudo({
           href={sprintFinalizado ? `/sprint/resultado?sprint=${sprintFinalizado.id}` : "/sprint"}
           icone={<IconeRaio className="h-5 w-5" strokeWidth={1.7} />}
           iconeClasse="bg-[#f6eedc] text-[#8a6110]"
+        />
+
+        <LinhaAcao
+          titulo="Treino livre"
+          texto="Monte uma rodada de 10, 20 ou 30 questões reais"
+          href="/treino-livre"
+          icone={<IconeTreino className="h-5 w-5" strokeWidth={1.7} />}
+          iconeClasse="bg-[#e7f1ed] text-[#1f6b4f]"
         />
 
         <LinhaAcao

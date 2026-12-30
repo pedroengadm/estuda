@@ -34,7 +34,13 @@
 //     texto é guardado como texto puro, aluno não lê/insere/altera direto nem
 //     chama RPCs administrativas, anônimo bloqueado, admin lista e muda status
 //     (nova/planejada/feita), B não interfere e service_role lê com grant
-//     explícito.
+//     explícito;
+//   * cobre a migração 010 (Treino livre): aluno não escreve direto nas tabelas
+//     novas nem chama funções internas, anônimo bloqueado, disponibilidade só
+//     com questões reais, início/retomada/resposta/finalização/resultado/
+//     encerramento por RPCs com gabarito só após responder, isolamento entre A
+//     e B, rodada única em aberto e novas rodadas no mesmo dia, sem pontuação
+//     própria, e service_role com grants explícitos.
 //
 // Para a seção 006 são necessários:
 //   * SUPABASE_SERVICE_ROLE_KEY no .env.local (usada só para criar/limpar os
@@ -2362,6 +2368,334 @@ check(
   resumir({
     sugestoes: limpezaSug009.error?.message ?? "ok",
     admin: limpezaAdmin009.error?.message ?? "ok",
+  }),
+);
+
+// ---------------------------------------------------------------------------
+// 11. Migração 010: Treino livre
+// ---------------------------------------------------------------------------
+const escritas010 = [
+  {
+    tabela: "treino_livre_rodadas",
+    inserir: {
+      user_id: idA,
+      concurso_id: CONCURSO,
+      tamanho_solicitado: 10,
+      total: 1,
+    },
+    alterar: { status: "encerrada" },
+    filtro: ["user_id", idA],
+  },
+  {
+    tabela: "treino_livre_questoes",
+    inserir: { rodada_id: randomUUID(), questao_id: randomUUID(), ordem: 1 },
+    alterar: { resposta: "A", correta: true, respondida_em: new Date().toISOString() },
+    filtro: ["ordem", 1],
+  },
+];
+for (const t of escritas010) {
+  await deveFalhar(
+    `010: aluno NÃO insere ${t.tabela} direto`,
+    () => a.from(t.tabela).insert(t.inserir),
+    PERM,
+  );
+  await deveFalhar(
+    `010: aluno NÃO altera ${t.tabela} direto`,
+    () => a.from(t.tabela).update(t.alterar).eq(t.filtro[0], t.filtro[1]).select(t.filtro[0]),
+    PERM,
+  );
+  await deveFalhar(
+    `010: aluno NÃO apaga ${t.tabela} direto`,
+    () => a.from(t.tabela).delete().eq(t.filtro[0], t.filtro[1]).select(t.filtro[0]),
+    PERM,
+  );
+  await devePassar(`010: aluno lê ${t.tabela} via RLS (sem escrita)`, () =>
+    a.from(t.tabela).select("*").limit(1),
+  );
+  await deveFalhar(`010: anônimo NÃO lê ${t.tabela}`, () => anon.from(t.tabela).select("*").limit(1), PERM);
+}
+
+await deveFalhar(
+  "010: aluno NÃO executa treino_livre_payload",
+  () => a.rpc("treino_livre_payload", { p_rodada_id: randomUUID() }),
+  PERM,
+);
+await deveFalhar(
+  "010: aluno NÃO executa ultimas_tentativas_usuario",
+  () => a.rpc("ultimas_tentativas_usuario", { p_uid: idA }),
+  PERM,
+);
+await deveFalhar(
+  "010: aluno NÃO executa contar_respondidas_dia",
+  () => a.rpc("contar_respondidas_dia", { p_uid: idA, p_dia: diaHoje }),
+  PERM,
+);
+
+const rpcs010Anon = [
+  ["treino_livre_disponiveis", { p_materia_id: null }],
+  ["iniciar_treino_livre", { p_materia_id: null, p_tamanho: 10 }],
+  ["treino_livre_aberto", null],
+  ["responder_treino_livre", { p_treino_questao_id: randomUUID(), p_resposta: "A" }],
+  ["finalizar_treino_livre", { p_rodada_id: randomUUID() }],
+  ["resultado_treino_livre", { p_rodada_id: randomUUID() }],
+  ["encerrar_treino_livre", null],
+];
+for (const [nome, params] of rpcs010Anon) {
+  await deveFalhar(
+    `010: anônimo NÃO executa ${nome}`,
+    () => (params ? anon.rpc(nome, params) : anon.rpc(nome)),
+    PERM,
+  );
+}
+
+await deveFalhar(
+  "010: tamanho inválido é rejeitado",
+  () => a.rpc("iniciar_treino_livre", { p_materia_id: null, p_tamanho: 15 }),
+  /tamanho do treino livre inválido/i,
+);
+await deveFalhar(
+  "010: matéria inválida é rejeitada",
+  () => a.rpc("treino_livre_disponiveis", { p_materia_id: randomUUID() }),
+  /matéria inválida/i,
+);
+
+const dispResp010 = await a.rpc("treino_livre_disponiveis", { p_materia_id: null });
+const disp010 = typeof dispResp010.data === "number" ? dispResp010.data : -1;
+check(
+  "010: aluno consulta disponibilidade de questões reais",
+  !dispResp010.error && disp010 >= 0,
+  dispResp010.error?.message ?? resumir(dispResp010.data),
+);
+const abertoInicial010 = await a.rpc("treino_livre_aberto");
+check(
+  "010: aluno sem rodada aberta recebe null",
+  !abertoInicial010.error && abertoInicial010.data === null,
+  abertoInicial010.error?.message ?? resumir(abertoInicial010.data),
+);
+
+let idRodada010 = null;
+let inicio010 = null;
+
+if (disp010 > 0) {
+  const pontosAntes010 = await service
+    .from("pontuacoes")
+    .select("id", { count: "exact", head: true })
+    .eq("user_id", idA);
+
+  inicio010 = await a.rpc("iniciar_treino_livre", { p_materia_id: null, p_tamanho: 10 });
+  const rodada010 = inicio010.data;
+  const questoes010 = Array.isArray(rodada010?.questoes) ? rodada010.questoes : [];
+  idRodada010 = rodada010?.rodada?.id ?? null;
+  const totalEsperado010 = Math.min(10, disp010);
+  check(
+    "010: aluno inicia treino livre só com questões reais e sem gabarito",
+    !inicio010.error &&
+      !!idRodada010 &&
+      rodada010?.rodada?.status === "em_andamento" &&
+      rodada010?.rodada?.tamanho_solicitado === 10 &&
+      rodada010?.rodada?.total === totalEsperado010 &&
+      questoes010.length === totalEsperado010 &&
+      questoes010.every(
+        (q) =>
+          q.is_teste === false &&
+          q.resposta === null &&
+          q.correta === null &&
+          q.gabarito === null &&
+          Array.isArray(q.alternativas) &&
+          q.alternativas.length >= 2,
+      ),
+    inicio010.error?.message ??
+      resumir({ rodada: rodada010?.rodada, n: questoes010.length, esperado: totalEsperado010 }),
+  );
+
+  if (idRodada010) {
+    await deveFalhar(
+      "010: segunda rodada em aberto é recusada",
+      () => a.rpc("iniciar_treino_livre", { p_materia_id: null, p_tamanho: 10 }),
+      /já tem um treino livre em andamento/i,
+    );
+
+    const leituraA010 = await a
+      .from("treino_livre_rodadas")
+      .select("id")
+      .eq("id", idRodada010)
+      .maybeSingle();
+    const leituraB010 = await b
+      .from("treino_livre_rodadas")
+      .select("id")
+      .eq("user_id", idA);
+    check(
+      "010: RLS deixa A ler a própria rodada e não mostra a de A para B",
+      !leituraA010.error &&
+        leituraA010.data?.id === idRodada010 &&
+        !leituraB010.error &&
+        Array.isArray(leituraB010.data) &&
+        leituraB010.data.length === 0,
+      leituraA010.error?.message ?? leituraB010.error?.message ?? resumir(leituraB010.data),
+    );
+
+    const primeira010 = questoes010[0];
+    await deveFalhar(
+      "010: aluno B NÃO responde questão do treino de A",
+      () =>
+        b.rpc("responder_treino_livre", {
+          p_treino_questao_id: primeira010.id,
+          p_resposta: primeira010.alternativas[0].letra,
+        }),
+      /não encontrada/i,
+    );
+    await deveFalhar(
+      "010: alternativa inválida é rejeitada",
+      () =>
+        a.rpc("responder_treino_livre", {
+          p_treino_questao_id: primeira010.id,
+          p_resposta: "Z",
+        }),
+      /alternativa inválida/i,
+    );
+    const letra010 = primeira010.alternativas[0].letra;
+    const resp010 = await a.rpc("responder_treino_livre", {
+      p_treino_questao_id: primeira010.id,
+      p_resposta: letra010,
+    });
+    check(
+      "010: resposta é salva na hora e revela o gabarito depois de responder",
+      !resp010.error &&
+        resp010.data?.resposta === letra010 &&
+        typeof resp010.data?.correta === "boolean" &&
+        typeof resp010.data?.gabarito === "string",
+      resp010.error?.message ?? resumir(resp010.data),
+    );
+
+    const aberto010 = await a.rpc("treino_livre_aberto");
+    const qAbertas010 = Array.isArray(aberto010.data?.questoes) ? aberto010.data.questoes : [];
+    const qRespondida010 = qAbertas010.find((q) => q.id === primeira010.id);
+    check(
+      "010: retomar devolve a mesma rodada com a resposta e mantém pendentes sem gabarito",
+      !aberto010.error &&
+        aberto010.data?.rodada?.id === idRodada010 &&
+        qRespondida010?.resposta === letra010 &&
+        typeof qRespondida010?.gabarito === "string" &&
+        qAbertas010
+          .filter((q) => q.id !== primeira010.id)
+          .every((q) => q.resposta === null && q.correta === null && q.gabarito === null),
+      aberto010.error?.message ?? resumir(aberto010.data?.rodada),
+    );
+
+    if (questoes010.length > 1) {
+      await deveFalhar(
+        "010: finalizar com questões pendentes é recusado",
+        () => a.rpc("finalizar_treino_livre", { p_rodada_id: idRodada010 }),
+        /sem resposta/i,
+      );
+    }
+
+    const errosRespostas010 = [];
+    for (let i = 1; i < questoes010.length; i += 1) {
+      const r = await a.rpc("responder_treino_livre", {
+        p_treino_questao_id: questoes010[i].id,
+        p_resposta: questoes010[i].alternativas[0].letra,
+      });
+      if (r.error) errosRespostas010.push(r.error.message);
+    }
+    check(
+      "010: aluno responde todas as questões da rodada",
+      errosRespostas010.length === 0,
+      resumir(errosRespostas010),
+    );
+
+    await deveFalhar(
+      "010: aluno B NÃO finaliza treino de A",
+      () => b.rpc("finalizar_treino_livre", { p_rodada_id: idRodada010 }),
+      /não encontrado/i,
+    );
+    const fim010 = await a.rpc("finalizar_treino_livre", { p_rodada_id: idRodada010 });
+    const resultado010 = fim010.data;
+    check(
+      "010: finalizar mostra acertos, erros e gabarito de todas as questões",
+      !fim010.error &&
+        resultado010?.rodada?.status === "finalizada" &&
+        resultado010?.resultado?.total === questoes010.length &&
+        resultado010?.resultado?.acertos + resultado010?.resultado?.erros === questoes010.length &&
+        Array.isArray(resultado010?.questoes) &&
+        resultado010.questoes.length === questoes010.length &&
+        resultado010.questoes.every(
+          (q) =>
+            typeof q.resposta === "string" &&
+            typeof q.gabarito === "string" &&
+            typeof q.correta === "boolean",
+        ),
+      fim010.error?.message ?? resumir(resultado010?.resultado),
+    );
+    await deveFalhar(
+      "010: aluno B NÃO lê resultado do treino de A",
+      () => b.rpc("resultado_treino_livre", { p_rodada_id: idRodada010 }),
+      /não encontrado/i,
+    );
+
+    const leituraServico010 = await service
+      .from("treino_livre_rodadas")
+      .select("id")
+      .eq("id", idRodada010)
+      .maybeSingle();
+    check(
+      "010: service_role lê rodada de treino com grant explícito",
+      !leituraServico010.error && leituraServico010.data?.id === idRodada010,
+      leituraServico010.error?.message ?? resumir(leituraServico010.data),
+    );
+
+    const inicioOutra010 = await a.rpc("iniciar_treino_livre", {
+      p_materia_id: null,
+      p_tamanho: 10,
+    });
+    check(
+      "010: permite outra rodada no mesmo dia após finalizar",
+      !inicioOutra010.error &&
+        !!inicioOutra010.data?.rodada?.id &&
+        inicioOutra010.data.rodada.id !== idRodada010 &&
+        inicioOutra010.data.rodada.status === "em_andamento",
+      inicioOutra010.error?.message ?? resumir(inicioOutra010.data?.rodada),
+    );
+    if (inicioOutra010.data?.rodada?.id) {
+      const encerrar010 = await a.rpc("encerrar_treino_livre");
+      check(
+        "010: aluno encerra a rodada em andamento",
+        !encerrar010.error &&
+          encerrar010.data?.id === inicioOutra010.data.rodada.id &&
+          encerrar010.data?.status === "encerrada",
+        encerrar010.error?.message ?? resumir(encerrar010.data),
+      );
+    }
+
+    const pontosDepois010 = await service
+      .from("pontuacoes")
+      .select("id", { count: "exact", head: true })
+      .eq("user_id", idA);
+    check(
+      "010: treino livre não cria pontuação própria",
+      !pontosAntes010.error &&
+        !pontosDepois010.error &&
+        pontosAntes010.count === pontosDepois010.count,
+      resumir({ antes: pontosAntes010.count, depois: pontosDepois010.count }),
+    );
+  }
+} else {
+  check("010: não há questões reais publicadas para iniciar o fluxo", true, "disponiveis=0");
+  await deveFalhar(
+    "010: sem questões reais, iniciar treino livre é recusado",
+    () => a.rpc("iniciar_treino_livre", { p_materia_id: null, p_tamanho: 10 }),
+    /não há questões reais publicadas suficientes/i,
+  );
+}
+
+const limpeza010A = await service.from("treino_livre_rodadas").delete().eq("user_id", idA);
+const limpeza010B = await service.from("treino_livre_rodadas").delete().eq("user_id", idB);
+check(
+  "010: rodadas de treino dos testes removidas via service_role",
+  !limpeza010A.error && !limpeza010B.error,
+  resumir({
+    a: limpeza010A.error?.message ?? "ok",
+    b: limpeza010B.error?.message ?? "ok",
   }),
 );
 

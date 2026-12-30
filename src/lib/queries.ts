@@ -9,11 +9,13 @@ import type {
   DesempenhoMateria,
   MaterialAdmin,
   MaterialAluno,
+  MateriaOpcao,
   MeuPlano,
   Plano,
   ResultadoDesforra,
   ResultadoSimulado,
   ResultadoSprint,
+  ResultadoTreinoLivre,
   ResumoUsuario,
   SugestaoAdmin,
 } from "./types";
@@ -52,6 +54,28 @@ export const getDesempenho = cache(async (): Promise<DesempenhoMateria[]> => {
   if (error) throw new Error(mensagemDeErro(error));
   return (data ?? []) as unknown as DesempenhoMateria[];
 });
+
+export const getMateriasCatalogo = cache(async (): Promise<MateriaOpcao[]> => {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("materias")
+    .select("id, nome")
+    .order("ordem")
+    .order("nome");
+  if (error) throw new Error(mensagemDeErro(error));
+  return (data ?? []) as MateriaOpcao[];
+});
+
+export async function finalizarEObterResultadoTreinoLivre(
+  rodadaId: string,
+): Promise<ResultadoTreinoLivre> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("finalizar_treino_livre", {
+    p_rodada_id: rodadaId,
+  });
+  if (error) throw new Error(mensagemDeErro(error));
+  return data as unknown as ResultadoTreinoLivre;
+}
 
 /**
  * Finaliza (se necessário) e devolve o resultado de um simulado do próprio usuário.

@@ -173,6 +173,15 @@ export function IconeRepetir(props: IconProps) {
   );
 }
 
+export function IconeTreino(props: IconProps) {
+  return (
+    <Icone {...props}>
+      <path d="M5 4h14v16H5z" />
+      <path d="M9 8h6M9 12h6M9 16h4" />
+    </Icone>
+  );
+}
+
 export function IconeCasa(props: IconProps) {
   return (
     <Icone {...props}>

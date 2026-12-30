@@ -2,9 +2,9 @@ import { IconeCheck, IconeX } from "@/components/icons";
 import { formatarDia } from "@/lib/format";
 
 type ResumoProvaProps = {
-  tipo: "Simulado" | "Sprint" | "Desforra";
+  tipo: "Simulado" | "Sprint" | "Desforra" | "Treino livre";
   dia: string;
-  pontos: number;
+  pontos?: number | null;
   acertos: number;
   total: number;
   percentual: number;
@@ -33,7 +33,17 @@ export function ResumoProva({
         </p>
         {subtitulo && <p className="mt-1 text-xs font-medium text-[#b6bfce]">{subtitulo}</p>}
         <p className="mt-4 text-[42px] font-extrabold leading-none tabular-nums tracking-[-0.04em]">
-          {pontos} <span className="text-base font-semibold text-[#b6bfce]">pontos</span>
+          {typeof pontos === "number" ? (
+            <>
+              {pontos} <span className="text-base font-semibold text-[#b6bfce]">pontos</span>
+            </>
+          ) : (
+            <>
+              {acertos}
+              <span className="text-2xl font-bold text-[#b6bfce]">/{total}</span>{" "}
+              <span className="text-base font-semibold text-[#b6bfce]">acertos</span>
+            </>
+          )}
         </p>
         <div className="mt-5 grid grid-cols-3 gap-2 rounded-2xl bg-[#162744] p-3 text-center">
           <div>

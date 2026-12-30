@@ -3379,6 +3379,555 @@ const servicoLe009 = await comoService(async () => {
 check('009: service_role lê sugestões direto com o grant explícito', servicoLe009 === 5, servicoLe009);
 
 // ---------------------------------------------------------------------------
+// 17. Migração 010: Treino livre
+// ---------------------------------------------------------------------------
+const migracao010Sql = await fs.readFile(
+  path.join(root, 'supabase/migrations/010_treino_livre.sql'),
+  'utf8',
+);
+try {
+  await db.exec(migracao010Sql);
+  check('010 aplica depois de 001–009 sem erros', true);
+} catch (e) {
+  check('010 aplica depois de 001–009 sem erros', false, msgErro(e));
+  process.exit(1);
+}
+
+const rls010 = (
+  await db.query(`
+    select count(*) filter (where c.relrowsecurity)::int as com_rls,
+           count(*)::int as total
+      from pg_class c
+      join pg_namespace n on n.oid = c.relnamespace
+     where n.nspname = 'public'
+       and c.relname in ('treino_livre_rodadas', 'treino_livre_questoes')
+  `)
+).rows[0];
+check(
+  '010 cria as tabelas do treino livre com RLS habilitado',
+  rls010.total === 2 && rls010.com_rls === 2,
+  JSON.stringify(rls010),
+);
+
+const privilegios010 = (
+  await db.query(`
+    select
+      has_table_privilege('service_role', 'public.treino_livre_rodadas', 'SELECT') as sv_r_sel,
+      has_table_privilege('service_role', 'public.treino_livre_rodadas', 'INSERT') as sv_r_ins,
+      has_table_privilege('service_role', 'public.treino_livre_rodadas', 'UPDATE') as sv_r_upd,
+      has_table_privilege('service_role', 'public.treino_livre_rodadas', 'DELETE') as sv_r_del,
+      has_table_privilege('service_role', 'public.treino_livre_questoes', 'SELECT') as sv_q_sel,
+      has_table_privilege('service_role', 'public.treino_livre_questoes', 'INSERT') as sv_q_ins,
+      has_table_privilege('service_role', 'public.treino_livre_questoes', 'UPDATE') as sv_q_upd,
+      has_table_privilege('service_role', 'public.treino_livre_questoes', 'DELETE') as sv_q_del,
+      has_table_privilege('authenticated', 'public.treino_livre_rodadas', 'SELECT') as auth_r_sel,
+      has_table_privilege('authenticated', 'public.treino_livre_rodadas', 'INSERT') as auth_r_ins,
+      has_table_privilege('authenticated', 'public.treino_livre_rodadas', 'UPDATE') as auth_r_upd,
+      has_table_privilege('authenticated', 'public.treino_livre_rodadas', 'DELETE') as auth_r_del,
+      has_table_privilege('authenticated', 'public.treino_livre_questoes', 'SELECT') as auth_q_sel,
+      has_table_privilege('authenticated', 'public.treino_livre_questoes', 'INSERT') as auth_q_ins,
+      has_table_privilege('authenticated', 'public.treino_livre_questoes', 'UPDATE') as auth_q_upd,
+      has_table_privilege('authenticated', 'public.treino_livre_questoes', 'DELETE') as auth_q_del,
+      has_table_privilege('anon', 'public.treino_livre_rodadas', 'SELECT') as anon_r_sel,
+      has_table_privilege('anon', 'public.treino_livre_questoes', 'SELECT') as anon_q_sel,
+      has_function_privilege('authenticated', 'public.iniciar_treino_livre(uuid,integer)', 'EXECUTE') as auth_fn_iniciar,
+      has_function_privilege('authenticated', 'public.treino_livre_disponiveis(uuid)', 'EXECUTE') as auth_fn_disp,
+      has_function_privilege('authenticated', 'public.treino_livre_aberto()', 'EXECUTE') as auth_fn_aberto,
+      has_function_privilege('authenticated', 'public.responder_treino_livre(uuid,text)', 'EXECUTE') as auth_fn_resp,
+      has_function_privilege('authenticated', 'public.finalizar_treino_livre(uuid)', 'EXECUTE') as auth_fn_fin,
+      has_function_privilege('authenticated', 'public.resultado_treino_livre(uuid)', 'EXECUTE') as auth_fn_res,
+      has_function_privilege('authenticated', 'public.encerrar_treino_livre()', 'EXECUTE') as auth_fn_enc,
+      has_function_privilege('anon', 'public.iniciar_treino_livre(uuid,integer)', 'EXECUTE') as anon_fn_iniciar,
+      has_function_privilege('authenticated', 'public.treino_livre_payload(uuid)', 'EXECUTE') as auth_fn_payload,
+      has_function_privilege('authenticated', 'public.ultimas_tentativas_usuario(uuid)', 'EXECUTE') as auth_fn_hist
+  `)
+).rows[0];
+check(
+  '010 dá grants explícitos: DML só ao service_role, SELECT próprio ao authenticated e RPCs certas',
+  privilegios010.sv_r_sel && privilegios010.sv_r_ins && privilegios010.sv_r_upd && privilegios010.sv_r_del &&
+    privilegios010.sv_q_sel && privilegios010.sv_q_ins && privilegios010.sv_q_upd && privilegios010.sv_q_del &&
+    privilegios010.auth_r_sel && privilegios010.auth_q_sel &&
+    !privilegios010.auth_r_ins && !privilegios010.auth_r_upd && !privilegios010.auth_r_del &&
+    !privilegios010.auth_q_ins && !privilegios010.auth_q_upd && !privilegios010.auth_q_del &&
+    !privilegios010.anon_r_sel && !privilegios010.anon_q_sel &&
+    privilegios010.auth_fn_iniciar && privilegios010.auth_fn_disp && privilegios010.auth_fn_aberto &&
+    privilegios010.auth_fn_resp && privilegios010.auth_fn_fin && privilegios010.auth_fn_res &&
+    privilegios010.auth_fn_enc && !privilegios010.anon_fn_iniciar &&
+    !privilegios010.auth_fn_payload && !privilegios010.auth_fn_hist,
+  JSON.stringify(privilegios010),
+);
+
+const CONCURSO010 = 'c0100000-0000-4000-8000-000000000010';
+const CARGO010 = 'ca010000-0000-4000-8000-000000000010';
+await db.query(
+  "insert into public.concursos (id, slug, nome, uf) values ($1, 'treino-livre-010', 'Concurso treino livre 010', 'BA')",
+  [CONCURSO010],
+);
+await db.query(
+  "insert into public.cargos (id, concurso_id, slug, nome) values ($1, $2, 'soldado', 'Soldado')",
+  [CARGO010, CONCURSO010],
+);
+
+async function criarQuestao010({
+  id,
+  materiaId,
+  numero,
+  isTeste = false,
+  status = 'publicado',
+  ativo = true,
+  anulada = false,
+}) {
+  await db.exec('begin');
+  try {
+    await db.query(
+      `insert into public.questoes
+         (id, materia_id, assunto, banca, ano, numero, enunciado, origem_url,
+          gabarito_tipo, correta, anulada, is_teste, ativo, status)
+       values ($1,$2,'Treino livre 010',$3,2026,$4,$5,'https://exemplo.test/prova-010.pdf',
+               'definitivo',$6,$7,$8,$9,$10)`,
+      [
+        id,
+        materiaId,
+        isTeste ? 'Teste' : 'FCC',
+        numero,
+        `Questão 010 ${numero}`,
+        anulada ? null : 'A',
+        anulada,
+        isTeste,
+        ativo,
+        status,
+      ],
+    );
+    for (let i = 0; i < 5; i += 1) {
+      const letra = String.fromCharCode(65 + i);
+      await db.query(
+        'insert into public.alternativas (questao_id, ordem, letra, texto) values ($1,$2,$3,$4)',
+        [id, i + 1, letra, `Alternativa ${letra} da questão ${numero}`],
+      );
+    }
+    await db.query(
+      'insert into public.questao_concursos (questao_id, concurso_id) values ($1,$2)',
+      [id, CONCURSO010],
+    );
+    await db.exec('commit');
+  } catch (e) {
+    try { await db.exec('rollback'); } catch { /* já encerrada */ }
+    throw e;
+  }
+}
+
+const q010Id = (n) => `f0100000-0000-4000-8000-${String(n).padStart(12, '0')}`;
+const Q010_MAT = Array.from({ length: 13 }, (_, i) => q010Id(i + 1));
+const Q010_RLM = Array.from({ length: 4 }, (_, i) => q010Id(21 + i));
+for (let i = 0; i < Q010_MAT.length; i += 1) {
+  await criarQuestao010({ id: Q010_MAT[i], materiaId: MAT, numero: 1000 + i });
+}
+for (let i = 0; i < Q010_RLM.length; i += 1) {
+  await criarQuestao010({ id: Q010_RLM[i], materiaId: MAT_RLM, numero: 1100 + i });
+}
+const Q010_TESTE = q010Id(31);
+const Q010_RASCUNHO = q010Id(32);
+const Q010_ANULADA = q010Id(33);
+const Q010_INATIVA = q010Id(34);
+await criarQuestao010({ id: Q010_TESTE, materiaId: MAT, numero: 1200, isTeste: true });
+await criarQuestao010({ id: Q010_RASCUNHO, materiaId: MAT, numero: 1201, status: 'rascunho' });
+await criarQuestao010({ id: Q010_ANULADA, materiaId: MAT, numero: 1202, anulada: true });
+await criarQuestao010({ id: Q010_INATIVA, materiaId: MAT, numero: 1203, ativo: false });
+
+const U010A = '11111111-1111-4111-8111-000000000061';
+const U010B = '11111111-1111-4111-8111-000000000062';
+const U010C = '11111111-1111-4111-8111-000000000063';
+const U010D = '11111111-1111-4111-8111-000000000064';
+for (const [id, email, nome] of [
+  [U010A, 'u010a@teste.local', 'Usuario 010 A'],
+  [U010B, 'u010b@teste.local', 'Usuario 010 B'],
+  [U010C, 'u010c@teste.local', 'Usuario 010 C'],
+  [U010D, 'u010d@teste.local', 'Usuario 010 D'],
+]) {
+  await criarUsuario(id, email, nome);
+  await db.query('update public.profiles set concurso_id = $1, cargo_id = $2 where id = $3', [
+    CONCURSO010,
+    CARGO010,
+    id,
+  ]);
+}
+
+const disp010Variado = await rpc(U010A, 'treino_livre_disponiveis', [null]);
+const disp010Mat = await rpc(U010A, 'treino_livre_disponiveis', [MAT]);
+const disp010Rlm = await rpc(U010A, 'treino_livre_disponiveis', [MAT_RLM]);
+check(
+  '010: disponibilidade conta só questões reais publicadas elegíveis (ignora teste/rascunho/anulada/inativa)',
+  disp010Variado === 17 && disp010Mat === 13 && disp010Rlm === 4,
+  JSON.stringify({ disp010Variado, disp010Mat, disp010Rlm }),
+);
+await esperaErro(
+  '010: matéria inválida é rejeitada na disponibilidade',
+  () => rpc(U010A, 'treino_livre_disponiveis', [q010Id(999)]),
+  'matéria inválida',
+);
+
+await como(U010D, async () => {
+  await esperaErro(
+    '010: aluno NÃO insere rodada de treino direto',
+    () => db.query(
+      "insert into public.treino_livre_rodadas (user_id, concurso_id, tamanho_solicitado, total) values ($1,$2,10,1)",
+      [U010D, CONCURSO010],
+    ),
+    'permission denied',
+  );
+  await esperaErro(
+    '010: aluno NÃO insere questão de treino direto',
+    () => db.query(
+      "insert into public.treino_livre_questoes (rodada_id, questao_id, ordem) values (gen_random_uuid(), $1, 1)",
+      [Q010_MAT[0]],
+    ),
+    'permission denied',
+  );
+  await esperaErro(
+    '010: aluno NÃO altera rodada de treino direto',
+    () => db.query("update public.treino_livre_rodadas set status = 'encerrada'"),
+    'permission denied',
+  );
+  await esperaErro(
+    '010: aluno NÃO executa treino_livre_payload',
+    () => db.query('select public.treino_livre_payload(gen_random_uuid())'),
+    'permission denied',
+  );
+  await esperaErro(
+    '010: aluno NÃO executa ultimas_tentativas_usuario',
+    () => db.query('select * from public.ultimas_tentativas_usuario($1)', [U010D]),
+    'permission denied',
+  );
+  await esperaErro(
+    '010: aluno NÃO executa contar_respondidas_dia',
+    () => db.query('select public.contar_respondidas_dia($1, public.dia_atual())', [U010D]),
+    'permission denied',
+  );
+});
+await como(null, async () => {
+  await esperaErro('010: anônimo NÃO lê treino_livre_rodadas', () => db.query('select * from public.treino_livre_rodadas'), 'permission denied');
+  await esperaErro('010: anônimo NÃO lê treino_livre_questoes', () => db.query('select * from public.treino_livre_questoes'), 'permission denied');
+  await esperaErro('010: anônimo NÃO executa iniciar_treino_livre', () => db.query('select public.iniciar_treino_livre(null, 10)'), 'permission denied');
+});
+
+await db.exec('reset role; set role authenticated');
+await db.query("select set_config('request.jwt.claims', '', false)");
+await esperaErro(
+  '010: authenticated sem sessão NÃO inicia treino livre',
+  () => db.query('select public.iniciar_treino_livre(null, 10)'),
+  'não autenticado',
+);
+await db.exec('reset role');
+
+await esperaErro(
+  '010: tamanho fora de 10/20/30 é rejeitado',
+  () => rpc(U010A, 'iniciar_treino_livre', [null, 15]),
+  'tamanho do treino livre inválido',
+);
+
+// U010A: fluxo completo em RLM (4 reais), retomada, encerramento, rodadas ilimitadas, meta/desempenho.
+const tlA1 = await rpc(U010A, 'iniciar_treino_livre', [MAT_RLM, 10]);
+const qtlA1 = tlA1?.questoes ?? [];
+check(
+  '010: usa as disponíveis quando há menos que o pedido e não vaza gabarito',
+  tlA1?.rodada?.total === 4 &&
+    tlA1?.rodada?.tamanho_solicitado === 10 &&
+    tlA1?.rodada?.status === 'em_andamento' &&
+    tlA1?.rodada?.materia_id === MAT_RLM &&
+    tlA1?.rodada?.dia === (await db.query('select public.dia_atual()::text as dia')).rows[0].dia &&
+    qtlA1.length === 4 &&
+    JSON.stringify(qtlA1.map((q) => q.ordem)) === JSON.stringify([1, 2, 3, 4]) &&
+    qtlA1.every((q) => q.is_teste === false && Q010_RLM.includes(q.questao_id)) &&
+    qtlA1.every((q) => q.resposta === null && q.correta === null && q.gabarito === null),
+  JSON.stringify({ rodada: tlA1?.rodada, ids: qtlA1.map((q) => q.questao_id) }),
+);
+await esperaErro(
+  '010: segunda rodada em aberto é rejeitada',
+  () => rpc(U010A, 'iniciar_treino_livre', [MAT_RLM, 10]),
+  'já tem um treino livre em andamento',
+);
+
+const visiveis010A = await como(U010A, async () => (
+  await db.query(`
+    select (select count(*)::int from public.treino_livre_rodadas) as rodadas,
+           (select count(*)::int from public.treino_livre_questoes) as questoes
+  `)
+).rows[0]);
+const visiveis010D = await como(U010D, async () => (
+  await db.query(`
+    select (select count(*)::int from public.treino_livre_rodadas) as rodadas,
+           (select count(*)::int from public.treino_livre_questoes) as questoes
+  `)
+).rows[0]);
+check(
+  '010: aluno lê a própria rodada/questões e outro aluno não vê nada (RLS)',
+  visiveis010A.rodadas === 1 && visiveis010A.questoes === 4 &&
+    visiveis010D.rodadas === 0 && visiveis010D.questoes === 0,
+  JSON.stringify({ visiveis010A, visiveis010D }),
+);
+
+await esperaErro(
+  '010: alternativa inválida é rejeitada',
+  () => rpc(U010A, 'responder_treino_livre', [qtlA1[0].id, 'Z']),
+  'alternativa inválida',
+);
+await esperaErro(
+  '010: outro aluno não responde questão do treino alheio',
+  () => rpc(U010D, 'responder_treino_livre', [qtlA1[0].id, 'A']),
+  'não encontrada',
+);
+const resp010A1 = await rpc(U010A, 'responder_treino_livre', [qtlA1[0].id, 'B']);
+check(
+  '010: resposta errada é corrigida na hora, revela gabarito e entra no caderno',
+  resp010A1?.resposta === 'B' && resp010A1?.correta === false && resp010A1?.gabarito === 'A' &&
+    (await db.query('select total_erros from public.caderno_erros where user_id = $1 and questao_id = $2', [U010A, qtlA1[0].questao_id])).rows[0]?.total_erros === 1,
+  JSON.stringify(resp010A1),
+);
+const aberto010A = await rpc(U010A, 'treino_livre_aberto');
+const abertosPorId = new Map((aberto010A?.questoes ?? []).map((q) => [q.id, q]));
+check(
+  '010: retomar devolve a mesma rodada com a resposta salva e sem vazar o restante',
+  aberto010A?.rodada?.id === tlA1.rodada.id &&
+    aberto010A.questoes.length === 4 &&
+    abertosPorId.get(qtlA1[0].id)?.resposta === 'B' &&
+    abertosPorId.get(qtlA1[0].id)?.gabarito === 'A' &&
+    qtlA1.slice(1).every((q) => {
+      const atual = abertosPorId.get(q.id);
+      return atual?.resposta === null && atual?.correta === null && atual?.gabarito === null;
+    }),
+  JSON.stringify(aberto010A?.rodada),
+);
+const resp010A2 = await rpc(U010A, 'responder_treino_livre', [qtlA1[1].id, 'A']);
+check(
+  '010: resposta correta não entra no caderno',
+  resp010A2?.correta === true &&
+    (await db.query('select count(*)::int as n from public.caderno_erros where user_id = $1', [U010A])).rows[0].n === 1,
+  JSON.stringify(resp010A2),
+);
+await esperaErro(
+  '010: finalizar com questões pendentes é rejeitado',
+  () => rpc(U010A, 'finalizar_treino_livre', [tlA1.rodada.id]),
+  'sem resposta',
+);
+await esperaErro(
+  '010: outro aluno não finaliza treino alheio',
+  () => rpc(U010D, 'finalizar_treino_livre', [tlA1.rodada.id]),
+  'não encontrado',
+);
+const encerrada010A = await rpc(U010A, 'encerrar_treino_livre');
+check(
+  '010: aluno encerra a rodada em andamento',
+  encerrada010A?.id === tlA1.rodada.id && encerrada010A?.status === 'encerrada',
+  JSON.stringify(encerrada010A),
+);
+check(
+  '010: rodada encerrada não aparece mais como aberta',
+  (await rpc(U010A, 'treino_livre_aberto')) === null,
+);
+await esperaErro(
+  '010: não responde questão de rodada encerrada',
+  () => rpc(U010A, 'responder_treino_livre', [qtlA1[2].id, 'A']),
+  'encerrado',
+);
+await esperaErro(
+  '010: rodada encerrada não gera resultado',
+  () => rpc(U010A, 'resultado_treino_livre', [tlA1.rodada.id]),
+  'encerrado sem conclusão',
+);
+
+const tlA2 = await rpc(U010A, 'iniciar_treino_livre', [MAT_RLM, 10]);
+const qtlA2 = tlA2?.questoes ?? [];
+const respostasA1PorQuestao = new Map([
+  [qtlA1[0].questao_id, 'B'],
+  [qtlA1[1].questao_id, 'A'],
+]);
+check(
+  '010: nova rodada no mesmo dia usa prioridade (inéditas, errada, certa) e respeita 1 aberta',
+  tlA2?.rodada?.id !== tlA1.rodada.id &&
+    qtlA2.length === 4 &&
+    qtlA2.slice(0, 2).every((q) => !respostasA1PorQuestao.has(q.questao_id)) &&
+    qtlA2[2].questao_id === qtlA1[0].questao_id &&
+    qtlA2[3].questao_id === qtlA1[1].questao_id,
+  JSON.stringify(qtlA2.map((q) => q.questao_id)),
+);
+for (let i = 0; i < qtlA2.length; i += 1) {
+  await rpc(U010A, 'responder_treino_livre', [qtlA2[i].id, i % 2 === 0 ? 'A' : 'B']);
+}
+const res010A2 = await rpc(U010A, 'finalizar_treino_livre', [tlA2.rodada.id]);
+check(
+  '010: finalizar mostra acertos, erros, gabarito e não cria pontuação própria',
+  res010A2?.rodada?.status === 'finalizada' &&
+    res010A2?.resultado?.acertos === 2 &&
+    res010A2?.resultado?.erros === 2 &&
+    res010A2?.resultado?.total === 4 &&
+    res010A2?.resultado?.percentual === 50 &&
+    res010A2?.questoes?.length === 4 &&
+    res010A2.questoes.every((q) => typeof q.resposta === 'string' && typeof q.gabarito === 'string' && typeof q.correta === 'boolean') &&
+    !('pontuacao' in res010A2),
+  JSON.stringify({ resultado: res010A2?.resultado, rodada: res010A2?.rodada }),
+);
+const res010A2b = await rpc(U010A, 'finalizar_treino_livre', [tlA2.rodada.id]);
+check(
+  '010: finalizar de novo é idempotente e não duplica resultado',
+  JSON.stringify(res010A2b?.resultado) === JSON.stringify(res010A2?.resultado) &&
+    (await db.query('select count(*)::int as n from public.treino_livre_rodadas where user_id = $1', [U010A])).rows[0].n === 2,
+  JSON.stringify(res010A2b?.resultado),
+);
+const tlA3 = await rpc(U010A, 'iniciar_treino_livre', [MAT_RLM, 10]);
+check(
+  '010: permite quantas rodadas quiser no mesmo dia',
+  tlA3?.rodada?.id !== tlA2.rodada.id && tlA3?.rodada?.status === 'em_andamento' && tlA3?.questoes?.length === 4,
+  JSON.stringify(tlA3?.rodada),
+);
+await rpc(U010A, 'encerrar_treino_livre');
+
+const resumo010A = await rpc(U010A, 'resumo_usuario');
+const eventos010A = await db.query(`
+  select (select count(*)::int from public.pontos_eventos where user_id = $1) as eventos,
+         (select count(*)::int from public.pontuacoes where user_id = $1) as pontuacoes
+`, [U010A]);
+const des010A = await como(U010A, async () => (await db.query('select * from public.desempenho_por_materia()')).rows);
+check(
+  '010: respostas contam na meta (distintas), no resumo e no desempenho',
+  resumo010A?.meta_hoje?.respondidas === 4 &&
+    resumo010A?.meta_hoje?.batida === false &&
+    resumo010A?.meta_hoje?.meta === 15 &&
+    resumo010A?.questoes_respondidas === 6 &&
+    resumo010A?.acertos === 3 &&
+    resumo010A?.pontos_totais === 0 &&
+    eventos010A.rows[0].eventos === 0 &&
+    eventos010A.rows[0].pontuacoes === 0 &&
+    des010A.length === 1 &&
+    des010A[0].total === 6 &&
+    des010A[0].acertos === 3 &&
+    des010A[0].percentual === 50,
+  JSON.stringify({ meta: resumo010A?.meta_hoje, respostas: resumo010A?.questoes_respondidas, acertos: resumo010A?.acertos, pontos: resumo010A?.pontos_totais, eventos010A: eventos010A.rows[0], des010A }),
+);
+
+// U010B: prioridade igual à 008, contando os 5 modos (inclusive treino livre).
+const sim010B = (
+  await db.query(
+    `insert into public.simulados
+       (user_id, concurso_id, cargo_id, dia, status, total, iniciado_em, finalizado_em)
+     values ($1,$2,$3, public.dia_atual() - 20, 'finalizado', 1, now(), now())
+     returning id`,
+    [U010B, CONCURSO010, CARGO010],
+  )
+).rows[0].id;
+await db.query(
+  `insert into public.simulado_questoes
+     (simulado_id, questao_id, ordem, resposta, correta, respondida_em)
+   values ($1,$2,1,'B',false, now() - interval '10 days')`,
+  [sim010B, Q010_MAT[8]],
+);
+const sprint010B = (
+  await db.query(
+    `insert into public.sprints
+       (user_id, concurso_id, dia, modo, total, status, iniciado_em, finalizado_em)
+     values ($1,$2, public.dia_atual() - 19, 'variado', 1, 'finalizado', now(), now())
+     returning id`,
+    [U010B, CONCURSO010],
+  )
+).rows[0].id;
+await db.query(
+  `insert into public.sprint_questoes
+     (sprint_id, questao_id, ordem, resposta, correta, respondida_em)
+   values ($1,$2,1,'B',false, now() - interval '9 days')`,
+  [sprint010B, Q010_MAT[9]],
+);
+await db.query(
+  `insert into public.caderno_tentativas
+     (user_id, questao_id, dia, resposta, correta, respondida_em)
+   values ($1,$2, public.dia_atual() - 18, 'A', true, now() - interval '15 days')`,
+  [U010B, Q010_MAT[10]],
+);
+const simDes010B = (
+  await db.query(
+    `insert into public.simulados
+       (user_id, concurso_id, cargo_id, dia, status, total, iniciado_em, finalizado_em)
+     values ($1,$2,$3, public.dia_atual() - 17, 'finalizado', 1, now(), now())
+     returning id`,
+    [U010B, CONCURSO010, CARGO010],
+  )
+).rows[0].id;
+const des010B = (
+  await db.query(
+    `insert into public.desforras
+       (user_id, concurso_id, simulado_id, dia, total, tempo_por_questao_seg,
+        segundos_totais, iniciado_em, expira_em, status, finalizado_em)
+     values ($1,$2,$3, public.dia_atual() - 16, 1, 150, 150,
+             now(), now() + interval '1 day', 'finalizado', now())
+     returning id`,
+    [U010B, CONCURSO010, simDes010B],
+  )
+).rows[0].id;
+await db.query(
+  `insert into public.desforra_questoes
+     (desforra_id, questao_id, ordem, resposta, correta, respondida_em)
+   values ($1,$2,1,'A',true, now() - interval '12 days')`,
+  [des010B, Q010_MAT[11]],
+);
+const rodadaTreino010B = (
+  await db.query(
+    `insert into public.treino_livre_rodadas
+       (user_id, concurso_id, materia_id, tamanho_solicitado, total, status,
+        iniciado_em, terminada_em)
+     values ($1,$2,$3,10,1,'finalizada', now() - interval '8 days', now() - interval '8 days')
+     returning id`,
+    [U010B, CONCURSO010, MAT],
+  )
+).rows[0].id;
+await db.query(
+  `insert into public.treino_livre_questoes
+     (rodada_id, questao_id, ordem, resposta, correta, respondida_em)
+   values ($1,$2,1,'B',false, now() - interval '8 days')`,
+  [rodadaTreino010B, Q010_MAT[12]],
+);
+
+const tlB = await rpc(U010B, 'iniciar_treino_livre', [MAT, 10]);
+const ids010B = (tlB?.questoes ?? []).map((q) => q.questao_id);
+check(
+  '010: prioridade usa inéditas, depois erradas mais antigas antes de certas e conta os 5 modos',
+  tlB?.questoes?.length === 10 &&
+    tlB.questoes.every((q) => q.is_teste === false && Q010_MAT.includes(q.questao_id)) &&
+    JSON.stringify(ids010B.slice(8)) === JSON.stringify([Q010_MAT[8], Q010_MAT[9]]) &&
+    ids010B.slice(0, 8).every((id) => Q010_MAT.slice(0, 8).includes(id)) &&
+    !ids010B.includes(Q010_MAT[10]) &&
+    !ids010B.includes(Q010_MAT[11]) &&
+    !ids010B.includes(Q010_MAT[12]),
+  JSON.stringify(ids010B),
+);
+
+// U010C: sem inéditas suficientes, completa com a acertada respondida há mais tempo.
+const diasU010C = [30, 20, 10, 5];
+for (let i = 0; i < diasU010C.length; i += 1) {
+  await db.query(
+    `insert into public.caderno_tentativas
+       (user_id, questao_id, dia, resposta, correta, respondida_em)
+     values ($1,$2, public.dia_atual() - 40 - $3::int, 'A', true, now() - ($4::int || ' days')::interval)`,
+    [U010C, Q010_MAT[9 + i], i, diasU010C[i]],
+  );
+}
+const tlC = await rpc(U010C, 'iniciar_treino_livre', [MAT, 10]);
+const ids010C = (tlC?.questoes ?? []).map((q) => q.questao_id);
+check(
+  '010: sem inéditas suficientes usa a acertada respondida há mais tempo',
+  tlC?.questoes?.length === 10 &&
+    ids010C[9] === Q010_MAT[9] &&
+    ids010C.slice(0, 9).every((id) => Q010_MAT.slice(0, 9).includes(id)) &&
+    !ids010C.includes(Q010_MAT[10]) &&
+    !ids010C.includes(Q010_MAT[11]) &&
+    !ids010C.includes(Q010_MAT[12]),
+  JSON.stringify(ids010C),
+);
+
+const servicoRodadas010 = await comoService(async () => {
+  const r = await db.query('select count(*)::int as n from public.treino_livre_rodadas where user_id = any($1::uuid[])', [[U010A, U010B, U010C]]);
+  return r.rows[0].n;
+});
+check('010: service_role lê rodadas de treino com o grant explícito', servicoRodadas010 === 6, servicoRodadas010);
+
+// ---------------------------------------------------------------------------
 // Resumo
 // ---------------------------------------------------------------------------
 await db.close();
