@@ -39,10 +39,10 @@ export function NavInferior({
               <Link
                 href={href}
                 aria-current={ativo ? "page" : undefined}
-                className={`flex h-11 items-center justify-center text-[11px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a77b18] ${
+                className={`flex h-12 items-center justify-center text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a77b18] ${
                   ativo
                     ? "font-extrabold text-[#0b1220]"
-                    : "font-medium text-[#7e8798] hover:text-[#0b1220]"
+                    : "font-semibold text-[#4f5b6e] hover:text-[#0b1220]"
                 }`}
               >
                 {rotulo}

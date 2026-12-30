@@ -64,15 +64,15 @@ export function EditarMeta({ metaDiaria, metaHoje }: { metaDiaria: number; metaH
         <button
           type="button"
           onClick={abrir}
-          className="inline-flex h-11 shrink-0 items-center justify-center rounded-full bg-blue-50 px-4 text-xs font-semibold text-blue-700 transition hover:bg-blue-100 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          className="inline-flex h-9 shrink-0 items-center justify-center rounded-full border border-white/15 px-3 text-sm font-semibold text-[#d7deea] transition hover:border-[#e4b94f]/60 hover:text-[#e4b94f] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f0cf7a]"
         >
           Editar meta
         </button>
       )}
 
       {aberto && (
-        <form onSubmit={salvar} className="w-full rounded-2xl bg-slate-50 p-3.5">
-          <p className="text-sm font-semibold text-slate-900">Escolha sua meta diária de questões</p>
+        <form onSubmit={salvar} className="w-full rounded-2xl border border-white/10 bg-white/5 p-3.5">
+          <p className="text-sm font-semibold text-[#fbf8f2]">Escolha sua meta diária de questões</p>
           <div className="mt-2 flex flex-wrap gap-2">
             {PRESETS.map((p) => {
               const ativo = Number(valor) === p;
@@ -85,8 +85,8 @@ export function EditarMeta({ metaDiaria, metaHoje }: { metaDiaria: number; metaH
                   disabled={enviando}
                   className={`h-11 min-w-12 rounded-xl border px-3 text-sm font-semibold tabular-nums transition ${
                     ativo
-                      ? "border-blue-700 bg-blue-700 text-white"
-                      : "border-transparent bg-white text-slate-700 shadow-sm shadow-slate-200/70 hover:text-blue-700"
+                      ? "border-[#e4b94f] bg-[#e4b94f] text-[#0b1220]"
+                      : "border-white/10 bg-white/5 text-[#d7deea] hover:text-[#e4b94f]"
                   }`}
                 >
                   {p}
@@ -95,7 +95,7 @@ export function EditarMeta({ metaDiaria, metaHoje }: { metaDiaria: number; metaH
             })}
           </div>
           <div className="mt-3 flex items-end gap-2">
-            <label htmlFor="meta-personalizada" className="min-w-0 flex-1 text-xs font-semibold text-slate-700">
+            <label htmlFor="meta-personalizada" className="min-w-0 flex-1 text-sm font-semibold text-[#d7deea]">
               Outro valor (5 a 100)
               <input
                 id="meta-personalizada"
@@ -107,23 +107,23 @@ export function EditarMeta({ metaDiaria, metaHoje }: { metaDiaria: number; metaH
                 value={valor}
                 onChange={(e) => setValor(e.target.value)}
                 disabled={enviando}
-                className="mt-1 h-10 w-full rounded-xl border border-slate-300 bg-white px-3 text-base tabular-nums text-slate-900 outline-none focus:border-blue-500"
+                className="mt-1 h-10 w-full rounded-xl border border-white/15 bg-white/10 px-3 text-base tabular-nums text-[#fbf8f2] outline-none focus:border-[#e4b94f]"
               />
             </label>
             <button
               type="submit"
               disabled={enviando}
-              className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-blue-700 px-4 text-sm font-semibold text-white transition hover:bg-blue-800 disabled:opacity-70"
+              className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-[#e4b94f] px-4 text-sm font-bold text-[#0b1220] transition hover:bg-[#edc45f] disabled:opacity-70"
             >
               {enviando ? <IconeSpinner className="h-4 w-4" /> : null}
               {enviando ? "Salvando..." : "Salvar"}
             </button>
           </div>
-          <p className="mt-2 text-xs leading-relaxed text-slate-600">
+          <p className="mt-2 text-sm leading-relaxed text-[#d7deea]">
             A nova meta passa a valer a partir de amanhã. O dia de hoje continua com a meta atual.
           </p>
           {erro && (
-            <p role="alert" className="mt-2 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700">
+            <p role="alert" className="mt-2 rounded-lg border border-rose-400/25 bg-rose-400/10 px-3 py-2 text-sm text-rose-200">
               {erro}
             </p>
           )}
@@ -131,7 +131,7 @@ export function EditarMeta({ metaDiaria, metaHoje }: { metaDiaria: number; metaH
             type="button"
             onClick={() => setAberto(false)}
             disabled={enviando}
-            className="mt-2 py-1 text-xs font-semibold text-slate-600 underline-offset-2 hover:text-slate-900 hover:underline"
+            className="mt-2 py-1 text-sm font-semibold text-[#b6bfce] underline-offset-2 hover:text-white hover:underline"
           >
             Cancelar
           </button>
@@ -139,7 +139,7 @@ export function EditarMeta({ metaDiaria, metaHoje }: { metaDiaria: number; metaH
       )}
 
       {salvo && (
-        <p role="status" className="w-full rounded-xl bg-emerald-50 px-3.5 py-2.5 text-xs leading-relaxed text-emerald-800">
+        <p role="status" className="w-full rounded-xl bg-emerald-400/10 px-3.5 py-2.5 text-sm leading-relaxed text-emerald-200">
           {salvo}
         </p>
       )}
