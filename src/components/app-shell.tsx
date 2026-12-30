@@ -6,18 +6,18 @@ import type { ReactNode } from "react";
 import { IconeEstrela, IconeSino } from "@/components/icons";
 import { NavInferior } from "@/components/nav-inferior";
 
-/** Casca responsiva: tema escuro nas telas novas, tema claro nas telas legadas ainda não migradas. */
+/** Casca responsiva de todas as telas autenticadas, no tema escuro com amarelo. */
 export function AppShell({ children, pontos }: { children: ReactNode; pontos: number }) {
   const pathname = usePathname();
-  const temaEscuro =
+  const ocultarHeaderMobile = pathname === "/hoje";
+  const larguraLarga =
     pathname === "/hoje" ||
     pathname === "/desempenho" ||
     pathname === "/mais/raio-x" ||
     pathname.startsWith("/mais/raio-x/");
-  const ocultarHeaderMobile = pathname === "/hoje";
 
   return (
-    <div className="flex min-h-dvh flex-col bg-[#050b15]">
+    <div data-app-shell className="flex min-h-dvh flex-col bg-[#050b15]">
       <header
         className={`sticky top-0 z-30 border-b border-white/10 bg-[#050b15]/95 backdrop-blur ${
           ocultarHeaderMobile ? "hidden lg:block" : "block"
@@ -59,19 +59,11 @@ export function AppShell({ children, pontos }: { children: ReactNode; pontos: nu
         </div>
       </header>
 
-      <main
-        className={
-          temaEscuro
-            ? "flex-1 bg-[#050b15] text-[#f7f9fc]"
-            : "flex-1 bg-[#f7f2e8] text-[#0b1220]"
-        }
-      >
+      <main className="flex-1 bg-[#050b15] text-[#f7f9fc]">
         <div
-          className={
-            temaEscuro
-              ? "mx-auto w-full max-w-[480px] px-5 pb-main pt-4 text-[#f7f9fc] lg:max-w-[1240px] lg:px-8 lg:pt-7"
-              : "mx-auto w-full max-w-[480px] px-5 pb-main pt-4 lg:max-w-[860px] lg:px-8 lg:pt-7"
-          }
+          className={`mx-auto w-full max-w-[480px] px-5 pb-main pt-4 text-[#f7f9fc] lg:px-8 lg:pt-7 ${
+            larguraLarga ? "lg:max-w-[1240px]" : "lg:max-w-[980px]"
+          }`}
         >
           {children}
         </div>
