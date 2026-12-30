@@ -91,6 +91,18 @@ export async function obterResultadoDesforra(desforraId: string): Promise<Result
   return data as unknown as ResultadoDesforra;
 }
 
+/** Lê o resultado de um simulado sem finalizar nem alterar o simulado. */
+export const getResultadoSimulado = cache(
+  async (simuladoId: string): Promise<ResultadoSimulado | null> => {
+    const supabase = await createClient();
+    const { data, error } = await supabase.rpc("resultado_simulado", {
+      p_simulado_id: simuladoId,
+    });
+    if (error || !data) return null;
+    return data as unknown as ResultadoSimulado;
+  },
+);
+
 export const getMeuPlano = cache(async (): Promise<MeuPlano> => {
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("meu_plano");

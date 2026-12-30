@@ -39,9 +39,11 @@ function LinhaAcao({
 export function HojeConteudo({
   resumo,
   desempenho,
+  mostrarAvisoDemo,
 }: {
   resumo: ResumoUsuario;
   desempenho: DesempenhoMateria[];
+  mostrarAvisoDemo: boolean;
 }) {
   const { hoje, meta_hoje: meta, ofensiva, sprint_hoje: sprint, caderno, desforra_hoje: desforra } =
     resumo;
@@ -335,9 +337,11 @@ export function HojeConteudo({
         <ComoFunciona pontosBonus={meta.pontos_bonus} />
       </div>
 
-      <p className="pb-2 text-center text-sm leading-relaxed text-[#5f6b7f]">
-        Versão de demonstração: as questões atuais são fictícias (banca Teste).
-      </p>
+      {mostrarAvisoDemo && (
+        <p className="pb-2 text-center text-sm leading-relaxed text-[#5f6b7f]">
+          Versão de demonstração: as questões atuais são fictícias (banca Teste).
+        </p>
+      )}
     </div>
   );
 }

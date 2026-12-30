@@ -162,6 +162,16 @@ export function IconeAdmin(props: IconProps) {
   );
 }
 
+export function IconeCasa(props: IconProps) {
+  return (
+    <Icone {...props}>
+      <path d="M3 10.5 12 3l9 7.5" />
+      <path d="M5.5 9.5V21h13V9.5" />
+      <path d="M9.5 21v-6h5v6" />
+    </Icone>
+  );
+}
+
 export function IconeArquivo(props: IconProps) {
   return (
     <Icone {...props}>
