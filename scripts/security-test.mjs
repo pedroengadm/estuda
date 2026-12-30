@@ -16,7 +16,13 @@
 //     internas bloqueadas, definir_meta_diaria só no próprio perfil e valor a
 //     partir do dia seguinte, ausência de gabarito em iniciar_sprint e
 //     caderno_listar, isolamento entre A e B nas tabelas/RPCs novas e chamadas
-//     anônimas bloqueadas.
+//     anônimas bloqueadas;
+//   * cobre a migração 005 (Desforra): tempo por concurso, RLS e escritas
+//     diretas negadas em concurso_tempos_prova/desforras/desforra_questoes,
+//     bloqueio recíproco entre Caderno e Desforra, acerto na Desforra como
+//     recuperação no Caderno sem duplicar meta, 6 pontos por acerto sem
+//     duplicação, uma tentativa por dia, isolamento entre A e B, funções
+//     internas/admin bloqueadas e anônimo sem acesso a tabelas/RPCs novas.
 //
 // Observação: o script NÃO lê nem imprime segredos. O .env.local é carregado
 // silenciosamente por process.loadEnvFile. As duas contas de teste ficam no
@@ -952,6 +958,39 @@ const escritasNovas = [
     alterar: { quantidade: 99 },
     filtro: ["user_id", idA],
   },
+  {
+    tabela: "concurso_tempos_prova",
+    inserir: {
+      concurso_id: CONCURSO,
+      duracao_total_min: 270,
+      questoes_objetivas: 80,
+      reserva_redacao_min: 70,
+      tempo_por_questao_seg: 150,
+    },
+    alterar: { tempo_por_questao_seg: 1 },
+    filtro: ["concurso_id", CONCURSO],
+  },
+  {
+    tabela: "desforras",
+    inserir: {
+      user_id: idA,
+      concurso_id: CONCURSO,
+      simulado_id: simA.simulado.id,
+      dia: diaHoje,
+      total: 1,
+      tempo_por_questao_seg: 150,
+      segundos_totais: 150,
+      expira_em: new Date(Date.now() + 60_000).toISOString(),
+    },
+    alterar: { total: 5 },
+    filtro: ["user_id", idA],
+  },
+  {
+    tabela: "desforra_questoes",
+    inserir: { desforra_id: randomUUID(), questao_id: primeira.questao_id, ordem: 1 },
+    alterar: { resposta: "A", correta: true, respondida_em: new Date().toISOString() },
+    filtro: ["questao_id", primeira.questao_id],
+  },
 ];
 for (const t of escritasNovas) {
   await deveFalhar(`A NÃO insere ${t.tabela} direto`, () => a.from(t.tabela).insert(t.inserir), PERM);
@@ -1085,6 +1124,463 @@ check(
 );
 
 // ---------------------------------------------------------------------------
+// 7.1 Fase 3 (migração 005): Desforra, tempo por concurso e bloqueios
+// ---------------------------------------------------------------------------
+const errosSimuladoUnicos = [...new Set(errosSimulado)];
+check(
+  "Desforra: A tem ao menos 2 erros do simulado de hoje para testar os bloqueios",
+  errosSimuladoUnicos.length >= 2,
+  `erros=${errosSimuladoUnicos.length}`,
+);
+if (errosSimuladoUnicos.length < 2) {
+  console.log("");
+  console.log("Não foi possível seguir com os testes da 005: são necessários ao menos 2 erros do simulado de hoje.");
+  console.log(`RESULTADO: ${total - falhas}/${total} verificações passaram, ${falhas} falha(s).`);
+  process.exit(1);
+}
+
+const cfgTempo = await devePassar("A lê o tempo da prova configurado por concurso", () =>
+  a
+    .from("concurso_tempos_prova")
+    .select("concurso_id, duracao_total_min, questoes_objetivas, reserva_redacao_min, tempo_por_questao_seg")
+    .eq("concurso_id", CONCURSO)
+    .maybeSingle(),
+);
+check(
+  "concurso_tempos_prova: PM-BA configurado com 270 min, 80 objetivas, reserva 70 min e 150 s/questão",
+  cfgTempo?.duracao_total_min === 270 &&
+    cfgTempo?.questoes_objetivas === 80 &&
+    cfgTempo?.reserva_redacao_min === 70 &&
+    cfgTempo?.tempo_por_questao_seg === 150,
+  resumir(cfgTempo),
+);
+
+await deveFalhar(
+  "A NÃO executa fechar_desforra",
+  () => a.rpc("fechar_desforra", { p_uid: idA, p_desforra_id: randomUUID(), p_manual: true }),
+  PERM_OU_NAO_EXPOSTA,
+);
+await deveFalhar(
+  "A NÃO executa fechar_desforras_expiradas",
+  () => a.rpc("fechar_desforras_expiradas", { p_uid: idA }),
+  PERM_OU_NAO_EXPOSTA,
+);
+await deveFalhar(
+  "A NÃO executa questao_em_desforra_andamento",
+  () =>
+    a.rpc("questao_em_desforra_andamento", {
+      p_uid: idA,
+      p_questao_id: errosSimuladoUnicos[0],
+      p_dia: diaHoje,
+    }),
+  PERM_OU_NAO_EXPOSTA,
+);
+await deveFalhar(
+  "A (não admin) NÃO executa admin_definir_tempo_prova",
+  () =>
+    a.rpc("admin_definir_tempo_prova", {
+      p_concurso_id: CONCURSO,
+      p_duracao_total_min: 270,
+      p_questoes_objetivas: 80,
+      p_reserva_redacao_min: 70,
+      p_fonte_edital: "teste de segurança",
+    }),
+  /acesso restrito/i,
+);
+
+// BLOQUEIO 1 (preparação): garante uma errada do simulado já refeita hoje no Caderno.
+let alvoCadernoDesforra = itemCaderno.questao_id;
+if (!errosSimuladoUnicos.includes(alvoCadernoDesforra)) {
+  alvoCadernoDesforra = errosSimuladoUnicos[0];
+  const itemPreparo = itensCadernoA.find((i) => i.questao_id === alvoCadernoDesforra);
+  const respPreparo = await a.rpc("caderno_responder", {
+    p_questao_id: alvoCadernoDesforra,
+    p_resposta: itemPreparo.alternativas[0].letra,
+  });
+  check(
+    "Desforra: preparação refaz uma errada do simulado no Caderno antes (0 ponto)",
+    !respPreparo.error && respPreparo.data?.pontos === 0,
+    respPreparo.error?.message ?? resumir(respPreparo.data),
+  );
+}
+
+const elegiveisDesforraEsperados = errosSimuladoUnicos.filter((qid) => qid !== alvoCadernoDesforra);
+const cadAntesDesforraResp = await a.rpc("caderno_listar");
+const cadAntesDesforra = Array.isArray(cadAntesDesforraResp.data) ? cadAntesDesforraResp.data : [];
+const refeitasAntesDesforra = cadAntesDesforra.filter((i) => i.refeita_hoje).length;
+const itemAlvoCaderno = cadAntesDesforra.find((i) => i.questao_id === alvoCadernoDesforra);
+check(
+  "Caderno antes da Desforra: questão já refeita hoje e nenhuma bloqueada ainda",
+  !cadAntesDesforraResp.error &&
+    itemAlvoCaderno?.refeita_hoje === true &&
+    cadAntesDesforra.every((i) => i.bloqueada_desforra === false),
+  cadAntesDesforraResp.error?.message ?? resumir({ alvo: itemAlvoCaderno?.refeita_hoje, refeitas: refeitasAntesDesforra }),
+);
+
+const desIni = await a.rpc("iniciar_desforra");
+const desforraA = desIni.data;
+check(
+  "A inicia a Desforra do dia via RPC (até 5 erradas do simulado, tempo do concurso e prazo único)",
+  !desIni.error &&
+    !!desforraA?.desforra?.id &&
+    desforraA.desforra.status === "em_andamento" &&
+    desforraA.desforra.dia === diaHoje &&
+    desforraA.desforra.total === Math.min(5, elegiveisDesforraEsperados.length) &&
+    Array.isArray(desforraA.questoes) &&
+    desforraA.questoes.length === desforraA.desforra.total &&
+    desforraA.desforra.tempo_por_questao_seg === cfgTempo?.tempo_por_questao_seg &&
+    desforraA.desforra.segundos_totais === desforraA.desforra.total * desforraA.desforra.tempo_por_questao_seg,
+  desIni.error?.message ?? resumir(desforraA?.desforra),
+);
+if (desIni.error || !desforraA?.desforra?.id || !Array.isArray(desforraA.questoes) || desforraA.questoes.length === 0) {
+  console.log("");
+  console.log("Não foi possível seguir com os testes da 005: a migração 005_desforra_tempo_concurso.sql foi aplicada no Supabase?");
+  console.log(`RESULTADO: ${total - falhas}/${total} verificações passaram, ${falhas} falha(s).`);
+  process.exit(1);
+}
+const qDes = desforraA.questoes;
+const idsDes = qDes.map((q) => q.questao_id);
+check(
+  "BLOQUEIO 1: questão já refeita hoje no Caderno não entra na Desforra",
+  !idsDes.includes(alvoCadernoDesforra) &&
+    JSON.stringify(idsDes) === JSON.stringify(elegiveisDesforraEsperados.slice(0, qDes.length)),
+  resumir({ alvoCadernoDesforra, idsDes }),
+);
+check(
+  "Desforra: até 5 questões, sem gabarito antes de responder e alternativas completas",
+  qDes.length >= 1 &&
+    qDes.length <= 5 &&
+    qDes.every(
+      (q) =>
+        q.resposta === null &&
+        q.correta === null &&
+        q.gabarito === null &&
+        Array.isArray(q.alternativas) &&
+        q.alternativas.length >= 2,
+    ),
+  resumir(qDes.map((q) => ({ g: q.gabarito, c: q.correta, r: q.resposta }))),
+);
+
+const gabaritoPorQuestaoSimA = new Map();
+for (const q of simA.questoes) {
+  const r = resA?.questoes?.find((x) => x.ordem === q.ordem);
+  if (typeof r?.gabarito === "string") gabaritoPorQuestaoSimA.set(q.questao_id, r.gabarito);
+}
+check(
+  "Desforra: gabaritos das questões vêm do resultado do próprio simulado de A",
+  qDes.every((q) => typeof gabaritoPorQuestaoSimA.get(q.questao_id) === "string"),
+  resumir(idsDes.map((id) => gabaritoPorQuestaoSimA.get(id))),
+);
+
+const desRetomada = await a.rpc("iniciar_desforra");
+check(
+  "Desforra: retomar no mesmo dia devolve a mesma tentativa e as mesmas questões",
+  !desRetomada.error &&
+    desRetomada.data?.desforra?.id === desforraA.desforra.id &&
+    JSON.stringify(desRetomada.data?.questoes?.map((q) => q.id)) === JSON.stringify(qDes.map((q) => q.id)),
+  desRetomada.error?.message,
+);
+const desRowsA = await a.from("desforras").select("id, status, total, tempo_por_questao_seg, segundos_totais").eq("user_id", idA);
+check(
+  "A vê exatamente 1 Desforra em desforras, com o retrato do tempo",
+  Array.isArray(desRowsA.data) &&
+    desRowsA.data.length === 1 &&
+    desRowsA.data[0].id === desforraA.desforra.id &&
+    desRowsA.data[0].status === "em_andamento" &&
+    desRowsA.data[0].tempo_por_questao_seg === cfgTempo?.tempo_por_questao_seg,
+  desRowsA.error?.message ?? resumir(desRowsA.data),
+);
+
+const desforraQuestoesA = await a.from("desforra_questoes").select("id, questao_id, ordem, resposta, correta").eq("desforra_id", desforraA.desforra.id);
+check(
+  "A vê as próprias questões da Desforra (ordem e sem resposta inicial)",
+  !desforraQuestoesA.error &&
+    Array.isArray(desforraQuestoesA.data) &&
+    desforraQuestoesA.data.length === qDes.length &&
+    desforraQuestoesA.data.every((r) => r.resposta === null && r.correta === null),
+  desforraQuestoesA.error?.message ?? resumir(desforraQuestoesA.data),
+);
+
+const cadAtivoResp = await a.rpc("caderno_listar");
+const cadAtivo = Array.isArray(cadAtivoResp.data) ? cadAtivoResp.data : [];
+const cadItensDesforra = cadAtivo.filter((i) => idsDes.includes(i.questao_id));
+const cadAlvoForaDesforra = cadAtivo.find((i) => i.questao_id === alvoCadernoDesforra);
+check(
+  "BLOQUEIO 2: questões da Desforra em andamento aparecem bloqueadas no Caderno",
+  !cadAtivoResp.error &&
+    cadItensDesforra.length === qDes.length &&
+    cadItensDesforra.every((i) => i.bloqueada_desforra === true && i.refeita_hoje === false) &&
+    cadAlvoForaDesforra?.bloqueada_desforra === false &&
+    cadAlvoForaDesforra?.refeita_hoje === true,
+  cadAtivoResp.error?.message ?? resumir({ bloqueadas: cadItensDesforra.length, fora: cadAlvoForaDesforra?.bloqueada_desforra }),
+);
+const itemCadBloqueado = cadItensDesforra[0];
+await deveFalhar(
+  "BLOQUEIO 2: caderno_responder recusa questão de Desforra em andamento",
+  () =>
+    a.rpc("caderno_responder", {
+      p_questao_id: qDes[0].questao_id,
+      p_resposta: itemCadBloqueado.alternativas[0].letra,
+    }),
+  /desforra em andamento/i,
+);
+
+const desB = await b.from("desforras").select("id, user_id");
+const dqB = await b.from("desforra_questoes").select("desforra_id, questao_id");
+check(
+  "B não vê a Desforra nem as questões da Desforra de A (RLS)",
+  !desB.error &&
+    Array.isArray(desB.data) &&
+    desB.data.length === 0 &&
+    !dqB.error &&
+    Array.isArray(dqB.data) &&
+    dqB.data.length === 0,
+  desB.error?.message ?? resumir({ desforras: desB.data, questoes: dqB.data }),
+);
+await deveFalhar(
+  "B NÃO responde questão da Desforra de A",
+  () =>
+    b.rpc("responder_desforra", {
+      p_desforra_questao_id: qDes[0].id,
+      p_resposta: qDes[0].alternativas[0].letra,
+    }),
+  NAO_ENCONTRADO,
+);
+await deveFalhar(
+  "B NÃO finaliza a Desforra de A",
+  () => b.rpc("finalizar_desforra", { p_desforra_id: desforraA.desforra.id }),
+  NAO_ENCONTRADO,
+);
+await deveFalhar(
+  "B NÃO consulta o resultado da Desforra de A",
+  () => b.rpc("resultado_desforra", { p_desforra_id: desforraA.desforra.id }),
+  NAO_ENCONTRADO,
+);
+const resumoBDes = await b.rpc("resumo_usuario");
+check(
+  "resumo de B não mostra Desforra de A (desforra_hoje vazia/indisponível)",
+  !resumoBDes.error &&
+    resumoBDes.data?.desforra_hoje?.id === null &&
+    resumoBDes.data?.desforra_hoje?.status === null &&
+    resumoBDes.data?.desforra_hoje?.disponivel === false,
+  resumoBDes.error?.message ?? resumir(resumoBDes.data?.desforra_hoje),
+);
+
+const metaAntesDesforra = await a.rpc("resumo_usuario");
+const corrDes0 = gabaritoPorQuestaoSimA.get(qDes[0].questao_id);
+const respDes0 = await a.rpc("responder_desforra", {
+  p_desforra_questao_id: qDes[0].id,
+  p_resposta: corrDes0,
+});
+check(
+  "Desforra: acerto corrige na hora e devolve gabarito só depois da resposta",
+  !respDes0.error &&
+    respDes0.data?.resposta === corrDes0 &&
+    respDes0.data?.correta === true &&
+    respDes0.data?.gabarito === corrDes0,
+  respDes0.error?.message ?? resumir(respDes0.data),
+);
+await deveFalhar(
+  "Desforra: não dá para responder a mesma questão duas vezes",
+  () =>
+    a.rpc("responder_desforra", {
+      p_desforra_questao_id: qDes[0].id,
+      p_resposta: corrDes0,
+    }),
+  /já foi respondida/i,
+);
+const cadRecuperadoResp = await a.rpc("caderno_listar");
+const cadRecuperado = Array.isArray(cadRecuperadoResp.data) ? cadRecuperadoResp.data : [];
+const itemRecuperado = cadRecuperado.find((i) => i.questao_id === qDes[0].questao_id);
+check(
+  "Desforra: acerto conta como recuperação no Caderno (tentativa correta do dia)",
+  !cadRecuperadoResp.error &&
+    itemRecuperado?.refeita_hoje === true &&
+    itemRecuperado?.tentativa_hoje?.resposta === corrDes0 &&
+    itemRecuperado?.tentativa_hoje?.correta === true &&
+    itemRecuperado?.tentativa_hoje?.gabarito === corrDes0 &&
+    itemRecuperado?.bloqueada_desforra === true,
+  cadRecuperadoResp.error?.message ?? resumir(itemRecuperado?.tentativa_hoje),
+);
+const resumoAposAcertoDes = await a.rpc("resumo_usuario");
+check(
+  "Desforra: acerto ainda não credita pontos antes de finalizar e não infla a meta",
+  !resumoAposAcertoDes.error &&
+    resumoAposAcertoDes.data?.meta_hoje?.respondidas === metaAntesDesforra.data?.meta_hoje?.respondidas &&
+    resumoAposAcertoDes.data?.meta_hoje?.batida === true &&
+    resumoAposAcertoDes.data?.pontos_totais === metaAntesDesforra.data?.pontos_totais &&
+    resumoAposAcertoDes.data?.caderno?.refeitas_hoje === refeitasAntesDesforra + 1,
+  resumoAposAcertoDes.error?.message ?? resumir({ meta: resumoAposAcertoDes.data?.meta_hoje, pts: resumoAposAcertoDes.data?.pontos_totais }),
+);
+
+let acertosDesforraEsperados = 1;
+let questaoErradaDesforra = null;
+for (let i = 1; i < qDes.length; i += 1) {
+  const q = qDes[i];
+  const corr = gabaritoPorQuestaoSimA.get(q.questao_id);
+  // A 2ª questão (quando existe) é respondida de propósito com alternativa errada.
+  const letra =
+    i === 1
+      ? (q.alternativas.find((alt) => alt.letra !== corr)?.letra ?? corr)
+      : corr;
+  const r = await a.rpc("responder_desforra", {
+    p_desforra_questao_id: q.id,
+    p_resposta: letra,
+  });
+  const esperadoCorreta = letra === corr;
+  check(
+    `Desforra: questão ${i + 1} corrige na hora, revela gabarito e coerência confere`,
+    !r.error &&
+      r.data?.resposta === letra &&
+      r.data?.correta === esperadoCorreta &&
+      r.data?.gabarito === corr,
+    r.error?.message ?? resumir(r.data),
+  );
+  if (r.data?.correta === true) acertosDesforraEsperados += 1;
+  else questaoErradaDesforra = q;
+}
+const pontosDesforraEsperados = acertosDesforraEsperados * 6;
+check(
+  "Desforra: pontos esperados = acertos × 6 (máximo 30) e erro não desconta",
+  pontosDesforraEsperados === acertosDesforraEsperados * 6 &&
+    pontosDesforraEsperados <= 30 &&
+    (qDes.length < 2 || questaoErradaDesforra !== null),
+  resumir({ acertosDesforraEsperados, qtd: qDes.length, pontosDesforraEsperados }),
+);
+
+if (questaoErradaDesforra) {
+  const cadErroResp = await a.rpc("caderno_listar");
+  const cadErro = Array.isArray(cadErroResp.data) ? cadErroResp.data : [];
+  const itemErro = cadErro.find((i) => i.questao_id === questaoErradaDesforra.questao_id);
+  check(
+    "Desforra: erro não cria tentativa de recuperação no Caderno e mantém bloqueio enquanto ativa",
+    !cadErroResp.error && itemErro?.refeita_hoje === false && itemErro?.bloqueada_desforra === true,
+    cadErroResp.error?.message ?? resumir({ refeita: itemErro?.refeita_hoje, bloqueada: itemErro?.bloqueada_desforra }),
+  );
+}
+
+const finDes = await a.rpc("finalizar_desforra", { p_desforra_id: desforraA.desforra.id });
+check(
+  "Desforra: finalizar devolve acertos × 6 pontos, total e gabarito das respondidas",
+  !finDes.error &&
+    finDes.data?.desforra?.status === "finalizado" &&
+    finDes.data?.pontuacao?.total === qDes.length &&
+    finDes.data?.pontuacao?.acertos === acertosDesforraEsperados &&
+    finDes.data?.pontuacao?.pontos === pontosDesforraEsperados &&
+    Array.isArray(finDes.data?.questoes) &&
+    finDes.data.questoes.length === qDes.length &&
+    finDes.data.questoes.every(
+      (q) => typeof q.resposta === "string" && typeof q.gabarito === "string" && typeof q.correta === "boolean",
+    ),
+  finDes.error?.message ?? resumir(finDes.data?.pontuacao),
+);
+const finDes2 = await a.rpc("finalizar_desforra", { p_desforra_id: desforraA.desforra.id });
+check(
+  "Desforra: finalizar de novo é idempotente (mesmos pontos e acertos)",
+  !finDes2.error &&
+    finDes2.data?.pontuacao?.pontos === finDes.data?.pontuacao?.pontos &&
+    finDes2.data?.pontuacao?.acertos === finDes.data?.pontuacao?.acertos,
+  finDes2.error?.message,
+);
+const desFinal = await a.rpc("iniciar_desforra");
+check(
+  "Desforra: iniciar de novo no mesmo dia devolve a mesma tentativa finalizada",
+  !desFinal.error &&
+    desFinal.data?.desforra?.id === desforraA.desforra.id &&
+    desFinal.data?.desforra?.status === "finalizado",
+  desFinal.error?.message ?? resumir(desFinal.data?.desforra),
+);
+const desRowsFinal = await a.from("desforras").select("id, status").eq("user_id", idA);
+check(
+  "A continua com exatamente 1 Desforra no mesmo dia",
+  !desRowsFinal.error && Array.isArray(desRowsFinal.data) && desRowsFinal.data.length === 1 && desRowsFinal.data[0].id === desforraA.desforra.id,
+  desRowsFinal.error?.message ?? resumir(desRowsFinal.data),
+);
+await deveFalhar(
+  "Desforra finalizada não aceita nova resposta",
+  () =>
+    a.rpc("responder_desforra", {
+      p_desforra_questao_id: qDes[0].id,
+      p_resposta: corrDes0,
+    }),
+  /já foi finalizada/i,
+);
+
+const eventosFinaisA = await a.from("pontos_eventos").select("tipo, pontos, referencia, dia").eq("user_id", idA);
+const eventosDesforraA = Array.isArray(eventosFinaisA.data)
+  ? eventosFinaisA.data.filter((e) => e.tipo === "desforra")
+  : [];
+check(
+  "pontos_eventos de A: 1 Desforra (acertos × 6), 1 meta (20) e 1 sprint, sem duplicar",
+  !eventosFinaisA.error &&
+    eventosDesforraA.length === 1 &&
+    eventosDesforraA[0].pontos === pontosDesforraEsperados &&
+    eventosDesforraA[0].referencia === desforraA.desforra.id &&
+    eventosDesforraA[0].dia === diaHoje &&
+    eventosFinaisA.data.filter((e) => e.tipo === "meta").length === 1 &&
+    eventosFinaisA.data.filter((e) => e.tipo === "sprint").length === 1,
+  eventosFinaisA.error?.message ?? resumir(eventosFinaisA.data),
+);
+
+const resumoFinalDesforra = await a.rpc("resumo_usuario");
+check(
+  "Desforra: resumo final soma pontos, mantém meta/ofensiva e mostra a recuperação no Caderno",
+  !resumoFinalDesforra.error &&
+    resumoFinalDesforra.data?.pontos_totais === resumoMeta.data?.pontos_totais + pontosDesforraEsperados &&
+    resumoFinalDesforra.data?.meta_hoje?.respondidas === resumoMeta.data?.meta_hoje?.respondidas &&
+    resumoFinalDesforra.data?.meta_hoje?.batida === true &&
+    resumoFinalDesforra.data?.ofensiva?.atual === resumoMeta.data?.ofensiva?.atual &&
+    resumoFinalDesforra.data?.ofensiva?.recorde === resumoMeta.data?.ofensiva?.recorde &&
+    resumoFinalDesforra.data?.caderno?.refeitas_hoje === refeitasAntesDesforra + acertosDesforraEsperados &&
+    resumoFinalDesforra.data?.desforra_hoje?.id === desforraA.desforra.id &&
+    resumoFinalDesforra.data?.desforra_hoje?.status === "finalizado" &&
+    resumoFinalDesforra.data?.desforra_hoje?.acertos === acertosDesforraEsperados &&
+    resumoFinalDesforra.data?.desforra_hoje?.pontos === pontosDesforraEsperados,
+  resumoFinalDesforra.error?.message ??
+    resumir({
+      pontos: resumoFinalDesforra.data?.pontos_totais,
+      meta: resumoFinalDesforra.data?.meta_hoje,
+      desforra: resumoFinalDesforra.data?.desforra_hoje,
+    }),
+);
+
+const cadFinalResp = await a.rpc("caderno_listar");
+const cadFinal = Array.isArray(cadFinalResp.data) ? cadFinalResp.data : [];
+const itensDesforraFinal = cadFinal.filter((i) => idsDes.includes(i.questao_id));
+const itensDesforraCertos = itensDesforraFinal.filter((i) => i.tentativa_hoje?.correta === true);
+const itemDesforraErradoFinal = questaoErradaDesforra
+  ? cadFinal.find((i) => i.questao_id === questaoErradaDesforra.questao_id)
+  : null;
+check(
+  "Caderno após a Desforra: bloqueio sai, acertos ficam recuperados e o erro segue pendente",
+  !cadFinalResp.error &&
+    itensDesforraFinal.length === qDes.length &&
+    itensDesforraFinal.every((i) => i.bloqueada_desforra === false) &&
+    itensDesforraCertos.length === acertosDesforraEsperados &&
+    itensDesforraCertos.every((i) => i.refeita_hoje === true && i.tentativa_hoje?.correta === true) &&
+    (!questaoErradaDesforra || itemDesforraErradoFinal?.refeita_hoje === false),
+  cadFinalResp.error?.message ??
+    resumir({
+      certos: itensDesforraCertos.length,
+      bloqueadas: itensDesforraFinal.filter((i) => i.bloqueada_desforra).length,
+      erroPendente: itemDesforraErradoFinal?.refeita_hoje,
+    }),
+);
+
+if (questaoErradaDesforra) {
+  const corrErradaDesforra = gabaritoPorQuestaoSimA.get(questaoErradaDesforra.questao_id);
+  const respCadDepois = await a.rpc("caderno_responder", {
+    p_questao_id: questaoErradaDesforra.questao_id,
+    p_resposta: corrErradaDesforra,
+  });
+  check(
+    "Caderno liberado após a Desforra aceita a errada com 0 ponto (caderno comum continua 0)",
+    !respCadDepois.error && respCadDepois.data?.correta === true && respCadDepois.data?.pontos === 0,
+    respCadDepois.error?.message ?? resumir(respCadDepois.data),
+  );
+}
+
+// ---------------------------------------------------------------------------
 // 8. Anônimo
 // ---------------------------------------------------------------------------
 const catAnon = await devePassar("anônimo lê o catálogo (necessário no cadastro)", () => anon.from("concursos").select("slug"));
@@ -1107,6 +1603,9 @@ for (const tabela of [
   "pontos_eventos",
   "ofensiva",
   "ofensiva_eventos",
+  "concurso_tempos_prova",
+  "desforras",
+  "desforra_questoes",
 ]) {
   await deveFalhar(`anônimo NÃO lê ${tabela}`, () => anon.from(tabela).select("*").limit(1), PERM);
 }
@@ -1127,6 +1626,36 @@ await deveFalhar(
 await deveFalhar(
   "anônimo NÃO executa responder_questao",
   () => anon.rpc("responder_questao", { p_simulado_questao_id: sqIds[0], p_resposta: "A" }),
+  PERM,
+);
+
+// Tabelas e RPCs novas da 005 também bloqueadas para o anônimo
+await deveFalhar("anônimo NÃO executa iniciar_desforra", () => anon.rpc("iniciar_desforra"), PERM);
+await deveFalhar(
+  "anônimo NÃO executa responder_desforra",
+  () => anon.rpc("responder_desforra", { p_desforra_questao_id: qDes[0].id, p_resposta: "A" }),
+  PERM,
+);
+await deveFalhar(
+  "anônimo NÃO executa finalizar_desforra",
+  () => anon.rpc("finalizar_desforra", { p_desforra_id: desforraA.desforra.id }),
+  PERM,
+);
+await deveFalhar(
+  "anônimo NÃO executa resultado_desforra",
+  () => anon.rpc("resultado_desforra", { p_desforra_id: desforraA.desforra.id }),
+  PERM,
+);
+await deveFalhar(
+  "anônimo NÃO executa admin_definir_tempo_prova",
+  () =>
+    anon.rpc("admin_definir_tempo_prova", {
+      p_concurso_id: CONCURSO,
+      p_duracao_total_min: 270,
+      p_questoes_objetivas: 80,
+      p_reserva_redacao_min: 70,
+      p_fonte_edital: "teste anônimo",
+    }),
   PERM,
 );
 
