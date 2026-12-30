@@ -1,0 +1,2912 @@
+{
+  "prova": {
+    "slug": "soldado-pm-ba-2023-fcc",
+    "titulo": "Soldado PM-BA — FCC 2023",
+    "concurso_slug": "pm-ba",
+    "cargo_slug": "soldado",
+    "banca": "FCC",
+    "ano": 2023,
+    "data_prova": "2023-01-22",
+    "edital": "Edital SAEB/05/2022",
+    "arquivo_prova": "provas-pm-ba/soldado/2023_fcc/prova.pdf",
+    "arquivo_gabarito": "provas-pm-ba/soldado/2023_fcc/gabarito.pdf",
+    "arquivo_ato_atribuicao": "provas-pm-ba/soldado/2023_fcc/ato_atribuicao_questoes.pdf",
+    "gabarito_tipo": "definitivo",
+    "fonte_url": null,
+    "observacoes": "Foram importadas 71 das 80 questões objetivas; a prova discursiva (redação) não faz parte do simulado. Gabarito oficial definitivo — PMM, Soldado Policial Militar Masculino, tipo 1. Nove questões ficaram fora da importação por dependerem de sublinhados/figuras não preservados no texto ou por ausência de letra oficial de gabarito (Q55 - T); ver motivo_exclusao em cada questão e o relatório de 2023."
+  },
+  "materias": [
+    {
+      "slug": "igualdade-racial-e-de-genero",
+      "nome": "Igualdade Racial e de Gênero",
+      "ordem": 11
+    },
+    {
+      "slug": "direito-penal-militar",
+      "nome": "Direito Penal Militar",
+      "ordem": 13
+    }
+  ],
+  "questoes": [
+    {
+      "numero": 1,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Interpretação de texto",
+      "enunciado": "Na crônica, o chefe da seção acusa o homem que foi à repartição em busca de um documento de ser",
+      "texto_apoio": "1. − Que negócio é esse? Ninguém me atende?\n\n2. A muito custo, atenderam; isto é, confessaram que não podiam atender, por causa do jogo com a Bulgária.\n\n3. − Mas que tenho eu com o jogo com a Bulgária, façam-me o favor? E os senhores por acaso foram escalados para jogar?\n\n4. O chefe da seção aproximou-se, apaziguador:\n\n5. − Desculpe, cavalheiro. Queira voltar na quinta-feira, 14. Quinta-feira não haverá jogo, estaremos mais tranquilos.\n\n6. − Mas prometeram que meu papel ficaria pronto hoje sem falta.\n\n7. − Foi um lapso do funcionário que lhe prometeu tal coisa. Ele não se lembrou da Bulgária. O Brasil lutando com a Bulgária, o senhor quer que o nosso pessoal tenha cabeça fria para informar papéis?\n\n8. − Perdão, o jogo vai ser logo mais, às quinze horas. É meio-dia, e já estão torcendo?\n\n9. − Ah, meu caro senhor, não critique nossos bravos companheiros, que fizeram o sacrifício de vir à repartição trabalhar quando podiam ficar em casa ou na rua, participando da emoção do povo…\n\n10. − Se vieram trabalhar, por que não trabalham?\n\n11. − Porque não podem, ouviu? Porque não podem. O senhor está ficando impertinente. Aliás, disse logo de saída que não tinha nada com o jogo com a Bulgária! O Brasil em guerra − porque é uma verdadeira guerra, como revelam os jornais − nos campos da Europa, e o senhor, indiferente, alienado, perguntando por um vago papel, uma coisinha individual, insignificante, em face dos interesses da pátria!\n\n12. − Muito bem! Muito bem! − funcionários batiam palmas.\n\n13. − Mas, perdão, eu… eu…\n\n14. − Já sei que vai se desculpar. O momento não é para dissensões. O momento é de união nacional, cérebros e corações uníssonos. Vamos, cavalheiro, não perturbe a preparação espiritual dos meus colegas, que estão analisando a Seleção Búlgara e descobrindo meios de frustrar a marcação de Pelé. O senhor acha bem o 4-2-4 ou prefere o 4-3-3?\n\n15. − Bem, eu… eu…\n\n16. − Compreendo que não queira opinar. É muita responsabilidade. Eu aliás não forço opinião de ninguém. Esta algazarra que o senhor está vendo resulta da ampla liberdade de opinião com que se discute a formação do selecionado. Todos querem ajudar, por isso cada um tem sua ideia própria, que não se ajusta com a ideia do outro, mas o resultado é admirável. A unidade pela diversidade. Na hora da batalha, formamos uma frente única.\n\n17. − Está certo, mas será que, voltando na quinta-feira, eu encontro o meu papel pronto mesmo?\n\n18. − Ah, o senhor é terrível, nem numa hora dessas esquece o seu papelzinho! Eu disse quinta-feira? Sim, certamente, pois é dia de folga no campeonato. Mas espere aí, com quatro jogos na quarta-feira, e o gasto de energia que isso determina, como é que eu posso garantir o seu papel para quinta-feira? Quer saber de uma coisa? Seja razoável, meu amigo, procure colaborar. Procure ser bom brasileiro, volte em agosto, na segunda quinzena de agosto é melhor, depois de comemorarmos a conquista do Tri.\n\n19. − E… se não conquistarmos?\n\n20. − Não diga uma besteira dessas! Sai, azar! Vá-se embora, antes que eu perca a cabeça e…\n\n21. Vozes indignadas:\n\n22. − Fora! Fora!\n\n23. O servente sobe na cadeira e comanda o coro:\n\n24. − Bra-sil! Bra-sil! Bra-sil!\n\n25. Estava salva a honra da torcida, e o importuno retirou-se precipitadamente.\n\n(Adaptado de: ANDRADE, Carlos Drummond de. Quando é dia de futebol. São Paulo: Companhia das Letras, 2014)",
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "preguiçoso."
+        },
+        {
+          "letra": "B",
+          "texto": "egoísta."
+        },
+        {
+          "letra": "C",
+          "texto": "contraditório."
+        },
+        {
+          "letra": "D",
+          "texto": "resignado."
+        },
+        {
+          "letra": "E",
+          "texto": "rancoroso."
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Interpretação de texto",
+      "enunciado": "O cronista expressa uma retificação no seguinte trecho:",
+      "texto_apoio": "1. − Que negócio é esse? Ninguém me atende?\n\n2. A muito custo, atenderam; isto é, confessaram que não podiam atender, por causa do jogo com a Bulgária.\n\n3. − Mas que tenho eu com o jogo com a Bulgária, façam-me o favor? E os senhores por acaso foram escalados para jogar?\n\n4. O chefe da seção aproximou-se, apaziguador:\n\n5. − Desculpe, cavalheiro. Queira voltar na quinta-feira, 14. Quinta-feira não haverá jogo, estaremos mais tranquilos.\n\n6. − Mas prometeram que meu papel ficaria pronto hoje sem falta.\n\n7. − Foi um lapso do funcionário que lhe prometeu tal coisa. Ele não se lembrou da Bulgária. O Brasil lutando com a Bulgária, o senhor quer que o nosso pessoal tenha cabeça fria para informar papéis?\n\n8. − Perdão, o jogo vai ser logo mais, às quinze horas. É meio-dia, e já estão torcendo?\n\n9. − Ah, meu caro senhor, não critique nossos bravos companheiros, que fizeram o sacrifício de vir à repartição trabalhar quando podiam ficar em casa ou na rua, participando da emoção do povo…\n\n10. − Se vieram trabalhar, por que não trabalham?\n\n11. − Porque não podem, ouviu? Porque não podem. O senhor está ficando impertinente. Aliás, disse logo de saída que não tinha nada com o jogo com a Bulgária! O Brasil em guerra − porque é uma verdadeira guerra, como revelam os jornais − nos campos da Europa, e o senhor, indiferente, alienado, perguntando por um vago papel, uma coisinha individual, insignificante, em face dos interesses da pátria!\n\n12. − Muito bem! Muito bem! − funcionários batiam palmas.\n\n13. − Mas, perdão, eu… eu…\n\n14. − Já sei que vai se desculpar. O momento não é para dissensões. O momento é de união nacional, cérebros e corações uníssonos. Vamos, cavalheiro, não perturbe a preparação espiritual dos meus colegas, que estão analisando a Seleção Búlgara e descobrindo meios de frustrar a marcação de Pelé. O senhor acha bem o 4-2-4 ou prefere o 4-3-3?\n\n15. − Bem, eu… eu…\n\n16. − Compreendo que não queira opinar. É muita responsabilidade. Eu aliás não forço opinião de ninguém. Esta algazarra que o senhor está vendo resulta da ampla liberdade de opinião com que se discute a formação do selecionado. Todos querem ajudar, por isso cada um tem sua ideia própria, que não se ajusta com a ideia do outro, mas o resultado é admirável. A unidade pela diversidade. Na hora da batalha, formamos uma frente única.\n\n17. − Está certo, mas será que, voltando na quinta-feira, eu encontro o meu papel pronto mesmo?\n\n18. − Ah, o senhor é terrível, nem numa hora dessas esquece o seu papelzinho! Eu disse quinta-feira? Sim, certamente, pois é dia de folga no campeonato. Mas espere aí, com quatro jogos na quarta-feira, e o gasto de energia que isso determina, como é que eu posso garantir o seu papel para quinta-feira? Quer saber de uma coisa? Seja razoável, meu amigo, procure colaborar. Procure ser bom brasileiro, volte em agosto, na segunda quinzena de agosto é melhor, depois de comemorarmos a conquista do Tri.\n\n19. − E… se não conquistarmos?\n\n20. − Não diga uma besteira dessas! Sai, azar! Vá-se embora, antes que eu perca a cabeça e…\n\n21. Vozes indignadas:\n\n22. − Fora! Fora!\n\n23. O servente sobe na cadeira e comanda o coro:\n\n24. − Bra-sil! Bra-sil! Bra-sil!\n\n25. Estava salva a honra da torcida, e o importuno retirou-se precipitadamente.\n\n(Adaptado de: ANDRADE, Carlos Drummond de. Quando é dia de futebol. São Paulo: Companhia das Letras, 2014)",
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "O servente sobe na cadeira e comanda o coro: (23º parágrafo)"
+        },
+        {
+          "letra": "B",
+          "texto": "− Muito bem! Muito bem! − funcionários batiam palmas. (12º parágrafo)"
+        },
+        {
+          "letra": "C",
+          "texto": "− Está certo, mas será que, voltando na quinta-feira, eu encontro o meu papel pronto mesmo? (17º parágrafo)"
+        },
+        {
+          "letra": "D",
+          "texto": "A muito custo, atenderam; isto é, confessaram que não podiam atender, por causa do jogo com a Bulgária. (2º parágrafo)"
+        },
+        {
+          "letra": "E",
+          "texto": "Estava salva a honra da torcida, e o importuno retirou-se precipitadamente. (25º parágrafo)"
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Semântica",
+      "enunciado": "− Já sei que vai se desculpar. O momento não é para dissensões. O momento é de união nacional, cérebros e corações uníssonos. (14º parágrafo) O termo sublinhado acima pode ser substituído, sem prejuízo para o sentido do texto original, por:",
+      "texto_apoio": "1. − Que negócio é esse? Ninguém me atende?\n\n2. A muito custo, atenderam; isto é, confessaram que não podiam atender, por causa do jogo com a Bulgária.\n\n3. − Mas que tenho eu com o jogo com a Bulgária, façam-me o favor? E os senhores por acaso foram escalados para jogar?\n\n4. O chefe da seção aproximou-se, apaziguador:\n\n5. − Desculpe, cavalheiro. Queira voltar na quinta-feira, 14. Quinta-feira não haverá jogo, estaremos mais tranquilos.\n\n6. − Mas prometeram que meu papel ficaria pronto hoje sem falta.\n\n7. − Foi um lapso do funcionário que lhe prometeu tal coisa. Ele não se lembrou da Bulgária. O Brasil lutando com a Bulgária, o senhor quer que o nosso pessoal tenha cabeça fria para informar papéis?\n\n8. − Perdão, o jogo vai ser logo mais, às quinze horas. É meio-dia, e já estão torcendo?\n\n9. − Ah, meu caro senhor, não critique nossos bravos companheiros, que fizeram o sacrifício de vir à repartição trabalhar quando podiam ficar em casa ou na rua, participando da emoção do povo…\n\n10. − Se vieram trabalhar, por que não trabalham?\n\n11. − Porque não podem, ouviu? Porque não podem. O senhor está ficando impertinente. Aliás, disse logo de saída que não tinha nada com o jogo com a Bulgária! O Brasil em guerra − porque é uma verdadeira guerra, como revelam os jornais − nos campos da Europa, e o senhor, indiferente, alienado, perguntando por um vago papel, uma coisinha individual, insignificante, em face dos interesses da pátria!\n\n12. − Muito bem! Muito bem! − funcionários batiam palmas.\n\n13. − Mas, perdão, eu… eu…\n\n14. − Já sei que vai se desculpar. O momento não é para dissensões. O momento é de união nacional, cérebros e corações uníssonos. Vamos, cavalheiro, não perturbe a preparação espiritual dos meus colegas, que estão analisando a Seleção Búlgara e descobrindo meios de frustrar a marcação de Pelé. O senhor acha bem o 4-2-4 ou prefere o 4-3-3?\n\n15. − Bem, eu… eu…\n\n16. − Compreendo que não queira opinar. É muita responsabilidade. Eu aliás não forço opinião de ninguém. Esta algazarra que o senhor está vendo resulta da ampla liberdade de opinião com que se discute a formação do selecionado. Todos querem ajudar, por isso cada um tem sua ideia própria, que não se ajusta com a ideia do outro, mas o resultado é admirável. A unidade pela diversidade. Na hora da batalha, formamos uma frente única.\n\n17. − Está certo, mas será que, voltando na quinta-feira, eu encontro o meu papel pronto mesmo?\n\n18. − Ah, o senhor é terrível, nem numa hora dessas esquece o seu papelzinho! Eu disse quinta-feira? Sim, certamente, pois é dia de folga no campeonato. Mas espere aí, com quatro jogos na quarta-feira, e o gasto de energia que isso determina, como é que eu posso garantir o seu papel para quinta-feira? Quer saber de uma coisa? Seja razoável, meu amigo, procure colaborar. Procure ser bom brasileiro, volte em agosto, na segunda quinzena de agosto é melhor, depois de comemorarmos a conquista do Tri.\n\n19. − E… se não conquistarmos?\n\n20. − Não diga uma besteira dessas! Sai, azar! Vá-se embora, antes que eu perca a cabeça e…\n\n21. Vozes indignadas:\n\n22. − Fora! Fora!\n\n23. O servente sobe na cadeira e comanda o coro:\n\n24. − Bra-sil! Bra-sil! Bra-sil!\n\n25. Estava salva a honra da torcida, e o importuno retirou-se precipitadamente.\n\n(Adaptado de: ANDRADE, Carlos Drummond de. Quando é dia de futebol. São Paulo: Companhia das Letras, 2014)",
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": false,
+      "motivo_exclusao": "depende de sublinhado no PDF: o termo sublinhado é “dissensões”; sem a marcação, o enunciado fica ambíguo.",
+      "observacao_importacao": "depende de sublinhado no PDF: o termo sublinhado é “dissensões”; sem a marcação, o enunciado fica ambíguo.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "desavenças."
+        },
+        {
+          "letra": "B",
+          "texto": "distrações."
+        },
+        {
+          "letra": "C",
+          "texto": "mentiras."
+        },
+        {
+          "letra": "D",
+          "texto": "hesitações."
+        },
+        {
+          "letra": "E",
+          "texto": "especulações."
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Coesão e coerência",
+      "enunciado": "• Foi um lapso do funcionário que lhe prometeu tal coisa. (7º parágrafo) • Vamos, cavalheiro, não perturbe a preparação espiritual dos meus colegas, que estão analisando a Seleção Búlgara e descobrindo meios de frustrar a marcação de Pelé. (14º parágrafo) Os pronomes sublinhados no texto referem-se, respectivamente, a",
+      "texto_apoio": "1. − Que negócio é esse? Ninguém me atende?\n\n2. A muito custo, atenderam; isto é, confessaram que não podiam atender, por causa do jogo com a Bulgária.\n\n3. − Mas que tenho eu com o jogo com a Bulgária, façam-me o favor? E os senhores por acaso foram escalados para jogar?\n\n4. O chefe da seção aproximou-se, apaziguador:\n\n5. − Desculpe, cavalheiro. Queira voltar na quinta-feira, 14. Quinta-feira não haverá jogo, estaremos mais tranquilos.\n\n6. − Mas prometeram que meu papel ficaria pronto hoje sem falta.\n\n7. − Foi um lapso do funcionário que lhe prometeu tal coisa. Ele não se lembrou da Bulgária. O Brasil lutando com a Bulgária, o senhor quer que o nosso pessoal tenha cabeça fria para informar papéis?\n\n8. − Perdão, o jogo vai ser logo mais, às quinze horas. É meio-dia, e já estão torcendo?\n\n9. − Ah, meu caro senhor, não critique nossos bravos companheiros, que fizeram o sacrifício de vir à repartição trabalhar quando podiam ficar em casa ou na rua, participando da emoção do povo…\n\n10. − Se vieram trabalhar, por que não trabalham?\n\n11. − Porque não podem, ouviu? Porque não podem. O senhor está ficando impertinente. Aliás, disse logo de saída que não tinha nada com o jogo com a Bulgária! O Brasil em guerra − porque é uma verdadeira guerra, como revelam os jornais − nos campos da Europa, e o senhor, indiferente, alienado, perguntando por um vago papel, uma coisinha individual, insignificante, em face dos interesses da pátria!\n\n12. − Muito bem! Muito bem! − funcionários batiam palmas.\n\n13. − Mas, perdão, eu… eu…\n\n14. − Já sei que vai se desculpar. O momento não é para dissensões. O momento é de união nacional, cérebros e corações uníssonos. Vamos, cavalheiro, não perturbe a preparação espiritual dos meus colegas, que estão analisando a Seleção Búlgara e descobrindo meios de frustrar a marcação de Pelé. O senhor acha bem o 4-2-4 ou prefere o 4-3-3?\n\n15. − Bem, eu… eu…\n\n16. − Compreendo que não queira opinar. É muita responsabilidade. Eu aliás não forço opinião de ninguém. Esta algazarra que o senhor está vendo resulta da ampla liberdade de opinião com que se discute a formação do selecionado. Todos querem ajudar, por isso cada um tem sua ideia própria, que não se ajusta com a ideia do outro, mas o resultado é admirável. A unidade pela diversidade. Na hora da batalha, formamos uma frente única.\n\n17. − Está certo, mas será que, voltando na quinta-feira, eu encontro o meu papel pronto mesmo?\n\n18. − Ah, o senhor é terrível, nem numa hora dessas esquece o seu papelzinho! Eu disse quinta-feira? Sim, certamente, pois é dia de folga no campeonato. Mas espere aí, com quatro jogos na quarta-feira, e o gasto de energia que isso determina, como é que eu posso garantir o seu papel para quinta-feira? Quer saber de uma coisa? Seja razoável, meu amigo, procure colaborar. Procure ser bom brasileiro, volte em agosto, na segunda quinzena de agosto é melhor, depois de comemorarmos a conquista do Tri.\n\n19. − E… se não conquistarmos?\n\n20. − Não diga uma besteira dessas! Sai, azar! Vá-se embora, antes que eu perca a cabeça e…\n\n21. Vozes indignadas:\n\n22. − Fora! Fora!\n\n23. O servente sobe na cadeira e comanda o coro:\n\n24. − Bra-sil! Bra-sil! Bra-sil!\n\n25. Estava salva a honra da torcida, e o importuno retirou-se precipitadamente.\n\n(Adaptado de: ANDRADE, Carlos Drummond de. Quando é dia de futebol. São Paulo: Companhia das Letras, 2014)",
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": false,
+      "motivo_exclusao": "depende de sublinhados no PDF: os pronomes sublinhados são os dois “que” dos trechos citados; sem a marcação, não é possível identificar os pronomes.",
+      "observacao_importacao": "depende de sublinhados no PDF: os pronomes sublinhados são os dois “que” dos trechos citados; sem a marcação, não é possível identificar os pronomes.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "funcionário e colegas."
+        },
+        {
+          "letra": "B",
+          "texto": "lapso e colegas."
+        },
+        {
+          "letra": "C",
+          "texto": "coisa e Seleção Búlgara."
+        },
+        {
+          "letra": "D",
+          "texto": "lapso e preparação espiritual."
+        },
+        {
+          "letra": "E",
+          "texto": "funcionário e preparação espiritual."
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Classes de palavras",
+      "enunciado": "É invariável quanto a gênero e a número o termo sublinhado em:",
+      "texto_apoio": "1. − Que negócio é esse? Ninguém me atende?\n\n2. A muito custo, atenderam; isto é, confessaram que não podiam atender, por causa do jogo com a Bulgária.\n\n3. − Mas que tenho eu com o jogo com a Bulgária, façam-me o favor? E os senhores por acaso foram escalados para jogar?\n\n4. O chefe da seção aproximou-se, apaziguador:\n\n5. − Desculpe, cavalheiro. Queira voltar na quinta-feira, 14. Quinta-feira não haverá jogo, estaremos mais tranquilos.\n\n6. − Mas prometeram que meu papel ficaria pronto hoje sem falta.\n\n7. − Foi um lapso do funcionário que lhe prometeu tal coisa. Ele não se lembrou da Bulgária. O Brasil lutando com a Bulgária, o senhor quer que o nosso pessoal tenha cabeça fria para informar papéis?\n\n8. − Perdão, o jogo vai ser logo mais, às quinze horas. É meio-dia, e já estão torcendo?\n\n9. − Ah, meu caro senhor, não critique nossos bravos companheiros, que fizeram o sacrifício de vir à repartição trabalhar quando podiam ficar em casa ou na rua, participando da emoção do povo…\n\n10. − Se vieram trabalhar, por que não trabalham?\n\n11. − Porque não podem, ouviu? Porque não podem. O senhor está ficando impertinente. Aliás, disse logo de saída que não tinha nada com o jogo com a Bulgária! O Brasil em guerra − porque é uma verdadeira guerra, como revelam os jornais − nos campos da Europa, e o senhor, indiferente, alienado, perguntando por um vago papel, uma coisinha individual, insignificante, em face dos interesses da pátria!\n\n12. − Muito bem! Muito bem! − funcionários batiam palmas.\n\n13. − Mas, perdão, eu… eu…\n\n14. − Já sei que vai se desculpar. O momento não é para dissensões. O momento é de união nacional, cérebros e corações uníssonos. Vamos, cavalheiro, não perturbe a preparação espiritual dos meus colegas, que estão analisando a Seleção Búlgara e descobrindo meios de frustrar a marcação de Pelé. O senhor acha bem o 4-2-4 ou prefere o 4-3-3?\n\n15. − Bem, eu… eu…\n\n16. − Compreendo que não queira opinar. É muita responsabilidade. Eu aliás não forço opinião de ninguém. Esta algazarra que o senhor está vendo resulta da ampla liberdade de opinião com que se discute a formação do selecionado. Todos querem ajudar, por isso cada um tem sua ideia própria, que não se ajusta com a ideia do outro, mas o resultado é admirável. A unidade pela diversidade. Na hora da batalha, formamos uma frente única.\n\n17. − Está certo, mas será que, voltando na quinta-feira, eu encontro o meu papel pronto mesmo?\n\n18. − Ah, o senhor é terrível, nem numa hora dessas esquece o seu papelzinho! Eu disse quinta-feira? Sim, certamente, pois é dia de folga no campeonato. Mas espere aí, com quatro jogos na quarta-feira, e o gasto de energia que isso determina, como é que eu posso garantir o seu papel para quinta-feira? Quer saber de uma coisa? Seja razoável, meu amigo, procure colaborar. Procure ser bom brasileiro, volte em agosto, na segunda quinzena de agosto é melhor, depois de comemorarmos a conquista do Tri.\n\n19. − E… se não conquistarmos?\n\n20. − Não diga uma besteira dessas! Sai, azar! Vá-se embora, antes que eu perca a cabeça e…\n\n21. Vozes indignadas:\n\n22. − Fora! Fora!\n\n23. O servente sobe na cadeira e comanda o coro:\n\n24. − Bra-sil! Bra-sil! Bra-sil!\n\n25. Estava salva a honra da torcida, e o importuno retirou-se precipitadamente.\n\n(Adaptado de: ANDRADE, Carlos Drummond de. Quando é dia de futebol. São Paulo: Companhia das Letras, 2014)",
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": false,
+      "motivo_exclusao": "depende de sublinhados no PDF nas alternativas (A “pronto”, B “esse”, C “aliás”, D “muita”, E “frente”); sem a marcação, o enunciado fica ambíguo.",
+      "observacao_importacao": "depende de sublinhados no PDF nas alternativas (A “pronto”, B “esse”, C “aliás”, D “muita”, E “frente”); sem a marcação, o enunciado fica ambíguo.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Mas prometeram que meu papel ficaria pronto hoje sem falta."
+        },
+        {
+          "letra": "B",
+          "texto": "Que negócio é esse?"
+        },
+        {
+          "letra": "C",
+          "texto": "Eu aliás não forço opinião de ninguém."
+        },
+        {
+          "letra": "D",
+          "texto": "É muita responsabilidade."
+        },
+        {
+          "letra": "E",
+          "texto": "Na hora da batalha, formamos uma frente única."
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Pontuação",
+      "enunciado": "Verifica-se o emprego de vírgula(s) para isolar um vocativo em:",
+      "texto_apoio": "1. − Que negócio é esse? Ninguém me atende?\n\n2. A muito custo, atenderam; isto é, confessaram que não podiam atender, por causa do jogo com a Bulgária.\n\n3. − Mas que tenho eu com o jogo com a Bulgária, façam-me o favor? E os senhores por acaso foram escalados para jogar?\n\n4. O chefe da seção aproximou-se, apaziguador:\n\n5. − Desculpe, cavalheiro. Queira voltar na quinta-feira, 14. Quinta-feira não haverá jogo, estaremos mais tranquilos.\n\n6. − Mas prometeram que meu papel ficaria pronto hoje sem falta.\n\n7. − Foi um lapso do funcionário que lhe prometeu tal coisa. Ele não se lembrou da Bulgária. O Brasil lutando com a Bulgária, o senhor quer que o nosso pessoal tenha cabeça fria para informar papéis?\n\n8. − Perdão, o jogo vai ser logo mais, às quinze horas. É meio-dia, e já estão torcendo?\n\n9. − Ah, meu caro senhor, não critique nossos bravos companheiros, que fizeram o sacrifício de vir à repartição trabalhar quando podiam ficar em casa ou na rua, participando da emoção do povo…\n\n10. − Se vieram trabalhar, por que não trabalham?\n\n11. − Porque não podem, ouviu? Porque não podem. O senhor está ficando impertinente. Aliás, disse logo de saída que não tinha nada com o jogo com a Bulgária! O Brasil em guerra − porque é uma verdadeira guerra, como revelam os jornais − nos campos da Europa, e o senhor, indiferente, alienado, perguntando por um vago papel, uma coisinha individual, insignificante, em face dos interesses da pátria!\n\n12. − Muito bem! Muito bem! − funcionários batiam palmas.\n\n13. − Mas, perdão, eu… eu…\n\n14. − Já sei que vai se desculpar. O momento não é para dissensões. O momento é de união nacional, cérebros e corações uníssonos. Vamos, cavalheiro, não perturbe a preparação espiritual dos meus colegas, que estão analisando a Seleção Búlgara e descobrindo meios de frustrar a marcação de Pelé. O senhor acha bem o 4-2-4 ou prefere o 4-3-3?\n\n15. − Bem, eu… eu…\n\n16. − Compreendo que não queira opinar. É muita responsabilidade. Eu aliás não forço opinião de ninguém. Esta algazarra que o senhor está vendo resulta da ampla liberdade de opinião com que se discute a formação do selecionado. Todos querem ajudar, por isso cada um tem sua ideia própria, que não se ajusta com a ideia do outro, mas o resultado é admirável. A unidade pela diversidade. Na hora da batalha, formamos uma frente única.\n\n17. − Está certo, mas será que, voltando na quinta-feira, eu encontro o meu papel pronto mesmo?\n\n18. − Ah, o senhor é terrível, nem numa hora dessas esquece o seu papelzinho! Eu disse quinta-feira? Sim, certamente, pois é dia de folga no campeonato. Mas espere aí, com quatro jogos na quarta-feira, e o gasto de energia que isso determina, como é que eu posso garantir o seu papel para quinta-feira? Quer saber de uma coisa? Seja razoável, meu amigo, procure colaborar. Procure ser bom brasileiro, volte em agosto, na segunda quinzena de agosto é melhor, depois de comemorarmos a conquista do Tri.\n\n19. − E… se não conquistarmos?\n\n20. − Não diga uma besteira dessas! Sai, azar! Vá-se embora, antes que eu perca a cabeça e…\n\n21. Vozes indignadas:\n\n22. − Fora! Fora!\n\n23. O servente sobe na cadeira e comanda o coro:\n\n24. − Bra-sil! Bra-sil! Bra-sil!\n\n25. Estava salva a honra da torcida, e o importuno retirou-se precipitadamente.\n\n(Adaptado de: ANDRADE, Carlos Drummond de. Quando é dia de futebol. São Paulo: Companhia das Letras, 2014)",
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Ah, o senhor é terrível, nem numa hora dessas esquece o seu papelzinho! (18º parágrafo)"
+        },
+        {
+          "letra": "B",
+          "texto": "Perdão, o jogo vai ser logo mais, às quinze horas. (8º parágrafo)"
+        },
+        {
+          "letra": "C",
+          "texto": "Mas, perdão, eu… eu… (13º parágrafo)"
+        },
+        {
+          "letra": "D",
+          "texto": "Na hora da batalha, formamos uma frente única. (16º parágrafo)"
+        },
+        {
+          "letra": "E",
+          "texto": "Seja razoável, meu amigo, procure colaborar. (18º parágrafo)"
+        }
+      ]
+    },
+    {
+      "numero": 7,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Sintaxe",
+      "enunciado": "Exerce a função sintática de sujeito o elemento sublinhado no seguinte trecho:",
+      "texto_apoio": "1. − Que negócio é esse? Ninguém me atende?\n\n2. A muito custo, atenderam; isto é, confessaram que não podiam atender, por causa do jogo com a Bulgária.\n\n3. − Mas que tenho eu com o jogo com a Bulgária, façam-me o favor? E os senhores por acaso foram escalados para jogar?\n\n4. O chefe da seção aproximou-se, apaziguador:\n\n5. − Desculpe, cavalheiro. Queira voltar na quinta-feira, 14. Quinta-feira não haverá jogo, estaremos mais tranquilos.\n\n6. − Mas prometeram que meu papel ficaria pronto hoje sem falta.\n\n7. − Foi um lapso do funcionário que lhe prometeu tal coisa. Ele não se lembrou da Bulgária. O Brasil lutando com a Bulgária, o senhor quer que o nosso pessoal tenha cabeça fria para informar papéis?\n\n8. − Perdão, o jogo vai ser logo mais, às quinze horas. É meio-dia, e já estão torcendo?\n\n9. − Ah, meu caro senhor, não critique nossos bravos companheiros, que fizeram o sacrifício de vir à repartição trabalhar quando podiam ficar em casa ou na rua, participando da emoção do povo…\n\n10. − Se vieram trabalhar, por que não trabalham?\n\n11. − Porque não podem, ouviu? Porque não podem. O senhor está ficando impertinente. Aliás, disse logo de saída que não tinha nada com o jogo com a Bulgária! O Brasil em guerra − porque é uma verdadeira guerra, como revelam os jornais − nos campos da Europa, e o senhor, indiferente, alienado, perguntando por um vago papel, uma coisinha individual, insignificante, em face dos interesses da pátria!\n\n12. − Muito bem! Muito bem! − funcionários batiam palmas.\n\n13. − Mas, perdão, eu… eu…\n\n14. − Já sei que vai se desculpar. O momento não é para dissensões. O momento é de união nacional, cérebros e corações uníssonos. Vamos, cavalheiro, não perturbe a preparação espiritual dos meus colegas, que estão analisando a Seleção Búlgara e descobrindo meios de frustrar a marcação de Pelé. O senhor acha bem o 4-2-4 ou prefere o 4-3-3?\n\n15. − Bem, eu… eu…\n\n16. − Compreendo que não queira opinar. É muita responsabilidade. Eu aliás não forço opinião de ninguém. Esta algazarra que o senhor está vendo resulta da ampla liberdade de opinião com que se discute a formação do selecionado. Todos querem ajudar, por isso cada um tem sua ideia própria, que não se ajusta com a ideia do outro, mas o resultado é admirável. A unidade pela diversidade. Na hora da batalha, formamos uma frente única.\n\n17. − Está certo, mas será que, voltando na quinta-feira, eu encontro o meu papel pronto mesmo?\n\n18. − Ah, o senhor é terrível, nem numa hora dessas esquece o seu papelzinho! Eu disse quinta-feira? Sim, certamente, pois é dia de folga no campeonato. Mas espere aí, com quatro jogos na quarta-feira, e o gasto de energia que isso determina, como é que eu posso garantir o seu papel para quinta-feira? Quer saber de uma coisa? Seja razoável, meu amigo, procure colaborar. Procure ser bom brasileiro, volte em agosto, na segunda quinzena de agosto é melhor, depois de comemorarmos a conquista do Tri.\n\n19. − E… se não conquistarmos?\n\n20. − Não diga uma besteira dessas! Sai, azar! Vá-se embora, antes que eu perca a cabeça e…\n\n21. Vozes indignadas:\n\n22. − Fora! Fora!\n\n23. O servente sobe na cadeira e comanda o coro:\n\n24. − Bra-sil! Bra-sil! Bra-sil!\n\n25. Estava salva a honra da torcida, e o importuno retirou-se precipitadamente.\n\n(Adaptado de: ANDRADE, Carlos Drummond de. Quando é dia de futebol. São Paulo: Companhia das Letras, 2014)",
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": false,
+      "motivo_exclusao": "depende de sublinhados no PDF nas alternativas (A “O senhor”, B “jogo”, C “a honra da torcida”, D “uma frente única”, E “uma besteira dessas”); sem a marcação, o enunciado fica ambíguo.",
+      "observacao_importacao": "depende de sublinhados no PDF nas alternativas (A “O senhor”, B “jogo”, C “a honra da torcida”, D “uma frente única”, E “uma besteira dessas”); sem a marcação, o enunciado fica ambíguo.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "O senhor está ficando impertinente (11º parágrafo)."
+        },
+        {
+          "letra": "B",
+          "texto": "Quinta-feira não haverá jogo (5º parágrafo)."
+        },
+        {
+          "letra": "C",
+          "texto": "Estava salva a honra da torcida (25º parágrafo)."
+        },
+        {
+          "letra": "D",
+          "texto": "Na hora da batalha, formamos uma frente única (16º parágrafo)."
+        },
+        {
+          "letra": "E",
+          "texto": "Não diga uma besteira dessas (20º parágrafo)."
+        }
+      ]
+    },
+    {
+      "numero": 8,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Voz verbal",
+      "enunciado": "Observa-se o emprego de voz passiva em:",
+      "texto_apoio": "1. − Que negócio é esse? Ninguém me atende?\n\n2. A muito custo, atenderam; isto é, confessaram que não podiam atender, por causa do jogo com a Bulgária.\n\n3. − Mas que tenho eu com o jogo com a Bulgária, façam-me o favor? E os senhores por acaso foram escalados para jogar?\n\n4. O chefe da seção aproximou-se, apaziguador:\n\n5. − Desculpe, cavalheiro. Queira voltar na quinta-feira, 14. Quinta-feira não haverá jogo, estaremos mais tranquilos.\n\n6. − Mas prometeram que meu papel ficaria pronto hoje sem falta.\n\n7. − Foi um lapso do funcionário que lhe prometeu tal coisa. Ele não se lembrou da Bulgária. O Brasil lutando com a Bulgária, o senhor quer que o nosso pessoal tenha cabeça fria para informar papéis?\n\n8. − Perdão, o jogo vai ser logo mais, às quinze horas. É meio-dia, e já estão torcendo?\n\n9. − Ah, meu caro senhor, não critique nossos bravos companheiros, que fizeram o sacrifício de vir à repartição trabalhar quando podiam ficar em casa ou na rua, participando da emoção do povo…\n\n10. − Se vieram trabalhar, por que não trabalham?\n\n11. − Porque não podem, ouviu? Porque não podem. O senhor está ficando impertinente. Aliás, disse logo de saída que não tinha nada com o jogo com a Bulgária! O Brasil em guerra − porque é uma verdadeira guerra, como revelam os jornais − nos campos da Europa, e o senhor, indiferente, alienado, perguntando por um vago papel, uma coisinha individual, insignificante, em face dos interesses da pátria!\n\n12. − Muito bem! Muito bem! − funcionários batiam palmas.\n\n13. − Mas, perdão, eu… eu…\n\n14. − Já sei que vai se desculpar. O momento não é para dissensões. O momento é de união nacional, cérebros e corações uníssonos. Vamos, cavalheiro, não perturbe a preparação espiritual dos meus colegas, que estão analisando a Seleção Búlgara e descobrindo meios de frustrar a marcação de Pelé. O senhor acha bem o 4-2-4 ou prefere o 4-3-3?\n\n15. − Bem, eu… eu…\n\n16. − Compreendo que não queira opinar. É muita responsabilidade. Eu aliás não forço opinião de ninguém. Esta algazarra que o senhor está vendo resulta da ampla liberdade de opinião com que se discute a formação do selecionado. Todos querem ajudar, por isso cada um tem sua ideia própria, que não se ajusta com a ideia do outro, mas o resultado é admirável. A unidade pela diversidade. Na hora da batalha, formamos uma frente única.\n\n17. − Está certo, mas será que, voltando na quinta-feira, eu encontro o meu papel pronto mesmo?\n\n18. − Ah, o senhor é terrível, nem numa hora dessas esquece o seu papelzinho! Eu disse quinta-feira? Sim, certamente, pois é dia de folga no campeonato. Mas espere aí, com quatro jogos na quarta-feira, e o gasto de energia que isso determina, como é que eu posso garantir o seu papel para quinta-feira? Quer saber de uma coisa? Seja razoável, meu amigo, procure colaborar. Procure ser bom brasileiro, volte em agosto, na segunda quinzena de agosto é melhor, depois de comemorarmos a conquista do Tri.\n\n19. − E… se não conquistarmos?\n\n20. − Não diga uma besteira dessas! Sai, azar! Vá-se embora, antes que eu perca a cabeça e…\n\n21. Vozes indignadas:\n\n22. − Fora! Fora!\n\n23. O servente sobe na cadeira e comanda o coro:\n\n24. − Bra-sil! Bra-sil! Bra-sil!\n\n25. Estava salva a honra da torcida, e o importuno retirou-se precipitadamente.\n\n(Adaptado de: ANDRADE, Carlos Drummond de. Quando é dia de futebol. São Paulo: Companhia das Letras, 2014)",
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Ninguém me atende? (1º parágrafo)"
+        },
+        {
+          "letra": "B",
+          "texto": "E os senhores por acaso foram escalados para jogar? (3º parágrafo)"
+        },
+        {
+          "letra": "C",
+          "texto": "É meio-dia, e já estão torcendo? (8º parágrafo)"
+        },
+        {
+          "letra": "D",
+          "texto": "Se vieram trabalhar, por que não trabalham? (10º parágrafo)"
+        },
+        {
+          "letra": "E",
+          "texto": "O senhor acha bem o 4-2-4 ou prefere o 4-3-3? (14º parágrafo)"
+        }
+      ]
+    },
+    {
+      "numero": 9,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Crase",
+      "enunciado": "Em conformidade com a norma-padrão da língua portuguesa, as lacunas I, II e III devem ser preenchidas, respectivamente, por:",
+      "texto_apoio": "Será o Brasil o eterno país do futuro? Quase sessenta após ..... I ..... publicação do conhecido livro de Stefan Zweig, não obstante um século de crescimento econômico sobremodo rápido e de modernização espetacular no decurso do qual a sua produção decuplicou e o PIB foi multiplicado por quarenta, o Brasil não consegue superar o seu fantástico atraso social. Graças ..... II ..... bem-sucedida industrialização substitutiva das importações, conduzida nas décadas de 1950, 1960 e 1970, o Brasil se ergueu ..... III ..... posição de nona potência econômica do mundo. É hoje um país mal desenvolvido por ter adotado um padrão de crescimento socialmente perverso. Ostenta uma das mais regressivas repartições da renda no mundo, com diferenças abismais entre a minoria dos ganhadores e a massa dos sacrificados.\n\n(Adaptado de: PINHEIRO, Paulo Sérgio et al. (orgs.). Brasil: um século de transformações. São Paulo: Companhia das Letras, 2001)",
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "à – a – à."
+        },
+        {
+          "letra": "B",
+          "texto": "à – à – a."
+        },
+        {
+          "letra": "C",
+          "texto": "a – à – a."
+        },
+        {
+          "letra": "D",
+          "texto": "a – à – à."
+        },
+        {
+          "letra": "E",
+          "texto": "a – a – à."
+        }
+      ]
+    },
+    {
+      "numero": 10,
+      "materia_slug": "lingua-portuguesa",
+      "assunto": "Relações de sentido",
+      "enunciado": "É hoje um país mal desenvolvido por ter adotado um padrão de crescimento socialmente perverso. Em relação ao trecho que o antecede, o segmento sublinhado expressa ideia de",
+      "texto_apoio": "Será o Brasil o eterno país do futuro? Quase sessenta após ..... I ..... publicação do conhecido livro de Stefan Zweig, não obstante um século de crescimento econômico sobremodo rápido e de modernização espetacular no decurso do qual a sua produção decuplicou e o PIB foi multiplicado por quarenta, o Brasil não consegue superar o seu fantástico atraso social. Graças ..... II ..... bem-sucedida industrialização substitutiva das importações, conduzida nas décadas de 1950, 1960 e 1970, o Brasil se ergueu ..... III ..... posição de nona potência econômica do mundo. É hoje um país mal desenvolvido por ter adotado um padrão de crescimento socialmente perverso. Ostenta uma das mais regressivas repartições da renda no mundo, com diferenças abismais entre a minoria dos ganhadores e a massa dos sacrificados.\n\n(Adaptado de: PINHEIRO, Paulo Sérgio et al. (orgs.). Brasil: um século de transformações. São Paulo: Companhia das Letras, 2001)",
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": false,
+      "motivo_exclusao": "depende de sublinhado no PDF: o segmento sublinhado é “por ter adotado um padrão de crescimento socialmente perverso.”; sem a marcação, o enunciado fica ambíguo.",
+      "observacao_importacao": "depende de sublinhado no PDF: o segmento sublinhado é “por ter adotado um padrão de crescimento socialmente perverso.”; sem a marcação, o enunciado fica ambíguo.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "concessão."
+        },
+        {
+          "letra": "B",
+          "texto": "consequência."
+        },
+        {
+          "letra": "C",
+          "texto": "condição."
+        },
+        {
+          "letra": "D",
+          "texto": "comparação."
+        },
+        {
+          "letra": "E",
+          "texto": "causa."
+        }
+      ]
+    },
+    {
+      "numero": 11,
+      "materia_slug": "raciocinio-logico-matematica",
+      "assunto": "Sistemas de equações",
+      "enunciado": "Um setor administrativo recebeu 150 caixas de equipamentos que serão distribuídas para três grupos de funcionários. O primeiro grupo deverá receber 30 caixas a menos do que o segundo grupo e o terceiro grupo a metade do que vai receber o segundo. O número de caixas que serão recebidas pelo primeiro e o terceiro grupos juntos é:",
+      "texto_apoio": null,
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "78"
+        },
+        {
+          "letra": "B",
+          "texto": "52"
+        },
+        {
+          "letra": "C",
+          "texto": "44"
+        },
+        {
+          "letra": "D",
+          "texto": "80"
+        },
+        {
+          "letra": "E",
+          "texto": "96"
+        }
+      ]
+    },
+    {
+      "numero": 12,
+      "materia_slug": "raciocinio-logico-matematica",
+      "assunto": "Sistemas de equações",
+      "enunciado": "Em um fornecedor de uniformes, três camisas e duas calças custam, juntas, R$ 455,00, e um conjunto de calça e camisa do mesmo tipo custa R$ 190,00. O preço, em reais, para a compra de duas camisas e uma calça é:",
+      "texto_apoio": null,
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "215"
+        },
+        {
+          "letra": "B",
+          "texto": "240"
+        },
+        {
+          "letra": "C",
+          "texto": "265"
+        },
+        {
+          "letra": "D",
+          "texto": "280"
+        },
+        {
+          "letra": "E",
+          "texto": "305"
+        }
+      ]
+    },
+    {
+      "numero": 13,
+      "materia_slug": "raciocinio-logico-matematica",
+      "assunto": "Sequências",
+      "enunciado": "A sequência de 3 figuras a seguir é formada com palitos de fósforo, acrescentando sempre um triângulo à figura anterior. Figura 1 Figura 2 Figura 3 O número de palitos necessários para continuarmos a sequência até a Figura 20 é:",
+      "texto_apoio": null,
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": false,
+      "motivo_exclusao": "as figuras com palitos de fósforo (Figuras 1, 2 e 3) não foram extraídas do PDF; a sequência depende delas.",
+      "observacao_importacao": "as figuras com palitos de fósforo (Figuras 1, 2 e 3) não foram extraídas do PDF; a sequência depende delas.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "620"
+        },
+        {
+          "letra": "B",
+          "texto": "520"
+        },
+        {
+          "letra": "C",
+          "texto": "560"
+        },
+        {
+          "letra": "D",
+          "texto": "670"
+        },
+        {
+          "letra": "E",
+          "texto": "750"
+        }
+      ]
+    },
+    {
+      "numero": 14,
+      "materia_slug": "raciocinio-logico-matematica",
+      "assunto": "Análise combinatória",
+      "enunciado": "Placas para identificação de veículos deverão conter 4 letras distintas. Se escolhermos as letras X, Y, Z e W, o número de placas distintas que poderão ser produzidas é",
+      "texto_apoio": null,
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "36"
+        },
+        {
+          "letra": "B",
+          "texto": "24"
+        },
+        {
+          "letra": "C",
+          "texto": "20"
+        },
+        {
+          "letra": "D",
+          "texto": "16"
+        },
+        {
+          "letra": "E",
+          "texto": "12"
+        }
+      ]
+    },
+    {
+      "numero": 15,
+      "materia_slug": "raciocinio-logico-matematica",
+      "assunto": "Equações polinomiais",
+      "enunciado": "A soma das raízes da equação x (x − 1) . (x + 3) . (x² + 16) = 0 é",
+      "texto_apoio": null,
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "−2"
+        },
+        {
+          "letra": "B",
+          "texto": "2"
+        },
+        {
+          "letra": "C",
+          "texto": "0"
+        },
+        {
+          "letra": "D",
+          "texto": "4"
+        },
+        {
+          "letra": "E",
+          "texto": "16"
+        }
+      ]
+    },
+    {
+      "numero": 16,
+      "materia_slug": "raciocinio-logico-matematica",
+      "assunto": "Trigonometria",
+      "enunciado": "Uma rampa será construída para acesso ao primeiro andar de uma construção, que está a 2,5 m de altura em relação ao nível do terreno. Decidiu-se que a inclinação da rampa deve ser de 30° em relação ao nível do térreo. O comprimento dessa rampa será",
+      "texto_apoio": null,
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "2 m"
+        },
+        {
+          "letra": "B",
+          "texto": "3,5 m"
+        },
+        {
+          "letra": "C",
+          "texto": "4 m"
+        },
+        {
+          "letra": "D",
+          "texto": "4,5 m"
+        },
+        {
+          "letra": "E",
+          "texto": "5 m"
+        }
+      ]
+    },
+    {
+      "numero": 17,
+      "materia_slug": "raciocinio-logico-matematica",
+      "assunto": "Geometria plana",
+      "enunciado": "Num terreno retangular com 80 m de comprimento e 60 m de largura, duas áreas triangulares foram demarcadas para o plantio de árvores, como mostra a figura. O comprimento de um dos lados de cada triângulo é 20 m. A área da parte restante do terreno é, em m²:",
+      "texto_apoio": null,
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": false,
+      "motivo_exclusao": "a figura do terreno com as áreas triangulares e as medidas de 20 m não foi extraída do PDF; a área depende da figura.",
+      "observacao_importacao": "a figura do terreno com as áreas triangulares e as medidas de 20 m não foi extraída do PDF; a área depende da figura.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "2 400"
+        },
+        {
+          "letra": "B",
+          "texto": "3 000"
+        },
+        {
+          "letra": "C",
+          "texto": "3 400"
+        },
+        {
+          "letra": "D",
+          "texto": "3 600"
+        },
+        {
+          "letra": "E",
+          "texto": "3 800"
+        }
+      ]
+    },
+    {
+      "numero": 18,
+      "materia_slug": "raciocinio-logico-matematica",
+      "assunto": "Geometria espacial",
+      "enunciado": "O comprimento da aresta de um cubo é igual ao comprimento do lado do quadrado que é base de uma pirâmide quadrangular. A medida da altura da pirâmide é o dobro do comprimento do lado de sua base. A razão entre o volume do cubo e o volume da pirâmide é:",
+      "texto_apoio": null,
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "3"
+        },
+        {
+          "letra": "B",
+          "texto": "2"
+        },
+        {
+          "letra": "C",
+          "texto": "3/2"
+        },
+        {
+          "letra": "D",
+          "texto": "4/3"
+        },
+        {
+          "letra": "E",
+          "texto": "5/2"
+        }
+      ]
+    },
+    {
+      "numero": 19,
+      "materia_slug": "historia",
+      "assunto": "Brasil Colônia",
+      "enunciado": "No início da colonização portuguesa no Brasil, o emprego do sistema de Capitanias Hereditárias teve como objetivo",
+      "texto_apoio": null,
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "incentivar o povoamento, por meio da distribuição de lotes de terras restritos à faixa litorânea que ainda permaneciam como sendo de propriedade e administração do rei, mas podiam ser explorados economicamente pelos donatários e por seus herdeiros."
+        },
+        {
+          "letra": "B",
+          "texto": "acelerar a ocupação de uma região que se estendia do litoral atlântico ao Meridiano de Tordesilhas, por meio da doação de terras a homens de posses, que pudessem desenvolvê-las com recursos próprios, mediante o pagamento de tributos."
+        },
+        {
+          "letra": "C",
+          "texto": "promover o desenvolvimento de uma vasta região do território a partir de um experimento inédito, ainda não empregado pela Coroa em suas colônias, e que se mostrou ineficiente, pois diversas capitanias fracassaram."
+        },
+        {
+          "letra": "D",
+          "texto": "assegurar a participação direta de nobres e burgueses ligados à Coroa portuguesa no esforço de colonização, tarefa que resultou, nas catorze capitanias regulamentadas, na instalação de vilas e sesmarias voltadas ao cultivo da cana."
+        },
+        {
+          "letra": "E",
+          "texto": "atrair investidores de diversas nacionalidades, que tivessem capital para empregar na colonização, adquirindo escravizados e se comprometendo, mediante um contrato assinado com a Coroa Portuguesa e com a Igreja Católica, a empregar as leis portuguesas e a catequizar índios e escravizados."
+        }
+      ]
+    },
+    {
+      "numero": 20,
+      "materia_slug": "historia",
+      "assunto": "República Velha",
+      "enunciado": "O surgimento da Coluna Prestes se deu no contexto",
+      "texto_apoio": null,
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "da expansão do movimento tenentista, principalmente nos estados do Sul e do atual Sudeste, e das reivindicações por uma ampla reforma política que assegurasse, entre várias demandas sociais e políticas, o voto secreto, o acesso ao ensino primário e o fim do poder das oligarquias."
+        },
+        {
+          "letra": "B",
+          "texto": "da insatisfação de parte dos militares com a chamada República Velha, em virtude do poder abusivo exercido por determinadas oligarquias regionais, exigindo, como solução, um golpe militar e uma restruturação do sistema de governo de partido único, por meio da qual as Forças Armadas passariam a ter especial influência sobre o Poder Executivo."
+        },
+        {
+          "letra": "C",
+          "texto": "da chamada Revolução de 30, sob a liderança de Getúlio Vargas, que decidiu pela criação da Coluna a fim de ocupar a capital do país e enfrentar a cúpula do Exército e os movimentos conservadores, como os integralistas, que apoiavam a chamada política do café com leite."
+        },
+        {
+          "letra": "D",
+          "texto": "da influência das ideias marxistas entre os jovens militares brasileiros que, insatisfeitos com o governo autoritário de Artur Bernardes, se reuniram, nos anos 1920, sob a liderança do comunista Luís Carlos Prestes e formaram uma coluna com aspirações revolucionárias."
+        },
+        {
+          "letra": "E",
+          "texto": "de crescimento da oposição popular e da imprensa ao governo, dadas as evidências de práticas antidemocráticas, como o voto de cabresto e a concessão de privilégios econômicos às oligarquias cafeeiras, fatores que resultaram em uma ampla frente popular armada, composta majoritariamente por camponeses, que contou com a preparação militar dos tenentes."
+        }
+      ]
+    },
+    {
+      "numero": 21,
+      "materia_slug": "historia",
+      "assunto": "Período Regencial",
+      "enunciado": "A Sabinada foi uma revolta que eclodiu em Salvador e",
+      "texto_apoio": null,
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "teve entre seus líderes o médico Francisco Sabino e o advogado João Carneiro da Silva que, inspirados pela Conjuração Baiana e pela Revolta dos Malês, haviam se tornado defensores da autonomia provincial e do fim da escravidão."
+        },
+        {
+          "letra": "B",
+          "texto": "foi duramente reprimida após alguns meses de sublevação em função do parco apoio recebido, tanto das camadas médias, como dos grandes proprietários de terras, sendo seus líderes condenados ao degredo, na África."
+        },
+        {
+          "letra": "C",
+          "texto": "ocorreu logo após a abdicação de Pedro I ao trono, em defesa da proclamação da República, uma vez que o poder estava acéfalo e o regime monárquico, desde a independência, vinha sendo duramente combatido na Bahia."
+        },
+        {
+          "letra": "D",
+          "texto": "defendia a separação da Bahia e que esta se constituísse em uma república independente e transitória, enquanto D. Pedro II não atingisse a maioridade, dado o grande descontentamento com a situação econômica e com o governo regencial."
+        },
+        {
+          "letra": "E",
+          "texto": "se contrapôs às medidas promulgadas pela Regência Trina, que reforçou o centralismo político, e principalmente contra o recrutamento de cidadãos baianos para a Guarda nacional, a fim de lutarem contra os separatistas do Sul."
+        }
+      ]
+    },
+    {
+      "numero": 22,
+      "materia_slug": "historia",
+      "assunto": "Era Vargas",
+      "enunciado": "O período conhecido como Estado Novo, durante a Era Vargas, foi marcado",
+      "texto_apoio": null,
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "pelo anticomunismo e pela perseguição aos opositores mediante a atuação do DOPS, Departamento de Ordem Política e Social, organismo criado pelo Estado Novo, por meio da Lei de Segurança Nacional."
+        },
+        {
+          "letra": "B",
+          "texto": "por uma nova constituição de caráter autoritário e pelas ações de propaganda ideológica e censura promovidas pelo Departamento de Imprensa e Propaganda, criado no início desse período."
+        },
+        {
+          "letra": "C",
+          "texto": "pela aliança inicial com os países do Eixo, quando irrompeu a Segunda Guerra Mundial, até o rompimento com estes e a adesão aos Aliados, sob pressão norte-americana, no último ano desse conflito."
+        },
+        {
+          "letra": "D",
+          "texto": "pela criação de um partido situacionista liderado por Getúlio Vargas, que comandava o Estado Brasileiro junto com uma Câmara Corporativa por ele indicada."
+        },
+        {
+          "letra": "E",
+          "texto": "pela tentativa de levante comunista no início deste período e pelo apoio dos integralistas liderados por Vargas na repressão à esquerda."
+        }
+      ]
+    },
+    {
+      "numero": 23,
+      "materia_slug": "historia",
+      "assunto": "Escravidão no Brasil",
+      "enunciado": "A escravidão no Brasil",
+      "texto_apoio": null,
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "perdurou desde o início da colonização portuguesa até o começo do período republicano, sendo o Brasil um dos últimos países a abolir a escravidão, que atingiu a cifra de milhares de africanos e afrodescendentes escravizados."
+        },
+        {
+          "letra": "B",
+          "texto": "vigorou sob o amparo de uma legislação permanente, conhecida como Código Negro, que assegurou, durante o período colonial e imperial, o tráfico negreiro e amplos direitos dos proprietários sobre os escravizados, sendo toda essa legislação revogada, de uma vez, com a Lei Áurea."
+        },
+        {
+          "letra": "C",
+          "texto": "foi marcada pela submissão, por meio da força, de indígenas nativos no início do período colonial e, a partir da segunda metade do século XVI, pela importação de uma grande massa de africanos escravizados, estes últimos frequentemente explorados também nas propriedades da Igreja Católica."
+        },
+        {
+          "letra": "D",
+          "texto": "rendeu enormes lucros para a Companhia das Índias Ocidentais, empresa criada em Portugal e que detinha o monopólio do tráfico negreiro nos entrepostos portugueses da África."
+        },
+        {
+          "letra": "E",
+          "texto": "foi empregada desde o início da colonização, utilizando-se exclusivamente de mão de obra africana, como forma de preservar os indígenas do trabalho forçado, uma vez que os povos nativos eram considerados súditos da Coroa Portuguesa e aptos à catequese."
+        }
+      ]
+    },
+    {
+      "numero": 24,
+      "materia_slug": "historia",
+      "assunto": "Independência do Brasil",
+      "enunciado": "A Independência do Brasil foi fruto de um processo histórico permeado por fatores externos e internos importantes. São exemplos de um fator externo e um fator interno que impactaram na relação entre Portugal e Brasil, respectivamente,",
+      "texto_apoio": null,
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "as Cortes de Cádiz, que obrigaram o pronto retorno de Dom João VI a Portugal, e a circulação de ideias liberais e republicanas na imprensa das principais províncias brasileiras."
+        },
+        {
+          "letra": "B",
+          "texto": "a leva de independências ocorrida na América Hispânica, na década anterior, e as manifestações urbanas contra os privilégios da Coroa Portuguesa nos anos 1820, como a Noite das Garrafadas."
+        },
+        {
+          "letra": "C",
+          "texto": "a crise política interna de Portugal, devido à invasão de Napoleão, e a pressão popular provocada pelo assassinato de Líbero Badaró, jornalista militante da causa independentista."
+        },
+        {
+          "letra": "D",
+          "texto": "o aumento da exploração colonial devido à situação econômica de Portugal após ações de combate, por parte da Inglaterra, ao tráfico negreiro por meio da lei conhecida como Bill Aberdeen, e a criação das Juntas Provisórias nas províncias."
+        },
+        {
+          "letra": "E",
+          "texto": "a Revolução Liberal do Porto e o crescimento de mobilizações pela independência em várias regiões da América portuguesa, que demonstravam grande descontentamento por parte das elites locais."
+        }
+      ]
+    },
+    {
+      "numero": 25,
+      "materia_slug": "historia",
+      "assunto": "Período Regencial",
+      "enunciado": "Considere as afirmações sobre a Revolta dos Malês, ocorrida em Salvador.\nI. Essa revolta contou com ampla participação de escravizados africanos e afrodescendentes, de diferentes procedências e crenças, que se insubordinaram em função de sua condição de vida.\nII. O termo malê provém de uma palavra de origem iorubá que significa muçulmano, e os escravizados que professavam essa crença lideraram o levante.\nIII. A revolta ocorreu durante o Primeiro Reinado e foi reprimida com extrema violência pelo Imperador, sendo derrotada em cerca de 24 horas, graças a uma denúncia notificando o planejamento da insurreição.\nIV. Irmandades de negros, a Igreja católica e profissionais liberais simpáticos à abolição apoiaram essa revolta, que se valeu da estratégia de provocar alguns incêndios para distrair a atenção das forças de segurança.\nSão corretas APENAS as afirmações",
+      "texto_apoio": null,
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "I e II."
+        },
+        {
+          "letra": "B",
+          "texto": "I e III."
+        },
+        {
+          "letra": "C",
+          "texto": "I, III e IV."
+        },
+        {
+          "letra": "D",
+          "texto": "II e IV."
+        },
+        {
+          "letra": "E",
+          "texto": "II e III."
+        }
+      ]
+    },
+    {
+      "numero": 26,
+      "materia_slug": "historia",
+      "assunto": "Ditadura Militar e Nova República",
+      "enunciado": "Dentre os Presidentes do Brasil que tomaram posse entre 1964 e 2019, foram eleitos por meio do voto direto popular, especificamente para esse cargo:",
+      "texto_apoio": null,
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Tancredo Neves, José Sarney, Itamar Franco, Fernando Collor, Fernando Henrique Cardoso, Luiz Inácio Lula da Silva (em duas eleições consecutivas), Dilma Roussef (em duas eleições consecutivas) e Jair Bolsonaro."
+        },
+        {
+          "letra": "B",
+          "texto": "Fernando Collor, Fernando Henrique Cardoso (em duas eleições consecutivas), Luiz Inácio Lula da Silva (em duas eleições consecutivas), Dilma Roussef (em duas eleições consecutivas) e Jair Bolsonaro."
+        },
+        {
+          "letra": "C",
+          "texto": "José Sarney, Fernando Collor, Itamar Franco, Fernando Henrique Cardoso, Luiz Inácio Lula da Silva (em duas eleições consecutivas), Dilma Roussef (em duas eleições consecutivas), Michel Temer, Jair Bolsonaro e Luiz Inácio Lula da Silva."
+        },
+        {
+          "letra": "D",
+          "texto": "Ulisses Guimarães, Tancredo Neves, Itamar Franco, Fernando Collor, Fernando Henrique Cardoso (em duas eleições consecutivas), Luiz Inácio Lula da Silva (em duas eleições consecutivas), Dilma Roussef e Jair Bolsonaro."
+        },
+        {
+          "letra": "E",
+          "texto": "João Figueiredo, Tancredo Neves, Fernando Collor, Fernando Henrique Cardoso (em duas eleições consecutivas), Luiz Inácio Lula da Silva (em duas eleições consecutivas), Dilma Roussef e Jair Bolsonaro."
+        }
+      ]
+    },
+    {
+      "numero": 27,
+      "materia_slug": "geografia",
+      "assunto": "Relevo",
+      "enunciado": "Leia os dois textos:\nI. São as áreas mais baixas e planas do relevo onde predominam os processos de sedimentação, já que recebem sedimentos oriundos de áreas mais elevadas.\nII. São áreas de médias e elevadas altitudes; as superfícies são irregulares e os processos de erosão são predominantes. É a forma predominante do relevo brasileiro.\nOs textos I e II definem, respectivamente,",
+      "texto_apoio": null,
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "chapadas e planícies."
+        },
+        {
+          "letra": "B",
+          "texto": "depressões e serras."
+        },
+        {
+          "letra": "C",
+          "texto": "planícies e planaltos."
+        },
+        {
+          "letra": "D",
+          "texto": "depressões e tabuleiros."
+        },
+        {
+          "letra": "E",
+          "texto": "chapadas e serras."
+        }
+      ]
+    },
+    {
+      "numero": 28,
+      "materia_slug": "geografia",
+      "assunto": "Urbanização",
+      "enunciado": "Segundo dados do Instituto Brasileiro de Geografia e Estatística (IBGE), em 1991 existiam 12 cidades com população superior a 1 milhão de habitantes. Em 2020, o número de cidades milionárias chegou a 17. Sobre esse crescimento observado entre 1991 e 2020 é correto afirmar que",
+      "texto_apoio": null,
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "o dinamismo socioeconômico da sociedade brasileira se reflete, principalmente, nas grandes cidades."
+        },
+        {
+          "letra": "B",
+          "texto": "mais da metade da população brasileira passou a viver concentrada nessas 17 cidades."
+        },
+        {
+          "letra": "C",
+          "texto": "o forte crescimento vegetativo da população foi o fator responsável pelo crescimento urbano no país."
+        },
+        {
+          "letra": "D",
+          "texto": "o aumento do número de grandes cidades teve pouca influência sobre as densidades demográficas do país."
+        },
+        {
+          "letra": "E",
+          "texto": "as regiões Sudeste e Sul, as mais populosas, passaram a concentrar 15 das 17 cidades milionárias do país."
+        }
+      ]
+    },
+    {
+      "numero": 29,
+      "materia_slug": "geografia",
+      "assunto": "Hidrografia",
+      "enunciado": "Considere o mapa e os textos a seguir.\n\nBahia: Hidrografia\nLegenda: Itapecuru; Paraguaçu; de Contas; Pardo e Jequitinhonha (IBGE)\n\nI. O rio percorre cerca de 620 km até encontrar com as águas do Oceano Atlântico na cidade de Itacaré. Sua nascente é na Serra da Tromba na região central do estado. O baixo curso do rio atravessa a região conhecida como Costa do Cacau.\nII. É o maior rio genuinamente baiano. Este rio já foi a principal via de transporte e comunicação de toda a região da bacia, incluindo o Recôncavo Baiano. Com a construção de uma barragem, responsável pelo controle de suas cheias, ganhou mais uma utilização, a de responder por parte do abastecimento de água de todo o Recôncavo, Feira de Santana e da Grande Salvador.\n\nAs descrições I e II referem-se, respectivamente, aos rios indicados pelos números",
+      "texto_apoio": null,
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": false,
+      "motivo_exclusao": "o mapa “Bahia: Hidrografia” e os números 1 a 4 da legenda não foram extraídos do PDF; a questão depende do mapa.",
+      "observacao_importacao": "o mapa “Bahia: Hidrografia” e os números 1 a 4 da legenda não foram extraídos do PDF; a questão depende do mapa.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "4 e 3."
+        },
+        {
+          "letra": "B",
+          "texto": "4 e 1."
+        },
+        {
+          "letra": "C",
+          "texto": "2 e 4."
+        },
+        {
+          "letra": "D",
+          "texto": "3 e 2."
+        },
+        {
+          "letra": "E",
+          "texto": "1 e 3."
+        }
+      ]
+    },
+    {
+      "numero": 30,
+      "materia_slug": "geografia",
+      "assunto": "Agricultura",
+      "enunciado": "Um levantamento do Instituto Brasileiro de Geografia e Estatística (IBGE), divulgado em 2021, apontou que, entre 2000 e 2018, a Bahia registrou, em números absolutos, o maior crescimento da área agrícola no Nordeste. Segundo o IBGE, durante os 18 anos, o território baiano destinado à agricultura cresceu 87,4%, passando de 16.808 para 31.490 km².\n(Disponível em: https://g1.globo.com. Adaptado)\n\nO principal fator responsável pelo crescimento foi a",
+      "texto_apoio": null,
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "introdução do cultivo de grãos no leste baiano."
+        },
+        {
+          "letra": "B",
+          "texto": "implantação de áreas vinícolas no vale do São Francisco."
+        },
+        {
+          "letra": "C",
+          "texto": "recuperação de áreas cacaueiras do sul do estado."
+        },
+        {
+          "letra": "D",
+          "texto": "instalação da pecuária leiteira nas áreas do cerrado."
+        },
+        {
+          "letra": "E",
+          "texto": "expansão da fronteira agrícola no oeste do estado."
+        }
+      ]
+    },
+    {
+      "numero": 31,
+      "materia_slug": "geografia",
+      "assunto": "Matriz energética",
+      "enunciado": "Em relação à matriz energética, a fonte de energia mais utilizada no Brasil é:",
+      "texto_apoio": null,
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Derivados da cana-de-açúcar."
+        },
+        {
+          "letra": "B",
+          "texto": "Petróleo e seus derivados."
+        },
+        {
+          "letra": "C",
+          "texto": "Gás natural."
+        },
+        {
+          "letra": "D",
+          "texto": "Carvão Mineral."
+        },
+        {
+          "letra": "E",
+          "texto": "Eólica."
+        }
+      ]
+    },
+    {
+      "numero": 32,
+      "materia_slug": "geografia",
+      "assunto": "Climatologia",
+      "enunciado": "As brisas marítimas ou terrestres são correntes de ar que se originam nas regiões costeiras e têm duas direções possíveis: do mar para a areia (durante o dia) e da areia para o mar (à noite). (Disponível em: http://jovemexplorador.iag.usp.br) As duas direções possíveis das brisas ocorrem devido",
+      "texto_apoio": null,
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "às extensas barreiras de corais do litoral brasileiro, que afetam a dinâmica dos ventos e das marés."
+        },
+        {
+          "letra": "B",
+          "texto": "ao elevado desmatamento da Mata Atlântica gerado no processo de urbanização brasileira."
+        },
+        {
+          "letra": "C",
+          "texto": "às diferenças de temperaturas entre a superfície terrestre e a superfície aquática."
+        },
+        {
+          "letra": "D",
+          "texto": "à proximidade do território brasileiro com a Zona de Convergência Intertropical."
+        },
+        {
+          "letra": "E",
+          "texto": "ao fato de o Brasil estar localizado à oeste do Meridiano de Greenwich e ser atravessado pelo Trópico de Capricórnio."
+        }
+      ]
+    },
+    {
+      "numero": 33,
+      "materia_slug": "geografia",
+      "assunto": "Biomas",
+      "enunciado": "Os dois textos descrevem problemas ambientais em biomas brasileiros.\nI. A agricultura, especialmente a cultura da soja, do milho e de vários cereais, assim como a pecuária têm sido responsáveis pela rápida devastação desse bioma. Estima-se que mais da metade de área originalmente ocupada pelo bioma já foi transformada para uso humano, num ritmo elevado de destruição.\nII. O difícil acesso à região protegeu-a de um grande impacto humano. Os maiores problemas são a pesca e caça predatória, o tráfico de animais silvestres e a poluição das águas dos rios que desaguam na região.\nOs textos fazem referência, respectivamente, aos biomas",
+      "texto_apoio": null,
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Cerrado e Pantanal."
+        },
+        {
+          "letra": "B",
+          "texto": "Mata Atlântica e Floresta Amazônica."
+        },
+        {
+          "letra": "C",
+          "texto": "Caatinga e Campos Sulinos."
+        },
+        {
+          "letra": "D",
+          "texto": "Pantanal e Mata Atlântica."
+        },
+        {
+          "letra": "E",
+          "texto": "Floresta Amazônica e Cerrado."
+        }
+      ]
+    },
+    {
+      "numero": 34,
+      "materia_slug": "geografia",
+      "assunto": "Clima",
+      "enunciado": "Refere-se ao clima Tropical Semiárido quente o que se encontra em:",
+      "texto_apoio": null,
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Caracteriza-se por apresentar temperatura média do mês mais frio sempre superior a 18 °C, apresentando uma estação seca de pequena duração que é compensada pelos totais elevados de precipitação."
+        },
+        {
+          "letra": "B",
+          "texto": "Chuvas uniformemente distribuídas, sem estação seca, e a temperatura média do mês mais quente não chega a 22 °C. Precipitação de 1.100 a 2.000 mm."
+        },
+        {
+          "letra": "C",
+          "texto": "O total das chuvas do mês mais seco é superior a 60 mm, com precipitações maiores de março a agosto, ultrapassando o total de 1.500 mm anuais. Nos meses mais quentes (janeiro e fevereiro) a temperatura é de 24 a 25 °C."
+        },
+        {
+          "letra": "D",
+          "texto": "É caracterizado por escassez de chuvas e grande irregularidade em sua distribuição, baixa nebulosidade, índices elevados de evaporação e temperaturas médias elevadas."
+        },
+        {
+          "letra": "E",
+          "texto": "Apresenta estação chuvosa no verão e nítida estação seca no inverno. A temperatura média do mês mais frio é superior a 18 °C. As precipitações são superiores a 750 mm anuais, atingindo 1800 mm."
+        }
+      ]
+    },
+    {
+      "numero": 35,
+      "materia_slug": "atualidades",
+      "assunto": "Tecnologia e sociedade",
+      "enunciado": "Leia a notícia:\nRobin West tem 17 anos de idade e é uma pessoa diferente das demais − ela não tem um smartphone (telefone inteligente). Em vez de rolar a tela em aplicativos como TikTok e Instagram o dia inteiro, ela usa o chamado “telefone burro”.\n(Disponível em: https://www.bbc.com)\n\nSobre o “telefone burro” é correto afirmar:",
+      "texto_apoio": null,
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Foi projetado para aprimorar o uso do e-mail como comunicação oficial no mundo do trabalho."
+        },
+        {
+          "letra": "B",
+          "texto": "Contém apenas a função de efetuar e receber ligações, tanto nacionais como internacionais."
+        },
+        {
+          "letra": "C",
+          "texto": "É aparelho similar a alguns dos primeiros telefones celulares do final da década de 1990."
+        },
+        {
+          "letra": "D",
+          "texto": "É obrigatório para reuniões e chamadas de vídeo embora não possa receber mensagens por SMS."
+        },
+        {
+          "letra": "E",
+          "texto": "Funciona apenas para recebimento e compartilhamento de notícias publicadas em agências institucionais."
+        }
+      ]
+    },
+    {
+      "numero": 36,
+      "materia_slug": "atualidades",
+      "assunto": "Cultura",
+      "enunciado": "Um dia histórico para o mundo da música. A cantora conquistou o Grammy Latino de “Melhor Álbum de Música Popular Brasileira” nesta quinta-feira (17.11) e se tornou a primeira artista assumidamente trans a levar esse prêmio. Ao ter seu nome revelado na cerimônia, que acontece em Las Vegas, todos os convidados a aplaudiram de pé.\n(Disponível em: https://cultura.uol.com.br)\n\nA notícia trata do prêmio dado à cantora",
+      "texto_apoio": null,
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Pabllo Vittar."
+        },
+        {
+          "letra": "B",
+          "texto": "Liniker."
+        },
+        {
+          "letra": "C",
+          "texto": "Linn da Quebrada."
+        },
+        {
+          "letra": "D",
+          "texto": "Aretuza Lovi."
+        },
+        {
+          "letra": "E",
+          "texto": "Gloria Groove."
+        }
+      ]
+    },
+    {
+      "numero": 37,
+      "materia_slug": "atualidades",
+      "assunto": "Tecnologia e redes sociais",
+      "enunciado": "Recentemente o empresário Elon Musk comprou a rede social Twitter, uma das plataformas de comunicação mais acessadas no planeta. Uma das primeiras ações do novo proprietário foi a",
+      "texto_apoio": null,
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "proibição de manifestações político-partidárias na plataforma em anos de eleições nacionais."
+        },
+        {
+          "letra": "B",
+          "texto": "mudança da sede do Twitter, de São Francisco, nos Estados Unidos, para Londres, na Inglaterra."
+        },
+        {
+          "letra": "C",
+          "texto": "criação de uma nova rede social, a partir da fusão do Twitter com o Instagram e o Facebook."
+        },
+        {
+          "letra": "D",
+          "texto": "demissão de boa parte dos funcionários, incluindo vários executivos do alto escalão."
+        },
+        {
+          "letra": "E",
+          "texto": "liberação de postagens que fazem apologia a crimes de ódio, desde que devidamente identificadas."
+        }
+      ]
+    },
+    {
+      "numero": 38,
+      "materia_slug": "atualidades",
+      "assunto": "Esportes",
+      "enunciado": "Apesar de ser um evento que abarca diversos países e culturas do planeta, a Copa do Mundo de Futebol Masculino de 2022, realizada no Catar, tem gerado polêmicas entre jogadores e organização do torneio. Uma das principais polêmicas se refere",
+      "texto_apoio": null,
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "à liberação de roupas e hábitos de consumo ocidentais em um país com costumes distintos como o Catar."
+        },
+        {
+          "letra": "B",
+          "texto": "às manifestações de ex-colônias europeias que reivindicam reparação histórica pela exploração ocorrida."
+        },
+        {
+          "letra": "C",
+          "texto": "aos pedidos por equiparação salarial de jogadores profissionais em todas as ligas do planeta."
+        },
+        {
+          "letra": "D",
+          "texto": "às reclamações sobre patrocinadores que não seguem padrões internacionais de condições e leis trabalhistas."
+        },
+        {
+          "letra": "E",
+          "texto": "à proibição do uso do símbolo One Love em uniformes ou braçadeiras dos capitães de equipes."
+        }
+      ]
+    },
+    {
+      "numero": 39,
+      "materia_slug": "atualidades",
+      "assunto": "Cultura",
+      "enunciado": "O Parque de Exposições, em Salvador, será palco do evento, considerado o maior festival de cultura negra do mundo. Para os organizadores, esta segunda edição tem um ‘gosto de primeira vez’, já que será 100% presencial na cidade mais negra fora da África, a capital baiana, Salvador.\n(Disponível em: https://www.cnnbrasil.com.br)\n\nA notícia anuncia a realização do evento:",
+      "texto_apoio": null,
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Samba do Nordeste."
+        },
+        {
+          "letra": "B",
+          "texto": "Carnaval na Primavera."
+        },
+        {
+          "letra": "C",
+          "texto": "Afropunk Bahia."
+        },
+        {
+          "letra": "D",
+          "texto": "Lollapalooza."
+        },
+        {
+          "letra": "E",
+          "texto": "Rock in Salvador."
+        }
+      ]
+    },
+    {
+      "numero": 40,
+      "materia_slug": "atualidades",
+      "assunto": "Refugiados",
+      "enunciado": "A grave crise humanitária que se abate sobre o país asiático provocou um novo fluxo migratório de afegãos para diversas partes do mundo, inclusive o Brasil, que também tem recebido muitos refugiados.\n(Disponível em: https://www12.senado.leg.br)\n\nEm relação à atual situação dos refugiados no planeta, está correto o que se afirma em:",
+      "texto_apoio": null,
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Pesadas medidas de restrição na Europa têm aumentado o fluxo de refugiados para países emergentes do Sul."
+        },
+        {
+          "letra": "B",
+          "texto": "Índia e Estados Unidos aparecem como os principais destinos de refugiados oriundos do continente africano."
+        },
+        {
+          "letra": "C",
+          "texto": "A China tem o maior contingente de evasão de refugiados devido ao alto desemprego e perseguições políticas."
+        },
+        {
+          "letra": "D",
+          "texto": "O Canadá tem, desde 2020, suas fronteiras abertas para os mexicanos no intuito de estimular o crescimento demográfico canadense."
+        },
+        {
+          "letra": "E",
+          "texto": "Têm diminuído os movimentos migratórios em nível mundial."
+        }
+      ]
+    },
+    {
+      "numero": 41,
+      "materia_slug": "atualidades",
+      "assunto": "Economia internacional",
+      "enunciado": "No contexto da globalização o comércio internacional é fundamental para a economia de um país. No caso do Brasil, dois de seus principais parceiros comerciais são",
+      "texto_apoio": null,
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "México e Colômbia."
+        },
+        {
+          "letra": "B",
+          "texto": "Austrália e Canadá."
+        },
+        {
+          "letra": "C",
+          "texto": "França e Japão."
+        },
+        {
+          "letra": "D",
+          "texto": "Argentina e China."
+        },
+        {
+          "letra": "E",
+          "texto": "Uruguai e África do Sul."
+        }
+      ]
+    },
+    {
+      "numero": 42,
+      "materia_slug": "atualidades",
+      "assunto": "Saúde e pandemias",
+      "enunciado": "A partir de 2020 teve início a expansão de Covid-19 por todos os continentes. Recentemente, a varíola dos macacos (Monkeypox) passou a ser diagnosticada em diferentes países do mundo. Novas epidemias podem surgir e se difundir. Esta situação ocorre devido",
+      "texto_apoio": null,
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "ao pequeno avanço da medicina, mesmo nos países desenvolvidos."
+        },
+        {
+          "letra": "B",
+          "texto": "ao grande número de habitantes do mundo, que, atualmente, conta com 8 milhões de pessoas."
+        },
+        {
+          "letra": "C",
+          "texto": "à deficiente rede de comunicações entre os países mais pobres."
+        },
+        {
+          "letra": "D",
+          "texto": "às diferenças econômicas, pois a população dos países ricos não é atingida pelas pandemias."
+        },
+        {
+          "letra": "E",
+          "texto": "à globalização, que facilita a movimentação das pessoas pelo mundo."
+        }
+      ]
+    },
+    {
+      "numero": 43,
+      "materia_slug": "informatica",
+      "assunto": "LibreOffice Impress",
+      "enunciado": "Na ferramenta Impress do LibreOffice 7.4.2, em português, para definir o plano de fundo e outras características de todos os slides na apresentação é necessário criar um slide com um conjunto específico de características que atuam como um modelo que é utilizado como o ponto inicial para criar outros slides. Este slide é chamado de",
+      "texto_apoio": null,
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Design Pattern."
+        },
+        {
+          "letra": "B",
+          "texto": "Slide Mestre."
+        },
+        {
+          "letra": "C",
+          "texto": "Frame Default."
+        },
+        {
+          "letra": "D",
+          "texto": "Head Slide."
+        },
+        {
+          "letra": "E",
+          "texto": "Slide Base."
+        }
+      ]
+    },
+    {
+      "numero": 44,
+      "materia_slug": "informatica",
+      "assunto": "LibreOffice Calc",
+      "enunciado": "Na ferramenta Calc do LibreOffice 7.4.2, em português, um usuário possui na célula A1 os valores 1,2,3,4,5 e deseja separar automaticamente esses números, colocando o número 1 na célula A1, 2 na célula B1, 3 na célula C1, 4 na célula D1 e 5 na célula E1. Após selecionar a célula A1, este usuário conseguirá fazer essa distribuição, a partir de configurações que aparecerão na janela que será exibida após clicar no menu",
+      "texto_apoio": null,
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Dados e na opção Classificar"
+        },
+        {
+          "letra": "B",
+          "texto": "Ferramentas e na opção Atingir Meta"
+        },
+        {
+          "letra": "C",
+          "texto": "Dados e na opção Texto para colunas..."
+        },
+        {
+          "letra": "D",
+          "texto": "Ferramentas e na opção Fragmentar"
+        },
+        {
+          "letra": "E",
+          "texto": "Editar e na opção Separar valores..."
+        }
+      ]
+    },
+    {
+      "numero": 45,
+      "materia_slug": "informatica",
+      "assunto": "LibreOffice Writer",
+      "enunciado": "Na ferramenta Writer do LibreOffice 7.4.2, em português, é possível criar uma lista de elementos dispostos em vários níveis. Após criar uma lista, um usuário escreveu o elemento de primeiro nível em uma linha e pressionou a tecla Enter. Na nova linha, para avançar para o próximo nível (segundo nível) da lista este usuário deverá pressionar",
+      "texto_apoio": null,
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Shift + Tab."
+        },
+        {
+          "letra": "B",
+          "texto": "Insert ou Ins."
+        },
+        {
+          "letra": "C",
+          "texto": "F2."
+        },
+        {
+          "letra": "D",
+          "texto": "Tab."
+        },
+        {
+          "letra": "E",
+          "texto": "Alt + Tab."
+        }
+      ]
+    },
+    {
+      "numero": 46,
+      "materia_slug": "informatica",
+      "assunto": "Windows 10",
+      "enunciado": "Um policial está utilizando um computador com o Windows 10 em português, e, após abrir um software, a janela congelou, indicando que o software parou de responder, mas outros recursos continuam acessíveis. Ao fazer contato com o suporte, foi orientado a encerrar o processo do software na memória, por meio da opção Finalizar Tarefa do Gerenciador de Tarefas do Windows. Rapidamente o policial lembrou-se que o Gerenciador de Tarefas pode ser acessado após",
+      "texto_apoio": null,
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "pressionar simultaneamente a tecla que contém o símbolo do Windows e a tecla T."
+        },
+        {
+          "letra": "B",
+          "texto": "clicar no botão Iniciar, depois na opção Configurações e, por último, na opção Gerenciador de Processos."
+        },
+        {
+          "letra": "C",
+          "texto": "pressionar a tecla F11 ou a partir da opção Gerenciador de Processos do Painel de Controle."
+        },
+        {
+          "letra": "D",
+          "texto": "clicar com o botão direito do mouse no botão Iniciar e depois, com o botão esquerdo do mouse, na opção Gerenciador de Dispositivos."
+        },
+        {
+          "letra": "E",
+          "texto": "pressionar simultaneamente as teclas CTRL ALT DEL ou CTRL ALT DELETE."
+        }
+      ]
+    },
+    {
+      "numero": 47,
+      "materia_slug": "informatica",
+      "assunto": "Microsoft Excel",
+      "enunciado": "Utilizando o Excel da suíte de aplicativos do Office 365, em português, um policial precisa dividir a soma do intervalo de células de A3 até A6 pela média do intervalo de células de B3 até B6. Na célula que vai receber o resultado, deve utilizar a fórmula:",
+      "texto_apoio": null,
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "=SOMA(A3,A6)/MÉDIA(B3,B6)"
+        },
+        {
+          "letra": "B",
+          "texto": "=SOMA(A3:A6)/MÉDIA(B3:B6)"
+        },
+        {
+          "letra": "C",
+          "texto": "=SOMA(A3..A6)/MÉDIA(B3..B6)"
+        },
+        {
+          "letra": "D",
+          "texto": "=SOMA(A3+A4+A5+A6)/MÉDIA(B3+B4+B5+B6)"
+        },
+        {
+          "letra": "E",
+          "texto": "=SOMA(A3;A6)/MÉDIA(B3;B6)"
+        }
+      ]
+    },
+    {
+      "numero": 48,
+      "materia_slug": "informatica",
+      "assunto": "Linux",
+      "enunciado": "Para criar, em um terminal Linux, uma pasta chamada polmil, um policial deverá digitar a instrução",
+      "texto_apoio": null,
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "mkdir polmil"
+        },
+        {
+          "letra": "B",
+          "texto": "md polmil"
+        },
+        {
+          "letra": "C",
+          "texto": "create folder polmil"
+        },
+        {
+          "letra": "D",
+          "texto": "cf polmil"
+        },
+        {
+          "letra": "E",
+          "texto": "cd polmil"
+        }
+      ]
+    },
+    {
+      "numero": 49,
+      "materia_slug": "informatica",
+      "assunto": "Microsoft Word",
+      "enunciado": "Imediatamente após salvar um documento no Microsoft Word, um policial pressionou simultaneamente as teclas ALT F4 para",
+      "texto_apoio": null,
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "maximizar a janela do Microsoft Word."
+        },
+        {
+          "letra": "B",
+          "texto": "alternar para a janela de outra ferramenta aberta."
+        },
+        {
+          "letra": "C",
+          "texto": "fechar o arquivo e a janela do Microsoft Word."
+        },
+        {
+          "letra": "D",
+          "texto": "fechar o arquivo, mantendo a janela do Microsoft Word aberta."
+        },
+        {
+          "letra": "E",
+          "texto": "minimizar a janela do Microsoft Word."
+        }
+      ]
+    },
+    {
+      "numero": 50,
+      "materia_slug": "informatica",
+      "assunto": "Windows 10",
+      "enunciado": "No prompt de comandos do Windows 10, um policial digitou o comando ipconfig e pressionou a tecla Enter para",
+      "texto_apoio": null,
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "mudar o endereço IP do seu computador."
+        },
+        {
+          "letra": "B",
+          "texto": "ver o endereço IP do seu computador na rede."
+        },
+        {
+          "letra": "C",
+          "texto": "renovar o endereço IP do seu computador."
+        },
+        {
+          "letra": "D",
+          "texto": "conectar seu computador à rede local."
+        },
+        {
+          "letra": "E",
+          "texto": "obter seu endereço IP público na internet."
+        }
+      ]
+    },
+    {
+      "numero": 51,
+      "materia_slug": "direito-constitucional",
+      "assunto": "Objetivos fundamentais da República",
+      "enunciado": "Nos termos da Constituição Federal, constitui um dos objetivos fundamentais da República Federativa do Brasil",
+      "texto_apoio": null,
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "erradicar as desigualdades sociais e regionais."
+        },
+        {
+          "letra": "B",
+          "texto": "reduzir a pobreza e a marginalização."
+        },
+        {
+          "letra": "C",
+          "texto": "garantir o desenvolvimento nacional e internacional."
+        },
+        {
+          "letra": "D",
+          "texto": "assegurar a cooperação entre os povos para o progresso da humanidade."
+        },
+        {
+          "letra": "E",
+          "texto": "construir uma sociedade livre, justa e solidária."
+        }
+      ]
+    },
+    {
+      "numero": 52,
+      "materia_slug": "direito-constitucional",
+      "assunto": "Segurança pública",
+      "enunciado": "De acordo com a Constituição Federal, são órgãos responsáveis pela segurança pública, dentre outros,",
+      "texto_apoio": null,
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "polícias penais estaduais e municipais e polícia federal."
+        },
+        {
+          "letra": "B",
+          "texto": "polícias militares e corpos de bombeiros militares."
+        },
+        {
+          "letra": "C",
+          "texto": "seguranças de empresas privadas e polícia ferroviária federal."
+        },
+        {
+          "letra": "D",
+          "texto": "polícia ferroviária federal e polícias penais estaduais e municipais."
+        },
+        {
+          "letra": "E",
+          "texto": "corpos de bombeiros civis e polícias militares."
+        }
+      ]
+    },
+    {
+      "numero": 53,
+      "materia_slug": "direito-constitucional",
+      "assunto": "Direitos e garantias fundamentais",
+      "enunciado": "Virgulino tem uma dívida civil vencida de R$ 5.000,00 e está com receio de ser preso, caso não faça a respectiva quitação. Após consulta a um advogado, o profissional respondeu a ele que, nos termos da Constituição Federal, é",
+      "texto_apoio": null,
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "vedada a prisão civil por dívida, desde que de valores inferiores a R$ 10.000,00."
+        },
+        {
+          "letra": "B",
+          "texto": "permitida a prisão civil por dívida, desde que de valores superiores R$ 3.000,00."
+        },
+        {
+          "letra": "C",
+          "texto": "vedada a prisão civil por dívida, em qualquer hipótese e valor."
+        },
+        {
+          "letra": "D",
+          "texto": "permitida a prisão civil por dívida, do responsável pelo pagamento de obrigação alimentícia, se o inadimplemento decorre de ato voluntário e inescusável do devedor."
+        },
+        {
+          "letra": "E",
+          "texto": "permitida a prisão civil por dívida, do responsável pelo pagamento de obrigação alimentícia, ainda que o inadimplemento decorra de ato involuntário e escusável do devedor."
+        }
+      ]
+    },
+    {
+      "numero": 54,
+      "materia_slug": "direito-constitucional",
+      "assunto": "Administração Pública",
+      "enunciado": "Nos termos da Constituição Federal, a Administração Pública é regida, dentre outros, pelos princípios da",
+      "texto_apoio": null,
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "tipicidade, legalidade e impessoalidade."
+        },
+        {
+          "letra": "B",
+          "texto": "autoexecutoriedade, moralidade e impessoalidade."
+        },
+        {
+          "letra": "C",
+          "texto": "moralidade, publicidade e eficiência."
+        },
+        {
+          "letra": "D",
+          "texto": "eficiência, imperatividade e legalidade."
+        },
+        {
+          "letra": "E",
+          "texto": "impessoalidade, moralidade e autoexecutoriedade."
+        }
+      ]
+    },
+    {
+      "numero": 55,
+      "materia_slug": "direito-constitucional",
+      "assunto": "Conselho de Defesa Nacional",
+      "enunciado": "O Conselho de Defesa Nacional, constituindo-se em um órgão de consulta do Presidente da República, segundo a Constituição Federal, é integrado, na qualidade de membros natos, dentre outros, por",
+      "texto_apoio": null,
+      "gabarito_original": "T",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": false,
+      "motivo_exclusao": "o gabarito oficial traz “055 - T” (T = Questão Atribuída a Todos os Candidatos), sem letra de alternativa; não há gabarito A–E oficial para conferir. No PDF, as alternativas (B) e (D) estão repetidas.",
+      "observacao_importacao": "o gabarito oficial traz “055 - T” (T = Questão Atribuída a Todos os Candidatos), sem letra de alternativa; não há gabarito A–E oficial para conferir. No PDF, as alternativas (B) e (D) estão repetidas.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Vice-Presidente da República e Ministro da Justiça."
+        },
+        {
+          "letra": "B",
+          "texto": "líderes da maioria no Senado Federal e Governadores de Estado."
+        },
+        {
+          "letra": "C",
+          "texto": "Vice-Governadores de Estado e Vice-Presidente da República."
+        },
+        {
+          "letra": "D",
+          "texto": "líderes da maioria no Senado Federal e Governadores de Estado."
+        },
+        {
+          "letra": "E",
+          "texto": "Presidente do Senado Federal e Prefeitos das Capitais."
+        }
+      ]
+    },
+    {
+      "numero": 56,
+      "materia_slug": "direitos-humanos",
+      "assunto": "Declaração Universal dos Direitos Humanos",
+      "enunciado": "Nos termos da Declaração Universal dos Direitos Humanos, de 1948,",
+      "texto_apoio": null,
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "todo ser humano tem capacidade para gozar os direitos e as liberdades estabelecidos na Declaração, sem distinção, salvo se fundada na condição política, jurídica ou internacional do país ou território a que pertença a pessoa."
+        },
+        {
+          "letra": "B",
+          "texto": "ninguém será submetido à tortura, nem a tratamento ou castigo cruel, desumano ou degradante, salvo em período de guerra declarada de acordo com as leis de caráter nacional e internacional."
+        },
+        {
+          "letra": "C",
+          "texto": "todo ser humano, vítima de perseguição, tem o direito de procurar e de gozar asilo em outros países, ainda que a perseguição seja motivada por crimes de direito comum ou por atos contrários aos objetivos e princípios das Nações Unidas."
+        },
+        {
+          "letra": "D",
+          "texto": "ninguém será mantido em escravidão ou servidão, sendo a escravidão e o tráfico de escravos proibidos em todas as suas formas."
+        },
+        {
+          "letra": "E",
+          "texto": "ninguém poderá ser culpado por ação ou omissão que, no momento, não constituíam delito, admitindo-se apenas a imposição de pena mais grave do que aquela que, no momento da prática, era aplicável ao ato delituoso, se previsto em norma de direito internacional."
+        }
+      ]
+    },
+    {
+      "numero": 57,
+      "materia_slug": "direitos-humanos",
+      "assunto": "Convenção Americana sobre Direitos Humanos",
+      "enunciado": "A Constituição brasileira estabelece que é dever da família, da sociedade e do Estado, em relação à criança, ao adolescente e ao jovem, colocá-los a salvo de toda forma de negligência, discriminação, exploração, violência, crueldade e opressão. Entre outras regras consagradas em tratados e convenções internacionais de que o Estado brasileiro é partícipe, referida norma constitucional guarda relação com previsão contida na Convenção Americana sobre Direitos Humanos (Pacto de San José da Costa Rica, de 1969), segundo a qual",
+      "texto_apoio": null,
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "toda criança tem direito às medidas de proteção que a sua condição de menor requer por parte da sua família, da sociedade e do Estado."
+        },
+        {
+          "letra": "B",
+          "texto": "a criança e o adolescente gozam de todos os direitos fundamentais inerentes à pessoa humana, autorizada sua suspensão apenas em caso de guerra, de perigo público ou outra emergência que ameace a segurança do Estado."
+        },
+        {
+          "letra": "C",
+          "texto": "ninguém deve ser constrangido a executar trabalho forçado ou obrigatório, sendo proibido o cumprimento de pena dessa natureza, ainda que o país a prescreva e que seja imposta por juiz ou tribunal competente."
+        },
+        {
+          "letra": "D",
+          "texto": "a infância tem direito a cuidados e assistência especiais, devendo todas as crianças, nascidas dentro ou fora do matrimônio, gozar da mesma proteção social."
+        },
+        {
+          "letra": "E",
+          "texto": "devem ser concedidas à família as mais amplas proteção e assistência possíveis, especialmente para a sua constituição e enquanto for responsável pela criação e educação dos filhos."
+        }
+      ]
+    },
+    {
+      "numero": 58,
+      "materia_slug": "direitos-humanos",
+      "assunto": "Convenção Americana sobre Direitos Humanos",
+      "enunciado": "Ao dispor sobre os direitos de circulação e residência, a Convenção Americana sobre Direitos Humanos (Pacto de San José da Costa Rica, de 1969) estabelece que",
+      "texto_apoio": null,
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "a expulsão de estrangeiro que se ache legalmente no território de Estado-Parte na Convenção deve se dar mediante decisão adotada conforme a lei, somente sendo admitida a expulsão coletiva de estrangeiros nos casos de risco à integridade do território ou à segurança nacional."
+        },
+        {
+          "letra": "B",
+          "texto": "o exercício desses direitos pode ser restringido, em virtude de lei, na medida indispensável, numa sociedade democrática, para, entre outras finalidades, proteger a moral ou a saúde públicas, ou os direitos e liberdades das demais pessoas."
+        },
+        {
+          "letra": "C",
+          "texto": "toda pessoa tem o direito de sair livremente de qualquer país, exceto do próprio, em que o exercício desse direito pode ser restringido, por decisão da autoridade administrativa, em zonas determinadas, por motivo de interesse público."
+        },
+        {
+          "letra": "D",
+          "texto": "toda pessoa tem o direito de buscar e receber asilo em território estrangeiro, em caso de perseguição por delitos políticos ou comuns conexos com delitos políticos, independentemente da legislação de cada Estado."
+        },
+        {
+          "letra": "E",
+          "texto": "o estrangeiro não pode ser entregue a outro país, onde seu direito à vida ou à liberdade pessoal esteja em risco de violação por causa da sua raça, nacionalidade, religião, condição social ou de suas opiniões políticas, exceto se se tratar de seu país de origem."
+        }
+      ]
+    },
+    {
+      "numero": 59,
+      "materia_slug": "direitos-humanos",
+      "assunto": "Pacto Internacional dos Direitos Econômicos, Sociais e Culturais",
+      "enunciado": "Relativamente à educação e à cultura, de acordo com o Pacto Internacional dos Direitos Econômicos, Sociais e Culturais, os Estados Parte reconhecem que\nI. a educação deverá capacitar todas as pessoas a participar efetivamente de uma sociedade livre, favorecer a compreensão, a tolerância e a amizade entre todas as nações e entre todos os grupos raciais, étnicos ou religiosos.\nII. cada indivíduo tem o direito de participar da vida cultural, de desfrutar o processo científico e suas aplicações, e de beneficiar-se da proteção dos interesses morais e materiais decorrentes de toda a produção científica, literária ou artística de que seja autor.\nIII. indivíduos e entidades têm liberdade de criar e dirigir instituições de ensino, desde que respeitados os princípios estabelecidos no Pacto e que essas instituições observem os padrões mínimos prescritos pelo Estado.\nEstá correto o que se afirma em",
+      "texto_apoio": null,
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "I e II, apenas."
+        },
+        {
+          "letra": "B",
+          "texto": "II e III, apenas."
+        },
+        {
+          "letra": "C",
+          "texto": "I, II e III."
+        },
+        {
+          "letra": "D",
+          "texto": "I, apenas."
+        },
+        {
+          "letra": "E",
+          "texto": "III, apenas."
+        }
+      ]
+    },
+    {
+      "numero": 60,
+      "materia_slug": "direitos-humanos",
+      "assunto": "Direitos humanos das mulheres",
+      "enunciado": "Considere os seguintes compromissos, extraídos de instrumentos internacionais de proteção dos direitos humanos, dos quais a República Federativa do Brasil é signatária:\nI. Encorajar os homens a participar plenamente de todas as ações orientadas à busca da igualdade.\nII. Promover um desenvolvimento sustentado centrado na pessoa, incluindo o crescimento econômico sustentado através da educação básica, educação durante toda a vida, alfabetização e capacitação e atenção primária à saúde das meninas e das mulheres.\nIII. Assegurar um salário equitativo e uma remuneração igual por um trabalho de igual valor, sem qualquer distinção; em particular, as mulheres deverão ter a garantia de condições de trabalho não inferiores às dos homens e perceber a mesma remuneração que eles por trabalho igual.\nReferidos compromissos integram:",
+      "texto_apoio": null,
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "I, II e III, a Declaração de Pequim Adotada pela Quarta Conferência Mundial sobre as Mulheres."
+        },
+        {
+          "letra": "B",
+          "texto": "I, o Pacto Internacional dos Direitos Econômicos, Sociais e Culturais, II e III, a Declaração Universal dos Direitos Humanos."
+        },
+        {
+          "letra": "C",
+          "texto": "I, a Declaração Universal dos Direitos Humanos, II Convenção Americana sobre Direitos Humano; e III, a Declaração de Pequim Adotada pela Quarta Conferência Mundial sobre as Mulheres."
+        },
+        {
+          "letra": "D",
+          "texto": "I, II e III, a Convenção Americana sobre Direitos Humanos."
+        },
+        {
+          "letra": "E",
+          "texto": "I e II, a Declaração de Pequim Adotada pela Quarta Conferência Mundial sobre as Mulheres; e III, o Pacto Internacional dos Direitos Econômicos, Sociais e Culturais."
+        }
+      ]
+    },
+    {
+      "numero": 61,
+      "materia_slug": "direito-administrativo",
+      "assunto": "Interesse público",
+      "enunciado": "No exercício de suas atividades, a Administração Pública",
+      "texto_apoio": null,
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "não tem como objetivo trabalhar em favor da cultura, de uma maneira geral, por se tratar de manifestação estritamente privada, desprovida de interesse público."
+        },
+        {
+          "letra": "B",
+          "texto": "tem como objetivo apenas a prestação de segurança pública à coletividade, tendo os agentes públicos plenos poderes para atingir os seus fins."
+        },
+        {
+          "letra": "C",
+          "texto": "tem como objetivo trabalhar a favor do interesse público, por meio da prestação de serviços públicos e fomento de iniciativas de utilidade pública, dentre outros."
+        },
+        {
+          "letra": "D",
+          "texto": "tem como objetivo restringir-se à forma centralizada e concentrada de atribuição de competências, pois somente o Poder Executivo é competente para a prestação de serviço de qualidade ao administrado."
+        },
+        {
+          "letra": "E",
+          "texto": "tem como objetivo a observância pelo administrador dos usos e costumes da região administrada, ainda que a vontade da lei fixe finalidade a ser perseguida de modo diverso."
+        }
+      ]
+    },
+    {
+      "numero": 62,
+      "materia_slug": "direito-administrativo",
+      "assunto": "Poder de polícia",
+      "enunciado": "Relativamente ao poder de polícia da Administração Pública,",
+      "texto_apoio": null,
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "a polícia administrativa deve atuar preventiva e repressivamente quando há ilícito penal."
+        },
+        {
+          "letra": "B",
+          "texto": "cabe à polícia judiciária proibir o porte de arma de fogo ou a direção de veículos automotores."
+        },
+        {
+          "letra": "C",
+          "texto": "restringe-se a sua atuação ao âmbito da polícia judiciária, sendo vedado o seu exercício em se tratando de polícia administrativa."
+        },
+        {
+          "letra": "D",
+          "texto": "é a atividade do Estado consistente em limitar o exercício do interesse público em detrimento dos direitos individuais do cidadão."
+        },
+        {
+          "letra": "E",
+          "texto": "é a atividade do Estado por meio da qual se limita ou disciplina o exercício de direitos em benefício do interesse público."
+        }
+      ]
+    },
+    {
+      "numero": 63,
+      "materia_slug": "direito-administrativo",
+      "assunto": "Princípio da legalidade",
+      "enunciado": "Em virtude do princípio constitucional da legalidade que rege a Administração Pública,",
+      "texto_apoio": null,
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "ao administrador faculta-se atuar sem previsão legal, pautando-se apenas pela sua vontade pessoal."
+        },
+        {
+          "letra": "B",
+          "texto": "age licitamente o administrador que atuar em conformidade com o que estiver previsto no ordenamento jurídico."
+        },
+        {
+          "letra": "C",
+          "texto": "o interesse do particular se sobrepõe ao interesse da Administração quando contrariá-lo."
+        },
+        {
+          "letra": "D",
+          "texto": "pode o administrador emitir, em benefício pessoal, orientação colidente com aquela estabelecida previamente no ordenamento jurídico, mediante justificativa expressa, em processo administrativo."
+        },
+        {
+          "letra": "E",
+          "texto": "a apuração e avaliação da conduta do agente público será delegada ao particular, pois este detém maior capacidade técnica."
+        }
+      ]
+    },
+    {
+      "numero": 64,
+      "materia_slug": "direito-administrativo",
+      "assunto": "Abuso de poder",
+      "enunciado": "Na hipótese de o administrador público praticar conduta fora dos limites da lei, expressa ou implicitamente, produzindo resultado ilegítimo, haverá",
+      "texto_apoio": null,
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "exercício regular de direito."
+        },
+        {
+          "letra": "B",
+          "texto": "aplicação regular de prerrogativa."
+        },
+        {
+          "letra": "C",
+          "texto": "uso do poder-dever ínsito ao agente público."
+        },
+        {
+          "letra": "D",
+          "texto": "abuso de poder."
+        },
+        {
+          "letra": "E",
+          "texto": "utilização do direito administrativo de agir."
+        }
+      ]
+    },
+    {
+      "numero": 65,
+      "materia_slug": "direito-administrativo",
+      "assunto": "Estatuto dos Policiais Militares da Bahia",
+      "enunciado": "Nos termos do Estatuto dos Policiais Militares do Estado da Bahia (Lei Estadual nº 7.990/2001), são formas de provimento do cargo de policial militar:",
+      "texto_apoio": null,
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "nomeação e reintegração."
+        },
+        {
+          "letra": "B",
+          "texto": "nomeação e remoção."
+        },
+        {
+          "letra": "C",
+          "texto": "remoção e reintegração."
+        },
+        {
+          "letra": "D",
+          "texto": "reintegração e transferência."
+        },
+        {
+          "letra": "E",
+          "texto": "transferência e nomeação."
+        }
+      ]
+    },
+    {
+      "numero": 66,
+      "materia_slug": "direito-penal",
+      "assunto": "Arrependimento posterior",
+      "enunciado": "Pedro e Paulo praticaram crime de furto em concurso de pessoas, tendo o delito chegado ao conhecimento das autoridades. Após o oferecimento da denúncia pelo Ministério Público, Pedro, sem o conhecimento de Paulo, restituiu o objeto furtado. O juiz da comarca ainda não analisou a denúncia. Diante da situação hipotética acima mencionada,",
+      "texto_apoio": null,
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Pedro e Paulo não terão qualquer benefício, pois a restituição se deu após a denúncia."
+        },
+        {
+          "letra": "B",
+          "texto": "somente Pedro fará jus à causa de diminuição relativa ao arrependimento posterior."
+        },
+        {
+          "letra": "C",
+          "texto": "Pedro e Paulo fazem jus à causa de diminuição relativa ao arrependimento posterior."
+        },
+        {
+          "letra": "D",
+          "texto": "Pedro e Paulo fazem jus ao benefício de redução da pena relativa à desistência eficaz."
+        },
+        {
+          "letra": "E",
+          "texto": "somente Pedro fará jus à causa de diminuição relativa à desistência eficaz."
+        }
+      ]
+    },
+    {
+      "numero": 67,
+      "materia_slug": "direito-penal",
+      "assunto": "Legítima defesa",
+      "enunciado": "Adriano, soldado da polícia militar, sacava uma certa quantia em dinheiro no caixa eletrônico existente em uma praça do município, ocasião em que foi abordado por Flávio que, fazendo uso de um estilete, anunciou o assalto, subtraindo o valor sacado por Adriano naquele instante. Na sequência, Flávio foge do local em sua bicicleta, ocasião em que Adriano, armado de um revólver, passa a persegui-lo, localizando-o, aproximadamente, uma hora depois dos fatos, há três quilômetros do local, quando então efetua um disparo contra Adriano que, ferido, cai de sua bicicleta, vindo a falecer no local. Diante da situação acima descrita, Adriano",
+      "texto_apoio": null,
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "deverá responder pelo excesso, embora tenha agido em legítima defesa."
+        },
+        {
+          "letra": "B",
+          "texto": "praticou crime de homicídio doloso contra Flávio."
+        },
+        {
+          "letra": "C",
+          "texto": "ficará isento de pena diante da inexigibilidade de conduta diversa."
+        },
+        {
+          "letra": "D",
+          "texto": "estará acobertado pela excludente da legítima defesa."
+        },
+        {
+          "letra": "E",
+          "texto": "ficará isento de pena por ter agido em estrito cumprimento de um dever legal."
+        }
+      ]
+    },
+    {
+      "numero": 68,
+      "materia_slug": "direito-penal",
+      "assunto": "Crime de tortura",
+      "enunciado": "Analise as assertivas abaixo:\nI. O cumprimento da pena do crime de tortura se dará integralmente em regime fechado, vedando-se a progressão.\nII. A condenação no crime de tortura acarretará a perda do cargo, função ou emprego público e a interdição para seu exercício pelo dobro do prazo da pena aplicada.\nIII. O crime de tortura é inafiançável e insuscetível de graça ou anistia.\nIV. Aumenta-se a pena do crime de tortura até o dobro se ele for cometido mediante sequestro.\nDe acordo com o que estabelece a Lei nº 9.455/1997, que define os crimes de tortura e dá outras providências, está correto APENAS o que se afirma em",
+      "texto_apoio": null,
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "I, III e IV."
+        },
+        {
+          "letra": "B",
+          "texto": "I e IV."
+        },
+        {
+          "letra": "C",
+          "texto": "I e III."
+        },
+        {
+          "letra": "D",
+          "texto": "II e IV."
+        },
+        {
+          "letra": "E",
+          "texto": "II e III."
+        }
+      ]
+    },
+    {
+      "numero": 69,
+      "materia_slug": "direito-penal",
+      "assunto": "Corrupção ativa e passiva",
+      "enunciado": "Arthur mantinha um estabelecimento no centro da cidade onde explorava a prática ilegal de jogos de azar. Tomando ciência desse fato, os policiais civis Bruno e Cândido dirigiram-se até o local, ocasião em que lhes foi oferecida, por parte de Arthur, determinada quantia em dinheiro para que não fossem apreendidos os equipamentos de jogo ilegal, o que foi por eles prontamente aceito. Diante da situação hipotética acima mencionada,",
+      "texto_apoio": null,
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "todos os envolvidos praticaram o crime de corrupção ativa."
+        },
+        {
+          "letra": "B",
+          "texto": "Arthur praticou o crime de corrupção passiva, enquanto Bruno e Cândido praticaram o crime de corrupção ativa."
+        },
+        {
+          "letra": "C",
+          "texto": "Arthur praticou o crime de corrupção ativa, enquanto Bruno e Cândido praticaram o crime de corrupção passiva."
+        },
+        {
+          "letra": "D",
+          "texto": "todos os envolvidos praticaram o crime de corrupção passiva."
+        },
+        {
+          "letra": "E",
+          "texto": "a conduta de Arthur somente será enquadrada como contravenção pela prática de jogos de azar, enquanto a dos policiais será tipificada como corrupção ativa."
+        }
+      ]
+    },
+    {
+      "numero": 70,
+      "materia_slug": "direito-penal",
+      "assunto": "Importunação sexual",
+      "enunciado": "Marina pedalava sua bicicleta em via pública, ocasião em que Carlos, pilotando sua motocicleta no mesmo local, aproximou-se da ciclista. Aproveitando-se da distração de Marina, Carlos passou sua mão nas nádegas da vítima, empreendendo, na sequência, fuga do local. Diante da situação hipotética acima mencionada, Carlos praticou em tese o crime de",
+      "texto_apoio": null,
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "importunação sexual."
+        },
+        {
+          "letra": "B",
+          "texto": "assédio sexual."
+        },
+        {
+          "letra": "C",
+          "texto": "tentativa de estupro."
+        },
+        {
+          "letra": "D",
+          "texto": "estupro consumado."
+        },
+        {
+          "letra": "E",
+          "texto": "estupro privilegiado."
+        }
+      ]
+    },
+    {
+      "numero": 71,
+      "materia_slug": "igualdade-racial-e-de-genero",
+      "assunto": "Estatuto da Igualdade Racial",
+      "enunciado": "De acordo com o Estatuto de Igualdade Racial, o estudo da história geral da África e da história da população negra no Brasil é",
+      "texto_apoio": null,
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "obrigatório somente nos estabelecimentos de ensino fundamental e de ensino médio públicos."
+        },
+        {
+          "letra": "B",
+          "texto": "facultativo nos estabelecimentos de ensino fundamental e de ensino médio, públicos e privados."
+        },
+        {
+          "letra": "C",
+          "texto": "obrigatório nos estabelecimentos de ensino fundamental e de ensino médio, públicos e privados."
+        },
+        {
+          "letra": "D",
+          "texto": "facultativo somente nos estabelecimentos de ensino fundamental e de ensino médio privados."
+        },
+        {
+          "letra": "E",
+          "texto": "obrigatório somente nos estabelecimentos de ensino médio públicos e privados."
+        }
+      ]
+    },
+    {
+      "numero": 72,
+      "materia_slug": "igualdade-racial-e-de-genero",
+      "assunto": "Violência doméstica e familiar",
+      "enunciado": "Sobre a inquirição da mulher em situação de violência doméstica e familiar, avalie as assertivas abaixo:\nI. O depoimento não poderá ser registrado em meio eletrônico ou magnético.\nII. A mulher em situação de violência doméstica e familiar poderá ser inquirida sucessivas vezes sobre o mesmo fato nos âmbitos criminal, cível e administrativo, bem como ser questionada sobre a vida privada.\nIII. Deve-se garantir que, em nenhuma hipótese, a mulher em situação de violência doméstica e familiar terá contato direto com investigados ou suspeitos e pessoas a eles relacionadas.\nEstá correto o que consta APENAS de",
+      "texto_apoio": null,
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "I."
+        },
+        {
+          "letra": "B",
+          "texto": "III."
+        },
+        {
+          "letra": "C",
+          "texto": "II."
+        },
+        {
+          "letra": "D",
+          "texto": "I e III."
+        },
+        {
+          "letra": "E",
+          "texto": "I e II."
+        }
+      ]
+    },
+    {
+      "numero": 73,
+      "materia_slug": "igualdade-racial-e-de-genero",
+      "assunto": "Afianabilidade",
+      "enunciado": "É considerado afiançável o crime de",
+      "texto_apoio": null,
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "tortura."
+        },
+        {
+          "letra": "B",
+          "texto": "racismo."
+        },
+        {
+          "letra": "C",
+          "texto": "tráfico de entorpecentes."
+        },
+        {
+          "letra": "D",
+          "texto": "ameaça no âmbito de violência doméstica e familiar contra a mulher."
+        },
+        {
+          "letra": "E",
+          "texto": "ação de grupos armados, civis ou militares, contra a ordem constitucional e o Estado Democrático."
+        }
+      ]
+    },
+    {
+      "numero": 74,
+      "materia_slug": "igualdade-racial-e-de-genero",
+      "assunto": "Eliminação de todas as formas de discriminação contra a mulher",
+      "enunciado": "De acordo com a Convenção sobre a Eliminação de Todas as Formas de Discriminação contra a Mulher, os Estados Partes se comprometem a\nI. tomar as medidas apropriadas para eliminar a discriminação contra a mulher praticada por qualquer pessoa ou órgãos públicos, mas não em relação às empresas.\nII. adotar todas as medidas adequadas, inclusive de caráter legislativo, para modificar ou derrogar leis, regulamentos, usos e práticas que constituam discriminação contra a mulher.\nIII. derrogar todas as disposições penais nacionais que constituam discriminação contra a mulher.\nEstá correto o que consta em",
+      "texto_apoio": null,
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "III, apenas."
+        },
+        {
+          "letra": "B",
+          "texto": "I e II, apenas."
+        },
+        {
+          "letra": "C",
+          "texto": "I e III apenas."
+        },
+        {
+          "letra": "D",
+          "texto": "I, II e III."
+        },
+        {
+          "letra": "E",
+          "texto": "II e III, apenas."
+        }
+      ]
+    },
+    {
+      "numero": 75,
+      "materia_slug": "igualdade-racial-e-de-genero",
+      "assunto": "Objetivos fundamentais da República",
+      "enunciado": "São objetivos fundamentais da República Federativa do Brasil:\nI. promover o bem de todos, sem preconceitos de origem, raça, sexo, cor, idade e quaisquer outras formas de discriminação.\nII. permitir a livre manifestação do pensamento, sendo permitido o anonimato.\nIII. erradicar a pobreza e a marginalização e reduzir as desigualdades sociais e regionais.\nEstá correto o que consta de",
+      "texto_apoio": null,
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "I e III, apenas"
+        },
+        {
+          "letra": "B",
+          "texto": "II e III, apenas."
+        },
+        {
+          "letra": "C",
+          "texto": "I, apenas"
+        },
+        {
+          "letra": "D",
+          "texto": "II, apenas."
+        },
+        {
+          "letra": "E",
+          "texto": "I, II e III."
+        }
+      ]
+    },
+    {
+      "numero": 76,
+      "materia_slug": "direito-penal-militar",
+      "assunto": "Violência contra superior",
+      "enunciado": "De acordo com o que estabelece o Código Penal Militar sobre o crime de violência contra superior (art. 157),",
+      "texto_apoio": null,
+      "gabarito_original": "D",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "se a violência é praticada com arma, a pena é aumentada de 1/6 a 1/3."
+        },
+        {
+          "letra": "B",
+          "texto": "a pena é aumentada da metade, se o crime ocorre em serviço."
+        },
+        {
+          "letra": "C",
+          "texto": "a pena é dobrada, se da violência resulta morte."
+        },
+        {
+          "letra": "D",
+          "texto": "se da violência resulta lesão corporal, aplica-se, além da pena da violência, a do crime contra a pessoa."
+        },
+        {
+          "letra": "E",
+          "texto": "se o superior é comandante da unidade a que pertence o agente, ou oficial general, a pena é aumentada da sexta parte."
+        }
+      ]
+    },
+    {
+      "numero": 77,
+      "materia_slug": "direito-penal-militar",
+      "assunto": "Resistência",
+      "enunciado": "Opor-se à execução de ato legal, mediante ameaça ou violência ao executor, ou a quem esteja prestando auxílio, configura, nos termos do que dispõe o Código Penal Militar, o crime de",
+      "texto_apoio": null,
+      "gabarito_original": "A",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Resistência mediante ameaça ou violência."
+        },
+        {
+          "letra": "B",
+          "texto": "Recusa de obediência."
+        },
+        {
+          "letra": "C",
+          "texto": "Oposição a ordem de sentinela."
+        },
+        {
+          "letra": "D",
+          "texto": "Descumprimento de missão."
+        },
+        {
+          "letra": "E",
+          "texto": "Motim, revolta ou conspiração."
+        }
+      ]
+    },
+    {
+      "numero": 78,
+      "materia_slug": "direito-penal-militar",
+      "assunto": "Prevaricação",
+      "enunciado": "Emerson, policial militar, presenciou dois colegas da corporação, também militares, embriagados, deixando, em razão do sentimento de amizade que nutria por eles, de comunicar tal fato ao seu superior. Agindo dessa forma, Emerson, em tese, praticou",
+      "texto_apoio": null,
+      "gabarito_original": "E",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "o crime de desrespeito a superior."
+        },
+        {
+          "letra": "B",
+          "texto": "mera infração administrativa."
+        },
+        {
+          "letra": "C",
+          "texto": "o crime de descumprimento de missão."
+        },
+        {
+          "letra": "D",
+          "texto": "o crime de desobediência."
+        },
+        {
+          "letra": "E",
+          "texto": "o crime de prevaricação."
+        }
+      ]
+    },
+    {
+      "numero": 79,
+      "materia_slug": "direito-penal-militar",
+      "assunto": "Desacato",
+      "enunciado": "Analise as assertivas abaixo:\nI. A pena de desacato a superior é agravada, se o superior é oficial general ou comandante da unidade a que pertence o agente.\nII. As penas previstas em abstrato para os crimes de desacato a superior e desacato a militar são idênticas.\nIII. Haverá o crime de desobediência mesmo que a ordem da autoridade militar seja ilegal.\nDe acordo com o que estabelece o Código Penal Militar, está correto o que se afirma APENAS em",
+      "texto_apoio": null,
+      "gabarito_original": "C",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "II."
+        },
+        {
+          "letra": "B",
+          "texto": "I e II."
+        },
+        {
+          "letra": "C",
+          "texto": "I."
+        },
+        {
+          "letra": "D",
+          "texto": "III."
+        },
+        {
+          "letra": "E",
+          "texto": "II e III."
+        }
+      ]
+    },
+    {
+      "numero": 80,
+      "materia_slug": "direito-penal-militar",
+      "assunto": "Peculato",
+      "enunciado": "Ronaldo, soldado da polícia militar, em patrulhamento pelas ruas de determinado município do Estado da Bahia, decidiu, durante o seu horário de trabalho, estacionar a viatura que conduzia, em via pública, para fazer um lanche em um estabelecimento comercial no centro da cidade, deixando as chaves no interior do veículo. Distraído, não percebeu que um indivíduo não identificado, aproveitando-se da situação, ingressou no interior da viatura e a subtraiu do local. Diante dos fatos hipotéticos acima mencionados, Ronaldo praticou, em tese, o crime de",
+      "texto_apoio": null,
+      "gabarito_original": "B",
+      "anulada_original": false,
+      "status_inicial": "pendente_revisao",
+      "bloqueio_aprovacao": null,
+      "importar": true,
+      "motivo_exclusao": null,
+      "observacao_importacao": null,
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "peculato-furto."
+        },
+        {
+          "letra": "B",
+          "texto": "peculato culposo."
+        },
+        {
+          "letra": "C",
+          "texto": "prevaricação."
+        },
+        {
+          "letra": "D",
+          "texto": "concussão."
+        },
+        {
+          "letra": "E",
+          "texto": "desobediência culposa."
+        }
+      ]
+    }
+  ]
+}

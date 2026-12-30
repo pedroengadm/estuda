@@ -14,6 +14,13 @@
 //     como rascunho/is_teste=false, sem publicar e sem entrar no simulado;
 //   * regressão das 48 questões sem observacao_importacao: mesmo que sejam
 //     marcadas como publicadas, reexecutar a importação volta todas a rascunho;
+//   * gerador da importação FCC 2023 reproduz exatamente o SQL versionado;
+//   * script de importação FCC 2023 roda depois do 2009 (2x), insere 71 questões
+//     e 355 alternativas como rascunho/is_teste=false, sem publicar e sem entrar
+//     no simulado; mantém as 9 excluídas fora do banco e não altera nada do que
+//     já existia (seed, 2009, vínculos e matérias);
+//   * questão de 2023 publicada/editada antes de reexecutar o SQL permanece
+//     exatamente como foi editada (o script não sobrescreve registros existentes);
 //   * trigger de perfil (auth.users -> profiles) e default PM-BA/Soldado;
 //   * usuário autenticado só LÊ os próprios dados e NÃO consegue inserir/alterar/
 //     apagar diretamente simulados, respostas, pontos, questões etc.;
@@ -1062,6 +1069,324 @@ check(
   'importação: admin vê 60 questões em rascunho (1 real + 59 importadas)',
   Array.isArray(listaRascAdm) && listaRascAdm.length === 60,
   Array.isArray(listaRascAdm) ? listaRascAdm.length : typeof listaRascAdm,
+);
+
+// ---------------------------------------------------------------------------
+// 10. Script de importação FCC 2023 depois da 2009 (rascunho, não sobrescreve)
+// ---------------------------------------------------------------------------
+const importSql2023 = normalizarSql(
+  await fs.readFile(path.join(root, 'supabase/importacoes/importar_soldado_2023_fcc.sql'), 'utf8'),
+);
+
+// Regenera em arquivo temporário: o teste falha se o SQL versionado ficar
+// defasado em relação ao JSON/PDF ou se o gerador deixar de validar o gabarito.
+const gerado2023Path = path.join(os.tmpdir(), `importar_soldado_2023_fcc_${process.pid}.sql`);
+let gerador2023Ok = false;
+let gerador2023Detalhe = '';
+try {
+  execFileSync(process.execPath, [path.join(root, 'scripts/gerar-importacao-soldado-2023.mjs'), gerado2023Path], {
+    cwd: root,
+    stdio: 'pipe',
+  });
+  const gerado2023Sql = normalizarSql(await fs.readFile(gerado2023Path, 'utf8'));
+  gerador2023Ok = gerado2023Sql === importSql2023;
+  gerador2023Detalhe = gerador2023Ok ? '' : 'SQL gerado difere do arquivo versionado';
+} catch (e) {
+  gerador2023Detalhe = msgErro(e);
+} finally {
+  await fs.unlink(gerado2023Path).catch(() => {});
+}
+check('gerador da importação 2023 reproduz o SQL versionado', gerador2023Ok, gerador2023Detalhe);
+
+const snapshotAntes2023 = {
+  questoes: (await db.query('select * from public.questoes order by id')).rows,
+  alternativas: (await db.query('select * from public.alternativas order by id')).rows,
+  vinculos: (await db.query('select * from public.questao_concursos order by questao_id, concurso_id')).rows,
+  materias: (await db.query('select * from public.materias order by slug')).rows,
+};
+const totaisAntes2023 = {
+  questoes: snapshotAntes2023.questoes.length,
+  alternativas: snapshotAntes2023.alternativas.length,
+  publicadas: snapshotAntes2023.questoes.filter((q) => q.status === 'publicado').length,
+  rascunho: snapshotAntes2023.questoes.filter((q) => q.status === 'rascunho').length,
+};
+check(
+  'marco antes da importação 2023: 90 questões, 438 alternativas, 60 em rascunho e 30 publicadas',
+  totaisAntes2023.questoes === 90 &&
+    totaisAntes2023.alternativas === 438 &&
+    totaisAntes2023.publicadas === 30 &&
+    totaisAntes2023.rascunho === 60,
+  JSON.stringify(totaisAntes2023),
+);
+
+// Confere que tudo que já existia antes da 2023 (seed, 2009, vínculos e
+// matérias) continua byte a byte igual depois das execuções da importação 2023.
+function preexistentesIguais(depois) {
+  const sem2023 = (linhas, campo) =>
+    linhas.filter((l) => !String(l[campo]).startsWith('ba000000-') && !String(l[campo]).startsWith('bb000000-'));
+  return (
+    JSON.stringify(sem2023(depois.questoes, 'id')) === JSON.stringify(snapshotAntes2023.questoes) &&
+    JSON.stringify(sem2023(depois.alternativas, 'id')) === JSON.stringify(snapshotAntes2023.alternativas) &&
+    JSON.stringify(sem2023(depois.vinculos, 'questao_id')) === JSON.stringify(snapshotAntes2023.vinculos) &&
+    JSON.stringify(depois.materias.filter((m) => !String(m.id).startsWith('ac000000-'))) ===
+      JSON.stringify(snapshotAntes2023.materias)
+  );
+}
+
+async function snapshotBanco2023() {
+  return {
+    questoes: (await db.query('select * from public.questoes order by id')).rows,
+    alternativas: (await db.query('select * from public.alternativas order by id')).rows,
+    vinculos: (await db.query('select * from public.questao_concursos order by questao_id, concurso_id')).rows,
+    materias: (await db.query('select * from public.materias order by slug')).rows,
+  };
+}
+
+const imp2023Filtro = "banca = 'FCC' and ano = 2023 and is_teste = false";
+async function estatisticas2023() {
+  return (
+    await db.query(`
+      select count(*)::int as questoes,
+             count(*) filter (where status = 'rascunho')::int as rascunho,
+             count(*) filter (where status = 'publicado')::int as publicadas,
+             count(*) filter (where ativo)::int as ativas,
+             count(*) filter (where not is_teste)::int as nao_teste,
+             count(*) filter (where observacao_importacao is null)::int as sem_obs
+        from public.questoes
+       where ${imp2023Filtro}
+    `)
+  ).rows[0];
+}
+async function alternativas2023() {
+  return (
+    await db.query(`
+      select count(*)::int as n
+        from public.alternativas a
+        join public.questoes q on q.id = a.questao_id
+       where q.banca = 'FCC' and q.ano = 2023 and q.is_teste = false
+    `)
+  ).rows[0].n;
+}
+async function vinculos2023() {
+  return (
+    await db.query(`
+      select count(*)::int as n
+        from public.questao_concursos qc
+        join public.questoes q on q.id = qc.questao_id
+        join public.concursos c on c.id = qc.concurso_id
+       where q.banca = 'FCC' and q.ano = 2023 and q.is_teste = false and c.slug = 'pm-ba'
+    `)
+  ).rows[0].n;
+}
+async function totaisBanco() {
+  return (
+    await db.query(`
+      select (select count(*)::int from public.questoes) as questoes,
+             (select count(*)::int from public.alternativas) as alternativas,
+             (select count(*)::int from public.questoes where status = 'publicado') as publicadas,
+             (select count(*)::int from public.questoes where status = 'rascunho') as rascunho
+    `)
+  ).rows[0];
+}
+
+const EXCLUIDAS_2023 = [3, 4, 5, 7, 10, 13, 17, 29, 55];
+const ESPERADAS_2023 = Array.from({ length: 80 }, (_, i) => i + 1).filter((n) => !EXCLUIDAS_2023.includes(n));
+
+for (let rodada = 1; rodada <= 2; rodada += 1) {
+  try {
+    await db.exec(importSql2023);
+    check(`importação FCC 2023: execução ${rodada} sem erro`, true);
+  } catch (e) {
+    check(`importação FCC 2023: execução ${rodada} sem erro`, false, msgErro(e));
+  }
+
+  const stats = await estatisticas2023();
+  const alts = await alternativas2023();
+  const links = await vinculos2023();
+  const totais = await totaisBanco();
+  const depois = await snapshotBanco2023();
+
+  check(
+    `2023 (execução ${rodada}): 71 questões novas em rascunho, ativas, não-teste e sem observação`,
+    stats.questoes === 71 &&
+      stats.rascunho === 71 &&
+      stats.publicadas === 0 &&
+      stats.ativas === 71 &&
+      stats.nao_teste === 71 &&
+      stats.sem_obs === 71,
+    JSON.stringify(stats),
+  );
+  check(
+    `2023 (execução ${rodada}): 355 alternativas e 71 vínculos com PM-BA`,
+    alts === 355 && links === 71,
+    `alternativas=${alts}, vínculos=${links}`,
+  );
+  check(
+    `2023 (execução ${rodada}): totais 161 questões, 793 alternativas e 131 rascunhos (não publica nada)`,
+    totais.questoes === totaisAntes2023.questoes + 71 &&
+      totais.alternativas === totaisAntes2023.alternativas + 355 &&
+      totais.publicadas === totaisAntes2023.publicadas &&
+      totais.rascunho === totaisAntes2023.rascunho + 71,
+    JSON.stringify(totais),
+  );
+  check(
+    `2023 (execução ${rodada}): nenhum registro pré-existente (seed, 2009, vínculos, matérias) foi alterado`,
+    preexistentesIguais(depois),
+  );
+
+  if (rodada === 1) {
+    const materiasNovas = depois.materias.filter((m) => String(m.id).startsWith('ac000000-'));
+    check(
+      '2023: duas matérias novas criadas (Igualdade Racial e de Gênero e Direito Penal Militar)',
+      depois.materias.length === 13 &&
+        materiasNovas.length === 2 &&
+        materiasNovas.some(
+          (m) => m.slug === 'igualdade-racial-e-de-genero' && m.nome === 'Igualdade Racial e de Gênero' && m.ordem === 11,
+        ) &&
+        materiasNovas.some(
+          (m) => m.slug === 'direito-penal-militar' && m.nome === 'Direito Penal Militar' && m.ordem === 13,
+        ),
+      JSON.stringify(materiasNovas.map((m) => [m.slug, m.nome, m.ordem])),
+    );
+  }
+}
+
+const numeros2023 = (
+  await db.query(`select numero from public.questoes where ${imp2023Filtro} order by numero`)
+).rows.map((r) => r.numero);
+check(
+  '2023: números incluídos são exatamente os 71 esperados (9 exclusões fora do banco)',
+  JSON.stringify(numeros2023) === JSON.stringify(ESPERADAS_2023),
+  `faltando=${ESPERADAS_2023.filter((n) => !numeros2023.includes(n))}, sobrando=${numeros2023.filter((n) => !ESPERADAS_2023.includes(n))}`,
+);
+
+const excluidasNoBanco = (
+  await db.query(`
+    select count(*)::int as n
+      from public.questoes
+     where banca = 'FCC' and ano = 2023 and numero in (3, 4, 5, 7, 10, 13, 17, 29, 55)
+  `)
+).rows[0].n;
+const gabTNoBanco = (
+  await db.query("select count(*)::int as n from public.questoes where banca = 'FCC' and ano = 2023 and correta = 'T'")
+).rows[0].n;
+check(
+  '2023: Q3, Q4, Q5, Q7, Q10, Q13, Q17, Q29 e Q55 (gabarito T) ficam fora do banco',
+  excluidasNoBanco === 0 && gabTNoBanco === 0,
+  `excluídas=${excluidasNoBanco}, correta=T=${gabTNoBanco}`,
+);
+
+const conferir2023 = (
+  await db.query(`
+    select
+      (select enunciado from public.questoes where id = 'ba000000-0000-4000-8000-000000000015') as q15,
+      (select texto from public.alternativas where id = 'bb000000-0000-4000-8000-000000001803') as q18c,
+      (select enunciado from public.questoes where id = 'ba000000-0000-4000-8000-000000000030') as q30,
+      (select texto_apoio from public.questoes where id = 'ba000000-0000-4000-8000-000000000001') as apoio1
+  `)
+).rows[0];
+check(
+  '2023: Q15 (x² + 16), Q18 (3/2), Q30 (km²) e crônica numerada (1. a 25.) conferem com o PDF',
+  conferir2023.q15.includes('x² + 16') &&
+    conferir2023.q18c === '3/2' &&
+    conferir2023.q30.includes('km²') &&
+    /^1\. /.test(conferir2023.apoio1) &&
+    conferir2023.apoio1.includes('Que negócio é esse? Ninguém me atende?') &&
+    conferir2023.apoio1.includes('12. ') &&
+    conferir2023.apoio1.includes('Muito bem! Muito bem!') &&
+    conferir2023.apoio1.includes('25. Estava salva a honra da torcida') &&
+    !conferir2023.apoio1.includes('26. (Adaptado') &&
+    conferir2023.apoio1.split('\n\n').length === 26,
+  JSON.stringify({
+    q15: conferir2023.q15.slice(0, 60),
+    q18c: conferir2023.q18c,
+    q30: conferir2023.q30.includes('km²'),
+    paragrafosApoio1: conferir2023.apoio1.split('\n\n').length,
+  }),
+);
+
+const listaRascAdm2023 = await rpc(L, 'admin_listar_questoes', ['rascunho']);
+check(
+  '2023: admin vê 131 questões em rascunho após a importação (60 anteriores + 71 novas)',
+  Array.isArray(listaRascAdm2023) && listaRascAdm2023.length === 131,
+  Array.isArray(listaRascAdm2023) ? listaRascAdm2023.length : typeof listaRascAdm2023,
+);
+
+const N = '11111111-1111-4111-8111-000000000014';
+await criarUsuario(N, 'nina@teste.local', 'Nina');
+const simN = await rpc(N, 'iniciar_simulado');
+const questoes2023NoSimulado = simN.questoes.filter((q) => String(q.questao_id).startsWith('ba000000-'));
+check(
+  '2023: questões em rascunho não entram no simulado',
+  simN.questoes.length === 10 && questoes2023NoSimulado.length === 0,
+  `questões=${simN.questoes.length}, 2023=${questoes2023NoSimulado.length}`,
+);
+
+// Simula edição administrativa em uma questão importada de 2023 (publicada +
+// enunciado/assunto/alternativa alterados) e reexecuta o SQL: nada pode voltar
+// a rascunho nem ser sobrescrito, e a trava não pode abortar por causa dela.
+const Q80 = 'ba000000-0000-4000-8000-000000000080';
+const ALT80E = 'bb000000-0000-4000-8000-000000008005';
+await db.query(
+  "update public.questoes set status = 'publicado', enunciado = enunciado || ' [editado no teste]', assunto = 'Assunto editado no teste' where id = $1",
+  [Q80],
+);
+await db.query("update public.alternativas set texto = 'alternativa editada no teste' where id = $1", [ALT80E]);
+try {
+  await db.exec(importSql2023);
+  check('importação FCC 2023: 3ª execução sem erro após questão publicada/editada', true);
+} catch (e) {
+  check('importação FCC 2023: 3ª execução sem erro após questão publicada/editada', false, msgErro(e));
+}
+
+const editada = (
+  await db.query(
+    `
+    select q.status, q.assunto, q.enunciado, q.observacao_importacao, a.texto as alt_e
+      from public.questoes q
+      join public.alternativas a on a.questao_id = q.id and a.letra = 'E'
+     where q.id = $1
+  `,
+    [Q80],
+  )
+).rows[0];
+check(
+  '2023: reexecução não sobrescreve questão publicada/editada (status, enunciado, assunto e alternativa preservados)',
+  editada?.status === 'publicado' &&
+    editada?.assunto === 'Assunto editado no teste' &&
+    / \[editado no teste\]$/.test(editada?.enunciado ?? '') &&
+    editada?.observacao_importacao === null &&
+    editada?.alt_e === 'alternativa editada no teste',
+  JSON.stringify(editada).slice(0, 140),
+);
+
+const statsPosEdicao = await estatisticas2023();
+const altsPosEdicao = await alternativas2023();
+const linksPosEdicao = await vinculos2023();
+const totaisPosEdicao = await totaisBanco();
+const depoisPosEdicao = await snapshotBanco2023();
+check(
+  '2023: após a edição, reexecução mantém 71 questões (1 publicada editada + 70 em rascunho), 355 alternativas e nada novo',
+  statsPosEdicao.questoes === 71 &&
+    statsPosEdicao.rascunho === 70 &&
+    statsPosEdicao.publicadas === 1 &&
+    altsPosEdicao === 355 &&
+    linksPosEdicao === 71 &&
+    totaisPosEdicao.questoes === totaisAntes2023.questoes + 71 &&
+    totaisPosEdicao.alternativas === totaisAntes2023.alternativas + 355 &&
+    totaisPosEdicao.publicadas === totaisAntes2023.publicadas + 1 &&
+    totaisPosEdicao.rascunho === totaisAntes2023.rascunho + 70,
+  JSON.stringify({ statsPosEdicao, altsPosEdicao, linksPosEdicao, totaisPosEdicao }),
+);
+check(
+  '2023: após a edição, nenhum registro pré-existente (seed, 2009, vínculos, matérias) foi alterado',
+  preexistentesIguais(depoisPosEdicao),
+);
+const listaRascAdmFinal = await rpc(L, 'admin_listar_questoes', ['rascunho']);
+check(
+  '2023: admin vê 130 em rascunho ao final (a questão editada virou publicada)',
+  Array.isArray(listaRascAdmFinal) && listaRascAdmFinal.length === 130,
+  Array.isArray(listaRascAdmFinal) ? listaRascAdmFinal.length : typeof listaRascAdmFinal,
 );
 
 // ---------------------------------------------------------------------------
