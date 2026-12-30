@@ -1,0 +1,173 @@
+{
+  "verificadoEm": "2026-12-30",
+  "areas": [
+    {
+      "id": "lingua-portuguesa",
+      "nome": "Língua Portuguesa",
+      "playlists": [
+        {
+          "youtubeId": "PL70rxKg7qWNUM70N1jAHw6JD-Cx8UueFj",
+          "titulo": "Curso Completo de Português",
+          "canal": "Estratégia Concursos",
+          "descricao": "Curso completo de Português para concursos, com aulas de teoria, gramática e resolução de questões."
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-logico-matematica",
+      "nome": "Raciocínio Lógico e Matemática",
+      "playlists": [
+        {
+          "youtubeId": "PL70rxKg7qWNXgUOe-wPL35zJI-aHKHwC_",
+          "titulo": "Curso de Raciocínio Lógico e Matemática - Prof. Brunno Lima",
+          "canal": "Estratégia Concursos",
+          "descricao": "Curso de Raciocínio Lógico e Matemática para concursos, com aulas de teoria e resolução de questões."
+        },
+        {
+          "youtubeId": "PL4sBa83-9latNdfnyKuQqDyjloJkkHZL4",
+          "titulo": "Raciocínio Lógico para Concursos Públicos",
+          "canal": "Felippe Loureiro",
+          "descricao": "Playlist com aulas completas de Raciocínio Lógico para concursos, com proposições, sequências e resolução de questões."
+        }
+      ]
+    },
+    {
+      "id": "historia",
+      "nome": "História do Brasil",
+      "playlists": [
+        {
+          "youtubeId": "PLO3hBdfBc4pG6Tb5qYo3wKQHAA1-OxOHu",
+          "titulo": "História do Brasil Completo (1500 - Atualidade)",
+          "canal": "Professor Alê",
+          "descricao": "Série completa de História do Brasil, do período pré-colonial à atualidade, organizada em ordem cronológica."
+        },
+        {
+          "youtubeId": "PLul52lXn9jZ5Lqo-Wfa1AXxzQBSO9XVZ-",
+          "titulo": "História do Brasil para concursos",
+          "canal": "AlfaCon",
+          "descricao": "Aulas de História do Brasil para concursos, incluindo edições específicas para a PM-BA e análise de questões da banca FCC."
+        }
+      ]
+    },
+    {
+      "id": "geografia",
+      "nome": "Geografia do Brasil",
+      "playlists": [
+        {
+          "youtubeId": "PLul52lXn9jZ6OU9IMkx7svJaZUcWMVvDB",
+          "titulo": "Geografia para concursos",
+          "canal": "AlfaCon",
+          "descricao": "Coletânea de aulas de Geografia para concursos, com temas do Brasil e do mundo cobrados em provas."
+        },
+        {
+          "youtubeId": "PLswTfKiIO6TlMAEnPypSiUPBZTajWlrS0",
+          "titulo": "POLÍCIA MILITAR DA BAHIA",
+          "canal": "Geografia 2.0 I Prof. Thiago Araújo",
+          "descricao": "Playlist dedicada à PM-BA, com revisões de Geografia do Brasil e da Bahia, atualidades e correção da prova de 2023; também inclui História da Bahia."
+        }
+      ]
+    },
+    {
+      "id": "atualidades",
+      "nome": "Atualidades",
+      "playlists": [
+        {
+          "youtubeId": "PLZIcuMePV18wXUKzh5xG4MTlprYMx5pSN",
+          "titulo": "Gabaritando Atualidades 2026",
+          "canal": "Gran Cursos Online",
+          "descricao": "Resumões mensais de atualidades do Brasil e do mundo para concursos, com edições de 2026 e retrospectiva do ano."
+        }
+      ]
+    },
+    {
+      "id": "informatica",
+      "nome": "Informática",
+      "playlists": [
+        {
+          "youtubeId": "PLKaxXxugagVuItXhPT4A50A9ct4b1MTi8",
+          "titulo": "Informática para concursos 2026",
+          "canal": "Rodrigo Schaeffer",
+          "descricao": "Curso de conceitos básicos de Informática para concursos, com aulas de 2026 e revisão dos temas mais cobrados."
+        }
+      ]
+    },
+    {
+      "id": "direito-constitucional",
+      "nome": "Direito Constitucional",
+      "playlists": [
+        {
+          "youtubeId": "PLbuo_BUvjP3MoVF_vLWPc0Qwqs6k9zSVm",
+          "titulo": "Direito Constitucional para Concursos | Curso Completo Ao Vivo",
+          "canal": "Escola de Concursados do Mario Tossan",
+          "descricao": "Curso de Direito Constitucional do zero para concursos, com aulas ao vivo, teoria e exercícios."
+        }
+      ]
+    },
+    {
+      "id": "direitos-humanos",
+      "nome": "Direitos Humanos",
+      "playlists": [
+        {
+          "youtubeId": "PLul52lXn9jZ6LRoU67af70pVFAJeVpGXB",
+          "titulo": "Direitos Humanos para concursos",
+          "canal": "AlfaCon",
+          "descricao": "Coletânea de aulas e lives de Direitos Humanos para concursos, com teoria e resolução de questões."
+        }
+      ]
+    },
+    {
+      "id": "direito-administrativo",
+      "nome": "Direito Administrativo",
+      "playlists": [
+        {
+          "youtubeId": "PLC24RIkJ30zY",
+          "titulo": "Direito Administrativo para Concursos | Curso Completo",
+          "canal": "Gran Cursos Online",
+          "descricao": "Curso com o professor Gustavo Brígido, em 10 aulas: princípios, organização administrativa, poderes, atos, licitações, contratos, serviços públicos, agentes, responsabilidade e controle."
+        }
+      ]
+    },
+    {
+      "id": "direito-penal",
+      "nome": "Direito Penal",
+      "playlists": [
+        {
+          "youtubeId": "PL70rxKg7qWNVeOiAQcuFcwM2qM2scunB6",
+          "titulo": "Curso Completo de Direito Penal - Prof. Priscila Silveira",
+          "canal": "Estratégia Concursos",
+          "descricao": "Curso completo de Direito Penal para concursos com a Prof.ª Priscila Silveira, com teoria, revisão e temas recorrentes em provas."
+        }
+      ]
+    },
+    {
+      "id": "igualdade-racial-e-de-genero",
+      "nome": "Igualdade Racial e de Gênero",
+      "playlists": [
+        {
+          "youtubeId": "PLul52lXn9jZ717fH3U1_o8DzIqcD7EfKe",
+          "titulo": "Aula de Promoção de Igualdade Racial e de Gênero para concursos",
+          "canal": "AlfaCon",
+          "descricao": "Aulas sobre promoção da igualdade racial e de gênero para concursos, com edições específicas para PM-BA, PC-BA e CBM-BA."
+        },
+        {
+          "youtubeId": "PLIXL66f9ih7k",
+          "titulo": "Lei de Racismo para Concursos | Lei 7.716/89 + Racismo Estrutural e STF",
+          "canal": "Focadoemprefeitura",
+          "descricao": "Curso gratuito sobre a Lei de Racismo (Lei 7.716/1989), com as alterações da Lei 14.532/2023, injúria racial e entendimentos do STF."
+        }
+      ]
+    },
+    {
+      "id": "direito-penal-militar",
+      "nome": "Direito Penal Militar",
+      "playlists": [
+        {
+          "youtubeId": "PLX-4skTGVrWVgLhJLWmSg4wtEepX7Qqix",
+          "titulo": "Direito Penal Militar",
+          "canal": "TecConcursos",
+          "descricao": "Curso de Direito Penal Militar com 60 aulas, incluindo aplicação da lei penal, crime, imputabilidade, concurso de agentes, penas e outros temas da disciplina."
+        }
+      ]
+    }
+  ]
+}

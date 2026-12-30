@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import {
   IconeAdmin,
   IconeAjuda,
@@ -8,11 +9,19 @@ import {
   IconeSetaDireita,
   IconeUsuario,
 } from "@/components/icons";
+import { PlaylistsRecomendadas } from "@/components/playlists-recomendadas";
 import { getPapel } from "@/lib/queries";
 
 export const metadata: Metadata = { title: "Mais" };
 
-const ITENS_BASE = [
+type ItemMais = {
+  href: string;
+  rotulo: string;
+  descricao: string;
+  Icone: (props: { className?: string }) => ReactNode;
+};
+
+const ITENS_BASE: ItemMais[] = [
   {
     href: "/mais/simulados",
     rotulo: "Simulados",
@@ -37,11 +46,29 @@ const ITENS_BASE = [
     descricao: "Envie uma sugestão, relate um erro ou problema.",
     Icone: IconeAjuda,
   },
-] as const;
+];
+
+function CartaoMais({ href, rotulo, descricao, Icone }: ItemMais) {
+  return (
+    <Link
+      href={href}
+      className="flex items-center gap-4 rounded-3xl bg-white p-5 shadow-sm shadow-slate-200/70 transition hover:bg-blue-50/40 active:scale-[0.995] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+    >
+      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-blue-50 text-blue-700">
+        <Icone className="h-5 w-5" />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-base font-bold text-slate-900">{rotulo}</span>
+        <span className="mt-0.5 block text-xs leading-relaxed text-slate-600">{descricao}</span>
+      </span>
+      <IconeSetaDireita className="h-5 w-5 shrink-0 text-slate-500" />
+    </Link>
+  );
+}
 
 export default async function MaisPage() {
   const papel = await getPapel();
-  const itens =
+  const itens: ItemMais[] =
     papel === "admin"
       ? [
           ...ITENS_BASE.slice(0, -1),
@@ -63,23 +90,14 @@ export default async function MaisPage() {
       </section>
 
       <div className="space-y-3">
-        {itens.map(({ href, rotulo, descricao, Icone }) => (
-          <Link
-            key={href}
-            href={href}
-            className="flex items-center gap-4 rounded-3xl bg-white p-5 shadow-sm shadow-slate-200/70 transition hover:bg-blue-50/40 active:scale-[0.995] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-          >
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-blue-50 text-blue-700">
-              <Icone className="h-5 w-5" />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block text-base font-bold text-slate-900">{rotulo}</span>
-              <span className="mt-0.5 block text-xs leading-relaxed text-slate-600">
-                {descricao}
-              </span>
-            </span>
-            <IconeSetaDireita className="h-5 w-5 shrink-0 text-slate-500" />
-          </Link>
+        <CartaoMais {...itens[0]} />
+      </div>
+
+      <PlaylistsRecomendadas />
+
+      <div className="space-y-3">
+        {itens.slice(1).map((item) => (
+          <CartaoMais key={item.href} {...item} />
         ))}
       </div>
     </div>

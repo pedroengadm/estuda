@@ -192,6 +192,25 @@ export function IconeProva(props: IconProps) {
   );
 }
 
+export function IconePlaylist(props: IconProps) {
+  return (
+    <Icone {...props}>
+      <rect x="2.5" y="5" width="19" height="14" rx="4" />
+      <path d="m10 9 5 3-5 3V9Z" />
+    </Icone>
+  );
+}
+
+export function IconeLinkExterno(props: IconProps) {
+  return (
+    <Icone {...props}>
+      <path d="M15 3h6v6" />
+      <path d="M10 14 21 3" />
+      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+    </Icone>
+  );
+}
+
 export function IconeCasa(props: IconProps) {
   return (
     <Icone {...props}>

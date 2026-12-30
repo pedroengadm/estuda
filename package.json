@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "test:sql": "node scripts/sql-test.mjs",
-    "test:seguranca": "node scripts/security-test.mjs"
+    "test:seguranca": "node scripts/security-test.mjs",
+    "playlists:verificar": "node scripts/verificar-playlists.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
