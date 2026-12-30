@@ -44,6 +44,10 @@ export default function LoginPage() {
       <div className="mt-6">
         <AuthForm modo="login" />
       </div>
+
+      <p className="mt-auto pt-6 text-center text-[10.5px] leading-relaxed text-[#8f99ac]">
+        Plataforma independente, sem vínculo com a Polícia Militar da Bahia.
+      </p>
     </AuthShell>
   );
 }

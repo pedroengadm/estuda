@@ -100,6 +100,10 @@ export default async function CadastroPage() {
       <p className="mt-4 text-center text-[11px] leading-relaxed text-[#7e8aa0]">
         Versão de demonstração: as questões são fictícias e servem para testar o app.
       </p>
+
+      <p className="mt-auto pt-6 text-center text-[10.5px] leading-relaxed text-[#8f99ac]">
+        Plataforma independente, sem vínculo com a Polícia Militar da Bahia.
+      </p>
     </AuthShell>
   );
 }
