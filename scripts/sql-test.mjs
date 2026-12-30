@@ -2951,6 +2951,268 @@ await como(null, async () => {
 });
 
 // ---------------------------------------------------------------------------
+// 15. Migração 008: prioridade do simulado por histórico do aluno
+// ---------------------------------------------------------------------------
+const migracao008Sql = await fs.readFile(
+  path.join(root, 'supabase/migrations/008_prioridade_simulado.sql'),
+  'utf8',
+);
+try {
+  await db.exec(migracao008Sql);
+  check('008 aplica depois de 001–007 sem erros', true);
+} catch (e) {
+  check('008 aplica depois de 001–007 sem erros', false, msgErro(e));
+  process.exit(1);
+}
+
+const CONCURSO008A = 'c8000000-0000-4000-8000-000000000001';
+const CARGO008A = 'ca800000-0000-4000-8000-000000000001';
+const CONCURSO008B = 'c8000000-0000-4000-8000-000000000002';
+const CARGO008B = 'ca800000-0000-4000-8000-000000000002';
+
+await db.query(
+  `insert into public.concursos (id, slug, nome, uf) values
+     ($1, 'prioridade-008-a', 'Concurso prioridade 008 A', 'BA'),
+     ($2, 'prioridade-008-b', 'Concurso prioridade 008 B', 'BA')`,
+  [CONCURSO008A, CONCURSO008B],
+);
+await db.query(
+  `insert into public.cargos (id, concurso_id, slug, nome) values
+     ($1, $2, 'soldado', 'Soldado'),
+     ($3, $4, 'soldado', 'Soldado')`,
+  [CARGO008A, CONCURSO008A, CARGO008B, CONCURSO008B],
+);
+
+async function criarQuestao008({
+  id,
+  concursoId,
+  numero,
+  isTeste = false,
+  status = 'publicado',
+  ativo = true,
+  anulada = false,
+}) {
+  await db.exec('begin');
+  try {
+    await db.query(
+      `insert into public.questoes
+         (id, materia_id, assunto, banca, ano, numero, enunciado, origem_url,
+          gabarito_tipo, correta, anulada, is_teste, ativo, status)
+       values ($1,$2,'Prioridade 008',$3,2026,$4,$5,'https://exemplo.test/prova-008.pdf',
+               'definitivo',$6,$7,$8,$9,$10)`,
+      [
+        id,
+        MAT,
+        isTeste ? 'Teste' : 'FCC',
+        numero,
+        `Questão 008 ${numero}`,
+        anulada ? null : 'A',
+        anulada,
+        isTeste,
+        ativo,
+        status,
+      ],
+    );
+    for (let i = 0; i < 5; i += 1) {
+      const letra = String.fromCharCode(65 + i);
+      await db.query(
+        'insert into public.alternativas (questao_id, ordem, letra, texto) values ($1,$2,$3,$4)',
+        [id, i + 1, letra, `Alternativa ${letra} da questão ${numero}`],
+      );
+    }
+    await db.query(
+      'insert into public.questao_concursos (questao_id, concurso_id) values ($1,$2)',
+      [id, concursoId],
+    );
+    await db.exec('commit');
+  } catch (e) {
+    try { await db.exec('rollback'); } catch { /* já encerrada */ }
+    throw e;
+  }
+}
+
+const q008Id = (n) => `f8000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
+const QA = Array.from({ length: 12 }, (_, i) => q008Id(i + 1));
+for (let i = 0; i < QA.length; i += 1) {
+  await criarQuestao008({ id: QA[i], concursoId: CONCURSO008A, numero: 800 + i, isTeste: false });
+}
+
+const QB_REAL = Array.from({ length: 5 }, (_, i) => q008Id(21 + i));
+const QB_TESTE = Array.from({ length: 7 }, (_, i) => q008Id(31 + i));
+for (let i = 0; i < QB_REAL.length; i += 1) {
+  await criarQuestao008({ id: QB_REAL[i], concursoId: CONCURSO008B, numero: 900 + i, isTeste: false });
+}
+for (let i = 0; i < QB_TESTE.length; i += 1) {
+  await criarQuestao008({ id: QB_TESTE[i], concursoId: CONCURSO008B, numero: 910 + i, isTeste: true });
+}
+const QB_RASCUNHO = q008Id(41);
+const QB_ANULADA = q008Id(42);
+await criarQuestao008({
+  id: QB_RASCUNHO,
+  concursoId: CONCURSO008B,
+  numero: 920,
+  isTeste: false,
+  status: 'rascunho',
+});
+await criarQuestao008({
+  id: QB_ANULADA,
+  concursoId: CONCURSO008B,
+  numero: 921,
+  isTeste: false,
+  anulada: true,
+});
+
+const U008A = '11111111-1111-4111-8111-000000000041';
+const U008B = '11111111-1111-4111-8111-000000000042';
+const U008C = '11111111-1111-4111-8111-000000000043';
+await criarUsuario(U008A, 'u008a@teste.local', 'Usuario 008 A');
+await criarUsuario(U008B, 'u008b@teste.local', 'Usuario 008 B');
+await criarUsuario(U008C, 'u008c@teste.local', 'Usuario 008 C');
+await db.query('update public.profiles set concurso_id = $1, cargo_id = $2 where id = $3', [
+  CONCURSO008A,
+  CARGO008A,
+  U008A,
+]);
+await db.query('update public.profiles set concurso_id = $1, cargo_id = $2 where id = $3', [
+  CONCURSO008A,
+  CARGO008A,
+  U008B,
+]);
+await db.query('update public.profiles set concurso_id = $1, cargo_id = $2 where id = $3', [
+  CONCURSO008B,
+  CARGO008B,
+  U008C,
+]);
+
+// U008A: 8 inéditas + tentativas nos 4 modos (2 erradas antigas, 2 certas mais antigas ainda).
+const simU008A = (
+  await db.query(
+    `insert into public.simulados
+       (user_id, concurso_id, cargo_id, dia, status, total, iniciado_em, finalizado_em)
+     values ($1,$2,$3, public.dia_atual() - 20, 'finalizado', 1, now(), now())
+     returning id`,
+    [U008A, CONCURSO008A, CARGO008A],
+  )
+).rows[0].id;
+await db.query(
+  `insert into public.simulado_questoes
+     (simulado_id, questao_id, ordem, resposta, correta, respondida_em)
+   values ($1,$2,1,'A',false, now() - interval '10 days')`,
+  [simU008A, QA[8]],
+);
+const sprintU008A = (
+  await db.query(
+    `insert into public.sprints
+       (user_id, concurso_id, dia, modo, total, status, iniciado_em, finalizado_em)
+     values ($1,$2, public.dia_atual() - 19, 'variado', 1, 'finalizado', now(), now())
+     returning id`,
+    [U008A, CONCURSO008A],
+  )
+).rows[0].id;
+await db.query(
+  `insert into public.sprint_questoes
+     (sprint_id, questao_id, ordem, resposta, correta, respondida_em)
+   values ($1,$2,1,'A',false, now() - interval '9 days')`,
+  [sprintU008A, QA[9]],
+);
+await db.query(
+  `insert into public.caderno_tentativas
+     (user_id, questao_id, dia, resposta, correta, respondida_em)
+   values ($1,$2, public.dia_atual() - 18, 'A', true, now() - interval '15 days')`,
+  [U008A, QA[10]],
+);
+const simDesforraU008A = (
+  await db.query(
+    `insert into public.simulados
+       (user_id, concurso_id, cargo_id, dia, status, total, iniciado_em, finalizado_em)
+     values ($1,$2,$3, public.dia_atual() - 17, 'finalizado', 1, now(), now())
+     returning id`,
+    [U008A, CONCURSO008A, CARGO008A],
+  )
+).rows[0].id;
+const desforraU008A = (
+  await db.query(
+    `insert into public.desforras
+       (user_id, concurso_id, simulado_id, dia, total, tempo_por_questao_seg,
+        segundos_totais, iniciado_em, expira_em, status, finalizado_em)
+     values ($1,$2,$3, public.dia_atual() - 16, 1, 150, 150,
+             now(), now() + interval '1 day', 'finalizado', now())
+     returning id`,
+    [U008A, CONCURSO008A, simDesforraU008A],
+  )
+).rows[0].id;
+await db.query(
+  `insert into public.desforra_questoes
+     (desforra_id, questao_id, ordem, resposta, correta, respondida_em)
+   values ($1,$2,1,'A',true, now() - interval '12 days')`,
+  [desforraU008A, QA[11]],
+);
+
+const sim008A = await rpc(U008A, 'iniciar_simulado');
+const ids008A = (sim008A?.questoes ?? []).map((q) => q.questao_id);
+check(
+  '008: prioriza inéditas e completa com erradas mais antigas antes de acertadas',
+  sim008A?.questoes?.length === 10 &&
+    JSON.stringify(ids008A.slice(8)) === JSON.stringify([QA[8], QA[9]]) &&
+    ids008A.slice(0, 8).every((id) => QA.slice(0, 8).includes(id)) &&
+    ids008A.slice(0, 8).every((id) => !QA.slice(8).includes(id)),
+  JSON.stringify(ids008A),
+);
+
+// U008B: 9 inéditas e 3 acertadas antigas -> completa com a acertada há mais tempo.
+for (let i = 0; i < 3; i += 1) {
+  await db.query(
+    `insert into public.caderno_tentativas
+       (user_id, questao_id, dia, resposta, correta, respondida_em)
+     values ($1,$2, public.dia_atual() - $3::int, 'A', true, now() - ($4::int || ' days')::interval)`,
+    [U008B, QA[9 + i], 25 + i, 10 + i * 10],
+  );
+}
+const sim008B = await rpc(U008B, 'iniciar_simulado');
+const ids008B = (sim008B?.questoes ?? []).map((q) => q.questao_id);
+check(
+  '008: sem inéditas suficientes usa a acertada respondida há mais tempo',
+  sim008B?.questoes?.length === 10 &&
+    JSON.stringify(ids008B.slice(9)) === JSON.stringify([QA[11]]) &&
+    ids008B.slice(0, 9).every((id) => QA.slice(0, 9).includes(id)) &&
+    !ids008B.includes(QA[9]) &&
+    !ids008B.includes(QA[10]),
+  JSON.stringify(ids008B),
+);
+
+// U008C: 5 reais + 7 de teste (2 reais extras inválidas) e 1 real já respondida.
+await db.query(
+  `insert into public.caderno_tentativas
+     (user_id, questao_id, dia, resposta, correta, respondida_em)
+   values ($1,$2, public.dia_atual() - 10, 'A', true, now() - interval '20 days')`,
+  [U008C, QB_REAL[0]],
+);
+const sim008C = await rpc(U008C, 'iniciar_simulado');
+const ids008C = (sim008C?.questoes ?? []).map((q) => q.questao_id);
+const testes008C = sim008C?.questoes?.filter((q) => q.is_teste === true) ?? [];
+const reais008C = sim008C?.questoes?.filter((q) => q.is_teste === false) ?? [];
+check(
+  '008 mantém reais antes de teste, ignorando rascunho/anulada e preenchendo com teste',
+  sim008C?.questoes?.length === 10 &&
+    reais008C.length === 5 &&
+    testes008C.length === 5 &&
+    reais008C.every((q) => QB_REAL.includes(q.questao_id)) &&
+    testes008C.every((q) => QB_TESTE.includes(q.questao_id)) &&
+    !ids008C.includes(QB_RASCUNHO) &&
+    !ids008C.includes(QB_ANULADA) &&
+    sim008C.questoes.slice(0, 5).every((q) => q.is_teste === false) &&
+    sim008C.questoes.slice(5).every((q) => q.is_teste === true),
+  JSON.stringify({ reais: reais008C.length, testes: testes008C.length, ids: ids008C }),
+);
+const sim008C2 = await rpc(U008C, 'iniciar_simulado');
+check(
+  '008 mantém 1 simulado por dia (mesma tentativa e mesmas questões)',
+  sim008C2?.simulado?.id === sim008C?.simulado?.id &&
+    JSON.stringify((sim008C2?.questoes ?? []).map((q) => q.questao_id)) === JSON.stringify(ids008C),
+  JSON.stringify({ id1: sim008C?.simulado?.id, id2: sim008C2?.simulado?.id }),
+);
+
+// ---------------------------------------------------------------------------
 // Resumo
 // ---------------------------------------------------------------------------
 await db.close();
