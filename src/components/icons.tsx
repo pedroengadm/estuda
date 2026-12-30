@@ -92,6 +92,24 @@ export function IconeCheck(props: IconProps) {
   );
 }
 
+export function IconeRaio(props: IconProps) {
+  return (
+    <Icone {...props}>
+      <path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z" />
+    </Icone>
+  );
+}
+
+export function IconeAjuda(props: IconProps) {
+  return (
+    <Icone {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M9.6 9.2a2.5 2.5 0 0 1 4.9.7c0 1.7-2.5 2.1-2.5 3.6" />
+      <path d="M12 17h.01" />
+    </Icone>
+  );
+}
+
 export function IconeX(props: IconProps) {
   return (
     <Icone {...props}>

@@ -1,0 +1,103 @@
+"use client";
+
+import { useRef } from "react";
+import { IconeAjuda, IconeX } from "./icons";
+
+const REGRAS: { titulo: string; texto: (pontosBonus: number) => string }[] = [
+  {
+    titulo: "Meta diária",
+    texto: () =>
+      "Contam questões distintas respondidas no simulado, no sprint e no caderno. Cada questão conta uma vez por dia.",
+  },
+  {
+    titulo: "Bônus da meta",
+    texto: (pontosBonus) =>
+      `Ao bater a meta do dia, você garante a ofensiva e recebe +${pontosBonus} pontos de bônus uma única vez. A nova meta escolhida passa a valer a partir de amanhã; hoje continua valendo a meta atual.`,
+  },
+  {
+    titulo: "Ofensiva",
+    texto: () =>
+      "Bata a meta de um dia para somar +1 dia. Você ganha +1 congelamento a cada 7 dias seguidos de meta, com teto de 2. Cada congelamento cobre automaticamente um dia sem meta, sem somar dia. Um dia congelado mantém a ofensiva, mas não conta como dia seguido.",
+  },
+  {
+    titulo: "Simulado",
+    texto: () =>
+      "Um por dia, com 10 questões sorteadas do seu concurso, correção na hora e 10 pontos por acerto. Pode pausar e continuar de onde parou, sem repetir questões.",
+  },
+  {
+    titulo: "Sprint",
+    texto: () =>
+      "Um por dia, com 5 questões da sua matéria mais fraca, correção na hora e 10 pontos por acerto. Sem histórico suficiente, o sorteio mistura matérias.",
+  },
+  {
+    titulo: "Caderno de erros",
+    texto: () =>
+      "As questões que você errar nos simulados e sprints aparecem aqui para refazer. Cada questão pode ser refeita 1 vez por dia e conta para a meta.",
+  },
+];
+
+/** Botão com as regras da tela Hoje em um diálogo acessível. */
+export function ComoFunciona({ pontosBonus }: { pontosBonus: number }) {
+  const dialogoRef = useRef<HTMLDialogElement>(null);
+
+  function abrir() {
+    dialogoRef.current?.showModal();
+  }
+
+  function fechar() {
+    dialogoRef.current?.close();
+  }
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={abrir}
+        aria-haspopup="dialog"
+        className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-blue-700 shadow-sm shadow-slate-200/70 transition hover:bg-blue-50 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+      >
+        <IconeAjuda className="h-4 w-4" />
+        Como funciona
+      </button>
+
+      <dialog
+        ref={dialogoRef}
+        aria-labelledby="titulo-como-funciona"
+        onClick={(evento) => {
+          if (evento.target === evento.currentTarget) fechar();
+        }}
+        className="m-auto w-[calc(100%-2rem)] max-w-[400px] rounded-3xl bg-white p-0 text-slate-900 shadow-2xl backdrop:bg-slate-900/50 backdrop:backdrop-blur-sm"
+      >
+        <div className="max-h-[85dvh] overscroll-contain overflow-y-auto p-5">
+          <div className="flex items-start justify-between gap-3">
+            <h2
+              id="titulo-como-funciona"
+              className="text-lg font-extrabold tracking-tight text-slate-900"
+            >
+              Como funciona
+            </h2>
+            <button
+              type="button"
+              onClick={fechar}
+              aria-label="Fechar"
+              className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-slate-100 text-slate-600 transition hover:bg-slate-200 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+            >
+              <IconeX className="h-4 w-4" />
+            </button>
+          </div>
+
+          <div className="mt-4 space-y-4">
+            {REGRAS.map((regra) => (
+              <section key={regra.titulo}>
+                <h3 className="text-sm font-bold text-slate-900">{regra.titulo}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-slate-600">
+                  {regra.texto(pontosBonus)}
+                </p>
+              </section>
+            ))}
+          </div>
+        </div>
+      </dialog>
+    </>
+  );
+}

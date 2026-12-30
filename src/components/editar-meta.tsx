@@ -59,20 +59,20 @@ export function EditarMeta({ metaDiaria, metaHoje }: { metaDiaria: number; metaH
   }
 
   return (
-    <div>
+    <>
       {!aberto && (
         <button
           type="button"
           onClick={abrir}
-          className="inline-flex h-9 items-center justify-center rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
+          className="inline-flex h-11 shrink-0 items-center justify-center rounded-full bg-blue-50 px-4 text-xs font-semibold text-blue-700 transition hover:bg-blue-100 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
         >
           Editar meta
         </button>
       )}
 
       {aberto && (
-        <form onSubmit={salvar} className="mt-3 rounded-2xl border border-slate-200 bg-slate-50 p-3">
-          <p className="text-xs font-semibold text-slate-700">Escolha sua meta diária de questões</p>
+        <form onSubmit={salvar} className="w-full rounded-2xl bg-slate-50 p-3.5">
+          <p className="text-sm font-semibold text-slate-900">Escolha sua meta diária de questões</p>
           <div className="mt-2 flex flex-wrap gap-2">
             {PRESETS.map((p) => {
               const ativo = Number(valor) === p;
@@ -83,10 +83,10 @@ export function EditarMeta({ metaDiaria, metaHoje }: { metaDiaria: number; metaH
                   onClick={() => setValor(String(p))}
                   aria-pressed={ativo}
                   disabled={enviando}
-                  className={`h-9 min-w-11 rounded-lg border px-2.5 text-sm font-semibold tabular-nums transition ${
+                  className={`h-11 min-w-12 rounded-xl border px-3 text-sm font-semibold tabular-nums transition ${
                     ativo
-                      ? "border-blue-600 bg-blue-600 text-white"
-                      : "border-slate-200 bg-white text-slate-700 hover:border-blue-300"
+                      ? "border-blue-700 bg-blue-700 text-white"
+                      : "border-transparent bg-white text-slate-700 shadow-sm shadow-slate-200/70 hover:text-blue-700"
                   }`}
                 >
                   {p}
@@ -95,7 +95,7 @@ export function EditarMeta({ metaDiaria, metaHoje }: { metaDiaria: number; metaH
             })}
           </div>
           <div className="mt-3 flex items-end gap-2">
-            <label htmlFor="meta-personalizada" className="min-w-0 flex-1 text-xs font-medium text-slate-600">
+            <label htmlFor="meta-personalizada" className="min-w-0 flex-1 text-xs font-semibold text-slate-700">
               Outro valor (5 a 100)
               <input
                 id="meta-personalizada"
@@ -119,7 +119,7 @@ export function EditarMeta({ metaDiaria, metaHoje }: { metaDiaria: number; metaH
               {enviando ? "Salvando..." : "Salvar"}
             </button>
           </div>
-          <p className="mt-2 text-[11px] leading-relaxed text-slate-500">
+          <p className="mt-2 text-xs leading-relaxed text-slate-600">
             A nova meta passa a valer a partir de amanhã. O dia de hoje continua com a meta atual.
           </p>
           {erro && (
@@ -131,7 +131,7 @@ export function EditarMeta({ metaDiaria, metaHoje }: { metaDiaria: number; metaH
             type="button"
             onClick={() => setAberto(false)}
             disabled={enviando}
-            className="mt-2 text-xs font-medium text-slate-500 underline-offset-2 hover:underline"
+            className="mt-2 py-1 text-xs font-semibold text-slate-600 underline-offset-2 hover:text-slate-900 hover:underline"
           >
             Cancelar
           </button>
@@ -139,10 +139,10 @@ export function EditarMeta({ metaDiaria, metaHoje }: { metaDiaria: number; metaH
       )}
 
       {salvo && (
-        <p role="status" className="mt-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-800">
+        <p role="status" className="w-full rounded-xl bg-emerald-50 px-3.5 py-2.5 text-xs leading-relaxed text-emerald-800">
           {salvo}
         </p>
       )}
-    </div>
+    </>
   );
 }
