@@ -45,7 +45,15 @@
 //     funções internas e anônimo bloqueados, listagem por ano, prova/misto por
 //     RPC com questões reais, gabarito mascarado no modo só no final e revelado
 //     ao finalizar, isolamento entre A e B, respostas contam desempenho mas não
-//     meta/pontos/bônus, e service_role com grants explícitos.
+//     meta/pontos/bônus, e service_role com grants explícitos;
+//   * cobre a migração 014 (Explicações das questões): aluno não lê/insere/
+//     altera/apaga configuracoes, questao_explicacoes e alternativas direto nem
+//     executa as funções internas, anônimo bloqueado, RPCs administrativas só
+//     para admin (texto puro até 3000, alternativas, status rascunho/revisada e
+//     chave global), aluno recebe explicação revisada só após o gabarito e
+//     conforme plano/modo (Recruta só no simulado diário; Soldado/Comando
+//     válidos em todos), rascunho nunca aparece e service_role lê com grants
+//     explícitos.
 //
 // Para a seção 006 são necessários:
 //   * SUPABASE_SERVICE_ROLE_KEY no .env.local (usada só para criar/limpar os
@@ -3152,6 +3160,521 @@ check(
   !limpeza011.error,
   limpeza011.error?.message ?? "ok",
 );
+
+// ---------------------------------------------------------------------------
+// 12. Migração 014: explicações das questões
+// ---------------------------------------------------------------------------
+const tabelas014 = ["configuracoes", "questao_explicacoes", "questao_explicacoes_alternativas"];
+for (const tabela of tabelas014) {
+  await deveFalhar(
+    `014: aluno A NÃO lê ${tabela} direto`,
+    () => a.from(tabela).select("*").limit(1),
+    PERM,
+  );
+  await deveFalhar(
+    `014: aluno B NÃO lê ${tabela} direto`,
+    () => b.from(tabela).select("*").limit(1),
+    PERM,
+  );
+  await deveFalhar(
+    `014: anônimo NÃO lê ${tabela} direto`,
+    () => anon.from(tabela).select("*").limit(1),
+    PERM,
+  );
+}
+
+const escritaTabelas014 = [
+  ["configuracoes", { chave: `security-014-${sufixo}`, valor: "x" }],
+  ["questao_explicacoes", { questao_id: randomUUID(), explicacao: "x", status: "rascunho" }],
+  ["questao_explicacoes_alternativas", { questao_id: randomUUID(), letra: "A", explicacao: "x" }],
+];
+for (const [tabela, payload] of escritaTabelas014) {
+  const campoFiltro = tabela === "configuracoes" ? "chave" : "questao_id";
+  const valorFiltro = tabela === "configuracoes" ? `security-014-${sufixo}` : randomUUID();
+  const alteracao = tabela === "configuracoes" ? { valor: "y" } : { explicacao: "y" };
+  await deveFalhar(
+    `014: aluno NÃO insere ${tabela} direto`,
+    () => a.from(tabela).insert(payload),
+    PERM,
+  );
+  await deveFalhar(
+    `014: aluno NÃO altera ${tabela} direto`,
+    () => a.from(tabela).update(alteracao).eq(campoFiltro, valorFiltro).select(campoFiltro),
+    PERM,
+  );
+  await deveFalhar(
+    `014: aluno NÃO apaga ${tabela} direto`,
+    () => a.from(tabela).delete().eq(campoFiltro, valorFiltro).select(campoFiltro),
+    PERM,
+  );
+}
+
+const rpcsInternas014 = [
+  ["explicacao_liberada", { p_uid: idA, p_modo: "simulado_diario" }],
+  ["explicacao_questao", { p_questao_id: randomUUID(), p_modo: "simulado_diario" }],
+];
+for (const [nome, params] of rpcsInternas014) {
+  await deveFalhar(
+    `014: aluno NÃO executa ${nome}`,
+    () => a.rpc(nome, params),
+    PERM,
+  );
+  await deveFalhar(
+    `014: anônimo NÃO executa ${nome}`,
+    () => anon.rpc(nome, params),
+    PERM,
+  );
+}
+
+const rpcsAdmin014 = [
+  ["admin_obter_config_explicacoes", null],
+  ["admin_definir_liberar_explicacoes", { p_liberar: false }],
+  [
+    "admin_salvar_explicacao",
+    {
+      p_questao_id: randomUUID(),
+      p_explicacao: "x",
+      p_status: "rascunho",
+      p_alternativas: {},
+    },
+  ],
+  ["admin_listar_questoes", { p_status: null }],
+];
+for (const [nome, params] of rpcsAdmin014) {
+  await deveFalhar(
+    `014: aluno NÃO executa ${nome}`,
+    () => (params ? a.rpc(nome, params) : a.rpc(nome)),
+    /acesso restrito/i,
+  );
+  await deveFalhar(
+    `014: anônimo NÃO executa ${nome}`,
+    () => (params ? anon.rpc(nome, params) : anon.rpc(nome)),
+    PERM,
+  );
+}
+
+const hoje014 = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "America/Bahia",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+}).format(new Date());
+const ontem014 = somarDiasIso(hoje014, -1);
+
+async function definirAcesso014(userId, planoId, validoAte) {
+  return service.from("acessos_alunos").upsert(
+    {
+      user_id: userId,
+      plano_id: planoId,
+      valido_ate: validoAte,
+      origem: "manual",
+      referencia_externa: null,
+      atualizado_em: new Date().toISOString(),
+    },
+    { onConflict: "user_id" },
+  );
+}
+
+const emailC014 = `estuda-teste-${sufixo}-014c@example.com`;
+const emailE014 = `estuda-teste-${sufixo}-014e@example.com`;
+const emailAdmin014 = `estuda-teste-${sufixo}-014admin@example.com`;
+const cadC014 = await cadastrar(emailC014, "Aluno Teste 014 C");
+const cadE014 = await cadastrar(emailE014, "Aluno Teste 014 E");
+const cadAdmin014 = await cadastrar(emailAdmin014, "Admin Teste 014");
+check(
+  "014: contas descartáveis (alunos C/E e admin) criadas e autenticadas",
+  !cadC014.erro && !cadE014.erro && !cadAdmin014.erro,
+  cadC014.erro ?? cadE014.erro ?? cadAdmin014.erro ?? "ok",
+);
+
+if (!cadC014.erro && !cadE014.erro && !cadAdmin014.erro) {
+  const c014 = cadC014.cliente;
+  const e014 = cadE014.cliente;
+  const admin014 = cadAdmin014.cliente;
+  const idC014 = cadC014.user.id;
+  const idE014 = cadE014.user.id;
+  const idAdmin014 = cadAdmin014.user.id;
+
+  const promoC014 = await service.from("profiles").update({ papel: "admin" }).eq("id", idAdmin014);
+  check(
+    "014: admin descartável promovido via service_role",
+    !promoC014.error,
+    promoC014.error?.message,
+  );
+
+  const cfgOriginalResp014 = await admin014.rpc("admin_obter_config_explicacoes");
+  check(
+    "014: admin lê a chave global de explicações",
+    !cfgOriginalResp014.error && typeof cfgOriginalResp014.data === "boolean",
+    cfgOriginalResp014.error?.message ?? resumir(cfgOriginalResp014.data),
+  );
+  const cfgOriginal014 = cfgOriginalResp014.data === true;
+  const cfgOffResp014 = await admin014.rpc("admin_definir_liberar_explicacoes", {
+    p_liberar: false,
+  });
+  check(
+    "014: admin desliga a chave global para testar a regra por plano",
+    !cfgOffResp014.error && cfgOffResp014.data === false,
+    cfgOffResp014.error?.message ?? resumir(cfgOffResp014.data),
+  );
+
+  const idsTocados014 = new Set();
+  const anterioresExp014 = [];
+  const anterioresAlt014 = [];
+
+  async function capturarAnteriores014(ids) {
+    const novos = [...new Set(ids)].filter((id) => !idsTocados014.has(id));
+    if (novos.length === 0) return;
+    const exp = await service.from("questao_explicacoes").select("*").in("questao_id", novos);
+    const alt = await service
+      .from("questao_explicacoes_alternativas")
+      .select("*")
+      .in("questao_id", novos);
+    if (exp.error) {
+      imprimirErroSeguro("014: service_role select anterior em questao_explicacoes", exp.error);
+    }
+    if (alt.error) {
+      imprimirErroSeguro(
+        "014: service_role select anterior em questao_explicacoes_alternativas",
+        alt.error,
+      );
+    }
+    if (Array.isArray(exp.data)) anterioresExp014.push(...exp.data);
+    if (Array.isArray(alt.data)) anterioresAlt014.push(...alt.data);
+    for (const id of novos) idsTocados014.add(id);
+  }
+
+  async function salvarExplicacao014(questaoId, texto, status, alternativas = {}, nome) {
+    const r = await admin014.rpc("admin_salvar_explicacao", {
+      p_questao_id: questaoId,
+      p_explicacao: texto,
+      p_status: status,
+      p_alternativas: alternativas,
+    });
+    check(nome, !r.error, r.error?.message);
+    return !r.error;
+  }
+
+  // 12.1 Aluno Recruta: simulado diário recebe explicação revisada somente após responder
+  const iniC014 = await c014.rpc("iniciar_simulado");
+  const simC014 = iniC014.data;
+  const qsC014 = Array.isArray(simC014?.questoes) ? simC014.questoes : [];
+  check(
+    "014: aluno C inicia simulado diário sem explicação, gabarito ou resposta",
+    !iniC014.error &&
+      qsC014.length === 10 &&
+      qsC014.every(
+        (q) => q.explicacao === null && q.gabarito === null && q.correta === null && q.resposta === null,
+      ),
+    iniC014.error?.message ?? resumir({ n: qsC014.length, exp: qsC014.map((q) => q.explicacao) }),
+  );
+
+  if (qsC014.length >= 2) {
+    await capturarAnteriores014([qsC014[0].questao_id, qsC014[1].questao_id]);
+    const textoQ0C014 = `Explicação revisada security 014 ${sufixo} da questão.`;
+    const altLetraC014 = qsC014[0].alternativas?.[0]?.letra ?? "A";
+    const altTextoC014 = `Alternativa ${altLetraC014} correta security 014 ${sufixo}.`;
+    const textoRascunhoC014 = `Rascunho security 014 ${sufixo} que não pode aparecer.`;
+    await salvarExplicacao014(
+      qsC014[0].questao_id,
+      textoQ0C014,
+      "revisada",
+      { [altLetraC014]: altTextoC014 },
+      "014: admin salva explicação revisada com alternativa na questão do simulado",
+    );
+    await salvarExplicacao014(
+      qsC014[1].questao_id,
+      textoRascunhoC014,
+      "rascunho",
+      {},
+      "014: admin salva explicação em rascunho na outra questão do simulado",
+    );
+
+    const listaAdmin014 = await admin014.rpc("admin_listar_questoes", { p_status: null });
+    const itensAdmin014 = Array.isArray(listaAdmin014.data) ? listaAdmin014.data : [];
+    const itemQ0Admin014 = itensAdmin014.find((q) => q.id === qsC014[0].questao_id);
+    const itemQ1Admin014 = itensAdmin014.find((q) => q.id === qsC014[1].questao_id);
+    check(
+      "014: admin lista explicação, status e alternativas das questões",
+      !listaAdmin014.error &&
+        itemQ0Admin014?.explicacao === textoQ0C014 &&
+        itemQ0Admin014?.explicacao_status === "revisada" &&
+        itemQ0Admin014?.explicacao_alternativas?.[altLetraC014] === altTextoC014 &&
+        itemQ1Admin014?.explicacao_status === "rascunho",
+      listaAdmin014.error?.message ??
+        resumir({
+          q0: itemQ0Admin014?.explicacao_status,
+          q1: itemQ1Admin014?.explicacao_status,
+        }),
+    );
+
+    const svExp014 = await service
+      .from("questao_explicacoes")
+      .select("questao_id, status")
+      .in("questao_id", [qsC014[0].questao_id, qsC014[1].questao_id]);
+    const svAlt014 = await service
+      .from("questao_explicacoes_alternativas")
+      .select("questao_id, letra")
+      .eq("questao_id", qsC014[0].questao_id);
+    const svCfg014 = await service
+      .from("configuracoes")
+      .select("chave, valor")
+      .eq("chave", "liberar_explicacoes_todos")
+      .maybeSingle();
+    check(
+      "014: service_role lê tabelas de explicações e configuração com grants explícitos",
+      !svExp014.error &&
+        Array.isArray(svExp014.data) &&
+        svExp014.data.length >= 2 &&
+        !svAlt014.error &&
+        Array.isArray(svAlt014.data) &&
+        svAlt014.data.length === 1 &&
+        !svCfg014.error &&
+        svCfg014.data?.chave === "liberar_explicacoes_todos",
+      svExp014.error?.message ??
+        svAlt014.error?.message ??
+        svCfg014.error?.message ??
+        resumir({ exp: svExp014.data, alt: svAlt014.data, cfg: svCfg014.data }),
+    );
+
+    await deveFalhar(
+      "014: admin rejeita status de explicação inválido",
+      () =>
+        admin014.rpc("admin_salvar_explicacao", {
+          p_questao_id: qsC014[0].questao_id,
+          p_explicacao: "texto",
+          p_status: "invalido",
+          p_alternativas: {},
+        }),
+      /status de explic/i,
+    );
+
+    const retomoAntesC014 = await c014.rpc("iniciar_simulado");
+    check(
+      "014: retomar simulado diário não revela explicação antes de responder",
+      !retomoAntesC014.error &&
+        Array.isArray(retomoAntesC014.data?.questoes) &&
+        retomoAntesC014.data.questoes.every((q) => q.explicacao === null),
+      retomoAntesC014.error?.message ??
+        resumir((retomoAntesC014.data?.questoes ?? []).map((q) => q.explicacao)),
+    );
+
+    const resp0C014 = await c014.rpc("responder_questao", {
+      p_simulado_questao_id: qsC014[0].id,
+      p_resposta: altLetraC014,
+    });
+    check(
+      "014: aluno recebe gabarito normal e explicação revisada após responder no simulado diário",
+      !resp0C014.error &&
+        typeof resp0C014.data?.gabarito === "string" &&
+        resp0C014.data?.explicacao?.texto === textoQ0C014 &&
+        resp0C014.data?.explicacao?.alternativas?.[altLetraC014] === altTextoC014,
+      resp0C014.error?.message ?? resumir(resp0C014.data?.explicacao),
+    );
+
+    const resp1C014 = await c014.rpc("responder_questao", {
+      p_simulado_questao_id: qsC014[1].id,
+      p_resposta: qsC014[1].alternativas?.[0]?.letra ?? "A",
+    });
+    check(
+      "014: explicação em rascunho não aparece ao aluno, mas o gabarito continua normal",
+      !resp1C014.error &&
+        typeof resp1C014.data?.gabarito === "string" &&
+        resp1C014.data?.explicacao === null,
+      resp1C014.error?.message ?? resumir(resp1C014.data),
+    );
+
+    const retomoDepoisC014 = await c014.rpc("iniciar_simulado");
+    const q0DepoisC014 = (retomoDepoisC014.data?.questoes ?? []).find(
+      (q) => q.id === qsC014[0].id,
+    );
+    const q1DepoisC014 = (retomoDepoisC014.data?.questoes ?? []).find(
+      (q) => q.id === qsC014[1].id,
+    );
+    check(
+      "014: retomar o simulado mostra explicação só da questão respondida e revisada",
+      !retomoDepoisC014.error &&
+        q0DepoisC014?.explicacao?.texto === textoQ0C014 &&
+        q1DepoisC014?.explicacao === null,
+      retomoDepoisC014.error?.message ??
+        resumir({ q0: q0DepoisC014?.explicacao, q1: q1DepoisC014?.explicacao }),
+    );
+  }
+
+  // 12.2 Aluno Recruta x Soldado ativo x Soldado vencido no sprint (chave desligada)
+  const iniE014 = await e014.rpc("iniciar_sprint");
+  const sprintE014 = iniE014.data;
+  const qsE014 = Array.isArray(sprintE014?.questoes) ? sprintE014.questoes : [];
+  check(
+    "014: aluno E (Recruta) inicia sprint sem explicação antes de responder",
+    !iniE014.error &&
+      qsE014.length === 5 &&
+      qsE014.every((q) => q.explicacao === null && q.gabarito === null && q.resposta === null),
+    iniE014.error?.message ?? resumir({ n: qsE014.length }),
+  );
+
+  if (qsE014.length >= 3) {
+    await capturarAnteriores014(qsE014.map((q) => q.questao_id));
+    const textosE014 = new Map();
+    for (const q of qsE014) {
+      const texto = `Explicação revisada security 014 ${sufixo} da questão ${q.questao_id}.`;
+      textosE014.set(q.questao_id, texto);
+      await salvarExplicacao014(
+        q.questao_id,
+        texto,
+        "revisada",
+        {},
+        `014: admin salva explicação revisada para questão do sprint (${q.ordem})`,
+      );
+    }
+
+    const respE0 = await e014.rpc("responder_sprint", {
+      p_sprint_questao_id: qsE014[0].id,
+      p_resposta: qsE014[0].alternativas?.[0]?.letra ?? "A",
+    });
+    check(
+      "014: Recruta com chave desligada não recebe explicação no sprint (mas recebe gabarito)",
+      !respE0.error &&
+        typeof respE0.data?.gabarito === "string" &&
+        respE0.data?.explicacao === null,
+      respE0.error?.message ?? resumir(respE0.data),
+    );
+
+    const upSoldado014 = await definirAcesso014(idE014, planoSoldado.id, hoje014);
+    check(
+      "014: fixture de plano Soldado ativo aplicado ao aluno E",
+      !upSoldado014.error,
+      upSoldado014.error?.message,
+    );
+
+    const respE1 = await e014.rpc("responder_sprint", {
+      p_sprint_questao_id: qsE014[1].id,
+      p_resposta: qsE014[1].alternativas?.[0]?.letra ?? "A",
+    });
+    check(
+      "014: Soldado ativo com chave desligada recebe explicação no sprint",
+      !respE1.error &&
+        typeof respE1.data?.gabarito === "string" &&
+        respE1.data?.explicacao?.texto === textosE014.get(qsE014[1].questao_id),
+      respE1.error?.message ?? resumir(respE1.data?.explicacao),
+    );
+
+    const upVencido014 = await definirAcesso014(idE014, planoSoldado.id, ontem014);
+    check(
+      "014: fixture de plano Soldado vencido aplicado ao aluno E",
+      !upVencido014.error,
+      upVencido014.error?.message,
+    );
+
+    const respE2 = await e014.rpc("responder_sprint", {
+      p_sprint_questao_id: qsE014[2].id,
+      p_resposta: qsE014[2].alternativas?.[0]?.letra ?? "A",
+    });
+    check(
+      "014: plano vencido cai para Recruta e não recebe explicação no sprint",
+      !respE2.error &&
+        typeof respE2.data?.gabarito === "string" &&
+        respE2.data?.explicacao === null,
+      respE2.error?.message ?? resumir(respE2.data),
+    );
+  }
+
+  // 12.3 Restauração de estado e remoção dos fixtures
+  let restauracaoCfg014Ok = false;
+  const restCfg014 = await admin014.rpc("admin_definir_liberar_explicacoes", {
+    p_liberar: cfgOriginal014,
+  });
+  if (!restCfg014.error && restCfg014.data === cfgOriginal014) {
+    const confCfg014 = await admin014.rpc("admin_obter_config_explicacoes");
+    restauracaoCfg014Ok = !confCfg014.error && confCfg014.data === cfgOriginal014;
+  } else if (restCfg014.error) {
+    imprimirErroSeguro("014: restaurar configuração via admin", restCfg014.error);
+  }
+  if (!restauracaoCfg014Ok) {
+    const fallbackCfg014 = await service.from("configuracoes").upsert(
+      {
+        chave: "liberar_explicacoes_todos",
+        valor: cfgOriginal014 ? "true" : "false",
+        atualizado_em: new Date().toISOString(),
+      },
+      { onConflict: "chave" },
+    );
+    if (fallbackCfg014.error) {
+      imprimirErroSeguro("014: restaurar configuração via service_role", fallbackCfg014.error);
+    } else {
+      restauracaoCfg014Ok = true;
+    }
+  }
+  check(
+    "014: chave global restaurada ao valor original",
+    restauracaoCfg014Ok,
+    restauracaoCfg014Ok ? "" : "falha ao restaurar configuracoes.liberar_explicacoes_todos",
+  );
+
+  const idsTocadosArr014 = [...idsTocados014];
+  let restauracaoExp014Ok = true;
+  if (idsTocadosArr014.length > 0) {
+    const delAlt014 = await service
+      .from("questao_explicacoes_alternativas")
+      .delete()
+      .in("questao_id", idsTocadosArr014);
+    const delExp014 = await service
+      .from("questao_explicacoes")
+      .delete()
+      .in("questao_id", idsTocadosArr014);
+    if (delAlt014.error) {
+      imprimirErroSeguro("014: remover alternativas de explicação do teste", delAlt014.error);
+      restauracaoExp014Ok = false;
+    }
+    if (delExp014.error) {
+      imprimirErroSeguro("014: remover explicações do teste", delExp014.error);
+      restauracaoExp014Ok = false;
+    }
+    if (anterioresExp014.length > 0) {
+      const insExp014 = await service.from("questao_explicacoes").insert(anterioresExp014);
+      if (insExp014.error) {
+        imprimirErroSeguro("014: restaurar explicações anteriores", insExp014.error);
+        restauracaoExp014Ok = false;
+      }
+    }
+    if (anterioresAlt014.length > 0) {
+      const insAlt014 = await service
+        .from("questao_explicacoes_alternativas")
+        .insert(anterioresAlt014);
+      if (insAlt014.error) {
+        imprimirErroSeguro("014: restaurar alternativas anteriores", insAlt014.error);
+        restauracaoExp014Ok = false;
+      }
+    }
+  }
+  check(
+    "014: explicações de teste removidas e registros anteriores restaurados",
+    restauracaoExp014Ok,
+    resumir({
+      questoes: idsTocadosArr014.length,
+      anteriores: anterioresExp014.length,
+      alternativasAnteriores: anterioresAlt014.length,
+    }),
+  );
+
+  const remocoes014 = [];
+  for (const [rotulo, uid] of [
+    ["admin", idAdmin014],
+    ["aluno C", idC014],
+    ["aluno E", idE014],
+  ]) {
+    const rem = await service.auth.admin.deleteUser(uid);
+    if (rem.error) {
+      imprimirErroSeguro(`014: remover conta descartável (${rotulo})`, rem.error);
+    }
+    remocoes014.push(!rem.error);
+  }
+  check(
+    "014: contas descartáveis removidas",
+    remocoes014.every(Boolean),
+    resumir({ admin: remocoes014[0], alunoC: remocoes014[1], alunoE: remocoes014[2] }),
+  );
+}
 
 // ---------------------------------------------------------------------------
 // Resumo

@@ -5,6 +5,11 @@ export type Alternativa = {
   texto: string;
 };
 
+export type ExplicacaoQuestao = {
+  texto: string;
+  alternativas: Record<string, string>;
+};
+
 export type QuestaoSimulado = {
   id: string; // id da questão dentro do simulado (simulado_questoes.id)
   ordem: number;
@@ -22,6 +27,7 @@ export type QuestaoSimulado = {
   resposta: string | null;
   correta: boolean | null;
   gabarito: string | null;
+  explicacao?: ExplicacaoQuestao | null;
 };
 
 export type StatusSimulado = "em_andamento" | "finalizado";
@@ -45,6 +51,7 @@ export type CorrecaoResposta = {
   resposta: string;
   correta: boolean;
   gabarito: string;
+  explicacao?: ExplicacaoQuestao | null;
 };
 
 export type PontuacaoSimulado = {
@@ -156,6 +163,7 @@ export type ResultadoSimulado = {
     resposta: string | null;
     gabarito: string | null;
     correta: boolean | null;
+    explicacao?: ExplicacaoQuestao | null;
   }[];
 };
 
@@ -263,6 +271,7 @@ export type ResultadoSprint = {
     resposta: string | null;
     gabarito: string | null;
     correta: boolean | null;
+    explicacao?: ExplicacaoQuestao | null;
   }[];
 };
 
@@ -270,6 +279,7 @@ export type TentativaCaderno = {
   resposta: string;
   correta: boolean;
   gabarito: string;
+  explicacao?: ExplicacaoQuestao | null;
 };
 
 export type CadernoItem = {
@@ -352,6 +362,7 @@ export type ResultadoDesforra = {
     resposta: string | null;
     gabarito: string | null;
     correta: boolean | null;
+    explicacao?: ExplicacaoQuestao | null;
   }[];
 };
 
@@ -394,6 +405,7 @@ export type ResultadoTreinoLivre = {
     resposta: string | null;
     gabarito: string | null;
     correta: boolean | null;
+    explicacao?: ExplicacaoQuestao | null;
   }[];
 };
 
@@ -457,6 +469,7 @@ export type RespostaSimuladoEstudo = {
   resposta: string;
   correta: boolean | null;
   gabarito: string | null;
+  explicacao?: ExplicacaoQuestao | null;
 };
 
 export type ResultadoSimuladoEstudo = {
@@ -478,6 +491,7 @@ export type ResultadoSimuladoEstudo = {
     resposta: string | null;
     gabarito: string | null;
     correta: boolean | null;
+    explicacao?: ExplicacaoQuestao | null;
   }[];
 };
 
@@ -519,6 +533,10 @@ export type QuestaoAdmin = {
   observacao_importacao: string | null;
   materia: string;
   alternativas: Alternativa[];
+  explicacao: string;
+  explicacao_status: "sem_explicacao" | "rascunho" | "revisada";
+  explicacao_alternativas: Record<string, string>;
+  explicacao_atualizada_em: string | null;
 };
 
 export type CodigoPlano = "recruta" | "soldado" | "comando";

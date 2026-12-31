@@ -7,7 +7,7 @@ import { LinkVoltar } from "@/components/link-voltar";
 import { mensagemDeErro } from "@/lib/errors";
 import { formatarBytes } from "@/lib/materiais";
 import { obterUsoStorage } from "@/lib/materiais-server";
-import { getPapel } from "@/lib/queries";
+import { getAdminConfigExplicacoes, getPapel } from "@/lib/queries";
 import { createClient } from "@/lib/supabase/server";
 import type { QuestaoAdmin } from "@/lib/types";
 
@@ -19,10 +19,13 @@ export default async function AdminPage() {
   if (papel !== "admin") redirect("/hoje");
 
   const supabase = await createClient();
-  const { data, error } = await supabase.rpc("admin_listar_questoes", { p_status: null });
-  const questoes = (data ?? []) as QuestaoAdmin[];
-  const erro = error ? mensagemDeErro(error) : null;
-  const usoStorage = await obterUsoStorage();
+  const [questoesResp, usoStorage, liberarExplicacoesTodos] = await Promise.all([
+    supabase.rpc("admin_listar_questoes", { p_status: null }),
+    obterUsoStorage(),
+    getAdminConfigExplicacoes(),
+  ]);
+  const questoes = (questoesResp.data ?? []) as QuestaoAdmin[];
+  const erro = questoesResp.error ? mensagemDeErro(questoesResp.error) : null;
 
   return (
     <div className="animate-fade-up space-y-4">
@@ -117,7 +120,10 @@ export default async function AdminPage() {
           {erro}
         </p>
       ) : (
-        <AdminQuestoes questoes={questoes} />
+        <AdminQuestoes
+          questoes={questoes}
+          liberarExplicacoesTodos={liberarExplicacoesTodos}
+        />
       )}
     </div>
   );

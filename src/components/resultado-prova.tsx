@@ -1,5 +1,7 @@
+import { ExplicacaoQuestaoBloco } from "@/components/explicacao-questao";
 import { IconeCheck, IconeX } from "@/components/icons";
 import { formatarDia } from "@/lib/format";
+import type { ExplicacaoQuestao } from "@/lib/types";
 
 type ResumoProvaProps = {
   tipo: "Simulado" | "Desafio rápido" | "Desforra" | "Treino livre";
@@ -73,6 +75,7 @@ export type ItemGabarito = {
   resposta: string | null;
   gabarito: string | null;
   correta: boolean | null;
+  explicacao?: ExplicacaoQuestao | null;
 };
 
 /** Lista do gabarito questão a questão, com acerto/erro por cor e ícone. */
@@ -128,6 +131,9 @@ export function ListaGabarito({
                 <span className="mx-1.5 text-[#9aa2b2]">·</span>
                 Gabarito: <span className="font-bold text-[#0b1220]">{q.gabarito ?? "—"}</span>
               </p>
+              {q.explicacao && (
+                <ExplicacaoQuestaoBloco explicacao={q.explicacao} recolhivel className="mt-3" />
+              )}
             </div>
           </li>
         ))}

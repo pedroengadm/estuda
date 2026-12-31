@@ -4841,6 +4841,935 @@ check(
 );
 
 // ---------------------------------------------------------------------------
+// 22. Migração 014: explicações das questões
+// ---------------------------------------------------------------------------
+const migracao014Sql = await fs.readFile(
+  path.join(root, 'supabase/migrations/014_explicacoes_questoes.sql'),
+  'utf8',
+);
+try {
+  await db.exec(migracao014Sql);
+  check('014 aplica depois de 001–013 sem erros', true);
+} catch (e) {
+  check('014 aplica depois de 001–013 sem erros', false, msgErro(e));
+  process.exit(1);
+}
+
+const rls014 = (
+  await db.query(`
+    select count(*) filter (where c.relrowsecurity)::int as com_rls,
+           count(*)::int as total
+      from pg_class c
+      join pg_namespace n on n.oid = c.relnamespace
+     where n.nspname = 'public'
+       and c.relname in ('configuracoes', 'questao_explicacoes', 'questao_explicacoes_alternativas')
+  `)
+).rows[0];
+check(
+  '014 cria as 3 tabelas novas todas com RLS',
+  rls014.total === 3 && rls014.com_rls === 3,
+  JSON.stringify(rls014),
+);
+
+const configInicial014 = (
+  await db.query("select valor from public.configuracoes where chave = 'liberar_explicacoes_todos'")
+).rows[0];
+check(
+  '014: chave liberar_explicacoes_todos nasce ligada por padrão (true)',
+  configInicial014?.valor === 'true',
+  JSON.stringify(configInicial014),
+);
+
+const privilegios014 = (
+  await db.query(`
+    select
+      has_table_privilege('service_role', 'public.configuracoes', 'SELECT') as sv_cfg_sel,
+      has_table_privilege('service_role', 'public.configuracoes', 'INSERT') as sv_cfg_ins,
+      has_table_privilege('service_role', 'public.configuracoes', 'UPDATE') as sv_cfg_upd,
+      has_table_privilege('service_role', 'public.configuracoes', 'DELETE') as sv_cfg_del,
+      has_table_privilege('service_role', 'public.questao_explicacoes', 'SELECT') as sv_qe_sel,
+      has_table_privilege('service_role', 'public.questao_explicacoes', 'INSERT') as sv_qe_ins,
+      has_table_privilege('service_role', 'public.questao_explicacoes', 'UPDATE') as sv_qe_upd,
+      has_table_privilege('service_role', 'public.questao_explicacoes', 'DELETE') as sv_qe_del,
+      has_table_privilege('service_role', 'public.questao_explicacoes_alternativas', 'SELECT') as sv_qa_sel,
+      has_table_privilege('service_role', 'public.questao_explicacoes_alternativas', 'INSERT') as sv_qa_ins,
+      has_table_privilege('service_role', 'public.questao_explicacoes_alternativas', 'UPDATE') as sv_qa_upd,
+      has_table_privilege('service_role', 'public.questao_explicacoes_alternativas', 'DELETE') as sv_qa_del,
+      has_table_privilege('authenticated', 'public.configuracoes', 'SELECT') as auth_cfg_sel,
+      has_table_privilege('authenticated', 'public.configuracoes', 'INSERT') as auth_cfg_ins,
+      has_table_privilege('authenticated', 'public.configuracoes', 'UPDATE') as auth_cfg_upd,
+      has_table_privilege('authenticated', 'public.configuracoes', 'DELETE') as auth_cfg_del,
+      has_table_privilege('authenticated', 'public.questao_explicacoes', 'SELECT') as auth_qe_sel,
+      has_table_privilege('authenticated', 'public.questao_explicacoes', 'INSERT') as auth_qe_ins,
+      has_table_privilege('authenticated', 'public.questao_explicacoes', 'UPDATE') as auth_qe_upd,
+      has_table_privilege('authenticated', 'public.questao_explicacoes', 'DELETE') as auth_qe_del,
+      has_table_privilege('authenticated', 'public.questao_explicacoes_alternativas', 'SELECT') as auth_qa_sel,
+      has_table_privilege('authenticated', 'public.questao_explicacoes_alternativas', 'INSERT') as auth_qa_ins,
+      has_table_privilege('authenticated', 'public.questao_explicacoes_alternativas', 'UPDATE') as auth_qa_upd,
+      has_table_privilege('authenticated', 'public.questao_explicacoes_alternativas', 'DELETE') as auth_qa_del,
+      has_table_privilege('anon', 'public.configuracoes', 'SELECT') as anon_cfg_sel,
+      has_table_privilege('anon', 'public.questao_explicacoes', 'SELECT') as anon_qe_sel,
+      has_table_privilege('anon', 'public.questao_explicacoes_alternativas', 'SELECT') as anon_qa_sel,
+      has_function_privilege('authenticated', 'public.explicacao_liberada(uuid,text)', 'EXECUTE') as auth_liberada,
+      has_function_privilege('authenticated', 'public.explicacao_questao(uuid,text)', 'EXECUTE') as auth_explicacao,
+      has_function_privilege('anon', 'public.explicacao_liberada(uuid,text)', 'EXECUTE') as anon_liberada,
+      has_function_privilege('anon', 'public.explicacao_questao(uuid,text)', 'EXECUTE') as anon_explicacao,
+      has_function_privilege('public', 'public.explicacao_liberada(uuid,text)', 'EXECUTE') as public_liberada,
+      has_function_privilege('public', 'public.explicacao_questao(uuid,text)', 'EXECUTE') as public_explicacao,
+      has_function_privilege('authenticated', 'public.admin_obter_config_explicacoes()', 'EXECUTE') as auth_obter_cfg,
+      has_function_privilege('authenticated', 'public.admin_definir_liberar_explicacoes(boolean)', 'EXECUTE') as auth_def_cfg,
+      has_function_privilege('authenticated', 'public.admin_salvar_explicacao(uuid,text,text,jsonb)', 'EXECUTE') as auth_salvar,
+      has_function_privilege('authenticated', 'public.admin_listar_questoes(text)', 'EXECUTE') as auth_listar,
+      has_function_privilege('anon', 'public.admin_obter_config_explicacoes()', 'EXECUTE') as anon_obter_cfg,
+      has_function_privilege('anon', 'public.admin_definir_liberar_explicacoes(boolean)', 'EXECUTE') as anon_def_cfg,
+      has_function_privilege('anon', 'public.admin_salvar_explicacao(uuid,text,text,jsonb)', 'EXECUTE') as anon_salvar,
+      has_function_privilege('anon', 'public.admin_listar_questoes(text)', 'EXECUTE') as anon_listar
+  `)
+).rows[0];
+check(
+  '014 grants explícitos: tabelas sem acesso do cliente, DML completo ao service_role e funções internas bloqueadas',
+  privilegios014.sv_cfg_sel && privilegios014.sv_cfg_ins && privilegios014.sv_cfg_upd && privilegios014.sv_cfg_del &&
+    privilegios014.sv_qe_sel && privilegios014.sv_qe_ins && privilegios014.sv_qe_upd && privilegios014.sv_qe_del &&
+    privilegios014.sv_qa_sel && privilegios014.sv_qa_ins && privilegios014.sv_qa_upd && privilegios014.sv_qa_del &&
+    !privilegios014.auth_cfg_sel && !privilegios014.auth_cfg_ins && !privilegios014.auth_cfg_upd && !privilegios014.auth_cfg_del &&
+    !privilegios014.auth_qe_sel && !privilegios014.auth_qe_ins && !privilegios014.auth_qe_upd && !privilegios014.auth_qe_del &&
+    !privilegios014.auth_qa_sel && !privilegios014.auth_qa_ins && !privilegios014.auth_qa_upd && !privilegios014.auth_qa_del &&
+    !privilegios014.anon_cfg_sel && !privilegios014.anon_qe_sel && !privilegios014.anon_qa_sel &&
+    !privilegios014.auth_liberada && !privilegios014.auth_explicacao &&
+    !privilegios014.anon_liberada && !privilegios014.anon_explicacao &&
+    !privilegios014.public_liberada && !privilegios014.public_explicacao &&
+    privilegios014.auth_obter_cfg && privilegios014.auth_def_cfg && privilegios014.auth_salvar && privilegios014.auth_listar &&
+    !privilegios014.anon_obter_cfg && !privilegios014.anon_def_cfg && !privilegios014.anon_salvar && !privilegios014.anon_listar,
+  JSON.stringify(privilegios014),
+);
+
+const CONCURSO014 = 'c0140000-0000-4000-8000-000000000014';
+const CARGO014 = 'ca014000-0000-4000-8000-000000000014';
+await db.query(
+  "insert into public.concursos (id, slug, nome, uf) values ($1, 'explicacoes-014', 'Concurso explicações 014', 'BA')",
+  [CONCURSO014],
+);
+await db.query(
+  "insert into public.cargos (id, concurso_id, slug, nome) values ($1, $2, 'soldado', 'Soldado')",
+  [CARGO014, CONCURSO014],
+);
+
+const MAT014 = MAT;
+const q014Id = (n) => `f0140000-0000-4000-8000-${String(n).padStart(12, '0')}`;
+async function criarQuestao014(id, numero, banca = 'FCC', ano = 2020) {
+  await db.exec('begin');
+  try {
+    await db.query(
+      `insert into public.questoes
+         (id, materia_id, assunto, banca, ano, numero, enunciado, origem_url,
+          gabarito_tipo, correta, anulada, is_teste, ativo, status)
+       values ($1,$2,'Explicacoes 014',$3,$4,$5,$6,'https://exemplo.test/prova-014.pdf',
+               'definitivo','A',false,false,true,'publicado')`,
+      [id, MAT014, banca, ano, numero, `Questao 014 numero ${numero}`],
+    );
+    for (let i = 0; i < 5; i += 1) {
+      const letra = String.fromCharCode(65 + i);
+      await db.query(
+        'insert into public.alternativas (questao_id, ordem, letra, texto) values ($1,$2,$3,$4)',
+        [id, i + 1, letra, `Alternativa ${letra} da questao 014 ${numero}`],
+      );
+    }
+    await db.query(
+      'insert into public.questao_concursos (questao_id, concurso_id) values ($1,$2)',
+      [id, CONCURSO014],
+    );
+    await db.exec('commit');
+  } catch (e) {
+    try { await db.exec('rollback'); } catch { /* já encerrada */ }
+    throw e;
+  }
+}
+
+const Q014 = Array.from({ length: 10 }, (_, i) => q014Id(i + 1));
+for (let i = 0; i < Q014.length; i += 1) {
+  await criarQuestao014(Q014[i], i + 1);
+}
+
+const U014ADM = '11111111-1111-4111-8111-000000000091';
+const U014R = '11111111-1111-4111-8111-000000000092';
+const U014S = '11111111-1111-4111-8111-000000000093';
+const U014C = '11111111-1111-4111-8111-000000000094';
+const U014X = '11111111-1111-4111-8111-000000000095';
+const U014FLAG = '11111111-1111-4111-8111-000000000096';
+const U014CAD = '11111111-1111-4111-8111-000000000097';
+const U014TR = '11111111-1111-4111-8111-000000000098';
+const U014TS = '11111111-1111-4111-8111-000000000099';
+const U014ER = '11111111-1111-4111-8111-0000000000a1';
+const U014ES = '11111111-1111-4111-8111-0000000000a2';
+
+const dia014 = (await db.query('select public.dia_atual()::text as d')).rows[0].d;
+const ontem014 = (await db.query("select (public.dia_atual() - 1)::text as d")).rows[0].d;
+
+async function criarUsuario014(id, email, plano = 'recruta', validade = null) {
+  await criarUsuario(id, email, `Usuario 014 ${email}`);
+  await db.query(
+    'update public.profiles set concurso_id = $1, cargo_id = $2 where id = $3',
+    [CONCURSO014, CARGO014, id],
+  );
+  if (plano === 'soldado' || plano === 'comando') {
+    const planoId = plano === 'soldado' ? PLANO_SOLDADO : PLANO_COMANDO;
+    await db.query(
+      'update public.acessos_alunos set plano_id = $1, valido_ate = $2 where user_id = $3',
+      [planoId, validade, id],
+    );
+  }
+}
+
+await criarUsuario014(U014ADM, 'u014admin@teste.local');
+await db.query("update public.profiles set papel = 'admin' where id = $1", [U014ADM]);
+await criarUsuario014(U014R, 'u014r@teste.local');
+await criarUsuario014(U014S, 'u014s@teste.local', 'soldado', dia014);
+await criarUsuario014(U014C, 'u014c@teste.local', 'comando', '2030-12-31');
+await criarUsuario014(U014X, 'u014x@teste.local', 'soldado', ontem014);
+await criarUsuario014(U014FLAG, 'u014flag@teste.local');
+await criarUsuario014(U014CAD, 'u014cad@teste.local', 'soldado', dia014);
+await criarUsuario014(U014TR, 'u014tr@teste.local');
+await criarUsuario014(U014TS, 'u014ts@teste.local', 'soldado', dia014);
+await criarUsuario014(U014ER, 'u014er@teste.local');
+await criarUsuario014(U014ES, 'u014es@teste.local', 'soldado', dia014);
+
+async function verificar014(nome, fn, validar) {
+  try {
+    const valor = await fn();
+    const ok = validar ? await validar(valor) : true;
+    check(nome, !!ok, ok ? '' : JSON.stringify(valor)?.slice(0, 150));
+    return valor;
+  } catch (e) {
+    check(nome, false, msgErro(e));
+    return null;
+  }
+}
+
+const TEXTO_Q0_014 = '  Explicação revisada da questão 0: a alternativa A é a correta.  ';
+const ALT_Q0_014 = {
+  A: '  A está correta porque respeita o enunciado.  ',
+  B: 'B está errada porque contraria a regra.',
+};
+
+// Segurança básica das funções administrativas e conteúdo direto
+await como(U014R, async () => {
+  await esperaErro('014: aluno não lê configuracoes direto', () => db.query('select * from public.configuracoes'), 'permission denied');
+  await esperaErro('014: aluno não lê questao_explicacoes direto', () => db.query('select * from public.questao_explicacoes'), 'permission denied');
+  await esperaErro('014: aluno não lê questao_explicacoes_alternativas direto', () => db.query('select * from public.questao_explicacoes_alternativas'), 'permission denied');
+  await esperaErro(
+    '014: aluno não insere explicação direto',
+    () => db.query("insert into public.questao_explicacoes (questao_id, explicacao, status) values ($1, 'x', 'rascunho')", [Q014[2]]),
+    'permission denied',
+  );
+  await esperaErro(
+    '014: aluno não executa explicacao_liberada',
+    () => db.query('select public.explicacao_liberada($1, $2)', [U014R, 'sprint']),
+    'permission denied',
+  );
+  await esperaErro(
+    '014: aluno não executa explicacao_questao',
+    () => db.query('select public.explicacao_questao($1, $2)', [Q014[0], 'simulado_diario']),
+    'permission denied',
+  );
+  await esperaErro('014: aluno não executa admin_obter_config_explicacoes', () => db.query('select public.admin_obter_config_explicacoes()'), 'acesso restrito');
+  await esperaErro('014: aluno não executa admin_definir_liberar_explicacoes', () => db.query('select public.admin_definir_liberar_explicacoes(false)'), 'acesso restrito');
+  await esperaErro(
+    '014: aluno não executa admin_salvar_explicacao',
+    () => db.query("select public.admin_salvar_explicacao($1, 'x', 'rascunho', '{}'::jsonb)", [Q014[0]]),
+    'acesso restrito',
+  );
+  await esperaErro('014: aluno não executa admin_listar_questoes', () => db.query('select public.admin_listar_questoes(null)'), 'acesso restrito');
+});
+
+await como(null, async () => {
+  await esperaErro('014: anônimo não lê configuracoes', () => db.query('select * from public.configuracoes'), 'permission denied');
+  await esperaErro('014: anônimo não lê questao_explicacoes', () => db.query('select * from public.questao_explicacoes'), 'permission denied');
+  await esperaErro(
+    '014: anônimo não executa explicacao_questao',
+    () => db.query('select public.explicacao_questao($1, $2)', [Q014[0], 'simulado_diario']),
+    'permission denied',
+  );
+  await esperaErro(
+    '014: anônimo não executa admin_salvar_explicacao',
+    () => db.query("select public.admin_salvar_explicacao($1, 'x', 'rascunho', '{}'::jsonb)", [Q014[0]]),
+    'permission denied',
+  );
+});
+
+await db.exec('reset role; set role authenticated');
+await db.query("select set_config('request.jwt.claims', '', false)");
+await esperaErro('014: authenticated sem sessão não executa admin_salvar_explicacao', () => db.query("select public.admin_salvar_explicacao($1, 'x', 'rascunho', '{}'::jsonb)", [Q014[0]]), 'acesso restrito');
+await esperaErro('014: authenticated sem sessão não executa explicacao_questao', () => db.query('select public.explicacao_questao($1, $2)', [Q014[0], 'sprint']), 'permission denied');
+await db.exec('reset role');
+await db.query("select set_config('request.jwt.claims', '', false)");
+
+// Admin: validações e salvamento
+await verificar014(
+  '014: admin lê a chave global ligada por padrão',
+  () => rpc(U014ADM, 'admin_obter_config_explicacoes'),
+  (r) => r === true,
+);
+await esperaErro(
+  '014: admin rejeita status de explicação inválido',
+  () => rpc(U014ADM, 'admin_salvar_explicacao', [Q014[0], 'texto', 'invalido', {}]),
+  'status de explic',
+);
+await esperaErro(
+  '014: admin rejeita explicação geral acima de 3000 caracteres',
+  () => rpc(U014ADM, 'admin_salvar_explicacao', [Q014[0], 'a'.repeat(3001), 'rascunho', {}]),
+  '3000',
+);
+await esperaErro(
+  '014: admin rejeita letra de alternativa inválida',
+  () => rpc(U014ADM, 'admin_salvar_explicacao', [Q014[0], 'texto', 'rascunho', { a: 'x' }]),
+  'letra de alternativa',
+);
+await esperaErro(
+  '014: admin rejeita alternativa inexistente',
+  () => rpc(U014ADM, 'admin_salvar_explicacao', [Q014[0], 'texto', 'rascunho', { Z: 'x' }]),
+  'alternativa Z n',
+);
+await esperaErro(
+  '014: admin rejeita explicação vazia',
+  () => rpc(U014ADM, 'admin_salvar_explicacao', [Q014[0], '   ', 'rascunho', {}]),
+  'escreva a explica',
+);
+await esperaErro(
+  '014: admin exige texto geral para marcar como revisada',
+  () => rpc(U014ADM, 'admin_salvar_explicacao', [Q014[0], '   ', 'revisada', { A: 'alternativa' }]),
+  'escreva a explica',
+);
+await verificar014(
+  '014: admin salva explicação revisada com texto puro e alternativas',
+  () => rpc(U014ADM, 'admin_salvar_explicacao', [Q014[0], TEXTO_Q0_014, 'revisada', ALT_Q0_014]),
+);
+await verificar014(
+  '014: admin salva explicação em rascunho',
+  () => rpc(U014ADM, 'admin_salvar_explicacao', [Q014[1], 'Rascunho da questão 1', 'rascunho', { A: 'Alternativa em rascunho' }]),
+);
+await verificar014(
+  '014: admin aceita explicação com exatamente 3000 caracteres',
+  () => rpc(U014ADM, 'admin_salvar_explicacao', [Q014[9], 'x'.repeat(3000), 'rascunho', {}]),
+);
+
+await verificar014(
+  '014: admin lista questões com explicação, status e alternativas',
+  () => rpc(U014ADM, 'admin_listar_questoes', [null]),
+  (lista) => {
+    if (!Array.isArray(lista)) return false;
+    const q0 = lista.find((q) => q.id === Q014[0]);
+    const q1 = lista.find((q) => q.id === Q014[1]);
+    const q2 = lista.find((q) => q.id === Q014[2]);
+    return (
+      q0?.explicacao === TEXTO_Q0_014.trim() &&
+      q0?.explicacao_status === 'revisada' &&
+      q0?.explicacao_alternativas?.A === ALT_Q0_014.A.trim() &&
+      q0?.explicacao_alternativas?.B === ALT_Q0_014.B.trim() &&
+      q1?.explicacao_status === 'rascunho' &&
+      q1?.explicacao_alternativas?.A === 'Alternativa em rascunho' &&
+      q2?.explicacao === '' &&
+      q2?.explicacao_status === 'sem_explicacao' &&
+      JSON.stringify(q2?.explicacao_alternativas) === '{}'
+    );
+  },
+);
+
+const servico014 = await comoService(async () => {
+  const cfg = await db.query("select valor from public.configuracoes where chave = 'liberar_explicacoes_todos'");
+  const exp = await db.query('select status from public.questao_explicacoes where questao_id = $1', [Q014[0]]);
+  const alts = await db.query('select count(*)::int as n from public.questao_explicacoes_alternativas where questao_id = $1', [Q014[0]]);
+  return { cfg: cfg.rows[0]?.valor, status: exp.rows[0]?.status, alts: alts.rows[0]?.n };
+});
+check(
+  '014: service_role lê as tabelas de explicações com grant explícito',
+  servico014.cfg === 'true' && servico014.status === 'revisada' && servico014.alts === 2,
+  JSON.stringify(servico014),
+);
+
+// Helpers internos: regra de plano/modo e filtro de status revisada
+async function expLiberada014(uid, modo) {
+  return (await db.query('select public.explicacao_liberada($1, $2) as r', [uid, modo])).rows[0].r;
+}
+async function expQuestao014(uid, questaoId, modo) {
+  await db.exec('reset role');
+  await db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: uid, role: 'authenticated' })]);
+  try {
+    return (await db.query('select public.explicacao_questao($1, $2) as r', [questaoId, modo])).rows[0].r;
+  } finally {
+    await db.query("select set_config('request.jwt.claims', '', false)");
+  }
+}
+
+const modos014 = ['simulado_diario', 'sprint', 'caderno', 'desforra', 'treino_livre', 'simulado_estudo'];
+const liberadosFlagOnR014 = {};
+const liberadosFlagOnX014 = {};
+for (const modo of modos014) {
+  liberadosFlagOnR014[modo] = await expLiberada014(U014R, modo);
+  liberadosFlagOnX014[modo] = await expLiberada014(U014X, modo);
+}
+check(
+  '014: com a chave ligada, Recruta recebe explicação em todos os modos',
+  modos014.every((m) => liberadosFlagOnR014[m] === true),
+  JSON.stringify(liberadosFlagOnR014),
+);
+check(
+  '014: com a chave ligada, plano vencido também recebe em todos os modos',
+  modos014.every((m) => liberadosFlagOnX014[m] === true),
+  JSON.stringify(liberadosFlagOnX014),
+);
+const expQ0SoldadoFlagOn014 = await expQuestao014(U014S, Q014[0], 'sprint');
+const expQ1Rascunho014 = await expQuestao014(U014S, Q014[1], 'sprint');
+const expQ2Sem014 = await expQuestao014(U014S, Q014[2], 'sprint');
+const expQ0RecrutaOn014 = await expQuestao014(U014R, Q014[0], 'caderno');
+check(
+  '014: explicação revisada traz texto e alternativas; rascunho e ausente retornam null',
+  expQ0SoldadoFlagOn014?.texto === TEXTO_Q0_014.trim() &&
+    expQ0SoldadoFlagOn014?.alternativas?.A === ALT_Q0_014.A.trim() &&
+    expQ0SoldadoFlagOn014?.alternativas?.B === ALT_Q0_014.B.trim() &&
+    expQ1Rascunho014 === null &&
+    expQ2Sem014 === null &&
+    expQ0RecrutaOn014?.texto === TEXTO_Q0_014.trim(),
+  JSON.stringify({ q0: expQ0SoldadoFlagOn014, q1: expQ1Rascunho014, q2: expQ2Sem014 }),
+);
+
+await verificar014(
+  '014: admin desliga a liberação geral',
+  () => rpc(U014ADM, 'admin_definir_liberar_explicacoes', [false]),
+  (r) => r === false,
+);
+check(
+  '014: chave global passa a false',
+  (await rpc(U014ADM, 'admin_obter_config_explicacoes')) === false,
+);
+
+const regras014 = {};
+for (const modo of modos014) {
+  regras014[`r_${modo}`] = await expLiberada014(U014R, modo);
+  regras014[`s_${modo}`] = await expLiberada014(U014S, modo);
+  regras014[`c_${modo}`] = await expLiberada014(U014C, modo);
+  regras014[`x_${modo}`] = await expLiberada014(U014X, modo);
+}
+check(
+  '014: com a chave desligada, Recruta recebe só no simulado diário',
+  modos014.every((m) => regras014[`r_${m}`] === (m === 'simulado_diario')),
+  JSON.stringify(Object.fromEntries(modos014.map((m) => [m, regras014[`r_${m}`]]))),
+);
+check(
+  '014: com a chave desligada, Soldado ativo recebe em todos os modos',
+  modos014.every((m) => regras014[`s_${m}`] === true),
+  JSON.stringify(Object.fromEntries(modos014.map((m) => [m, regras014[`s_${m}`]]))),
+);
+check(
+  '014: com a chave desligada, Comando ativo recebe em todos os modos',
+  modos014.every((m) => regras014[`c_${m}`] === true),
+  JSON.stringify(Object.fromEntries(modos014.map((m) => [m, regras014[`c_${m}`]]))),
+);
+check(
+  '014: com a chave desligada, Soldado vencido cai para a regra do Recruta',
+  modos014.every((m) => regras014[`x_${m}`] === (m === 'simulado_diario')),
+  JSON.stringify(Object.fromEntries(modos014.map((m) => [m, regras014[`x_${m}`]]))),
+);
+check(
+  '014: helper aplica plano e status revisada (Recruta só diário, rascunho nunca)',
+  (await expQuestao014(U014R, Q014[0], 'caderno')) === null &&
+    (await expQuestao014(U014R, Q014[0], 'simulado_diario'))?.texto === TEXTO_Q0_014.trim() &&
+    (await expQuestao014(U014R, Q014[1], 'simulado_diario')) === null &&
+    (await expQuestao014(U014S, Q014[0], 'caderno'))?.texto === TEXTO_Q0_014.trim() &&
+    (await expQuestao014(U014S, Q014[1], 'caderno')) === null &&
+    (await expQuestao014(U014X, Q014[0], 'sprint')) === null &&
+    (await expQuestao014(U014X, Q014[0], 'simulado_diario'))?.texto === TEXTO_Q0_014.trim(),
+);
+
+// Simulado diário (Recruta, chave desligada)
+const simDiario014 = await verificar014(
+  '014: Recruta inicia simulado diário',
+  () => rpc(U014R, 'iniciar_simulado'),
+  (p) =>
+    p?.questoes?.length === 10 &&
+    p.questoes.every((q) => Q014.includes(q.questao_id)) &&
+    p.questoes.every((q) => q.resposta === null && q.gabarito === null && q.correta === null && q.explicacao === null),
+);
+const qsDiario014 = simDiario014?.questoes ?? [];
+const sqId014 = new Map(qsDiario014.map((q) => [q.questao_id, q.id]));
+const ordem014 = new Map(qsDiario014.map((q) => [q.questao_id, q.ordem]));
+
+await verificar014(
+  '014: Recruta responde questão revisada no simulado diário e recebe gabarito + explicação',
+  () => rpc(U014R, 'responder_questao', [sqId014.get(Q014[0]), 'B']),
+  (r) =>
+    r?.gabarito === 'A' &&
+    r?.correta === false &&
+    r?.explicacao?.texto === TEXTO_Q0_014.trim() &&
+    r?.explicacao?.alternativas?.A === ALT_Q0_014.A.trim() &&
+    r?.explicacao?.alternativas?.B === ALT_Q0_014.B.trim(),
+);
+await verificar014(
+  '014: explicação em rascunho não aparece, mas o gabarito continua normal',
+  () => rpc(U014R, 'responder_questao', [sqId014.get(Q014[1]), 'B']),
+  (r) => r?.gabarito === 'A' && r?.correta === false && r?.explicacao === null,
+);
+await verificar014(
+  '014: questão sem explicação não gera aviso nem erro (gabarito normal)',
+  () => rpc(U014R, 'responder_questao', [sqId014.get(Q014[2]), 'A']),
+  (r) => r?.gabarito === 'A' && r?.correta === true && r?.explicacao === null,
+);
+
+const errosDiario014 = [];
+for (const q of qsDiario014.filter((x) => ![Q014[0], Q014[1], Q014[2]].includes(x.questao_id))) {
+  try {
+    const r = await rpc(U014R, 'responder_questao', [q.id, 'B']);
+    if (r?.gabarito !== 'A' || r?.explicacao !== null) errosDiario014.push(`q=${q.ordem}`);
+  } catch (e) {
+    errosDiario014.push(msgErro(e));
+  }
+}
+check(
+  '014: demais questões sem explicação revisada respondem normalmente sem explicação',
+  errosDiario014.length === 0,
+  errosDiario014.slice(0, 3).join('; '),
+);
+
+await verificar014(
+  '014: retomar simulado diário mostra explicação só da questão revisada já respondida',
+  () => rpc(U014R, 'iniciar_simulado'),
+  (p) => {
+    const q0 = p?.questoes?.find((q) => q.questao_id === Q014[0]);
+    const q1 = p?.questoes?.find((q) => q.questao_id === Q014[1]);
+    return (
+      q0?.explicacao?.texto === TEXTO_Q0_014.trim() &&
+      q1?.explicacao === null &&
+      p.questoes.every((q) => q.resposta !== null && q.gabarito === 'A')
+    );
+  },
+);
+
+await verificar014(
+  '014: finaliza simulado diário',
+  () => rpc(U014R, 'finalizar_simulado', [simDiario014.simulado.id]),
+  (r) => r?.simulado?.status === 'finalizado',
+);
+await verificar014(
+  '014: resultado do simulado diário traz gabarito normal e explicação só da revisada',
+  () => rpc(U014R, 'resultado_simulado', [simDiario014.simulado.id]),
+  (r) => {
+    const q0 = r?.questoes?.find((q) => q.ordem === ordem014.get(Q014[0]));
+    const q1 = r?.questoes?.find((q) => q.ordem === ordem014.get(Q014[1]));
+    const q2 = r?.questoes?.find((q) => q.ordem === ordem014.get(Q014[2]));
+    return (
+      Array.isArray(r?.questoes) &&
+      r.questoes.length === 10 &&
+      r.questoes.every((q) => typeof q.resposta === 'string' && q.gabarito === 'A') &&
+      q0?.explicacao?.texto === TEXTO_Q0_014.trim() &&
+      q1?.explicacao === null &&
+      q2?.explicacao === null &&
+      r.questoes.filter((q) => q.explicacao !== null).length === 1
+    );
+  },
+);
+
+// Caderno: Recruta (chave desligada) e Soldado (chave desligada)
+const cadernoR014 = await verificar014(
+  '014: caderno do Recruta não vaza explicação no topo da listagem',
+  () => rpc(U014R, 'caderno_listar'),
+  (itens) =>
+    Array.isArray(itens) &&
+    itens.some((i) => i.questao_id === Q014[0]) &&
+    itens.every((i) => !('explicacao' in i)),
+);
+const itemCadR014 = Array.isArray(cadernoR014) ? cadernoR014.find((i) => i.questao_id === Q014[0]) : null;
+check(
+  '014: item do caderno ainda sem tentativa hoje não mostra explicação',
+  !!itemCadR014 && itemCadR014.tentativa_hoje === null,
+  JSON.stringify(itemCadR014?.tentativa_hoje),
+);
+await verificar014(
+  '014: Recruta responde caderno e recebe gabarito normal sem explicação',
+  () => rpc(U014R, 'caderno_responder', [Q014[0], 'A']),
+  (r) => r?.gabarito === 'A' && r?.correta === true && r?.explicacao === null,
+);
+await verificar014(
+  '014: caderno listado depois da resposta do Recruta também não traz explicação',
+  () => rpc(U014R, 'caderno_listar'),
+  (itens) => {
+    const item = Array.isArray(itens) ? itens.find((i) => i.questao_id === Q014[0]) : null;
+    return item?.tentativa_hoje?.gabarito === 'A' && item?.tentativa_hoje?.explicacao === null;
+  },
+);
+
+await db.query('insert into public.caderno_erros (user_id, questao_id) values ($1, $2)', [U014CAD, Q014[0]]);
+await verificar014(
+  '014: caderno do Soldado lista item sem explicação antes de responder',
+  () => rpc(U014CAD, 'caderno_listar'),
+  (itens) => {
+    const item = Array.isArray(itens) ? itens.find((i) => i.questao_id === Q014[0]) : null;
+    return !!item && item.tentativa_hoje === null && !('explicacao' in item);
+  },
+);
+await verificar014(
+  '014: Soldado responde caderno e recebe explicação',
+  () => rpc(U014CAD, 'caderno_responder', [Q014[0], 'A']),
+  (r) =>
+    r?.gabarito === 'A' &&
+    r?.correta === true &&
+    r?.explicacao?.texto === TEXTO_Q0_014.trim() &&
+    r?.explicacao?.alternativas?.A === ALT_Q0_014.A.trim(),
+);
+await verificar014(
+  '014: caderno listado depois da resposta do Soldado traz tentativa com explicação',
+  () => rpc(U014CAD, 'caderno_listar'),
+  (itens) => {
+    const item = Array.isArray(itens) ? itens.find((i) => i.questao_id === Q014[0]) : null;
+    return (
+      item?.tentativa_hoje?.gabarito === 'A' &&
+      item?.tentativa_hoje?.explicacao?.texto === TEXTO_Q0_014.trim()
+    );
+  },
+);
+
+// Desforra: Recruta e Soldado com fixtures próprias
+const desR014Id = (
+  await db.query(
+    `insert into public.desforras
+       (user_id, concurso_id, simulado_id, dia, total, tempo_por_questao_seg,
+        segundos_totais, iniciado_em, expira_em)
+     values ($1, $2, $3, public.dia_atual(), 2, 150, 300, now(), now() + interval '10 minutes')
+     returning id`,
+    [U014R, CONCURSO014, simDiario014.simulado.id],
+  )
+).rows[0].id;
+const dqR014 = (
+  await db.query(
+    `insert into public.desforra_questoes (desforra_id, questao_id, ordem)
+     values ($1, $2, 1), ($1, $3, 2)
+     returning id, questao_id, ordem`,
+    [desR014Id, Q014[0], Q014[1]],
+  )
+).rows;
+const dqRQ0_014 = dqR014.find((d) => d.questao_id === Q014[0]);
+
+await verificar014(
+  '014: iniciar Desforra não revela gabarito nem explicação antes de responder',
+  () => rpc(U014R, 'iniciar_desforra'),
+  (p) =>
+    p?.desforra?.id === desR014Id &&
+    p.questoes?.length === 2 &&
+    p.questoes.every((q) => q.resposta === null && q.gabarito === null && q.explicacao === null),
+);
+await verificar014(
+  '014: Recruta responde Desforra e recebe gabarito normal sem explicação',
+  () => rpc(U014R, 'responder_desforra', [dqRQ0_014.id, 'B']),
+  (r) => r?.gabarito === 'A' && r?.correta === false && r?.explicacao === null,
+);
+await db.query(
+  "update public.desforras set status = 'finalizado', finalizado_em = now(), encerrada_por_tempo = true where id = $1",
+  [desR014Id],
+);
+await verificar014(
+  '014: resultado da Desforra do Recruta mantém gabarito e oculta explicação (inclusive sem resposta)',
+  () => rpc(U014R, 'resultado_desforra', [desR014Id]),
+  (r) => {
+    const q1 = r?.questoes?.find((q) => q.ordem === 1);
+    const q2 = r?.questoes?.find((q) => q.ordem === 2);
+    return (
+      q1?.resposta === 'B' &&
+      q1?.gabarito === 'A' &&
+      q1?.explicacao === null &&
+      q2?.resposta === null &&
+      q2?.gabarito === null &&
+      q2?.explicacao === null
+    );
+  },
+);
+
+const simSoldado014 = await verificar014(
+  '014: Soldado inicia simulado diário para fixture de Desforra',
+  () => rpc(U014S, 'iniciar_simulado'),
+  (p) => !!p?.simulado?.id,
+);
+const desS014Id = (
+  await db.query(
+    `insert into public.desforras
+       (user_id, concurso_id, simulado_id, dia, total, tempo_por_questao_seg,
+        segundos_totais, iniciado_em, expira_em)
+     values ($1, $2, $3, public.dia_atual(), 2, 150, 300, now(), now() + interval '10 minutes')
+     returning id`,
+    [U014S, CONCURSO014, simSoldado014.simulado.id],
+  )
+).rows[0].id;
+const dqS014 = (
+  await db.query(
+    `insert into public.desforra_questoes (desforra_id, questao_id, ordem)
+     values ($1, $2, 1), ($1, $3, 2)
+     returning id, questao_id, ordem`,
+    [desS014Id, Q014[0], Q014[1]],
+  )
+).rows;
+const dqSQ0_014 = dqS014.find((d) => d.questao_id === Q014[0]);
+
+await verificar014(
+  '014: Soldado inicia Desforra sem vazar gabarito/explicação das questões pendentes',
+  () => rpc(U014S, 'iniciar_desforra'),
+  (p) =>
+    p?.desforra?.id === desS014Id &&
+    p.questoes?.length === 2 &&
+    p.questoes.every((q) => q.resposta === null && q.gabarito === null && q.explicacao === null),
+);
+await verificar014(
+  '014: Soldado responde Desforra e recebe explicação revisada',
+  () => rpc(U014S, 'responder_desforra', [dqSQ0_014.id, 'B']),
+  (r) =>
+    r?.gabarito === 'A' &&
+    r?.correta === false &&
+    r?.explicacao?.texto === TEXTO_Q0_014.trim() &&
+    r?.explicacao?.alternativas?.A === ALT_Q0_014.A.trim(),
+);
+await db.query(
+  "update public.desforras set status = 'finalizado', finalizado_em = now(), encerrada_por_tempo = true where id = $1",
+  [desS014Id],
+);
+await verificar014(
+  '014: resultado da Desforra do Soldado mostra explicação só da questão respondida (tempo esgotado)',
+  () => rpc(U014S, 'resultado_desforra', [desS014Id]),
+  (r) => {
+    const q1 = r?.questoes?.find((q) => q.ordem === 1);
+    const q2 = r?.questoes?.find((q) => q.ordem === 2);
+    return (
+      q1?.resposta === 'B' &&
+      q1?.gabarito === 'A' &&
+      q1?.explicacao?.texto === TEXTO_Q0_014.trim() &&
+      q2?.resposta === null &&
+      q2?.gabarito === null &&
+      q2?.explicacao === null
+    );
+  },
+);
+
+// Acrescenta 5 questões extras e deixa todas as 15 com explicação revisada
+const Q014_EXTRA = Array.from({ length: 5 }, (_, i) => q014Id(11 + i));
+for (let i = 0; i < Q014_EXTRA.length; i += 1) {
+  await criarQuestao014(Q014_EXTRA[i], 11 + i);
+}
+const Q014_ALL = [...Q014, ...Q014_EXTRA];
+for (const id of Q014_ALL) {
+  if (id === Q014[0]) continue;
+  await db.query(
+    `insert into public.questao_explicacoes (questao_id, explicacao, status, revisado_em, atualizado_em)
+     values ($1, $2, 'revisada', now(), now())
+     on conflict (questao_id) do update
+       set explicacao = excluded.explicacao,
+           status = 'revisada',
+           revisado_em = now(),
+           atualizado_em = now()`,
+    [id, `Explicação revisada de teste 014 para ${id.slice(-2)}`],
+  );
+}
+
+// Sprint com chave ligada: Recruta recebe em modo fora do simulado diário
+await verificar014(
+  '014: admin religa a liberação geral para o teste do sprint',
+  () => rpc(U014ADM, 'admin_definir_liberar_explicacoes', [true]),
+  (r) => r === true,
+);
+check('014: helper confirma liberação geral ligada', (await expLiberada014(U014R, 'sprint')) === true);
+const sprintFlag014 = await verificar014(
+  '014: Recruta inicia sprint com liberação geral ligada sem explicação antes de responder',
+  () => rpc(U014FLAG, 'iniciar_sprint'),
+  (p) => p?.questoes?.length === 5 && p.questoes.every((q) => q.explicacao === null && q.gabarito === null),
+);
+if (sprintFlag014) {
+  await verificar014(
+    '014: com liberação geral ligada, Recruta recebe explicação no sprint após responder',
+    () => rpc(U014FLAG, 'responder_sprint', [sprintFlag014.questoes[0].id, 'B']),
+    (r) =>
+      typeof r?.gabarito === 'string' &&
+      r?.explicacao?.texto &&
+      typeof r.explicacao.texto === 'string',
+  );
+}
+await verificar014(
+  '014: admin volta a desligar a liberação geral',
+  () => rpc(U014ADM, 'admin_definir_liberar_explicacoes', [false]),
+  (r) => r === false,
+);
+
+// Sprint com chave desligada: Recruta x Soldado
+for (const [uid, rotulo, esperaExplicacao] of [
+  [U014R, 'Recruta', false],
+  [U014S, 'Soldado', true],
+]) {
+  const sprint = await verificar014(
+    `014: sprint (${rotulo}) inicia sem explicação antes de responder`,
+    () => rpc(uid, 'iniciar_sprint'),
+    (p) => p?.questoes?.length === 5 && p.questoes.every((q) => q.explicacao === null && q.gabarito === null),
+  );
+  if (!sprint) continue;
+  const qsSprint = sprint.questoes;
+  await verificar014(
+    `014: sprint (${rotulo}) ${esperaExplicacao ? 'mostra' : 'oculta'} explicação após responder`,
+    () => rpc(uid, 'responder_sprint', [qsSprint[0].id, 'B']),
+    (r) =>
+      typeof r?.gabarito === 'string' &&
+      (esperaExplicacao
+        ? r?.explicacao?.texto && typeof r.explicacao.texto === 'string'
+        : r?.explicacao === null),
+  );
+  const errosSprint = [];
+  for (let i = 1; i < qsSprint.length; i += 1) {
+    try {
+      const r = await rpc(uid, 'responder_sprint', [qsSprint[i].id, 'B']);
+      if (!esperaExplicacao && r?.explicacao !== null) errosSprint.push('vazou');
+    } catch (e) {
+      errosSprint.push(msgErro(e));
+    }
+  }
+  check(`014: sprint (${rotulo}) responde todas sem erro`, errosSprint.length === 0, errosSprint.slice(0, 2).join('; '));
+  await verificar014(
+    `014: resultado do sprint (${rotulo}) ${esperaExplicacao ? 'traz' : 'não traz'} explicações`,
+    () => rpc(uid, 'finalizar_sprint', [sprint.sprint.id]),
+    (r) =>
+      r?.questoes?.length === 5 &&
+      r.questoes.every((q) =>
+        esperaExplicacao
+          ? q.explicacao?.texto && typeof q.explicacao.texto === 'string'
+          : q.explicacao === null,
+      ),
+  );
+}
+
+// Treino livre: Recruta x Soldado
+for (const [uid, rotulo, esperaExplicacao] of [
+  [U014TR, 'Recruta', false],
+  [U014TS, 'Soldado', true],
+]) {
+  const tl = await verificar014(
+    `014: treino livre (${rotulo}) inicia com 10 questões sem explicação antes de responder`,
+    () => rpc(uid, 'iniciar_treino_livre', [MAT014, 10]),
+    (p) =>
+      !!p?.rodada?.id &&
+      p.questoes?.length === 10 &&
+      p.questoes.every((q) => q.resposta === null && q.gabarito === null && q.explicacao === null),
+  );
+  if (!tl) continue;
+  const qsTl = tl.questoes;
+  await verificar014(
+    `014: treino livre (${rotulo}) ${esperaExplicacao ? 'mostra' : 'oculta'} explicação após responder`,
+    () => rpc(uid, 'responder_treino_livre', [qsTl[0].id, 'B']),
+    (r) =>
+      r?.gabarito === 'A' &&
+      (esperaExplicacao
+        ? r?.explicacao?.texto && typeof r.explicacao.texto === 'string'
+        : r?.explicacao === null),
+  );
+  const errosTl = [];
+  for (let i = 1; i < qsTl.length; i += 1) {
+    try {
+      const r = await rpc(uid, 'responder_treino_livre', [qsTl[i].id, 'B']);
+      if (!esperaExplicacao && r?.explicacao !== null) errosTl.push('vazou');
+    } catch (e) {
+      errosTl.push(msgErro(e));
+    }
+  }
+  check(`014: treino livre (${rotulo}) responde todas sem erro`, errosTl.length === 0, errosTl.slice(0, 2).join('; '));
+  await verificar014(
+    `014: resultado do treino livre (${rotulo}) ${esperaExplicacao ? 'traz' : 'não traz'} explicações`,
+    () => rpc(uid, 'finalizar_treino_livre', [tl.rodada.id]),
+    (r) =>
+      r?.questoes?.length === qsTl.length &&
+      r.questoes.every((q) =>
+        esperaExplicacao
+          ? q.explicacao?.texto && typeof q.explicacao.texto === 'string'
+          : q.explicacao === null,
+      ),
+  );
+}
+
+// Simulados de estudo: Recruta no a_cada e Soldado no no_final
+const provaER014 = await verificar014(
+  '014: simulado de estudo a_cada (Recruta) inicia sem explicação',
+  () => rpc(U014ER, 'iniciar_simulado_prova', ['FCC', 2020, 'a_cada']),
+  (p) =>
+    p?.simulado?.total === 15 &&
+    p.questoes?.length === 15 &&
+    p.questoes.every((q) => q.resposta === null && q.gabarito === null && q.correta === null && q.explicacao === null),
+);
+if (provaER014) {
+  const q0Er = provaER014.questoes[0];
+  await verificar014(
+    '014: no a_cada do simulado de estudo, Recruta recebe gabarito normal mas não recebe explicação',
+    () => rpc(U014ER, 'responder_simulado_estudo', [q0Er.id, 'B']),
+    (r) => r?.gabarito === 'A' && r?.correta === false && r?.explicacao === null,
+  );
+  await verificar014(
+    '014: payload do simulado de estudo a_cada mantém explicação oculta para o Recruta',
+    () => rpc(U014ER, 'obter_simulado_estudo', [provaER014.simulado.id]),
+    (p) => {
+      const qr = p?.questoes?.find((q) => q.id === q0Er.id);
+      return qr?.gabarito === 'A' && qr?.explicacao === null;
+    },
+  );
+}
+
+const mistoS014 = await verificar014(
+  '014: simulado de estudo no_final (Soldado) inicia sem explicação',
+  () => rpc(U014ES, 'iniciar_simulado_misto', [20, 'no_final']),
+  (p) =>
+    p?.simulado?.total === 15 &&
+    p.questoes?.length === 15 &&
+    p.questoes.every((q) => q.resposta === null && q.gabarito === null && q.correta === null && q.explicacao === null),
+);
+if (mistoS014) {
+  const qsMisto = mistoS014.questoes;
+  await verificar014(
+    '014: no modo no_final o Soldado responde sem receber gabarito nem explicação',
+    () => rpc(U014ES, 'responder_simulado_estudo', [qsMisto[0].id, 'B']),
+    (r) => r?.gabarito === null && r?.correta === null && r?.explicacao === null,
+  );
+  const errosMisto = [];
+  for (let i = 1; i < qsMisto.length; i += 1) {
+    try {
+      const r = await rpc(U014ES, 'responder_simulado_estudo', [qsMisto[i].id, 'B']);
+      if (r?.gabarito !== null || r?.correta !== null || r?.explicacao !== null) errosMisto.push('vazou');
+    } catch (e) {
+      errosMisto.push(msgErro(e));
+    }
+  }
+  check('014: simulado de estudo no_final responde todas sem vazar gabarito/explicação', errosMisto.length === 0, errosMisto.slice(0, 2).join('; '));
+  await verificar014(
+    '014: finalizar simulado de estudo no_final revela gabarito e explicação de todas',
+    () => rpc(U014ES, 'finalizar_simulado_estudo', [mistoS014.simulado.id]),
+    (r) =>
+      r?.simulado?.status === 'finalizado' &&
+      r.questoes?.length === qsMisto.length &&
+      r.questoes.every(
+        (q) =>
+          typeof q.gabarito === 'string' &&
+          q.explicacao?.texto &&
+          typeof q.explicacao.texto === 'string',
+      ),
+  );
+  await verificar014(
+    '014: obter simulado de estudo finalizado também traz explicações',
+    () => rpc(U014ES, 'obter_simulado_estudo', [mistoS014.simulado.id]),
+    (p) =>
+      p?.simulado?.status === 'finalizado' &&
+      p.questoes?.every(
+        (q) => q.explicacao?.texto && typeof q.explicacao.texto === 'string',
+      ),
+  );
+}
+
+// Restaura a chave ligada (padrão de testes)
+await verificar014(
+  '014: restaura a chave de liberação geral ligada ao final',
+  () => rpc(U014ADM, 'admin_definir_liberar_explicacoes', [true]),
+  (r) => r === true,
+);
+check(
+  '014: chave global termina ligada',
+  (await rpc(U014ADM, 'admin_obter_config_explicacoes')) === true,
+);
+
+// ---------------------------------------------------------------------------
 // Resumo
 // ---------------------------------------------------------------------------
 await db.close();

@@ -14,9 +14,15 @@ import { QuestaoLeitura } from "@/components/questao-leitura";
 import { BOTAO_PRIMARIO, BOTAO_SECUNDARIO } from "@/components/ui";
 import { mensagemDeErro } from "@/lib/errors";
 import { createClient } from "@/lib/supabase/client";
-import type { CadernoItem, RespostaCaderno } from "@/lib/types";
+import type { CadernoItem, ExplicacaoQuestao, RespostaCaderno } from "@/lib/types";
 
-type Resultado = { resposta: string; correta: boolean; gabarito: string; pontos: number };
+type Resultado = {
+  resposta: string;
+  correta: boolean;
+  gabarito: string;
+  pontos: number;
+  explicacao?: ExplicacaoQuestao | null;
+};
 
 type CargaCaderno = { ok: true; itens: CadernoItem[] } | { ok: false; erro: string };
 
@@ -134,6 +140,7 @@ export function RefazerClient({ questaoInicial }: { questaoInicial: string | nul
       correta: r.correta,
       gabarito: r.gabarito,
       pontos: r.pontos ?? 0,
+      explicacao: r.explicacao ?? null,
     };
     setResultado(novo);
     setItens((lista) =>
@@ -142,7 +149,12 @@ export function RefazerClient({ questaoInicial }: { questaoInicial: string | nul
           ? {
               ...item,
               refeita_hoje: true,
-              tentativa_hoje: { resposta: r.resposta, correta: r.correta, gabarito: r.gabarito },
+              tentativa_hoje: {
+                resposta: r.resposta,
+                correta: r.correta,
+                gabarito: r.gabarito,
+                explicacao: r.explicacao ?? null,
+              },
               total_erros: r.correta ? item.total_erros : item.total_erros + 1,
             }
           : item,
@@ -298,6 +310,7 @@ export function RefazerClient({ questaoInicial }: { questaoInicial: string | nul
           resposta: tentativa?.resposta ?? null,
           correta: tentativa?.correta ?? null,
           gabarito: tentativa?.gabarito ?? null,
+          explicacao: tentativa?.explicacao ?? null,
         }}
         enviando={enviando}
         letraEnviando={letraEnviando}

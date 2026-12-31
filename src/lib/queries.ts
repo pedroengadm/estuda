@@ -310,6 +310,13 @@ export const getAdminAlunos = cache(async (busca: string | null = null): Promise
   return (data ?? []) as unknown as AlunoAdmin[];
 });
 
+export const getAdminConfigExplicacoes = cache(async (): Promise<boolean> => {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("admin_obter_config_explicacoes");
+  if (error) throw new Error(mensagemDeErro(error));
+  return Boolean(data);
+});
+
 export const getAdminSugestoes = cache(async (): Promise<SugestaoAdmin[]> => {
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("admin_listar_sugestoes", { p_status: null });

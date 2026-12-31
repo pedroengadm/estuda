@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { ExplicacaoQuestaoBloco } from "@/components/explicacao-questao";
 import { IconeCheck, IconeLivro, IconeRelogio, IconeSetaDireita, IconeX } from "@/components/icons";
 import { BOTAO_SUAVE } from "@/components/ui";
 import type { CadernoItem } from "@/lib/types";
@@ -241,6 +242,13 @@ export function CadernoLista({ itens, refeitasHoje }: { itens: CadernoItem[]; re
                       Sua resposta: <strong>{tentativa.resposta}</strong> · Gabarito:{" "}
                       <strong>{tentativa.gabarito}</strong>
                     </p>
+                    {tentativa.explicacao && (
+                      <ExplicacaoQuestaoBloco
+                        explicacao={tentativa.explicacao}
+                        recolhivel
+                        className="mt-3"
+                      />
+                    )}
                   </div>
                 ) : item.bloqueada_desforra ? (
                   <div className="mt-3 rounded-2xl bg-amber-50 p-3.5 text-xs leading-relaxed text-amber-900">

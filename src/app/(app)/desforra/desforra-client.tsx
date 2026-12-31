@@ -361,7 +361,13 @@ export function DesforraClient({ inicial }: { inicial: ResumoUsuario }) {
         ...atual,
         questoes: atual.questoes.map((q) =>
           q.id === questao.id
-            ? { ...q, resposta: r.resposta, correta: r.correta, gabarito: r.gabarito }
+            ? {
+                ...q,
+                resposta: r.resposta,
+                correta: r.correta,
+                gabarito: r.gabarito,
+                explicacao: r.explicacao ?? null,
+              }
             : q,
         ),
       };

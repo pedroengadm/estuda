@@ -1,7 +1,8 @@
 "use client";
 
 import type { ReactNode } from "react";
-import type { Alternativa } from "@/lib/types";
+import { ExplicacaoQuestaoBloco } from "@/components/explicacao-questao";
+import type { Alternativa, ExplicacaoQuestao } from "@/lib/types";
 import { IconeCheck, IconeRelogio, IconeSpinner, IconeX } from "./icons";
 
 export type QuestaoLeituraDados = {
@@ -18,6 +19,7 @@ export type QuestaoLeituraDados = {
   resposta: string | null;
   correta: boolean | null;
   gabarito: string | null;
+  explicacao?: ExplicacaoQuestao | null;
 };
 
 type Props = {
@@ -276,6 +278,10 @@ export function QuestaoLeitura({
             )}
           </div>
         ))}
+
+      {respondida && revelarResultado && questao.explicacao && (
+        <ExplicacaoQuestaoBloco explicacao={questao.explicacao} className="mt-4" />
+      )}
 
       {erroFinalizar && (
         <p
