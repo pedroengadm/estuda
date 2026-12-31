@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { IconeAjuda, IconeArquivo, IconeSetaDireita, IconeUsuario } from "@/components/icons";
+import { IconeAjuda, IconeArquivo, IconeLivro, IconeSetaDireita, IconeUsuario } from "@/components/icons";
 import { AdminQuestoes } from "@/components/admin-questoes";
 import { LinkVoltar } from "@/components/link-voltar";
 import { mensagemDeErro } from "@/lib/errors";
@@ -13,10 +13,18 @@ import type { QuestaoAdmin } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Administração" };
 
-export default async function AdminPage() {
+export default async function AdminPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ editar?: string | string[] }>;
+}) {
   const papel = await getPapel();
   if (!papel) redirect("/login");
   if (papel !== "admin") redirect("/hoje");
+
+  const params = await searchParams;
+  const editarParam = Array.isArray(params.editar) ? params.editar[0] : params.editar;
+  const editarInicial = typeof editarParam === "string" ? editarParam.trim() || null : null;
 
   const supabase = await createClient();
   const [questoesResp, usoStorage, liberarExplicacoesTodos] = await Promise.all([
@@ -73,6 +81,14 @@ export default async function AdminPage() {
         )}
       </section>
 
+      <Link
+        href="/admin/explicacoes"
+        className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-[#ffd21f] px-5 text-base font-extrabold text-[#08101f] shadow-sm shadow-amber-900/10 transition hover:bg-[#ffe062] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd21f] sm:w-auto"
+      >
+        <IconeLivro className="h-5 w-5" aria-hidden="true" />
+        Revisar explicações
+      </Link>
+
       <div className="grid gap-2.5 sm:grid-cols-2">
         <Link
           href="/admin/materiais"
@@ -123,6 +139,7 @@ export default async function AdminPage() {
         <AdminQuestoes
           questoes={questoes}
           liberarExplicacoesTodos={liberarExplicacoesTodos}
+          editarInicial={editarInicial}
         />
       )}
     </div>

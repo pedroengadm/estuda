@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useMemo, useState } from "react";
+import { useActionState, useEffect, useMemo, useState } from "react";
 import {
   definirLiberarExplicacoes,
   despublicarQuestoesTeste,
@@ -325,15 +325,24 @@ function ExplicacaoQuestaoForm({
   );
 }
 
-function QuestaoAdminCard({ questao }: { questao: QuestaoAdmin }) {
-  const [editando, setEditando] = useState(false);
+function QuestaoAdminCard({
+  questao,
+  abrirEdicaoInicial = false,
+}: {
+  questao: QuestaoAdmin;
+  abrirEdicaoInicial?: boolean;
+}) {
+  const [editando, setEditando] = useState(abrirEdicaoInicial);
   const [editandoExplicacao, setEditandoExplicacao] = useState(false);
   const [estadoStatus, acaoStatus, pendenteStatus] = useActionState(mudarStatusQuestao, null);
   const explicacaoRevisada = questao.explicacao_status === "revisada";
   const explicacaoRascunho = questao.explicacao_status === "rascunho";
 
   return (
-    <article className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+    <article
+      id={`questao-${questao.id}`}
+      className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
+    >
       <div className="flex flex-wrap items-center gap-1.5">
         <span className="text-sm font-bold text-slate-900">
           {questao.numero ? `Q${questao.numero}` : "Sem número"}
@@ -493,13 +502,24 @@ function QuestaoAdminCard({ questao }: { questao: QuestaoAdmin }) {
 export function AdminQuestoes({
   questoes,
   liberarExplicacoesTodos = true,
+  editarInicial = null,
 }: {
   questoes: QuestaoAdmin[];
   liberarExplicacoesTodos?: boolean;
+  editarInicial?: string | null;
 }) {
-  const [filtro, setFiltro] = useState<Filtro>("rascunho");
+  const alvoEdicao =
+    editarInicial && questoes.some((questao) => questao.id === editarInicial)
+      ? editarInicial
+      : null;
+  const [filtro, setFiltro] = useState<Filtro>(alvoEdicao ? "todos" : "rascunho");
   const [filtroExplicacao, setFiltroExplicacao] = useState<FiltroExplicacao>("todas");
   const [busca, setBusca] = useState("");
+  useEffect(() => {
+    if (!alvoEdicao) return;
+    const elemento = document.getElementById(`questao-${alvoEdicao}`);
+    elemento?.scrollIntoView({ block: "start" });
+  }, [alvoEdicao]);
   const [estadoLote, acaoLote, pendenteLote] = useActionState(despublicarQuestoesTeste, null);
   const [estadoConfig, acaoConfig, pendenteConfig] = useActionState(
     definirLiberarExplicacoes,
@@ -754,7 +774,11 @@ export function AdminQuestoes({
       ) : (
         <div className="space-y-3">
           {filtradas.map((questao) => (
-            <QuestaoAdminCard key={questao.id} questao={questao} />
+            <QuestaoAdminCard
+              key={questao.id}
+              questao={questao}
+              abrirEdicaoInicial={alvoEdicao === questao.id}
+            />
           ))}
         </div>
       )}
