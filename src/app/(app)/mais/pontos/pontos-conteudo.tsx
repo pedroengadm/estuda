@@ -41,14 +41,18 @@ const ESTILOS: Record<
 export function PontosConteudo({
   resumo,
   lancamentos,
+  voltarPara = "/mais",
+  rotuloVoltar = "Mais",
 }: {
   resumo: ResumoUsuario;
   lancamentos: LancamentoPontos[];
+  voltarPara?: string;
+  rotuloVoltar?: string;
 }) {
   return (
     <div className="mx-auto w-full max-w-[880px] animate-fade-up space-y-6">
       <div>
-        <LinkVoltar href="/mais" />
+        <LinkVoltar href={voltarPara} rotulo={rotuloVoltar} />
       </div>
 
       <header>

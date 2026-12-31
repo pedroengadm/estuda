@@ -287,7 +287,7 @@ export function HojeConteudo({
         </Link>
         <div className="flex shrink-0 items-center gap-2">
           <Link
-            href="/mais/pontos"
+            href="/mais/pontos?voltar=%2Fhoje"
             aria-label={`${resumo.pontos_totais} pontos — ver histórico de pontos`}
             className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-[#0b1628] px-2.5 py-1.5 text-[11px] font-extrabold tabular-nums text-white transition hover:border-[#ffd21f]/50 hover:text-[#ffd21f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd21f]"
           >
