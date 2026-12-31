@@ -282,13 +282,14 @@ export function HojeConteudo({
           </div>
         </div>
         <div className="flex shrink-0 items-center gap-2">
-          <span
-            aria-label={`${resumo.pontos_totais} pontos`}
-            className="hidden items-center gap-1 rounded-full border border-white/10 bg-[#0b1628] px-2.5 py-1.5 text-[11px] font-extrabold tabular-nums text-white sm:inline-flex"
+          <Link
+            href="/mais/pontos"
+            aria-label={`${resumo.pontos_totais} pontos — ver histórico de pontos`}
+            className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-[#0b1628] px-2.5 py-1.5 text-[11px] font-extrabold tabular-nums text-white transition hover:border-[#ffd21f]/50 hover:text-[#ffd21f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd21f]"
           >
             <IconeEstrela className="h-3.5 w-3.5 text-[#ffd21f]" />
-            {resumo.pontos_totais}
-          </span>
+            {resumo.pontos_totais} pts
+          </Link>
           <SinoNotificacoes avisos={avisos} tamanho="lg" />
         </div>
       </header>

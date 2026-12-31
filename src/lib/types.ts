@@ -61,6 +61,17 @@ export type DesempenhoMateria = {
   percentual: number;
 };
 
+export type TipoLancamentoPontos = "simulado" | "meta" | "sprint" | "desforra";
+
+export type LancamentoPontos = {
+  id: string;
+  tipo: TipoLancamentoPontos;
+  pontos: number;
+  dia: string;
+  criadoEm: string;
+  detalhe: string;
+};
+
 export type DesempenhoPeriodo = {
   inicio: string;
   fim: string;

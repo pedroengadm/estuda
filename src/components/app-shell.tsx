@@ -51,13 +51,14 @@ export function AppShell({
           </Link>
 
           <div className="flex shrink-0 items-center gap-2.5">
-            <span
-              aria-label={`${pontos} pontos`}
-              className="hidden items-center gap-1.5 rounded-full border border-white/10 bg-[#0b1628] px-3 py-2 text-xs font-extrabold tabular-nums text-white sm:inline-flex"
+            <Link
+              href="/mais/pontos"
+              aria-label={`${pontos} pontos — ver histórico de pontos`}
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#0b1628] px-2.5 py-1.5 text-[11px] font-extrabold tabular-nums text-white transition hover:border-[#ffd21f]/50 hover:text-[#ffd21f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd21f] sm:px-3 sm:py-2 sm:text-xs"
             >
-              <IconeEstrela className="h-4 w-4 text-[#ffd21f]" />
+              <IconeEstrela className="h-3.5 w-3.5 text-[#ffd21f] sm:h-4 sm:w-4" />
               {pontos} pts
-            </span>
+            </Link>
             <SinoNotificacoes avisos={avisos} />
           </div>
         </div>

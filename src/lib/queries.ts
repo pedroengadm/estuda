@@ -8,6 +8,7 @@ import type {
   AnaliseDesempenho,
   CadernoItem,
   DesempenhoMateria,
+  LancamentoPontos,
   MaterialAdmin,
   MaterialAluno,
   MateriaOpcao,
@@ -64,6 +65,108 @@ export const getAnaliseDesempenho = cache(async (): Promise<AnaliseDesempenho> =
   const { data, error } = await supabase.rpc("desempenho_analise");
   if (error) throw new Error(mensagemDeErro(error));
   return data as unknown as AnaliseDesempenho;
+});
+
+type PontuacaoExtratoRow = {
+  id: string;
+  pontos: number;
+  acertos: number;
+  total: number;
+  criado_em: string;
+};
+
+type EventoPontoExtratoRow = {
+  id: string;
+  tipo: string;
+  pontos: number;
+  dia: string;
+  criado_em: string;
+};
+
+function diaNaBahia(iso: string): string {
+  const data = new Date(iso);
+  if (Number.isNaN(data.getTime())) return iso;
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Bahia" }).format(data);
+}
+
+/** Histórico unificado de pontos: simulados diários + eventos (meta, desafio e Desforra). */
+export const getExtratoPontos = cache(async (): Promise<LancamentoPontos[]> => {
+  const supabase = await createClient();
+  const [pontuacoesResp, eventosResp] = await Promise.all([
+    supabase
+      .from("pontuacoes")
+      .select("id, pontos, acertos, total, criado_em")
+      .order("criado_em", { ascending: false })
+      .limit(1000),
+    supabase
+      .from("pontos_eventos")
+      .select("id, tipo, pontos, dia, criado_em")
+      .order("criado_em", { ascending: false })
+      .limit(1000),
+  ]);
+
+  if (pontuacoesResp.error) {
+    throw new Error(mensagemDeErro(pontuacoesResp.error, "Não foi possível carregar seus pontos."));
+  }
+  if (eventosResp.error) {
+    throw new Error(mensagemDeErro(eventosResp.error, "Não foi possível carregar seus pontos."));
+  }
+
+  const simulados = (pontuacoesResp.data ?? []) as unknown as PontuacaoExtratoRow[];
+  const eventos = (eventosResp.data ?? []) as unknown as EventoPontoExtratoRow[];
+
+  const lancamentos: LancamentoPontos[] = [
+    ...simulados.map((linha) => ({
+      id: `simulado-${linha.id}`,
+      tipo: "simulado" as const,
+      pontos: linha.pontos,
+      dia: diaNaBahia(linha.criado_em),
+      criadoEm: linha.criado_em,
+      detalhe: `${linha.acertos} de ${linha.total} acertos`,
+    })),
+    ...eventos.map((linha) => {
+      if (linha.tipo === "meta") {
+        return {
+          id: `evento-${linha.id}`,
+          tipo: "meta" as const,
+          pontos: linha.pontos,
+          dia: linha.dia,
+          criadoEm: linha.criado_em,
+          detalhe: "Bônus por bater a meta diária.",
+        };
+      }
+      if (linha.tipo === "sprint") {
+        return {
+          id: `evento-${linha.id}`,
+          tipo: "sprint" as const,
+          pontos: linha.pontos,
+          dia: linha.dia,
+          criadoEm: linha.criado_em,
+          detalhe: "Pontos pelos acertos no desafio rápido.",
+        };
+      }
+      if (linha.tipo === "desforra") {
+        return {
+          id: `evento-${linha.id}`,
+          tipo: "desforra" as const,
+          pontos: linha.pontos,
+          dia: linha.dia,
+          criadoEm: linha.criado_em,
+          detalhe: "Pontos pelos acertos na Desforra.",
+        };
+      }
+      return {
+        id: `evento-${linha.id}`,
+        tipo: "desforra" as const,
+        pontos: linha.pontos,
+        dia: linha.dia,
+        criadoEm: linha.criado_em,
+        detalhe: "Pontos recebidos em atividade.",
+      };
+    }),
+  ];
+
+  return lancamentos.sort((a, b) => b.criadoEm.localeCompare(a.criadoEm));
 });
 
 export const getMateriasCatalogo = cache(async (): Promise<MateriaOpcao[]> => {
