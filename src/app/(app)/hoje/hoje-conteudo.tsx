@@ -271,7 +271,7 @@ export function HojeConteudo({
     <div className="animate-fade-up space-y-5 lg:space-y-6">
       <header className="flex items-center justify-between gap-3 lg:hidden">
         <Link
-          href="/perfil"
+          href="/perfil?voltar=%2Fhoje"
           aria-label={`Abrir perfil de ${primeiroNome(resumo.nome)}`}
           className="group flex min-h-11 min-w-0 items-center gap-3 rounded-2xl pr-1.5 transition active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ffd21f]"
         >

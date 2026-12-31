@@ -20,10 +20,12 @@ export function PerfilConteudo({
   resumo,
   email,
   criadoEm,
+  voltarPara = "/mais",
 }: {
   resumo: ResumoUsuario;
   email: string | null;
   criadoEm: string | undefined;
+  voltarPara?: "/hoje" | "/mais";
 }) {
   const linhas = [
     { rotulo: "Concurso", valor: resumo.concurso.nome },
@@ -35,7 +37,7 @@ export function PerfilConteudo({
   return (
     <div className="animate-fade-up space-y-6">
       <div>
-        <LinkVoltar href="/mais" />
+        <LinkVoltar href={voltarPara} rotulo={voltarPara === "/hoje" ? "Hoje" : "Mais"} />
       </div>
 
       <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">Perfil</h1>
