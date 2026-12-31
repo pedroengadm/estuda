@@ -79,7 +79,7 @@ function ProgressRing({ percentual }: { percentual: number | null }) {
         viewBox="0 0 96 96"
         className="h-full w-full -rotate-90"
         role="img"
-        aria-label={`Aproveitamento geral: ${valor}%`}
+        aria-label={`Meta diária: ${valor}%`}
       >
         <circle cx="48" cy="48" r={raio} fill="none" stroke="#1b2b43" strokeWidth="8" />
         <circle
@@ -160,7 +160,10 @@ export function HojeConteudo({
     caderno.total - Math.min(caderno.total, caderno.refeitas_hoje),
   );
   const cadernoPendente = caderno.total > 0 && restantesCaderno > 0;
-  const percentualMeta = Math.min(100, Math.max(0, meta.percentual));
+  const percentualMeta =
+    meta.meta > 0
+      ? Math.min(100, Math.max(0, Math.round((100 * meta.respondidas) / meta.meta)))
+      : 0;
 
   const { totais } = analise;
   const aproveitamento = totais.percentual;
@@ -400,17 +403,17 @@ export function HojeConteudo({
         className="rounded-[22px] border border-white/10 bg-[#0b1628] p-4 shadow-[0_14px_35px_rgba(0,0,0,0.22)] lg:p-5"
       >
         <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3.5 lg:flex lg:gap-6">
-          <ProgressRing percentual={aproveitamento} />
+          <ProgressRing percentual={percentualMeta} />
 
           <div className="min-w-0 lg:flex-1">
-            <p className="hidden text-sm font-extrabold text-white lg:block">Seu progresso geral</p>
+            <p className="hidden text-sm font-extrabold text-white lg:block">Meta diária</p>
             <p className="text-[10px] font-black uppercase tracking-[0.16em] text-[#ffd21f] lg:hidden">
               Meta diária
             </p>
             <p className="mt-0.5 text-base font-extrabold leading-snug text-white lg:mt-1 lg:text-sm">
               <span className="lg:hidden">Resolva {meta.meta} questões</span>
               <span className="hidden lg:inline">
-                {meta.respondidas} de {meta.meta} questões
+                {meta.respondidas} de {meta.meta} questões · {percentualMeta}%
                 {meta.batida ? " · meta batida" : ""}
               </span>
             </p>
@@ -430,7 +433,7 @@ export function HojeConteudo({
               />
             </div>
             <p className="mt-1.5 text-[11px] leading-snug text-[#9fb0c8] lg:hidden">
-              {meta.respondidas} de {meta.meta} questões
+              {meta.respondidas} de {meta.meta} questões · {percentualMeta}%
               {meta.batida ? " · meta batida" : ""}
             </p>
           </div>
@@ -468,12 +471,7 @@ export function HojeConteudo({
           </div>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-end justify-end gap-3 border-t border-white/10 pt-3 lg:justify-between">
-          <p className="hidden text-xs leading-relaxed text-[#9fb0c8] lg:block">
-            Aproveitamento geral de{" "}
-            <strong className="font-extrabold text-white">{aproveitamento ?? 0}%</strong> em{" "}
-            {totais.total} {totais.total === 1 ? "questão respondida" : "questões respondidas"}.
-          </p>
+        <div className="mt-4 flex flex-wrap items-end justify-end gap-3 border-t border-white/10 pt-3">
           <EditarMeta metaDiaria={resumo.meta_diaria} metaHoje={meta.meta} />
         </div>
 
