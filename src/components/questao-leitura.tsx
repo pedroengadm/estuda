@@ -31,6 +31,8 @@ type Props = {
   erroFinalizar?: string;
   chipsExtras?: ReactNode;
   revelarResultado?: boolean;
+  /** Deixa as bolinhas das alternativas em amarelo (usado no Desafio rápido). */
+  letraAmarela?: boolean;
   feedbackTitulo?: string;
   feedbackDetalhe?: string | null;
   feedbackNota?: string | null;
@@ -88,6 +90,7 @@ function classesLetra(
   enviando: boolean,
   escolhida: string | null,
   revelarResultado: boolean,
+  letraAmarela: boolean,
 ): string {
   const base = "grid h-9 w-9 shrink-0 place-items-center rounded-full text-sm font-bold";
   const respondida = questao.resposta !== null;
@@ -101,7 +104,12 @@ function classesLetra(
     if (letra === questao.resposta && questao.correta === false) return `${base} bg-rose-600 text-white`;
     return `${base} bg-[#e6ddcb] text-[#667085]`;
   }
-  if (enviando && escolhida === letra) return `${base} bg-[#e4b94f] text-[#0b1220]`;
+  if (enviando && escolhida === letra) {
+    return letraAmarela
+      ? `${base} bg-[#e4b94f] text-[#08101f]`
+      : `${base} bg-[#e4b94f] text-[#0b1220]`;
+  }
+  if (letraAmarela) return `${base} bg-[#ffd21f] text-[#08101f]`;
   return `${base} bg-[#f0e7d6] text-[#0b1220]`;
 }
 
@@ -115,6 +123,7 @@ export function QuestaoLeitura({
   erroFinalizar,
   chipsExtras,
   revelarResultado = true,
+  letraAmarela = false,
   feedbackTitulo,
   feedbackDetalhe,
   feedbackNota,
@@ -202,6 +211,7 @@ export function QuestaoLeitura({
                   enviando,
                   letraEnviando,
                   revelarResultado,
+                  letraAmarela,
                 )}
               >
                 {mostrarCheck ? (

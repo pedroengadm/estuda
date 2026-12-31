@@ -216,6 +216,7 @@ export function SprintClient() {
         questao={questao}
         enviando={enviando}
         letraEnviando={escolhida}
+        letraAmarela
         onResponder={(letra) => void responder(letra)}
         erroResposta={erroResposta}
         erroFinalizar={erroFinalizar}
