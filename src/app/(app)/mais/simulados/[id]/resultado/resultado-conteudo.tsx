@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LinkVoltar } from "@/components/link-voltar";
 import { RelatorioSimulado } from "@/components/relatorio-simulado";
 import { ListaGabarito, ResumoProva } from "@/components/resultado-prova";
 import { BOTAO_PRIMARIO, BOTAO_SECUNDARIO } from "@/components/ui";
@@ -23,6 +24,10 @@ export function ResultadoSimuladoEstudoConteudo({
 
   return (
     <div className="animate-fade-up space-y-6">
+      <div>
+        <LinkVoltar href="/mais/simulados" rotulo="Simulados" />
+      </div>
+
       <ResumoProva
         tipo="Simulado"
         dia={simulado.dia}

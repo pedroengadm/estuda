@@ -15,6 +15,7 @@ import {
   IconeLivro,
   IconeSetaDireita,
 } from "@/components/icons";
+import { LinkVoltar } from "@/components/link-voltar";
 import { BOTAO_PRIMARIO } from "@/components/ui";
 import type { AnaliseDesempenho, ResumoUsuario } from "@/lib/types";
 
@@ -37,6 +38,10 @@ export function DesempenhoConteudo({
 
   return (
     <div className="mx-auto w-full max-w-[980px] animate-fade-up space-y-6">
+      <div>
+        <LinkVoltar href="/mais" />
+      </div>
+
       <section>
         <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#ffd21f]">
           Seu progresso

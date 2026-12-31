@@ -2,6 +2,7 @@ import { sair } from "@/app/actions/auth";
 import { BotaoPendente } from "@/components/botao-pendente";
 import { EditarNome } from "@/components/editar-nome";
 import { IconeSair } from "@/components/icons";
+import { LinkVoltar } from "@/components/link-voltar";
 import { BOTAO_PERIGO_SUAVE } from "@/components/ui";
 import { iniciais } from "@/lib/format";
 import type { ResumoUsuario } from "@/lib/types";
@@ -33,6 +34,10 @@ export function PerfilConteudo({
 
   return (
     <div className="animate-fade-up space-y-6">
+      <div>
+        <LinkVoltar href="/mais" />
+      </div>
+
       <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">Perfil</h1>
 
       <section className="flex items-center gap-4 rounded-3xl bg-white p-5 shadow-sm shadow-slate-200/70">

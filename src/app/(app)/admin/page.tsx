@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { IconeAjuda, IconeArquivo, IconeSetaDireita, IconeUsuario } from "@/components/icons";
 import { AdminQuestoes } from "@/components/admin-questoes";
+import { LinkVoltar } from "@/components/link-voltar";
 import { mensagemDeErro } from "@/lib/errors";
 import { formatarBytes } from "@/lib/materiais";
 import { obterUsoStorage } from "@/lib/materiais-server";
@@ -25,6 +26,10 @@ export default async function AdminPage() {
 
   return (
     <div className="animate-fade-up space-y-4">
+      <div>
+        <LinkVoltar href="/mais" />
+      </div>
+
       <section>
         <h1 className="text-2xl font-bold tracking-tight text-slate-900">Administração</h1>
         <p className="mt-1 text-sm text-slate-600">
