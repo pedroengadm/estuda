@@ -270,17 +270,21 @@ export function HojeConteudo({
   return (
     <div className="animate-fade-up space-y-5 lg:space-y-6">
       <header className="flex items-center justify-between gap-3 lg:hidden">
-        <div className="flex min-w-0 items-center gap-3">
-          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/10 bg-[#101f35] text-[#ffd21f]">
+        <Link
+          href="/perfil"
+          aria-label={`Abrir perfil de ${primeiroNome(resumo.nome)}`}
+          className="group flex min-h-11 min-w-0 items-center gap-3 rounded-2xl pr-1.5 transition active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ffd21f]"
+        >
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/10 bg-[#101f35] text-[#ffd21f] transition group-hover:border-[#ffd21f]/50 group-hover:bg-[#17263f]">
             <IconeUsuario className="h-5 w-5" />
           </span>
-          <div className="min-w-0">
-            <p className="truncate text-base font-extrabold leading-tight text-white">
+          <span className="min-w-0">
+            <span className="block truncate text-base font-extrabold leading-tight text-white transition group-hover:text-[#ffd21f]">
               Olá, {primeiroNome(resumo.nome)}
-            </p>
-            <p className="mt-0.5 text-sm text-[#9fb0c8]">Vamos treinar hoje?</p>
-          </div>
-        </div>
+            </span>
+            <span className="mt-0.5 block text-sm text-[#9fb0c8]">Vamos treinar hoje?</span>
+          </span>
+        </Link>
         <div className="flex shrink-0 items-center gap-2">
           <Link
             href="/mais/pontos"
